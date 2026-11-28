@@ -566,11 +566,15 @@
     flex-direction: column;
     align-items: flex-end;
     /* right 与左下「全站页面」的 left: 14px 严格对称；gap 由栈本身给，
-       目录按钮的 scoped margin-bottom 在栈内归零（否则它比左边按钮高 6px）。 */
+       目录按钮的 scoped margin-bottom 在栈内归零（否则它比左边按钮高 6px）。
+       ⚠️ 2026-11-27：bottom 必须和左下按钮读**同一个** --escah-safe-bottom。
+       原来这里直接写 env(safe-area-inset-bottom)，而左下写的是变量（除 QQ 外恒为 0）：
+       Android 全面屏 env() 实测 18–19px、iOS Safari 34px → 右侧整栈被顶上去，
+       左侧贴底，用户看到的就是「页面/目录不在一条水平线上」。 */
     gap: 6px;
     position: fixed;
     right: 14px;
-    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(14px + var(--escah-safe-bottom, 0px));
     z-index: 60;
   }
   .escah-dock .escah-mtoc-btn {
@@ -630,11 +634,14 @@
 @media (max-width: 959px) and (max-height: 520px) {
   .escah-dock {
     right: 8px;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(8px + var(--escah-safe-bottom, 0px));
     gap: 4px;
   }
-  .escah-dock .escah-sb,
-  .escah-mtoc-btn {
+  /* 尺寸必须整组压住：ScrollButtons 的 scoped 规则是 `.escah-dock .escah-scroll-btns .escah-sb`
+     （0,3,0 带 !important），只写 `.escah-sb` 会被它盖回 44px，横屏下就又和左边、目录不一致。 */
+  .escah-dock .escah-scroll-btns .escah-sb,
+  .escah-dock .escah-mtoc-btn,
+  .escah-sitemenu-btn {
     width: 32px !important;
     height: 32px !important;
     font-size: 13px;
@@ -643,11 +650,8 @@
   /* 左下「全站页面」同步缩小并与右侧同高（左右对称） */
   .escah-sitemenu-btn {
     left: 8px;
-    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-    width: 32px !important;
-    height: 32px !important;
+    bottom: calc(8px + var(--escah-safe-bottom, 0px));
     gap: 1px;
-    border-radius: 9px;
   }
   .escah-sitemenu-icon {
     font-size: 13px;
@@ -956,8 +960,11 @@
     gap: 8px;
   }
   /* 小屏上 44px 会吃掉太多右边缘，收到 40（仍高于旧版 36）；
-     左下「全站页面」同步收到 40，才能和右下「目录」左右对称。 */
-  .escah-dock .escah-sb,
+     左下「全站页面」同步收到 40，才能和右下「目录」左右对称。
+     ⚠️ 2026-11-27：原来只列了 .escah-sb（返回顶部），漏了「目录」按钮 .escah-mtoc-btn，
+     于是 ≤420px 的手机上左边 40、右边 44 —— 用户截图里两个按钮大小、底边都不一样。 */
+  .escah-dock .escah-scroll-btns .escah-sb,
+  .escah-dock .escah-mtoc-btn,
   .escah-sitemenu-btn {
     width: 40px !important;
     height: 40px !important;

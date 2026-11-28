@@ -11,11 +11,13 @@ import CategoryCards from './components/CategoryCards.vue'
 import MirrorContent from './components/MirrorContent.vue'
 import './custom.css'
 import './mobile.css' // 移动端专项布局（≤959px，全部在媒体查询内，桌面零影响）
+import { initSafeArea } from './safeArea' // 底部安全区统一量成 px，供左右两个悬浮按钮共用
 
 export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    initSafeArea()
     app.component('CharHoverModal', CharHoverModal)
     app.component('MetaBar', MetaBar)
     app.component('UpdatesLog', UpdatesLog)
