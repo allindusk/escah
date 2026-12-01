@@ -383,6 +383,12 @@ warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收
 - **窗口余量基准是 `data/recent_state.json` 的 `last_ok`**（上次成功枚举完窗口的日期），
   不是 manifest 的最晚抓取日 —— 后者在安静期会停在几周前，把"窗口够深"误判成"不够深"，
   白白多跑一次 675 页全量。
+- **变更判定用 `content_key` 而不是原始 sha256**：原站每个页面每次请求都会变两处字节 ——
+  pcomment 表单的随机 id（`pcmt_3f2a9c1e`）与页脚 `HTML convert time: 0.117 sec`。
+  直接比 sha256 会**永远判"变了"**（2026-12-01 实测 69/69 全 changed，其中多页
+  「最終更新日時」一字未动），于是每周白抓白提交。`snapshot.content_key()` 把这两类噪音
+  抹平后再哈希，`unchanged` 才真正生效；`sha256` 保留给 parse 的
+  `parsed_sha256 == sha256`（判断"要不要重解析"），两者用途不同。
 - **探测请求过全局节流闸**：`PROBE_MIN_GAP = 0.2`（约 5 请求/秒），所有并行 worker 共用
   一把锁 + 一个时间戳；`--workers` 只决定"同时在飞几个"，决定不了"每秒打几个"。
   69 个候选 ≈ 15 秒，全量 675 页 ≈ 2.5 分钟。

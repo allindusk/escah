@@ -187,7 +187,7 @@ def _probe_and_save(
     import httpx
 
     from .fetcher import LASTMOD_RE, page_url, parse_wiki_lastmod
-    from .snapshot import Manifest, sha256_bytes
+    from .snapshot import Manifest, content_key
 
     manifest = Manifest()
     force = set(force_hash or ())
@@ -239,9 +239,13 @@ def _probe_and_save(
         old_entry = manifest.page(name) or {}
         old = old_entry.get("wiki_last_modified")
         if name in force:
-            # 时间戳不可信（表格绑定页 / 更新履歴已确认改过的页）→ 内容哈希才是判据。
-            # 哈希相同 = 真的没变（不写盘，避免无意义的 git churn）。
-            if old_entry.get("sha256") == sha256_bytes(resp.content):
+            # 时间戳不可信（表格绑定页 / 更新履歴已确认改过的页）→ 内容指纹才是判据。
+            # ⚠️ 用 `content_key`（抹掉 pcmt 随机 id / 页脚耗时的指纹），不是原始 sha256：
+            #    原站每次请求这两处都变，比 sha256 的话**永远判"变了"**（2026-12-01 实测
+            #    69/69 全 changed，其中多页时间戳一字未动）。老 manifest 没有 content_key
+            #    时按"变了"处理 —— 一次性重抓后即进入稳态。
+            old_key = old_entry.get("content_key")
+            if old_key and old_key == content_key(resp.content):
                 return "unchanged", None
             return "changed", (name, resp, remote, old)
         if old == remote:
@@ -740,7 +744,7 @@ def sync_recent_pages(
 
     log.info(
         "[sync-recent] 窗口 %s→%s（%d 条，触顶=%s）｜候选 %d 页"
-        "（履歴直接命中 %d ＋ 来源页连带 %d ＋ 必探 %d；均按内容哈希判定）｜"
+        "（履歴直接命中 %d ＋ 来源页连带 %d ＋ 必探 %d；均按内容指纹判定）｜"
         "%s %d 页｜回退=%s｜跳过=%s｜自动更新排除命中 %d 页",
         report["window"][0], report["window"][1], report["entries"], report["truncated"],
         report["candidates"],
