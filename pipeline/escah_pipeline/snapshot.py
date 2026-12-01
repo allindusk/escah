@@ -103,6 +103,7 @@ class Manifest:
             "http_last_modified": http_last_modified,
             "wiki_last_modified": wiki_last_modified,
             "fetched_at": utcnow_iso(),
+            "checked_at": utcnow_iso(),
             "status": status,
         }
         if error:

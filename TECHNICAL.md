@@ -383,6 +383,11 @@ warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收
 - **窗口余量基准是 `data/recent_state.json` 的 `last_ok`**（上次成功枚举完窗口的日期），
   不是 manifest 的最晚抓取日 —— 后者在安静期会停在几周前，把"窗口够深"误判成"不够深"，
   白白多跑一次 675 页全量。
+- **同一页一轮只抓一次**：`discover` 的目录页（MenuBar/角色一览/装备目录/B宇宙/主线）先看
+  `manifest` 里的 `checked_at`/`fetched_at`：24h 内已验证过就直接读 `data/raw`（0 请求），
+  否则才抓。抓取动作统一走 `fetcher.fetch_and_record()` —— raw 与 manifest **同时**更新；
+  以前 discover 自己 `save_snapshot` 不记账，会让 `parse` 误判"已解析"、下一轮又因
+  `content_key` 不一致重抓一次。
 - **变更判定用 `content_key` 而不是原始 sha256**：原站每个页面每次请求都会变两处字节 ——
   pcomment 表单的随机 id（`pcmt_3f2a9c1e`）与页脚 `HTML convert time: 0.117 sec`。
   直接比 sha256 会**永远判"变了"**（2026-12-01 实测 69/69 全 changed，其中多页

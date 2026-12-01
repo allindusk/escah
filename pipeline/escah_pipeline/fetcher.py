@@ -73,6 +73,49 @@ def parse_wiki_lastmod(text: str) -> str | None:
     return f"{m.group(1)} {m.group(2)}"
 
 
+def fetch_and_record(
+    fetcher: "PoliteFetcher",
+    manifest,
+    name: str,
+) -> bool:
+    """抓一页 → 写 raw 快照 → 记 manifest（sha256/content_key/时间戳）。返回是否成功入册。
+
+    **唯一的"抓取 + 记账"实现**：`updater`（update/fetch 流程）与 `registry.discover`
+    （目录页）都调它。以前 discover 自己 `save_snapshot` 而不记 manifest，后果有两个：
+      ① raw 变了但 manifest 的 sha256 没变 → `parse` 的 `parsed_sha256 == sha256`
+         以为"已解析"，**静默用旧解析结果**；
+      ② 下一轮 `_judge` 拿旧 content_key 比对 → 该页被判"变了"重抓一遍（多一次请求）。
+    挑战页/抓取失败返回 False；缺失页(status=missing)仍返回 True（已记录，便于清理）。
+    """
+    from .snapshot import save_snapshot
+
+    url = page_url(name)
+    try:
+        resp = fetcher.get(url)
+    except FetchError as err:
+        log.error("抓取失败 %s：%s", name, err)
+        manifest.record_page(name, url, b"", status="error", error=str(err))
+        manifest.save()
+        return False
+    content = resp.content
+    text = content.decode(resp.encoding or "utf-8", errors="replace")
+    if is_challenge_page(text):
+        log.warning("触发海外验证，跳过 %s（需人工在浏览器完成一次验证）", name)
+        manifest.record_page(name, url, b"", status="challenged")
+        manifest.save()
+        return False
+    save_snapshot(name, content)
+    status = "missing" if is_missing_page(text) else "ok"
+    if status == "missing":
+        log.warning("页面不存在 %s", name)
+    manifest.record_page(
+        name, url, content, status=status,
+        http_last_modified=resp.headers.get("last-modified"),
+        wiki_last_modified=parse_wiki_lastmod(text),
+    )
+    return True
+
+
 class PoliteFetcher:
     """带限速与退避重试的 HTTP 客户端。"""
 

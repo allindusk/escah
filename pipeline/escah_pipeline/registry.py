@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+from datetime import datetime, timedelta, timezone
 from urllib.parse import unquote_plus, urljoin, urlparse
 
 import yaml
@@ -409,6 +410,38 @@ def _nav_names() -> "set[str]":
     return out
 
 
+# discover 复用"近期已验证快照"的时效窗（小时）。
+# 语义：`manifest` 里该页的 `checked_at`/`fetched_at` 在这个窗口内 = 我们刚确认过它是最新版本，
+# 再抓一次纯属重复请求。CI 里 `sync-recent` 与 `discover` 前后相差不到一分钟，必然命中；
+# 本地隔天单独跑 `discover` 则超出窗口、正常联网刷新。取 24h 是为了让"同一天的多次运行"
+# 也不重复抓 —— 镜像本身是周更，一天的滞后没有实际影响。
+DISCOVER_REUSE_HOURS = 24
+
+
+def _checked_recently(manifest, name: str, hours: int = DISCOVER_REUSE_HOURS) -> bool:
+    """该页快照是否"近期已被确认是当前版本"（`checked_at` 或 `fetched_at` 任一够新）。
+
+    只认 `status` 为 ok/missing 的条目：`challenged` / `error` 说明上次根本没拿到正文，
+    raw 里是**更早**的内容，按"近期已验证"复用会把旧内容当新内容用。
+    """
+    e = (manifest.page(name) if manifest is not None else None) or {}
+    if str(e.get("status") or "") not in ("ok", "missing"):
+        return False
+    for key in ("checked_at", "fetched_at"):
+        ts = str(e.get(key) or "")
+        if not ts:
+            continue
+        try:
+            t = datetime.fromisoformat(ts)
+        except ValueError:
+            continue
+        if t.tzinfo is None:
+            t = t.replace(tzinfo=timezone.utc)
+        if datetime.now(timezone.utc) - t <= timedelta(hours=hours):
+            return True
+    return False
+
+
 def discover(offline: bool = False) -> None:
     """三段发现：MenuBar → 观察页（只刷新）；角色目录 → 角色详情页（自动新增）；
     装备目录 → 装备子页（自动新增）。详见模块顶部说明。
@@ -417,11 +450,12 @@ def discover(offline: bool = False) -> None:
     （MenuBar 不入库）。用途：CI 把新 raw 抓好推回来后，本地立刻登记新页并解析，
     与「CI 抓 raw / 本地零网络重建」的分工一致。
     """
-    from .fetcher import PoliteFetcher, is_challenge_page, page_url
-    from .snapshot import page_filename, save_snapshot
+    from .fetcher import PoliteFetcher, fetch_and_record
+    from .snapshot import Manifest, page_filename
 
     config.ensure_dirs()
     pages_by_name: dict[str, dict] = {p["name"]: p for p in load_registry()}
+    manifest = Manifest()
 
     class _NoFetcher:
         def __enter__(self):
@@ -432,29 +466,34 @@ def discover(offline: bool = False) -> None:
 
     with (_NoFetcher() if offline else PoliteFetcher()) as f:
         def _page_text(name: str) -> "str | None":
-            """取目录页正文：离线=读 raw 快照；在线=抓取并落快照。缺失返回 None 由调用方跳过。
+            """取目录页正文：**先用已验证的现有快照**，实在没有再抓一次。
 
-            ⚠️ **反爬挑战页必须拦在这里、且绝不落盘**（2026-11-28 事故）：
-            这一路是 `discover` 唯一写 raw 的入口，之前没做挑战页判断 —— CI 出口被
-            Cloudflare 拦下时，`キャラクター一覧`/`サポーター`/`NPC`/`装備一覧`/`超昂装備`/
-            `装備リスト`/`Bユニバース`/`メインクエスト` 这 8 个目录页的**好快照**被 11KB 的
-            「少々お待ちください…」整页覆盖并提交入库（该轮 commit：12 个文件、-15738 行）。
-            之后 parse 只会报「未找到 #body，整页作为正文」，站点静默变成等待页。
-            与 `fetcher.fetch_pages` / `updater._fetch_and_record` 口径保持一致：认出来就跳过。
+            ⚠️ 2026-12-01 用户反馈「sync-recent 抓过的页 discover 又抓一遍，多余」。
+            旧的这一路是无条件 `f.get()` + `save_snapshot()`，问题有两层：
+              ① 同一轮里目录页被抓两次（实测 6 个页面，多 6 次请求）；
+              ② 第二次写入**只改 raw 不记 manifest**，于是 raw 与 manifest 不一致：
+                 `parse` 的 `parsed_sha256 == sha256` 会以为"已解析"→ 静默用旧解析结果；
+                 下一轮 `_judge` 又因 content_key 不一致判"变了"→ 再抓一次，形成无谓 churn。
+            现在判据与动作全部收敛到统一实现：
+              · `DISCOVER_REUSE_HOURS` 内被 fetched/checked 过 → 直接读 raw（**0 请求**）；
+              · 否则 `fetcher.fetch_and_record()` 抓一次，raw 与 manifest **同时**更新。
+            反爬挑战页由 `fetch_and_record` 拦下且不落盘（2026-11-28 那 9 个目录页被验证页
+            覆盖的事故，根因也是这一路没有判断）。
             """
-            if offline:
-                p = config.RAW_DIR / page_filename(name)
+            p = config.RAW_DIR / page_filename(name)
+            if offline or _checked_recently(manifest, name):
                 if not p.exists():
-                    log.warning("[discover] 离线模式缺少快照，跳过「%s」", name)
+                    log.warning("[discover] 缺少快照，跳过「%s」（offline=%s）", name, offline)
                     return None
+                if not offline:
+                    log.info("[discover] 「%s」沿用近期快照（已抓/已验），不再重复请求", name)
                 return p.read_text(encoding="utf-8", errors="replace")
-            r = f.get(page_url(name))
-            text = r.content.decode(r.encoding or "utf-8", errors="replace")
-            if is_challenge_page(text):
-                log.warning("[discover] 「%s」返回反爬挑战页，跳过（**不覆盖**已有快照）", name)
+            if not fetch_and_record(f, manifest, name):
                 return None
-            save_snapshot(name, r.content)
-            return text
+            manifest.save()          # 立刻落盘：抓了就必须记账，不能等最后一步
+            if not p.exists():
+                return None
+            return p.read_text(encoding="utf-8", errors="replace")
 
         # ---- Phase 1: MenuBar → 观察页 ----
         menubar_text = "" if offline else _page_text(config.MENUBAR_PAGE)

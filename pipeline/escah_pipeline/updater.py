@@ -15,10 +15,8 @@ from concurrent.futures import ThreadPoolExecutor
 from . import config, deps
 from .chara import extract_all_characters
 from .fetcher import (
-    FetchError,
     PoliteFetcher,
-    is_challenge_page,
-    is_missing_page,
+    fetch_and_record,
     page_url,
     parse_wiki_lastmod,
 )
@@ -268,7 +266,16 @@ def _probe_and_save(
         if state == "unknown":
             failed.append(name)
             return None
-        return payload          # 'unchanged' → None（主循环里被跳过）
+        if state == "unchanged":
+            # 记下"这一页在什么时刻被确认是当前版本"—— discover 据此复用 raw 快照，
+            # 不再对同一页二次抓取（同一轮里 sync-recent 已抓/已验，discover 又抓一遍
+            # 既多一次请求，又会用第二次的字节覆盖 raw 而 manifest 记的还是第一次）。
+            with lock:
+                ent = manifest.page(name)
+                if ent is not None:
+                    ent["checked_at"] = utcnow_iso()
+            return None
+        return payload
 
     def _commit(name: str, resp, remote: str, old) -> None:
         if dry_run:
@@ -802,35 +809,12 @@ def _fetch_and_record(
     manifest: Manifest,
     name: str,
 ) -> bool:
-    """抓取单页并写快照/记录 manifest（含 wiki_last_modified）。返回是否成功入册。
+    """兼容别名：实现已下沉到 `fetcher.fetch_and_record`（discover 也用它）。
 
-    挑战页/抓取失败返回 False；缺失页(status=missing)仍返回 True（已记录，便于清理）。
+    保留这个名字只是为了让本模块原有的调用点读起来不变；逻辑**只有一份**，
+    否则"抓了不记账"这类 bug 会在两处各犯一次（2026-12-01 实测就是 discover 那一处）。
     """
-    url = page_url(name)
-    try:
-        resp = fetcher.get(url)
-    except FetchError as err:
-        log.error("抓取失败 %s：%s", name, err)
-        manifest.record_page(name, url, b"", status="error", error=str(err))
-        manifest.save()
-        return False
-    content = resp.content
-    text = content.decode(resp.encoding or "utf-8", errors="replace")
-    if is_challenge_page(text):
-        log.warning("触发海外验证，跳过 %s（需人工在浏览器完成一次验证）", name)
-        manifest.record_page(name, url, b"", status="challenged")
-        manifest.save()
-        return False
-    save_snapshot(name, content)
-    status = "missing" if is_missing_page(text) else "ok"
-    if status == "missing":
-        log.warning("页面不存在 %s", name)
-    manifest.record_page(
-        name, url, content, status=status,
-        http_last_modified=resp.headers.get("last-modified"),
-        wiki_last_modified=parse_wiki_lastmod(text),
-    )
-    return True
+    return fetch_and_record(fetcher, manifest, name)
 
 
 def planned_grows_sidebar(name: str, group: "str | None", by_name: dict) -> bool:
