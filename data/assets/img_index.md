@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-11-25T14:02:30+00:00　|　磁盘 3171 张 / 1 MB　|　对照 2847 条（其中 1267 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-01T05:59:43+00:00　|　磁盘 3173 张 / 0 MB　|　对照 2849 条（其中 1267 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -501,7 +501,8 @@
 | img_幻忍キクリ_icon | [420607c555f2a9d5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/420607c555f2a9d5.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
 | img_幻忍コテツ_icon | [67e7efb2400ff342.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/67e7efb2400ff342.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_幻魔リシュリー_NPC | [76156d9eddec912b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/76156d9eddec912b.webp) | 0 KB | - |
-| img_幻魔リシュリー_NPC_icon | [27e68c310c0535ee.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/27e68c310c0535ee.webp) | 0 KB | NPC、キャラクター一覧 等 3 页 |
+| img_幻魔リシュリー_NPC_icon | [27e68c310c0535ee.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/27e68c310c0535ee.webp) | 0 KB | - |
+| img_幻魔リシュリー_icon | [5eb599e677282f4c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5eb599e677282f4c.webp) | 6 KB | CV一覧、SSR 等 7 页 |
 | img_強欲魔影_icon | [d36ab0759e2f561e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d36ab0759e2f561e.webp) | 0 KB | - |
 | img_忍者剣士ハルヒーナ_NPC | [1ee3473df71f3938.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1ee3473df71f3938.webp) | 0 KB | - |
 | img_忍者剣士ハルヒーナ_NPC_icon | [e8b479c5488d1b7b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e8b479c5488d1b7b.webp) | 0 KB | NPC、キャラクター一覧 等 4 页 |
@@ -780,7 +781,7 @@
 | img_黒い少女_NPC_icon | [74c3118e4854c6a4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/74c3118e4854c6a4.webp) | 0 KB | 寝室シーン一覧 |
 | img_黒の幻身ミニテクトル_icon | [7212e573c26de6c7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7212e573c26de6c7.webp) | 0 KB | CV一覧、SSR 等 12 页 |
 | img_黒門天・屍寺炎斎_icon | [9523b173fef62902.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9523b173fef62902.webp) | 0 KB | CV一覧、SSR 等 9 页 |
-| paraedit | [3729729053f1526b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3729729053f1526b.webp) | 0 KB | Bユニバース、CV一覧 等 59 页 |
+| paraedit | [3729729053f1526b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3729729053f1526b.webp) | 0 KB | Bユニバース、CV一覧 等 65 页 |
 | どうぶつきぐるみ・カペラ_どうぶつきぐるみ・カペラ | [08f8501e0c25c103.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/08f8501e0c25c103.webp) | 0 KB | - |
 | どうぶつきぐるみ・カペラ_どうぶつきぐるみ・カペラ_sd | [f39bb60356583637.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f39bb60356583637.webp) | 0 KB | - |
 | どうぶつきぐるみ・カペラ_どうぶつきぐるみ・カペラ強化 | [7475fa1bd3cd8e64.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7475fa1bd3cd8e64.webp) | 0 KB | - |
@@ -1867,9 +1868,9 @@
 | 幻忍コテツ_幻忍コテツ 私服 | [af28634104ba13dd.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/af28634104ba13dd.webp) | 0 KB | - |
 | 幻忍コテツ_幻忍コテツ_sd | [1a178179ad937c74.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1a178179ad937c74.webp) | 0 KB | - |
 | 幻忍コテツ_滅忍コテツ_npc | [e98ea881e91c5a89.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e98ea881e91c5a89.webp) | 0 KB | - |
-| 幻魔リシュリー_幻魔リシュリー_A | [548f607694568bd7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/548f607694568bd7.webp) | 29 KB | - |
-| 幻魔リシュリー_幻魔リシュリー_B | [eb978af41c25acec.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/eb978af41c25acec.webp) | 95 KB | - |
-| 幻魔リシュリー_幻魔リシュリー_C | [56b0a8bad93dd8c7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/56b0a8bad93dd8c7.webp) | 147 KB | - |
+| 幻魔リシュリー_幻魔リシュリー_A | [548f607694568bd7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/548f607694568bd7.webp) | 0 KB | - |
+| 幻魔リシュリー_幻魔リシュリー_B | [eb978af41c25acec.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/eb978af41c25acec.webp) | 0 KB | - |
+| 幻魔リシュリー_幻魔リシュリー_C | [56b0a8bad93dd8c7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/56b0a8bad93dd8c7.webp) | 0 KB | - |
 | 幻魔リシュリー_幻魔リシュリー_sd | [503a9fbedceb0a36.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/503a9fbedceb0a36.webp) | 0 KB | - |
 | 序盤の手引き_エロコマンダー | [91a075d88da843cc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/91a075d88da843cc.webp) | 0 KB | 序盤の手引き |
 | 序盤の手引き_トレーナーフーマン | [d976476e93f0924b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d976476e93f0924b.webp) | 0 KB | 序盤の手引き |
@@ -2025,6 +2026,7 @@
 | 火のゴウカ_火のゴウカ_sd | [494441c9b564d27d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/494441c9b564d27d.webp) | 0 KB | - |
 | 火のゴウカ_火のゴウカ強化 | [03932546a04e9c5c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/03932546a04e9c5c.webp) | 0 KB | - |
 | 火のゴウカ_火のゴウカ私服 | [4390043ad04d7ff5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4390043ad04d7ff5.webp) | 0 KB | - |
+| 烏丸羅喉_魔女マウラ_NPC | [d8a0fc7eb5931d71.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d8a0fc7eb5931d71.webp) | 51 KB | - |
 | 爆の藤宮火咲_爆の藤宮火咲 | [109ec1724b9d3986.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/109ec1724b9d3986.webp) | 0 KB | - |
 | 爆の藤宮火咲_爆の藤宮火咲_sd | [a372e32d5673577d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a372e32d5673577d.webp) | 0 KB | - |
 | 爆の藤宮火咲_爆の藤宮火咲_私服 | [5a61917cf2ffcd91.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5a61917cf2ffcd91.webp) | 0 KB | - |
