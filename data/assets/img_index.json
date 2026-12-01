@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-11-25T14:02:30+00:00",
+ "generated_at": "2026-12-01T05:59:43+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2847,
-  "on_disk": 3171,
-  "mapped": 2847,
+  "pending": 2849,
+  "on_disk": 3173,
+  "mapped": 2849,
   "orphan": 324,
-  "total_bytes": 688771,
+  "total_bytes": 470826,
   "with_page_refs": 1267
  },
  "entries": [
@@ -7173,12 +7173,25 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC5F4E50435F69636F6E2E706E67.png",
    "bytes": 130,
    "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/27e68c310c0535ee.webp"
+  },
+  {
+   "file": "5eb599e677282f4c.webp",
+   "name": "img_幻魔リシュリー_icon",
+   "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC5F69636F6E2E706E67.png",
+   "bytes": 6344,
+   "exists": true,
    "pages": [
-    "NPC",
+    "CV一覧",
+    "SSR",
     "キャラクター一覧",
+    "原画別索引",
+    "実装履歴",
+    "寝室シーン一覧",
     "幻魔リシュリー"
    ],
-   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/27e68c310c0535ee.webp"
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/5eb599e677282f4c.webp"
   },
   {
    "file": "d36ab0759e2f561e.webp",
@@ -12191,14 +12204,17 @@
     "イベント一覧",
     "エスカレイヤー・リバース＆ハルカ・リバース（Bユニバース）",
     "オルタナ四天王（Bユニバース）",
+    "オルバ（Bユニバース）",
     "ガチャ",
     "ガッツのあるベルト",
     "キャラクター一覧",
     "キャラクター交換所",
     "コレクション",
+    "サイエンフラスト（Bユニバース）",
     "サポーター",
     "チョコットGPT",
     "テーブル/全ストーリー実装順",
+    "ディストバーン（Bユニバース）",
     "バフ・デバフ能力キャラ　一覧まとめ",
     "ミッション一覧",
     "ムービーフラスト（Bユニバース）",
@@ -12220,8 +12236,11 @@
     "広域戦マップ/マップリスト",
     "序盤の手引き",
     "必殺技一覧",
+    "戦闘",
+    "死神ライト",
     "殲忍カゲリ（Bユニバース）",
     "殲忍ハガネ（Bユニバース）",
+    "滅忍キクリ＆コテツ（Bユニバース）",
     "絞り込めるカテゴリ一覧",
     "装備リスト",
     "装備一覧",
@@ -22975,7 +22994,7 @@
    "file": "548f607694568bd7.webp",
    "name": "幻魔リシュリー_幻魔リシュリー_A",
    "url": "https://escalationheroines.wikiru.jp/attach2/E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC_E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC5F412E706E67.png",
-   "bytes": 29732,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/548f607694568bd7.webp"
@@ -22984,7 +23003,7 @@
    "file": "eb978af41c25acec.webp",
    "name": "幻魔リシュリー_幻魔リシュリー_B",
    "url": "https://escalationheroines.wikiru.jp/attach2/E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC_E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC5F422E706E67.png",
-   "bytes": 97066,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/eb978af41c25acec.webp"
@@ -22993,7 +23012,7 @@
    "file": "56b0a8bad93dd8c7.webp",
    "name": "幻魔リシュリー_幻魔リシュリー_C",
    "url": "https://escalationheroines.wikiru.jp/attach2/E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC_E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC5F432E706E67.png",
-   "bytes": 150560,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/56b0a8bad93dd8c7.webp"
@@ -24490,6 +24509,15 @@
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/4390043ad04d7ff5.webp"
+  },
+  {
+   "file": "d8a0fc7eb5931d71.webp",
+   "name": "烏丸羅喉_魔女マウラ_NPC",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E7838FE4B8B8E7BE85E59689_E9AD94E5A5B3E3839EE382A6E383A95F4E50432E706E67.png",
+   "bytes": 52678,
+   "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d8a0fc7eb5931d71.webp"
   },
   {
    "file": "109ec1724b9d3986.webp",

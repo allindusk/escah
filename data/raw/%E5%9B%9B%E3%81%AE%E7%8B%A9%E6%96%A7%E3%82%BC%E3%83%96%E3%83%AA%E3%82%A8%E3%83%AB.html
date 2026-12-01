@@ -2,34 +2,81 @@
 <html lang="ja">
 <head>
 <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)wkr_theme=(dark|light)/);document.documentElement.setAttribute('data-theme',m?m[1]:'light');}catch(e){}})();</script>
-<link rel="canonical" href="https://escalationheroines.wikiru.jp/?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" /><!-- OGP -->
+<link rel="canonical" href="https://escalationheroines.wikiru.jp?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" />
+<!-- OGP -->
 <meta property="og:site_name" content="超昂大戦エスカレーションヒロインズ攻略 Wiki">
 <meta property="og:title" content="四の狩斧ゼブリエル">
-<meta property="og:description" content="超昂大戦エスカレーションヒロインズ攻略 Wiki">
+<meta property="og:description" content="四の狩斧ゼブリエル - Index： 全キャラ | SSRキャラ | SRキャラ | Rキャラ 基本情報 変身画像 プロフィール 名前 四の狩斧ゼブリエル 本名 ゼブリエル レアリティ SSR 通常攻撃 近距離攻撃(物理) 所属勢力 神騎(天界...">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://escalationheroines.wikiru.jp/?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB">
+<meta property="og:url" content="https://escalationheroines.wikiru.jp?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB">
 <meta property="og:image" content="https://escalationheroines.wikiru.jp/image/ogp.jpg">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="四の狩斧ゼブリエル">
-<meta name="twitter:description" content="超昂大戦エスカレーションヒロインズ攻略 Wiki">
+<meta name="twitter:description" content="四の狩斧ゼブリエル - Index： 全キャラ | SSRキャラ | SRキャラ | Rキャラ 基本情報 変身画像 プロフィール 名前 四の狩斧ゼブリエル 本名 ゼブリエル レアリティ SSR 通常攻撃 近距離攻撃(物理) 所属勢力 神騎(天界...">
 <meta name="twitter:image" content="https://escalationheroines.wikiru.jp/image/ogp.jpg">
 
  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
  <meta http-equiv="content-style-type" content="text/css" />
 
- <title>四の狩斧ゼブリエル - 超昂大戦エスカレーションヒロインズ攻略 Wiki</title>
+ <title>【エスカレ】四の狩斧ゼブリエル - 超昂大戦エスカレーションヒロインズ攻略 Wiki</title>
 
  <link rel="SHORTCUT ICON" href="image/favicon.ico" />
- <link rel="stylesheet" type="text/css" media="screen,print" href="skin/pukiwiki.css?222202020230911" />
- <link rel="stylesheet" type="text/css" href="skin/wkr-dark.css?v1" /> <link rel="stylesheet" type="text/css" media="print" href="skin/pukiwiki.print.css" />
- <link rel="alternate" type="application/rss+xml" title="RSS" href="./?cmd=rss" /> <script type="text/javascript" src="skin/default.js?1"></script>
- <script type="text/javascript" src="skin/wkr-theme.js?v1" defer></script>
+ <link rel="stylesheet" type="text/css" media="screen,print" href="skin/pukiwiki.css?20230825" />
+ <link rel="stylesheet" type="text/css" href="skin/wkr-dark.css?v2" /> <link rel="stylesheet" type="text/css" media="print" href="skin/pukiwiki.print.css" />
+ <link rel="alternate" type="application/rss+xml" title="RSS" href="./?cmd=rss" /> <script type="text/javascript" src="skin/default.js?2"></script>
+ <script type="text/javascript" src="skin/wkr-theme.js?v2" defer></script>
  <meta name="viewport" content="width=1024">
 
 
+<script>
+(function(){
+	let nkHandleLazyLoad = (images) => {
+	  images.forEach(img => {
+	    if (img.dataset.src) {
+	      img.src = img.dataset.src;
+	    }
+	  });
+	}
+	document.addEventListener('DOMContentLoaded', function(){
+	  if ('loading' in HTMLImageElement.prototype) {
+	    var images = document.querySelectorAll('img[loading="lazy"]');
+	    nkHandleLazyLoad(images);
+
+		// MutationObserverを初期化
+		const observer = new MutationObserver(function (mutations) {
+		mutations.forEach(function (mutation) {
+		  if (mutation.type === 'childList') {
+		    var nodes = mutation.addedNodes;
+		    for (var i = 0; i < nodes.length; i++) {
+		      var node = nodes[i];
+		      if (node.nodeType === Node.ELEMENT_NODE) {
+		        const images = node.querySelectorAll('img[loading="lazy"]');
+		        if (images.length > 0) {
+		          nkHandleLazyLoad(images);
+		        }
+		      }
+		    }
+		  }
+		});
+		});
+
+		// どの要素に対して変更を監視するかを指定
+		observer.observe(document.body, { childList: true, subtree: true });
+
+	  } else {
+	    var script = document.createElement('script');
+	    script.src =
+	      'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.0/lazysizes.min.js';
+	    document.body.appendChild(script);
+	  }
+	});
+})(window,document);
+</script>
 <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
+    <script type="text/javascript" src="script/ddaccordion.js"></script>
+    <script type="text/javascript" src="script/ddaccordion.ini.js"></script>
 <script type="text/javascript">
 $(function() {
 	var topBtn = $('#page-top');	
@@ -139,6 +186,7 @@ var PCommentPlugin = {
 document.addEventListener('DOMContentLoaded', function() {
     PCommentPlugin.init();
 });
+
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S8SSE7XDQV"></script>
@@ -150,8 +198,6 @@ document.addEventListener('DOMContentLoaded', function() {
   gtag('config', 'G-S8SSE7XDQV');
 </script>
 
-
-<meta name="description" content="最終更新日時:2026-07-16 (木) 16:32:48Index：全キャラ | SSRキャラ | SRキャラ | Rキャラ 基本情報  ゲームにおいて  コンテンツ適性かんたん評" />
 <!-- 外部リンクを別ウインドウで開く -->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js" type="text/javascript"></script>
 <script type="text/javascript">  
@@ -164,8 +210,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 </script> 
 
-<script async src="https://fundingchoicesmessages.google.com/i/pub-6756084042400545?ers=1" nonce="15dEpUr9AJY8eX0-XD7UvQ"></script><script nonce="15dEpUr9AJY8eX0-XD7UvQ">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
+<meta name="description" content="四の狩斧ゼブリエル - Index： 全キャラ | SSRキャラ | SRキャラ | Rキャラ 基本情報 変身画像 プロフィール 名前 四の狩斧ゼブリエル 本名 ゼブリエル レアリティ SSR 通常攻撃 近距離攻撃(物理) 所属勢力 神騎(天界..." />
 
+<script async src="https://fundingchoicesmessages.google.com/i/pub-6756084042400545?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
 <script>
 function getResolution() {
   return screen.width + ' x ' + screen.height + 'px';
@@ -184,6 +231,86 @@ document.cookie = "resolution=" + getResolution() + "; path=/";
 document.cookie = "cookie_id=" + getCookieId() + "; path=/";
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+<!-- mbacremember plugin script -->
+<script>
+// 状態の保存
+function saveMbacrState(id, state) {
+    try {
+        var states = JSON.parse(localStorage.getItem('mbacr_states') || '{}');
+        states[id] = state;
+        localStorage.setItem('mbacr_states', JSON.stringify(states));
+    } catch(e) {
+        console.warn('Save state failed:', e);
+    }
+}
+
+// クリックハンドラ
+function handleMbacrClick(contentId, buttonId) {
+    var content = document.getElementById(contentId);
+    var button = document.getElementById(buttonId);
+    if (content && button) {
+        var computedStyle = window.getComputedStyle(content);
+        var isVisible = computedStyle.display !== 'none';
+        
+        // 表示状態を反転
+        content.style.display = isVisible ? 'none' : 'block';
+        button.innerHTML = isVisible ? '+' : '-';
+        
+        // 状態を保存
+        saveMbacrState(contentId, !isVisible);
+    }
+    return false;
+}
+
+// 状態の復元
+function restoreMbacrStates() {
+    try {
+        var states = JSON.parse(localStorage.getItem('mbacr_states') || '{}');
+        document.querySelectorAll('.mbacr_btn').forEach(function(btn) {
+            var contentId = btn.getAttribute('data-content-id');
+            var buttonId = btn.getAttribute('data-button-id');
+            if (contentId && states.hasOwnProperty(contentId)) {
+                var content = document.getElementById(contentId);
+                var button = document.getElementById(buttonId);
+                if (content && button) {
+                    content.style.display = states[contentId] ? 'block' : 'none';
+                    button.innerHTML = states[contentId] ? '-' : '+';
+                }
+            }
+        });
+    } catch(e) {
+        console.warn('Restore states failed:', e);
+    }
+}
+
+// DOMContentLoadedイベントで初期化
+document.addEventListener('DOMContentLoaded', restoreMbacrStates);
+
+// モーダルウィンドウ監視
+var observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+        if (mutation.target.classList.contains('modal_window') && 
+            mutation.target.classList.contains('active')) {
+            // モーダルウィンドウが表示された時に状態を復元
+            setTimeout(restoreMbacrStates, 100);
+        }
+    });
+});
+
+// モーダルウィンドウの監視を開始
+document.addEventListener('DOMContentLoaded', function() {
+    var modalWindow = document.querySelector('.modal_window');
+    if (modalWindow) {
+        observer.observe(modalWindow, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    }
+});
+</script>
+
 <!-- Geniee Wrapper Head Tag -->
 <script>
   window.gnshbrequest = window.gnshbrequest || {cmd:[]};
@@ -194,6 +321,9 @@ document.cookie = "cookie_id=" + getCookieId() + "; path=/";
     window.gnshbrequest.registerPassback("1551138");
     window.gnshbrequest.registerPassback("1558324");
     window.gnshbrequest.registerPassback("1558325");
+    window.gnshbrequest.registerPassback("1593804");
+    window.gnshbrequest.registerPassback("1611807");
+    window.gnshbrequest.registerPassback("1689222");
     window.gnshbrequest.forceInternalRequest();
   });
 </script>
@@ -203,13 +333,14 @@ document.cookie = "cookie_id=" + getCookieId() + "; path=/";
 </head>
 <body>
 
+
 <div id="header">
  <a href="./"><img id="logo" src="image/pukiwiki.png" width="80" height="80" alt="[PukiWiki]" title="[PukiWiki]" /></a>
 
  <h1 class="title"><a href="./?plugin=related&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB">四の狩斧ゼブリエル</a> </h1>
 
     <span class="small">
-   <span class="topicpath-top"><a href="./?%E8%B6%85%E6%98%82%E5%A4%A7%E6%88%A6%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%92%E3%83%AD%E3%82%A4%E3%83%B3%E3%82%BA%E6%94%BB%E7%95%A5+Wiki" title="超昂大戦エスカレーションヒロインズ攻略 Wiki" class="" data-mtime="">Top</a><span class="topicpath-slash"> / </span></span>四の狩斧ゼブリエル   </span>
+   <span class="topicpath-top"><a href="./" title="超昂大戦エスカレーションヒロインズ攻略 Wiki" class="" data-mtime="">Top</a><span class="topicpath-slash"> / </span></span>四の狩斧ゼブリエル   </span>
  
 </div>
 
@@ -220,7 +351,7 @@ document.cookie = "cookie_id=" + getCookieId() + "; path=/";
  	<a href="./?cmd=edit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >編集</a> |
 <a href="./?cmd=guiedit&page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB">編集（GUI）</a> |
 			<a href="./?cmd=freeze&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >凍結</a> |
-	  <a href="./?cmd=diff&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >差分</a> 	| <a href="./?cmd=backup&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >バックアップ</a>  	| <a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >添付</a>  | <a href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >リロード</a> ] &nbsp;
+	  <a href="./?cmd=diff&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >差分</a> 	| <a href="./?cmd=backup&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >履歴</a>  	| <a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >添付</a>  | <a href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >リロード</a> ] &nbsp;
 
  [
  	<a href="./?plugin=newpage&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" >新規</a> |
@@ -245,9 +376,9 @@ function googleTranslateElementInit() {
 <br>
 <br>
 <br>
+<!-- PC_300x250_menu_wikiru汎用 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
      crossorigin="anonymous"></script>
-<!-- PC_300x250_menu_wikiru汎用 -->
 <ins class="adsbygoogle"
      style="display:inline-block;width:300px;height:250px"
      data-ad-client="ca-pub-6756084042400545"
@@ -256,8 +387,9 @@ function googleTranslateElementInit() {
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 <br>
+
    <div id="menubar"><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/escalationheroines.wikiru.jp\/?E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB"},"url":"https:\/\/escalationheroines.wikiru.jp\/?E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB","headline":"\u56db\u306e\u72e9\u65a7\u30bc\u30d6\u30ea\u30a8\u30eb | \u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki","author":{"@type":"Person","name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki\u7ba1\u7406\u4eba"},"publisher":{"@type":"Organization","name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki"},"datePublished":"2026-07-16T07:32:48+00:00","dateModified":"2026-07-16T07:32:48+00:00"}</script><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki","item":"https:\/\/escalationheroines.wikiru.jp\/"},{"@type":"ListItem","position":2,"name":"\u56db\u306e\u72e9\u65a7\u30bc\u30d6\u30ea\u30a8\u30eb","item":"https:\/\/escalationheroines.wikiru.jp\/?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"}]}</script>
-<p>現在、<strong>419人</strong>が閲覧中です</p>
+<p>現在、<strong>237人</strong>が閲覧中です</p>
 <h2 id="content_12_0">サイト内検索</h2>
 <form action="./?cmd=search" method="post"> 
 <div><input type="hidden" name="encode_hint" value="ぷ" /></div> 
@@ -274,76 +406,115 @@ function googleTranslateElementInit() {
 <p><span style="color:red"><strong>メンテナンス情報</strong></span><br />
 毎週水曜日 10:00 ～ 16:00</p>
 <hr class="full_hr" />
-<p><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><span style="color:red"><strong><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7" title="イベント一覧" class="" data-mtime="">イベント</a></strong></span></span></p>
-<p><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88106_%E3%83%A9%E3%83%B3%E3%82%B9%E2%85%A5%E2%80%95%E5%AD%A6%E7%B4%9A%E5%B4%A9%E5%A3%8A%E2%80%95" title="イベント106_ランスⅥ―学級崩壊―" class="" data-mtime=""><img src="attach2/E382A4E38399E383B3E383883130365FE383A9E383B3E382B9E285A5E28095E5ADA6E7B49AE5B4A9E5A38AE28095_62616E6E65722E706E67.png" alt="banner.png" title="banner.png" width="264" height="148" /></a><br />
-<a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88106_%E3%83%A9%E3%83%B3%E3%82%B9%E2%85%A5%E2%80%95%E5%AD%A6%E7%B4%9A%E5%B4%A9%E5%A3%8A%E2%80%95" title="イベント106_ランスⅥ―学級崩壊―" class="" data-mtime="">ランスⅥ―学級崩壊―</a><br />
-09/16 16:00 ～ 09/30 09:59</p>
+<p><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><span style="color:red"><strong><a href="https://www.alicesoft.com/escalationheroines/6th/" rel="nofollow">◆6周年記念公式サイト</a></strong></span></span><br />
+<span style="font-size:14px;display:inline-block;line-height:130%;text-indent:0">11月05日(水) 16:00 ～</span></p>
+<hr class="full_hr" />
+<p><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><span style="color:red"><strong><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7" title="イベント一覧" class="" data-mtime="">イベント</a></strong></span></span></p>
+<p><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88108_6th%E3%82%A2%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B5%E3%83%AA%E3%83%BC" title="イベント108_6thアニバーサリー" class="" data-mtime=""><img src="attach2/E382A4E38399E383B3E383883130385F367468E382A2E3838BE38390E383BCE382B5E383AAE383BC_62616E6E65722E706E67.png" alt="イベント108_6thアニバーサリー" title="イベント108_6thアニバーサリー" width="264" height="148" /></a><br />
+<a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88108_6th%E3%82%A2%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B5%E3%83%AA%E3%83%BC" title="イベント108_6thアニバーサリー" class="" data-mtime="">6thアニバーサリー</a><br />
+11/18 [水曜] 16:00 ～ 12/02 09:59</p>
+<p><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88109_%E5%8C%85%E3%82%80%E5%A4%A2%E3%80%81%E6%8A%97%E3%81%86%E9%BC%93%E5%8B%95" title="イベント109_包む夢、抗う鼓動" class="" data-mtime=""><img src="attach2/E382A4E38399E383B3E383883130395FE58C85E38280E5A4A2E38081E68A97E38186E9BC93E58B95_62616E6E65722E706E67.png" alt="banner.png" title="banner.png" width="264" height="148" /></a><br />
+<a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88109_%E5%8C%85%E3%82%80%E5%A4%A2%E3%80%81%E6%8A%97%E3%81%86%E9%BC%93%E5%8B%95" title="イベント109_包む夢、抗う鼓動" class="" data-mtime="">包む夢、抗う鼓動</a><br />
+11/18 [水曜] 16:00 ～ 12/02 09:59</p>
 
 <div style="text-align:right"><a href="./?cmd=edit&amp;page=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7%2F%E9%96%8B%E5%82%AC%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88" title="Edit イベント一覧/開催イベント"><img src="image/edit.png" width="20" height="20" alt="Edit" title="Edit イベント一覧/開催イベント" />EDIT</a></div>
 <hr class="full_hr" />
-<p><strong><span style="color:red">9/23新キャラ</span></strong><br />
-SSR「<a href="./?%E9%96%83%E5%BF%8D%E3%83%9B%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88" class="" data-mtime="">閃忍ホーネット</a>」<br />
-<strong><span style="color:red">9/16新キャラ</span></strong><br />
-SSR「<a href="./?%E7%A5%9E%E9%A8%8E%E3%83%8F%E3%82%A6%E3%82%BC%E3%83%AB" class="" data-mtime="">神騎ハウゼル</a>」<br />
-SR「<a href="./?%E3%83%93%E3%83%BC%E3%83%88%E3%83%9E%E3%82%B8%E3%82%AB%E3%83%AB%E3%83%BB%E3%83%9E%E3%82%B8%E3%83%83%E3%82%AF" class="" data-mtime="">ビートマジカル・マジック</a>」<br />
-<strong><span style="color:red">9/2新キャラ</span></strong><br />
-SSR「<a href="./?%E3%83%90%E3%83%88%E3%83%A9%E3%83%BC%E3%83%BB%E3%83%98%E3%83%97%E3%82%BF%E3%82%B9%E3%83%AD%E3%83%B3" class="" data-mtime="">バトラー・ヘプタスロン</a>」</p>
-<hr class="full_hr" />
-<p><span style="color:red"><strong>外部キャンペーン</strong></span><br />
-◆<strong><a href="https://games.dmm.co.jp/campaign/festival-autumn" rel="nofollow">秋のFANZA GAMES Festival</a></strong><br />
-9月10日 12:00 ～ 10月13日 17:59<br />
-<span style="color:blue">10連ガチャチケット×１</span></p>
+<p><strong><span style="color:red">11/25新キャラ</span></strong><br />
+SSR「<a href="./?%E5%B9%BB%E9%AD%94%E3%83%AA%E3%82%B7%E3%83%A5%E3%83%AA%E3%83%BC" class="" data-mtime="">幻魔リシュリー</a>」<br />
+<strong><span style="color:red">11/18新キャラ</span></strong><br />
+SSR「<a href="./?%E3%83%AC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%89%E3%83%BB%E3%82%A8%E3%82%AF%E3%82%B7%E3%83%BC%E3%83%AB" class="" data-mtime="">レジェンド・エクシール</a>」<br />
+SSR「<a href="./?%E3%83%90%E3%83%93%E3%83%AD%E3%83%8B%E3%82%A2%E3%83%BB%E3%82%A4%E3%83%BC%E3%82%A4%E3%83%BC" class="" data-mtime="">バビロニア・イーイー</a>」<br />
+SSR「<a href="./?%E8%B6%85%E6%98%82%E5%94%B1%E5%A7%AB%E3%83%8E%E3%83%89%E3%82%AB" class="" data-mtime="">超昂唱姫ノドカ</a>」<br />
+SR「<a href="./?%E9%AD%94%E5%A5%B3%E3%83%81%E3%82%A3%E3%82%B3" class="" data-mtime="">魔女チィコ</a>」<br />
+<strong><span style="color:red">11/4新キャラ</span></strong><br />
+SSR「<a href="./?%E3%83%A1%E3%82%A4%E3%83%89%E3%83%8F%E3%83%BC%E3%82%BF%E3%83%B3" class="" data-mtime="">メイドハータン</a>」</p>
 <hr class="full_hr" />
 <p><span style="color:red"><strong>シリアルコード配布</strong></span><br />
 ◆<strong>超昂月間ブログ</strong><br />
 <span style="color:blue">プレミアムガチャチケット×1 (最下段記載）</span><br />
-<a href="https://www.alicesoft.com/information/2026/entry004018.html" rel="nofollow">10月号</a> 10月11日 23:59まで</p>
+<a href="https://www.alicesoft.com/information/2026/entry004069.html" rel="nofollow">6周年ブログ</a> 12月18日 23:59まで<br />
+<a href="https://www.alicesoft.com/information/2026/entry004066.html" rel="nofollow">12月号</a> 12月13日 23:59まで</p>
 <p>◆<strong>アリスソフト放送局</strong><br />
 <span style="color:blue">単発ガチャチケット×1</span><br />
 <span style="color:blue">※歯抜け有(動画内で英数字の発表)</span><br />
-<a href="https://www.alicesoft.com/information/2026/entry004034.html" rel="nofollow">第55回</a> 10月8日 17:59まで</p>
+<a href="https://www.alicesoft.com/information/2026/entry004087.html" rel="nofollow">第59回</a> 12月10日 17:59まで</p>
 <p>◆<strong>1分でわかる！超昂大戦</strong><br />
 <span style="color:blue">単発ガチャチケット×1（コメント欄にコード有）</span><br />
 <a href="https://www.youtube.com/shorts/EMgbaMAEUXo" rel="nofollow">第21回</a></p>
 <p>◆<strong>BugBug.NEWS</strong><br />
 <span style="color:blue">単発ガチャチケット×1</span><br />
-<a href="https://www.bugbug.news/b_game/274904/" rel="nofollow">9月18日付記事</a> 9月30日 23:59まで</p>
+<a href="https://www.bugbug.news/b_game/283771/" rel="nofollow">11月20日付記事</a> 12月2日 23:59まで</p>
 <hr class="full_hr" />
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_12_1">お知らせ</h2>
 <p><span style="color:red"><strong>アップデート情報</strong></span><br />
-9月23日(水)<br />
+11月25日(水)<br />
 ・期間限定イベント更新<br />
-　「ランスⅥ―学級崩壊―」<br />
+　「死者の妄執、生者の望み」<br />
+・6周年記念パネルミッション(Finalステージ)追加<br />
+・ショップに商品追加<br />
 ・新規の恒常サポーター追加<br />
-　「学生ランス」<br />
-　「サイゼル」<br />
-・ホーム設定のロケーション変更に背景4点を追加<br />
-・ショップに商品追加</p>
+　「魔女マウラ」<br />
+・ユーザーアンケートの実施<br />
+<strong><span style="color:blue">11月25日 16:00 ～ 12月9日 09:59まで</span></strong></p>
 <hr class="full_hr" />
-<p><span style="color:red"><strong>キャンペーン</strong></span><br />
-<strong>ランスコラボ記念キャンペーン</strong><br />
-<strong>9月16日 16:00 ～ 9月30日 9:59まで</strong></p>
+<p><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><span style="color:red"><strong>●アニバーサリーガチャ●</strong></span></span><br />
+<strong>期間中一日一回10連を無料(最大100連)</strong><br />
+<span style="color:red"><strong>50連目と100連目はSSR確定</strong></span><br />
+<strong>毎日AM4時更新、まとめ引き不可</strong><br />
+<span style="color:red"><strong>11月18日 16:00 ～ 12月2日 03:59</strong></span><br />
+<strong>(100連に達すると翌日以降は発生しなくなります)</strong><br />
+<strong>(無料10連ガチャを引かなかった日は回数の減算は行われません)</strong></p>
+<hr class="full_hr" />
+<p><span style="color:red"><strong>キャンペーン</strong></span></p>
+<div class="rgn-container" style="
+    position:relative;
+    padding-left:35px;
+    margin-bottom: 1em;
+"><div class="rgn-button" onclick="tglRgn(this)" style="
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor:pointer;
+    height:26px;
+    left:0;
+    position:absolute;
+    top:0;
+    width:26px;
+"><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p><strong>6thアニバーサリー</strong></p>
+</div><div class="rgn-content" style="display: none">
+<p><strong>11月18日 16:00 ～ 12月2日 9:59まで</strong><br />
+■特別ログインボーナス</p>
 <p>■メインクエスト(難易度：NORMAL)の初挑戦時、<br />
 　消費スタミナが半減（特殊戦は対象外）<br />
 ■メインクエスト難易度HARD＆EXTRAの<br />
-　スタミナ消費が半減<br />
-■メインクエスト(難易度：NORMAL)第1部Area18-10まで、<br />
+　スタミナ消費が半減</p>
+<p>■メインクエスト(難易度：NORMAL)第1部Area18-10まで、<br />
 　初挑戦時スタミナ消費無し（特殊戦は対象外）<br />
 ■メインクエスト(難易度：NORMAL)第1部Area18-10まで、<br />
-　プレイヤーEXP入手量１．５倍<br />
-■メインクエスト(難易度：EXTRA)クリア時、<br />
+　プレイヤーEXP入手量１．５倍</p>
+<p>■メインクエスト(難易度：NORMAL)第2部Area42-12まで、<br />
+　初挑戦時スタミナ消費無し（特殊戦は対象外）<br />
+■メインクエスト(難易度：NORMAL)第2部Area42-12まで、<br />
+　プレイヤーEXP入手量１．５倍</p>
+<p>■メインクエスト(難易度：EXTRA)クリア時、<br />
 　プレイヤーEXP入手量＋５０<br />
 ■メインクエスト全難易度において、<br />
 　ハニー系の出現率２倍　＆<br />
 　ハニー系がドロップする宝箱数５倍<br />
 ■メインクエスト全難易度の<br />
-　パンドラボックス出現率＋１０％<br />
+　パンドラボックス出現率<span style="color:red"><strong>＋５０％</strong></span><br />
 ■助っ人の基本利用回数３倍<br />
 ■全クエストの<br />
 　『時短戦闘』使用時の時短チケット消費無し</p>
 <p>■デイリークエスト<br />
-　毎日４回挑戦可能</p>
+　毎日４回挑戦可能<br />
+■デイリークエストに期間中毎日の初挑戦時、<br />
+　曜日別アイテムの入手確率１００％</p>
+<p>■Bユニバースの<br />
+　レジデュー＆スピリット入手量<span style="color:red"><strong>５倍</strong></span>(ドロップ報酬のみ)</p>
+<p>■アクティブサポーター使用時の<br />
+　サポーターEXP入手量２倍</p>
 <p>■宝箱開封の<br />
 　パネル回転無料<br />
 ■宝箱開封での<br />
@@ -360,54 +531,97 @@ SSR「<a href="./?%E3%83%90%E3%83%88%E3%83%A9%E3%83%BC%E3%83%BB%E3%83%98%E3%83%9
 　ログイン時好感度UP２倍<br />
 ■蝶鉱石での<br />
 　プレイヤースタミナ回復量＋５０UP</p>
-<p><strong>9月16日 16:00 ～ 9月30日 03:59まで</strong><br />
+<p><strong>11月18日 16:00 ～ 12月2日 03:59まで</strong><br />
 ■アイテムガチャの排出量５倍</p>
+</div></div>
 <hr class="full_hr" />
 <p><span style="color:red"><strong>期間限定ガチャ</strong></span><br />
-<strong>9月23日 16:00 ～ 9月30日 15:59</strong><br />
-◆<a href="./?%E9%96%83%E5%BF%8D%E3%83%9B%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88" class="" data-mtime="">閃忍ホーネット</a></p>
-<p><strong>9月16日 16:00 ～ 9月30日 9:59</strong><br />
-◆<a href="./?%E3%83%93%E3%83%BC%E3%83%88%E3%83%9E%E3%83%AB%E3%82%B9%E3%83%BB%E3%82%B1%E3%83%B3%E3%82%B7%E3%83%B3" class="" data-mtime="">ビートマルス・ケンシン</a><br />
-◆<a href="./?%E3%83%93%E3%83%BC%E3%83%88%E3%82%B9%E3%82%AB%E3%83%AB%E3%83%97%E3%82%BF%E3%83%BC%E3%83%BB%E3%82%B5%E3%83%86%E3%83%A9" class="" data-mtime="">ビートスカルプター・サテラ</a><br />
-◆<a href="./?%E3%83%93%E3%83%BC%E3%83%88%E3%83%93%E3%82%B8%E3%83%A7%E3%83%B3%E3%83%BB%E3%83%AA%E3%82%BA%E3%83%8A" class="" data-mtime="">ビートビジョン・リズナ</a></p>
+<strong>11月25日 16:00 ～ 12月2日 9:59</strong><br />
+◆<a href="./?%E5%B9%BB%E9%AD%94%E3%83%AA%E3%82%B7%E3%83%A5%E3%83%AA%E3%83%BC" class="" data-mtime="">幻魔リシュリー</a></p>
+<p><strong>11月11日 16:00 ～ 12月2日 9:59</strong><br />
+◆<a href="./?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%BB%E3%83%AA%E3%83%90%E3%83%BC%E3%82%B9" class="" data-mtime="">エスカレイヤー・リバース</a><br />
+◆<a href="./?%E3%83%93%E3%83%BC%E3%83%88%E3%83%89%E3%83%A9%E3%82%B0%E3%83%BC%E3%83%B3%E3%83%BB%E3%82%A2%E3%82%AB%E3%83%8D" class="" data-mtime="">ビートドラグーン・アカネ</a><br />
+◆<a href="./?%E9%96%83%E5%BF%8D%E3%82%A2%E3%82%AD%E3%83%A9" class="" data-mtime="">閃忍アキラ</a><br />
+◆<a href="./?%E5%85%AB%E7%88%AA%E5%A6%96%E8%A0%B1%E3%83%8F%E3%83%84%E3%83%8D" class="" data-mtime="">八爪妖蠱ハツネ</a></p>
+<p><span style="color:red"><strong>セレクトガチャ</strong></span><br />
+<strong>11月18日 16:00 ～ 12月7日 23:59</strong><br />
+<strong>対象（以下条件から8体選択）</strong><br />
+「超昂フェス限定キャラを除く<br />
+　2026年5月31日までに実装された限定キャラ（過去コラボキャラ含む）」<br />
+要：6周年超・SSR確定セレクトガチャチケット(別売)</p>
 <hr class="full_hr" />
 <p><span style="color:red"><strong>限定スキン</strong></span><br />
-<strong>9月16日 16:00 ～ 9月30日 9:59</strong><br />
-◆<a href="./?%E3%83%93%E3%83%BC%E3%83%88%E3%83%9E%E3%83%AB%E3%82%B9%E3%83%BB%E3%82%B1%E3%83%B3%E3%82%B7%E3%83%B3" class="" data-mtime="">ビートマルス・ケンシン</a>　変身前スキン<br />
-◆<a href="./?%E3%83%93%E3%83%BC%E3%83%88%E3%82%B9%E3%82%AB%E3%83%AB%E3%83%97%E3%82%BF%E3%83%BC%E3%83%BB%E3%82%B5%E3%83%86%E3%83%A9" class="" data-mtime="">ビートスカルプター・サテラ</a>　変身前スキン<br />
-◆<a href="./?%E3%83%93%E3%83%BC%E3%83%88%E3%83%93%E3%82%B8%E3%83%A7%E3%83%B3%E3%83%BB%E3%83%AA%E3%82%BA%E3%83%8A" class="" data-mtime="">ビートビジョン・リズナ</a>　変身前スキン<br />
-◆<a href="./?%E3%83%93%E3%83%BC%E3%83%88%E3%83%81%E3%83%A5%E3%83%BC%E3%83%AA%E3%83%83%E3%83%97%E3%83%BB%E3%83%9E%E3%83%AA%E3%82%A2" class="" data-mtime="">ビートチューリップ・マリア</a>　変身前スキン</p>
+<strong>11月11日 16:00 ～ 12月2日 9:59</strong><br />
+◆<a href="./?%E5%85%AB%E7%88%AA%E5%A6%96%E8%A0%B1%E3%83%8F%E3%83%84%E3%83%8D" class="" data-mtime="">八爪妖蠱ハツネ</a>　オルタナスキン<br />
+◆<a href="./?%E5%85%AB%E7%88%AA%E5%A6%96%E8%A0%B1%E3%83%8F%E3%83%84%E3%83%8D" class="" data-mtime="">八爪妖蠱ハツネ</a>　セーラー服スキン</p>
 <hr class="full_hr" />
-<p><span style="color:red"><strong>商品追加</strong></span><br />
-<strong>9月23日 16:00 ～ 9月30日 09:59</strong><br />
-◆閃忍ホーネットＰＵガチャチケットセット　4種<br />
-◆'26ランスコラボ記念(後半)セット　4種<br />
-◆コラボ記念未入手SSR確定チケットセット</p>
-<p><strong>9月16日 16:00 ～ 9月30日 09:59</strong><br />
-◆ビートマルス・ケンシンＰＵガチャチケットセット　3種<br />
-◆ビートスカルプター・サテラＰＵガチャチケットセット　3種<br />
-◆ビートビジョン・リズナＰＵガチャチケットセット　3種<br />
-◆'26ランスコラボ記念ログインパス<br />
-◆'26ランスコラボ記念巫女絵馬ガチャチケットセット<br />
-◆コラボ記念元気の原液セット<br />
-◆コラボ記念全裸立ち絵解放促進セット<br />
+<div class="rgn-container" style="
+    position:relative;
+    padding-left:35px;
+    margin-bottom: 1em;
+"><div class="rgn-button" onclick="tglRgn(this)" style="
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor:pointer;
+    height:26px;
+    left:0;
+    position:absolute;
+    top:0;
+    width:26px;
+"><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p><span style="color:red"><strong>商品追加</strong></span></p>
+</div><div class="rgn-content" style="display: none">
+<p><strong>11月27日 16:00 ～ 12月2日 9:59</strong><br />
+◆'26ブラックガチャチケットセット<br />
+◆'26ブラック巫女絵馬ガチャチケットセット</p>
+<p><strong>11月25日 16:00 ～ 12月2日 9:59</strong><br />
+◆幻魔リシュリーＰＵガチャチケットセット　4種<br />
+◆超・6周年記念ステップアップセットE　ステップ1～4<br />
+◆超・6周年記念ステップアップセットF　ステップ1～4<br />
+◆6周年記念ステップアップセットE　ステップ1～3<br />
+◆6周年記念ステップアップセットF　ステップ1～3<br />
+◆6周年記念(後半)セット　4種<br />
+◆6thアニバーサリーリセットストラップセット<br />
+◆包む夢、抗う鼓動イベント記念SSR確定チケットセット</p>
+<p><strong>11月18日 16:00 ～ 12月2日 9:59</strong><br />
+◆超・6thアニバーサリーチケットセット<br />
+◆6thアニバーサリーチケットセット<br />
+◆6thアニバーサリー逸品チケットセット<br />
+◆6周年超・SSR確定セレクトガチャチケットセット<br />
+◆6thアニバーサリー壁に開限・超昂セット<br />
+◆6thアニバーサリー壁に開限・金セット<br />
+◆6thアニバーサリー金の巫女絵馬セット<br />
+◆6thアニバーサリーカクセイの木・大セット<br />
+◆6thアニバーサリー装備ガチャチケットセット<br />
+◆6thアニバーサリー超・元気の原液セット<br />
+◆6thアニバーサリー元気の原液セット<br />
+◆6thガチャチケット宝くじセット<br />
+◆6周年記念SSR確定10連ガチャチケットセット<br />
+◆超・6周年記念ログインパス<br />
+◆6周年記念ログインパス<br />
 ◆壁に開限セット<br />
 ◆カクセイの木セット　3種<br />
 ◆四円玉セット　2種<br />
-◆初心者応援10連ガチャチケットセット<br />
-◆初心者即効強化セット<br />
-◆スキンチケットバリューセット</p>
+◆初心者応援10連ガチャチケットセット</p>
+<p><strong>11月18日 16:00 ～ 初ログイン時から30日間</strong><br />
+◆スタートダッシュSSR確定チケットセット</p>
+<p><strong>11月11日 16:00 ～ 12月2日 9:59</strong><br />
+◆エスカレイヤー・リバースＰＵガチャチケットセット　3種<br />
+◆ビートドラグーン・アカネＰＵガチャチケットセット　3種<br />
+◆閃忍アキラＰＵガチャチケットセット　3種<br />
+◆八爪妖蠱ハツネＰＵガチャチケットセット　3種</p>
+</div></div>
 <hr class="full_hr" />
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_12_2">掲示板</h2>
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_12_3">交流用掲示板</h3>
-<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><a href="./?%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">雑談掲示板</a></span></li></ul>
+<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">雑談掲示板</a></span></li></ul>
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_12_4">攻略掲示板</h3>
-<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><a href="./?%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">質問掲示板</a></span></li>
-<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><a href="./?%E6%83%85%E5%A0%B1%E6%8F%90%E4%BE%9B%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">情報提供掲示板</a></span></li>
-<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><a href="./?%E3%83%90%E3%82%B0%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">バグ報告掲示板</a></span></li></ul>
+<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">質問掲示板</a></span></li>
+<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E6%83%85%E5%A0%B1%E6%8F%90%E4%BE%9B%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">情報提供掲示板</a></span></li>
+<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E3%83%90%E3%82%B0%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">バグ報告掲示板</a></span></li></ul>
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_12_5">管理掲示板</h3>
 <ul class="list1 list-indent1"><li><a href="./?CO%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">CO報告掲示板</a></li>
@@ -506,63 +720,64 @@ SSR「<a href="./?%E3%83%90%E3%83%88%E3%83%A9%E3%83%BC%E3%83%BB%E3%83%98%E3%83%9
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_12_15">更新履歴</h2>
 <h5>最新の30件</h5>
-<div><h5>1時間以内に更新</h5>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/雑談掲示板 ">コメント/雑談掲示板</a> </li>
+<div><h5>30分以内に更新</h5>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8822_%E3%83%AC%E3%82%A4%E3%83%89%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%80%8E%E5%A0%95%E5%A8%81%E5%A4%A7%E4%BB%8F%E3%80%8F" title="イベント22_レイドイベント『堕威大仏』 ">イベント22_レイドイベント『堕威大仏』</a> </li>
+</ul><h5>1時間以内に更新</h5>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/質問掲示板 ">コメント/質問掲示板</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/雑談掲示板 ">コメント/雑談掲示板</a> </li>
+</ul><h5>3時間以内に更新</h5>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E5%B9%BB%E9%AD%94%E3%83%AA%E3%82%B7%E3%83%A5%E3%83%AA%E3%83%BC" title="コメント/幻魔リシュリー ">コメント/幻魔リシュリー</a> </li>
 </ul><h5>1日以内に更新</h5>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%82%AA%E3%83%AB%E3%82%BF%E3%83%8A%E5%9B%9B%E5%A4%A9%E7%8E%8B%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="コメント/オルタナ四天王（Bユニバース） ">コメント/オルタナ四天王（Bユニバース）</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8812_%E3%83%AC%E3%82%A4%E3%83%89%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%80%8E%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%87%E3%83%B3%E3%83%8F%E3%83%8B%E3%83%BC%E3%80%8F" title="イベント12_レイドイベント『ゴールデンハニー』 ">イベント12_レイドイベント『ゴールデンハニー』</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7" title="コメント/寝室シーン一覧 ">コメント/寝室シーン一覧</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E9%96%83%E5%BF%8D%E3%83%9B%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88" title="コメント/閃忍ホーネット ">コメント/閃忍ホーネット</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E6%94%BB%E6%92%83%E5%8A%9B%E3%83%80%E3%82%A6%E3%83%B3%E4%B8%80%E8%A6%A7%EF%BC%9A%E3%83%87%E3%83%90%E3%83%83%E3%83%95%E3%82%A1%E3%83%BC" title="テーブル/攻撃力ダウン一覧：デバッファー ">テーブル/攻撃力ダウン一覧：デバッファー</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E8%BB%BD%E6%B8%9B%E7%8E%87%E3%83%80%E3%82%A6%E3%83%B3%E4%B8%80%E8%A6%A7%EF%BC%9A%E3%83%87%E3%83%90%E3%83%83%E3%83%95%E3%82%A1%E3%83%BC" title="テーブル/軽減率ダウン一覧：デバッファー ">テーブル/軽減率ダウン一覧：デバッファー</a> </li>
-</ul><h5>1週間以内に更新</h5>
-<ul class="recent_list"></ul><strong>2026-09-26</strong>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E6%94%BB%E6%92%83%E5%8A%9B%E3%82%A2%E3%83%83%E3%83%97%EF%BC%8F%E4%B8%8E%E3%83%80%E3%83%A1%E3%82%A2%E3%83%83%E3%83%97%E4%B8%80%E8%A6%A7%EF%BC%9A%E3%83%90%E3%83%83%E3%83%95%E3%82%A1%E3%83%BC" title="テーブル/攻撃力アップ／与ダメアップ一覧：バッファー ">テーブル/攻撃力アップ／与ダメアップ一覧：バッファー</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E9%9D%92%E7%AB%9C%E5%A4%A9%E3%82%AF%E3%83%81%E3%83%8A%E3%83%AF%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="コメント/青竜天クチナワ（Bユニバース） ">コメント/青竜天クチナワ（Bユニバース）</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E3%82%B9%E3%82%BF%E3%83%9F%E3%83%8A%E5%9B%9E%E5%BE%A9%E3%83%BB%E3%82%B9%E3%82%BF%E3%83%9F%E3%83%8A%E6%B8%9B%E5%B0%91%E5%81%9C%E6%AD%A2%E3%82%AD%E3%83%A3%E3%83%A9" title="テーブル/スタミナ回復・スタミナ減少停止キャラ ">テーブル/スタミナ回復・スタミナ減少停止キャラ</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?SandBox%2F%E3%83%A9%E3%83%B3%E3%82%B9%E9%96%A2%E9%80%A3%E3%82%AD%E3%83%A3%E3%83%A9" title="SandBox/ランス関連キャラ ">SandBox/ランス関連キャラ</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/質問掲示板 ">コメント/質問掲示板</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9" title="レイドおすすめキャラ ">レイドおすすめキャラ</a> </li>
-</ul><strong>2026-09-25</strong>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%AF%9D%E5%AE%A4%E3%82%B3%E3%83%A9%E3%83%9C%E5%85%88" title="テーブル/寝室コラボ先 ">テーブル/寝室コラボ先</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%83%93%E3%83%BC%E3%83%88%E3%83%93%E3%82%B8%E3%83%A7%E3%83%B3%E3%83%BB%E3%83%AA%E3%82%BA%E3%83%8A" title="コメント/ビートビジョン・リズナ ">コメント/ビートビジョン・リズナ</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E9%96%83%E5%BF%8D%E3%83%9B%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88" title="閃忍ホーネット ">閃忍ホーネット</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%82%B5%E3%82%A4%E3%82%BC%E3%83%AB" title="コメント/サイゼル ">コメント/サイゼル</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E6%80%92%E3%81%AE%E3%83%B4%E3%82%A3%E3%83%BC%E3%82%AB%E3%83%BB%E3%82%AC%E3%82%AA%E3%83%B3%E3%83%8C" title="コメント/怒のヴィーカ・ガオンヌ ">コメント/怒のヴィーカ・ガオンヌ</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%AF%9D%E5%AE%A4SR%EF%BC%88%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%EF%BC%89" title="テーブル/寝室SR（イベント） ">テーブル/寝室SR（イベント）</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%AF%9D%E5%AE%A4SSR%EF%BC%88%E9%99%90%E5%AE%9A%EF%BC%89" title="テーブル/寝室SSR（限定） ">テーブル/寝室SSR（限定）</a> </li>
-</ul><strong>2026-09-24</strong>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E7%A5%9E%E9%A8%8E%E3%83%8F%E3%82%A6%E3%82%BC%E3%83%AB" title="神騎ハウゼル ">神騎ハウゼル</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%83%93%E3%83%BC%E3%83%88%E3%83%9E%E3%82%B8%E3%82%AB%E3%83%AB%E3%83%BB%E3%83%9E%E3%82%B8%E3%83%83%E3%82%AF" title="コメント/ビートマジカル・マジック ">コメント/ビートマジカル・マジック</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%A2%E3%82%BF%E3%83%83%E3%82%AB%E3%83%BC" title="テーブル/レイドおすすめアタッカー ">テーブル/レイドおすすめアタッカー</a> </li>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7" title="コメント/寝室シーン一覧 ">コメント/寝室シーン一覧</a> </li>
  <li><a href="https://escalationheroines.wikiru.jp/?MenuBar" title="MenuBar ">MenuBar</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2FCO%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/CO報告掲示板 ">コメント/CO報告掲示板</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?SandBox%2F%E3%82%AD%E3%83%A3%E3%83%A9%E9%96%A2%E4%BF%82" title="SandBox/キャラ関係 ">SandBox/キャラ関係</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E5%8E%9F%E7%94%BB%E5%88%A5%E7%B4%A2%E5%BC%95" title="原画別索引 ">原画別索引</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E3%82%B5%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%BC" title="テーブル/サポーター ">テーブル/サポーター</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%A9%E3%83%B3%E3%82%B9" title="ランス ">ランス</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B5%E3%82%A4%E3%82%BC%E3%83%AB" title="サイゼル ">サイゼル</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%87%E3%82%A3%E3%82%B9%E3%83%88%E3%83%90%E3%83%BC%E3%83%B3%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="ディストバーン（Bユニバース） ">ディストバーン（Bユニバース）</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%93%E3%83%BC%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%82%A7%E3%83%AB%E3%83%BB%E3%82%A8%E3%82%AF%E3%82%B7%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BC" title="ビートエンジェル・エクシレイヤー ">ビートエンジェル・エクシレイヤー</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%AC%E3%82%A4%E3%83%A4%E3%83%BC%E3%83%BB%E3%83%AA%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%86%E3%83%8F%E3%83%AB%E3%82%AB%E3%83%BB%E3%83%AA%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="エスカレイヤー・リバース＆ハルカ・リバース（Bユニバース） ">エスカレイヤー・リバース＆ハルカ・リバース（Bユニバース）</a> </li>
+</ul><h5>1週間以内に更新</h5>
+<ul class="recent_list"></ul><strong>2026-11-30</strong>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E7%83%8F%E4%B8%B8%E7%BE%85%E5%96%89" title="烏丸羅喉 ">烏丸羅喉</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2FNPC" title="テーブル/NPC ">テーブル/NPC</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%AA%E3%83%AB%E3%83%90%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="オルバ（Bユニバース） ">オルバ（Bユニバース）</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%82%AA%E3%83%AB%E3%83%90%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="コメント/オルバ（Bユニバース） ">コメント/オルバ（Bユニバース）</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E9%9D%92%E7%AB%9C%E5%A4%A9%E3%82%AF%E3%83%81%E3%83%8A%E3%83%AF%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="青竜天クチナワ（Bユニバース） ">青竜天クチナワ（Bユニバース）</a> </li>
+</ul><strong>2026-11-29</strong>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E5%B9%BB%E9%AD%94%E3%83%AA%E3%82%B7%E3%83%A5%E3%83%AA%E3%83%BC" title="幻魔リシュリー ">幻魔リシュリー</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E6%AD%BB%E7%A5%9E%E3%83%A9%E3%82%A4%E3%83%88" title="死神ライト ">死神ライト</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2FWiki%E7%AE%A1%E7%90%86%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/Wiki管理掲示板 ">コメント/Wiki管理掲示板</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%AA%E3%83%AB%E3%82%BF%E3%83%8A%E5%9B%9B%E5%A4%A9%E7%8E%8B%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="オルタナ四天王（Bユニバース） ">オルタナ四天王（Bユニバース）</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%81%AE%E8%97%A4%E5%AE%AE%E7%81%AB%E5%92%B2" title="アイドルの藤宮火咲 ">アイドルの藤宮火咲</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E4%BA%A4%E6%8F%9B%E6%89%80" title="交換所 ">交換所</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9" title="Bユニバース ">Bユニバース</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E9%AD%94%E5%A5%B3%E3%83%81%E3%82%A3%E3%82%B3" title="コメント/魔女チィコ ">コメント/魔女チィコ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E6%88%A6%E9%83%A8%E3%83%A6%E3%82%AD%E3%82%BF%E3%82%AB" title="戦部ユキタカ ">戦部ユキタカ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E7%B7%A8%E9%9B%86%E8%80%85%E7%94%A8%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/編集者用掲示板 ">コメント/編集者用掲示板</a> </li>
+</ul><strong>2026-11-28</strong>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E9%AC%BC%E3%81%AE%E6%96%97%E7%BE%BD%E5%A4%A7%E6%B4%8B" title="鬼の斗羽大洋 ">鬼の斗羽大洋</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E9%AD%94%E5%A5%B3%E3%83%A1%E3%83%AA%E3%83%BC" title="魔女メリー ">魔女メリー</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E9%96%83%E5%BF%8D%E3%83%A6%E3%82%AD%E3%82%AB%E3%82%BC" title="閃忍ユキカゼ ">閃忍ユキカゼ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E9%96%83%E5%BF%8D%E3%83%9E%E3%83%81" title="閃忍マチ ">閃忍マチ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%83%A1%E3%82%A4%E3%83%95%E3%82%A1%E3%83%BC%E3%83%AB" title="聖夜メイファール ">聖夜メイファール</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E7%A5%9E%E9%A8%8E%E3%83%9D%E3%83%A9%E3%83%AA%E3%82%B9" title="神騎ポラリス ">神騎ポラリス</a> </li>
 </ul></div>
 <hr class="full_hr" />
 <p><a href="./?%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4%E3%83%9A%E3%83%BC%E3%82%B8" title="更新履歴ページ" class="" data-mtime="">更新履歴をもっとみる</a></p>
 <hr class="full_hr" />
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_12_16">カウンター</h2>
-<ul class="list1 list-indent1"><li>合計：60755</li>
-<li>今日：6</li>
-<li>昨日：4</li></ul>
+<ul class="list1 list-indent1"><li>合計：61272</li>
+<li>今日：5</li>
+<li>昨日：7</li></ul>
 <hr class="full_hr" />
-<p><span style="font-size:11px;display:inline-block;line-height:130%;text-indent:0px">〔<a href="./?cmd=edit&amp;page=MenuBar" title="Edit MenuBar">MENU編集</a></span>〕</p>
+<p><span style="font-size:11px;display:inline-block;line-height:130%;text-indent:0">〔<a href="./?cmd=edit&amp;page=MenuBar" title="Edit MenuBar">MENU編集</a></span>〕</p>
 </div>
 <!-- 300x600_1枠目_wikiru汎用 -->
 <script src="//i2ad.jp/customer/ads/ad.php?id=AYAMQFxEEER31b4v8YZnKA"></script>
 <br>
 <h2>
-<span style="font-size:12px;display:inline-block;line-height:130%;text-indent:0px">Official Tweet</span>
+<span style="font-size:12px;display:inline-block;line-height:130%;text-indent:0px">Official Post</span>
 </h2>
-<a class="twitter-timeline" data-lang="ja" data-height="500" width="300" href="https://twitter.com/EscaH_PR" width="200">Tweets by EscaH_PR</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+<a class="twitter-timeline" data-lang="ja" data-height="500" width="300" href="https://twitter.com/EscaH_PR">Tweets by EscaH_PR</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
 <div class="sticky-ads">
-
 <!-- 300x600_2枠目_wikiru汎用 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
      crossorigin="anonymous"></script>
@@ -588,24 +803,20 @@ SSR「<a href="./?%E3%83%90%E3%83%88%E3%83%A9%E3%83%BC%E3%83%BB%E3%83%98%E3%83%9
          data-ad-slot="8665749617"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
-  <div style="flex:0 0 auto;">
-    <!-- インストリーム -->
-    <div data-cptid="1554669" style="display:block;">
-    <script>
-      window.gnshbrequest = window.gnshbrequest || { cmd: [] };
-      window.gnshbrequest.cmd.push(function() {
-        window.gnshbrequest.applyThirdPartyTag("1554669", "[data-cptid='1554669']");
-      });
-    </script>
-    </div>
-  </div>
+<!-- Geniee Wrapper Body Tag 1689222 -->
+<div data-cptid="1689222" style="display: block;">
+<script>
+  window.gnshbrequest.cmd.push(function() {
+    window.gnshbrequest.applyPassback("1689222", "[data-cptid='1689222']");
+  });
+</script>
 </div>
-<br>
-<div id="boxArea" style="display:table;padding:0 0 0 2px;"><div style="width:74px;height:22px;float:left;"><a href="https://twitter.com/share" class="twitter-share-button"{count} data-lang="ja" data-hashtags="エスカレーションヒロインズ"data-dnt="true">ツイート</a><script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script></div></div>
+<!-- /Geniee Wrapper Body Tag 1689222 -->
+</div>
 <br>
       <div id="body"><div style="text-align:right">最終更新日時:2026-07-16 (木) 16:32:48</div>
 <hr class="full_hr" />
-<p><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px">Index：<a href="./?%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E4%B8%80%E8%A6%A7" title="キャラクター一覧" class="" data-mtime="">全キャラ</a> | <a href="./?SSR" title="SSR" class="" data-mtime="">SSRキャラ</a> | <a href="./?SR" title="SR" class="" data-mtime="">SRキャラ</a> | <a href="./?R" title="R" class="" data-mtime="">Rキャラ</a></span></p>
+<p><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0">Index：<a href="./?%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E4%B8%80%E8%A6%A7" title="キャラクター一覧" class="" data-mtime="">全キャラ</a> | <a href="./?SSR" title="SSR" class="" data-mtime="">SSRキャラ</a> | <a href="./?SR" title="SR" class="" data-mtime="">SRキャラ</a> | <a href="./?R" title="R" class="" data-mtime="">Rキャラ</a></span></p>
 <hr class="full_hr" />
 <div class="contents">
 <a id="contents_1"></a>
@@ -618,9 +829,9 @@ SSR「<a href="./?%E3%83%90%E3%83%88%E3%83%A9%E3%83%BC%E3%83%BB%E3%83%98%E3%83%9
 <li><a href="#db467b4c"> コメントフォーム </a></li></ul>
 </div>
 <br /><table><tr><td><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"     crossorigin="anonymous"></script><ins class="adsbygoogle"     style="display:inline-block;width:336px;height:280px"     data-ad-client="ca-pub-6756084042400545"     data-ad-slot="1068224613"></ins><script>     (adsbygoogle = window.adsbygoogle || []).push({});</script></td><td><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"     crossorigin="anonymous"></script><ins class="adsbygoogle"     style="display:inline-block;width:336px;height:280px"     data-ad-client="ca-pub-6756084042400545"     data-ad-slot="8035210137"></ins><script>     (adsbygoogle = window.adsbygoogle || []).push({});</script></td></tr></table><br />
-<h2 id="content_1_0">基本情報  <a class="anchor_super" id="w4860f89" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#w4860f89" title="w4860f89">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=w4860f89" title="Edit #w4860f89"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #w4860f89" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=1" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<h2 id="content_1_0">基本情報  <a class="anchor_super" id="w4860f89" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#w4860f89" title="w4860f89">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=w4860f89" title="Edit #w4860f89"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #w4860f89" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=1" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><tbody><tr><th class="style_th" style="text-align:center; width:480px;">変身画像</th><th class="style_th" colspan="2" style="text-align:center;">プロフィール</th></tr>
-<tr><td class="style_td" rowspan="10" style="text-align:center; width:480px;"><a href="./?plugin=attach&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;openfile=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB.png" title="四の狩斧ゼブリエル.png"><img src="attach2/E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB2E706E67.png" alt="四の狩斧ゼブリエル.png" title="四の狩斧ゼブリエル.png" width="448" height="529" /></a></td><th class="style_th" style="text-align:center; width:100px;">名前</th><td class="style_td" style="text-align:center; width:150px;">四の狩斧ゼブリエル</td></tr>
+<tr><td class="style_td" rowspan="10" style="text-align:center; width:480px;"><a href="./?plugin=attach&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;openfile=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB.png" title="四の狩斧ゼブリエル.png"><img class="lazyload" data-src="attach2/E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB2E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="四の狩斧ゼブリエル.png" title="四の狩斧ゼブリエル.png" width="448" height="529" /></a></td><th class="style_th" style="text-align:center; width:100px;">名前</th><td class="style_td" style="text-align:center; width:150px;">四の狩斧ゼブリエル</td></tr>
 <tr><th class="style_th" style="text-align:center; width:100px;">本名</th><td class="style_td" style="text-align:center; width:150px;">ゼブリエル</td></tr>
 <tr><th class="style_th" style="text-align:center; width:100px;">レアリティ</th><td class="style_td" style="text-align:center; width:150px;">SSR</td></tr>
 <tr><th class="style_th" style="text-align:center; width:100px;">通常攻撃</th><td class="style_td" style="text-align:center; width:150px;">近距離攻撃(物理)</td></tr>
@@ -629,7 +840,7 @@ SSR「<a href="./?%E3%83%90%E3%83%88%E3%83%A9%E3%83%BC%E3%83%BB%E3%83%98%E3%83%9
 <tr><th class="style_th" style="text-align:center; width:100px;">CV</th><td class="style_td" style="text-align:center; width:150px;"><a href="./?CV%E4%B8%80%E8%A6%A7#p7a011f8" title="CV一覧" class="" data-mtime="">白銀りく</a></td></tr>
 <tr><th class="style_th" style="text-align:center; width:100px;">イラスト</th><td class="style_td" style="text-align:center; width:150px;"><a href="./?%E5%8E%9F%E7%94%BB%E5%88%A5%E7%B4%A2%E5%BC%95#sasa" title="原画別索引" class="" data-mtime="">笹岡ぐんぐ</a></td></tr>
 <tr><th class="style_th" colspan="2" style="text-align:center;">SDキャラ</th></tr>
-<tr><td class="style_td" colspan="2" style="text-align:center;"><a href="./?plugin=attach&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;openfile=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB_sd.gif" title="四の狩斧ゼブリエル_sd.gif"><img src="attach2/E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB5F73642E676966.gif" alt="四の狩斧ゼブリエル_sd.gif" title="四の狩斧ゼブリエル_sd.gif" width="200" height="156" /></a></td></tr>
+<tr><td class="style_td" colspan="2" style="text-align:center;"><a href="./?plugin=attach&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;openfile=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB_sd.gif" title="四の狩斧ゼブリエル_sd.gif"><img class="lazyload" data-src="attach2/E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB5F73642E676966.gif" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="四の狩斧ゼブリエル_sd.gif" title="四の狩斧ゼブリエル_sd.gif" width="200" height="156" /></a></td></tr>
 <tr><th class="style_th" colspan="3" style="text-align:center;">フレーバーテキスト</th></tr>
 <tr><td class="style_td" colspan="3" style="text-align:center;">「オマエは強そうだ。<br class="spacer" />だから私と戦え。<br class="spacer" />ふふっ、血が沸き立つようじゃないか」<br class="spacer" /><br class="spacer" />九大神騎の四位にして、天界の遊撃隊を率いる狩人。<br class="spacer" />黙っているとクールビューティーに見えるが、<br class="spacer" />口を開くとワイルドな戦闘狂。<br class="spacer" />人間界のことはあまり詳しくないらしい。<br class="spacer" />愛用の武器は二丁手斧のメイル・シュトローム。</td></tr>
 <tr><th class="style_th" colspan="3" style="text-align:center;">入手方法</th></tr>
@@ -773,7 +984,7 @@ window.addEventListener('load', handleHashChange);
     width:26px;
 "><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p>私服画像</p>
 </div><div class="rgn-content" style="display: none">
-<p><a href="./?plugin=attach&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;openfile=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB_%E7%A7%81%E6%9C%8D.png" title="四の狩斧ゼブリエル_私服.png"><img src="attach2/E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB5FE7A781E69C8D2E706E67.png" alt="四の狩斧ゼブリエル_私服.png" title="四の狩斧ゼブリエル_私服.png" width="217" height="662" /></a></p>
+<p><a href="./?plugin=attach&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;openfile=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB_%E7%A7%81%E6%9C%8D.png" title="四の狩斧ゼブリエル_私服.png"><img class="lazyload" data-src="attach2/E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB5FE7A781E69C8D2E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="四の狩斧ゼブリエル_私服.png" title="四の狩斧ゼブリエル_私服.png" width="217" height="662" /></a></p>
 </div></div>
 <div class="rgn-container" style="
     position:relative;
@@ -791,10 +1002,10 @@ window.addEventListener('load', handleHashChange);
     width:26px;
 "><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p>強化画像</p>
 </div><div class="rgn-content" style="display: none">
-<p><a href="./?plugin=attach&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;openfile=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB%E5%BC%B7%E5%8C%96.png" title="四の狩斧ゼブリエル強化.png"><img src="attach2/E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383ABE5BCB7E58C962E706E67.png" alt="四の狩斧ゼブリエル強化.png" title="四の狩斧ゼブリエル強化.png" width="542" height="662" /></a></p>
+<p><a href="./?plugin=attach&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;openfile=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB%E5%BC%B7%E5%8C%96.png" title="四の狩斧ゼブリエル強化.png"><img class="lazyload" data-src="attach2/E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383ABE5BCB7E58C962E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="四の狩斧ゼブリエル強化.png" title="四の狩斧ゼブリエル強化.png" width="542" height="662" /></a></p>
 </div></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_1">ゲームにおいて  <a class="anchor_super" id="u2ed9a2f" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#u2ed9a2f" title="u2ed9a2f">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=u2ed9a2f" title="Edit #u2ed9a2f"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #u2ed9a2f" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=2" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_1">ゲームにおいて  <a class="anchor_super" id="u2ed9a2f" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#u2ed9a2f" title="u2ed9a2f">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=u2ed9a2f" title="Edit #u2ed9a2f"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #u2ed9a2f" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=2" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <ul class="list1 list-indent1"><li>2021/6/16にレイドイベント「<a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8812_%E3%83%AC%E3%82%A4%E3%83%89%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%80%8E%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%87%E3%83%B3%E3%83%8F%E3%83%8B%E3%83%BC%E3%80%8F" title="イベント12_レイドイベント『ゴールデンハニー』" class="" data-mtime="">ゴールデンハニー</a>」と合わせて実装。<br />
 公式ブログでも言及されている通り、ボス戦に高い適性を持つアタッカー。</li>
 <li>攻撃力と必殺充填量は控えめだが行動速度3が光る。高い命中・連撃も併せて攻めたてる事が可能。恒常SSRの神騎の中ではかなり優秀な単体アタッカー。
@@ -809,7 +1020,7 @@ window.addEventListener('load', handleHashChange);
 <ul class="list2 list-indent1"><li><a href="./?B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9" class="" data-mtime="">Bユニバース</a>のフラスト戦では戦術の一つになる。アタッカーと停止役の2つの役目をこなせる。<br />
 ただし時間停止無効を持つ敵や、時間停止が有効ではないボスも多いので相手を選ぶこと。</li></ul></li></ul>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h4 id="content_1_2">コンテンツ適性かんたん評価  <a class="anchor_super" id="contents" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#contents" title="contents">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=contents" title="Edit #contents"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #contents" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=3" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h4>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h4 id="content_1_2">コンテンツ適性かんたん評価  <a class="anchor_super" id="contents" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#contents" title="contents">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=contents" title="Edit #contents"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #contents" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=3" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h4>
 <div class="rgn-container" style="
     position:relative;
     padding-left:35px;
@@ -848,31 +1059,28 @@ window.addEventListener('load', handleHashChange);
     width:26px;
 "><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p>適性の評価指標</p>
 </div><div class="rgn-content" style="display: none">
-<div class="includex" style="padding:0px;margin:0px;"></div>
-<p>◎：大得意コンテンツ。抜群に活躍する最高の適性がある。<br />
-○：向いているコンテンツ。十分に活躍できる高い適性がある。<br />
+
+<p>◎：大得意コンテンツ。十分に活躍できる高い適性がある。<br />
+○：向いているコンテンツ。コンテンツに適した効果を持っている。<br />
 △：可もなく不可もない程度。普通。工夫次第でそれなりに活躍させられるが、わざわざ選ぶ必要性は薄い。<br />
 ×：向いてないコンテンツ。コンテンツのルールやゲームシステムとの相性、難度等の関係で活躍させることが難しい。<br />
-<span style="color:gray">※26年3月更新</span></p>
+<span style="color:gray">※26年11月更新</span></p>
 
 </div></div>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th" style="text-align:center; width:86px;">Ｂユニ</th><th class="style_th" colspan="7" style="text-align:center;">おすすめ装備一例</th></tr>
-</thead><tbody><tr><th class="style_th" rowspan="5" style="text-align:center; width:86px;"><a href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" title="四の狩斧ゼブリエル" class="" data-mtime=""><img src="attach2/696D67_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB5F69636F6E2E706E67.png" alt="四の狩斧ゼブリエル_icon.png" title="四の狩斧ゼブリエル_icon.png" width="80" height="80" /></a></th><td class="style_td" colspan="3" style="background-color:#e0e9f0; text-align:center;">メイン装備</td><td class="style_td" colspan="3" style="background-color:#e0e9f0; text-align:center;">サブ装備</td><td class="style_td" style="background-color:#e0e9f0; text-align:center; width:186px;">あると嬉しい逸品</td></tr>
-<tr><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%B3" title="ロケットエンジン" class="" data-mtime=""><img src="attach2/E8A385E58299E4B880E8A6A7_E383ADE382B1E38383E38388E382A8E383B3E382B8E383B32E706E67.png" alt="ロケット" title="ロケット" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E8%A1%9D%E6%92%83%E3%81%AE%E3%81%82%E3%82%8B%E3%83%99%E3%83%AB%E3%83%88" title="衝撃のあるベルト" class="" data-mtime=""><img src="attach2/E8A385E58299E4B880E8A6A7_E8A19DE69283E381AEE38182E3828BE38399E383ABE383882E706E67.png" alt="ベルト" title="ベルト" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E3%82%AC%E3%83%83%E3%83%84%E5%8D%81%E5%A7%89%E5%A6%B9" title="ガッツ十姉妹" class="" data-mtime=""><img src="attach2/E8A385E58299E4B880E8A6A7_E382ACE38383E38384E58D81E5A789E5A6B92E706E67.png" alt="ガッツ十姉妹" title="ガッツ十姉妹" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E5%91%BD%E4%B8%AD%E3%81%AE%E5%88%83" title="命中の刃" class="" data-mtime=""><img src="attach2/E8A385E58299E4B880E8A6A7_E591BDE4B8ADE381AEE588832E706E67.png" alt="命中の刃.png" title="命中の刃.png" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E7%B8%9B%E3%82%8A%E4%BA%80%E7%94%B2" title="縛り亀甲" class="" data-mtime=""><img src="attach2/E8A385E58299E4B880E8A6A7_E7B89BE3828AE4BA80E794B22E706E67.png" alt="亀甲" title="亀甲" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E9%9B%BB%E5%85%89%E3%81%9B%E3%81%A3%E3%81%8B%E3%81%A1" title="電光せっかち" class="" data-mtime=""><img src="attach2/E8A385E58299E4B880E8A6A7_E99BBBE58589E3819BE381A3E3818BE381A12E706E67.png" alt="せっかち" title="せっかち" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:186px;"><a href="./?%E3%82%AC%E3%83%83%E3%83%84%E3%81%AE%E3%81%82%E3%82%8B%E3%83%99%E3%83%AB%E3%83%88" title="ガッツのあるベルト" class="" data-mtime=""><img src="attach2/E8A385E58299E383AAE382B9E38388_E382ACE38383E38384E381AEE38182E3828BE38399E383ABE383882E706E67.png" alt="ガッツのあるベルト.png" title="ガッツのあるベルト.png" width="60" height="56" /></a><a href="./?%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E3%83%99%E3%83%AB%E3%83%88" title="ロケットベルト" class="" data-mtime=""><img src="attach2/E8A385E58299E383AAE382B9E38388_E383ADE382B1E38383E38388E38399E383ABE383882E706E67.png" alt="ロケットベルト.png" title="ロケットベルト.png" width="60" height="60" /></a><a href="./?%E8%A1%9D%E6%92%83%E3%81%AE%E3%81%82%E3%82%8B%E3%83%89%E3%83%AA%E3%83%AB" title="衝撃のあるドリル" class="" data-mtime=""><img src="attach2/E8A19DE69283E381AEE38182E3828BE38389E383AAE383AB_E8A19DE69283E381AEE38182E3828BE38389E383AAE383AB2E706E67.png" alt="衝撃のあるドリル.png" title="衝撃のあるドリル.png" width="60" height="60" /></a></td></tr>
+</thead><tbody><tr><th class="style_th" rowspan="5" style="text-align:center; width:86px;"><a href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB" title="四の狩斧ゼブリエル" class="" data-mtime=""><img class="lazyload" data-src="attach2/696D67_E59B9BE381AEE78BA9E696A7E382BCE38396E383AAE382A8E383AB5F69636F6E2E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="四の狩斧ゼブリエル_icon.png" title="四の狩斧ゼブリエル_icon.png" width="80" height="80" /></a></th><td class="style_td" colspan="3" style="background-color:#e0e9f0; text-align:center;">メイン装備</td><td class="style_td" colspan="3" style="background-color:#e0e9f0; text-align:center;">サブ装備</td><td class="style_td" style="background-color:#e0e9f0; text-align:center; width:186px;">あると嬉しい逸品</td></tr>
+<tr><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%B3" title="ロケットエンジン" class="" data-mtime=""><img class="lazyload" data-src="attach2/E8A385E58299E4B880E8A6A7_E383ADE382B1E38383E38388E382A8E383B3E382B8E383B32E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ロケット" title="ロケット" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E8%A1%9D%E6%92%83%E3%81%AE%E3%81%82%E3%82%8B%E3%83%99%E3%83%AB%E3%83%88" title="衝撃のあるベルト" class="" data-mtime=""><img class="lazyload" data-src="attach2/E8A385E58299E4B880E8A6A7_E8A19DE69283E381AEE38182E3828BE38399E383ABE383882E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ベルト" title="ベルト" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E3%82%AC%E3%83%83%E3%83%84%E5%8D%81%E5%A7%89%E5%A6%B9" title="ガッツ十姉妹" class="" data-mtime=""><img class="lazyload" data-src="attach2/E8A385E58299E4B880E8A6A7_E382ACE38383E38384E58D81E5A789E5A6B92E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ガッツ十姉妹" title="ガッツ十姉妹" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E5%91%BD%E4%B8%AD%E3%81%AE%E5%88%83" title="命中の刃" class="" data-mtime=""><img class="lazyload" data-src="attach2/E8A385E58299E4B880E8A6A7_E591BDE4B8ADE381AEE588832E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="命中の刃.png" title="命中の刃.png" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E7%B8%9B%E3%82%8A%E4%BA%80%E7%94%B2" title="縛り亀甲" class="" data-mtime=""><img class="lazyload" data-src="attach2/E8A385E58299E4B880E8A6A7_E7B89BE3828AE4BA80E794B22E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="亀甲" title="亀甲" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:62px;"><a href="./?%E9%9B%BB%E5%85%89%E3%81%9B%E3%81%A3%E3%81%8B%E3%81%A1" title="電光せっかち" class="" data-mtime=""><img class="lazyload" data-src="attach2/E8A385E58299E4B880E8A6A7_E99BBBE58589E3819BE381A3E3818BE381A12E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="せっかち" title="せっかち" width="60" height="60" /></a></td><td class="style_td" style="text-align:center; width:186px;"><a href="./?%E3%82%AC%E3%83%83%E3%83%84%E3%81%AE%E3%81%82%E3%82%8B%E3%83%99%E3%83%AB%E3%83%88" title="ガッツのあるベルト" class="" data-mtime=""><img class="lazyload" data-src="attach2/E8A385E58299E383AAE382B9E38388_E382ACE38383E38384E381AEE38182E3828BE38399E383ABE383882E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ガッツのあるベルト.png" title="ガッツのあるベルト.png" width="60" height="56" /></a><a href="./?%E3%83%AD%E3%82%B1%E3%83%83%E3%83%88%E3%83%99%E3%83%AB%E3%83%88" title="ロケットベルト" class="" data-mtime=""><img class="lazyload" data-src="attach2/E8A385E58299E383AAE382B9E38388_E383ADE382B1E38383E38388E38399E383ABE383882E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ロケットベルト.png" title="ロケットベルト.png" width="60" height="60" /></a><a href="./?%E8%A1%9D%E6%92%83%E3%81%AE%E3%81%82%E3%82%8B%E3%83%89%E3%83%AA%E3%83%AB" title="衝撃のあるドリル" class="" data-mtime=""><img class="lazyload" data-src="attach2/E8A19DE69283E381AEE38182E3828BE38389E383AAE383AB_E8A19DE69283E381AEE38182E3828BE38389E383AAE383AB2E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="衝撃のあるドリル.png" title="衝撃のあるドリル.png" width="60" height="60" /></a></td></tr>
 <tr><td class="style_td" colspan="7" style="background-color:#e0e9f0; text-align:center;"><strong>育成目標</strong></td></tr>
 <tr><td class="style_td" style="background-color:#e0e9f0; text-align:center; width:62px;">限界突破</td><td class="style_td" style="background-color:#e0e9f0; text-align:center; width:62px;">必殺覚醒</td><td class="style_td" style="background-color:#e0e9f0; text-align:center; width:62px;">固有覚醒</td><td class="style_td" style="background-color:#e0e9f0; text-align:center; width:62px;">行動速度</td><td class="style_td" style="background-color:#e0e9f0; text-align:center; width:62px;">必殺充填</td><td class="style_td" style="background-color:#e0e9f0; text-align:center; width:62px;">その他</td><td class="style_td" style="background-color:#e0e9f0; text-align:center; width:186px;">育成コスト</td></tr>
-<tr><td class="style_td" style="text-align:center; width:62px;">☆５</td><td class="style_td" style="text-align:center; width:62px;">〇</td><td class="style_td" style="text-align:center; width:62px;">〇</td><td class="style_td" style="text-align:center; width:62px;"></td><td class="style_td" style="text-align:center; width:62px;">13.5%<br class="spacer" />20回</td><td class="style_td" style="text-align:center; width:62px;"></td><td class="style_td" style="text-align:center; width:186px;"><a href="./?plugin=attach&amp;refer=%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E4%B8%80%E8%A6%A7&amp;openfile=%E5%B7%AB%E5%A5%B3%E7%B5%B5%E9%A6%AC.png" title="巫女絵馬.png"><img src="attach2/E382A2E382A4E38386E383A0E4B880E8A6A7_E5B7ABE5A5B3E7B5B5E9A6AC2E706E67.png" alt="巫女絵馬.png" title="巫女絵馬.png" width="40" height="33" /></a>1500pt <a href="./?plugin=attach&amp;refer=%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E4%B8%80%E8%A6%A7&amp;openfile=%E3%82%AB%E3%82%AF%E3%82%BB%E3%82%A4%E3%81%AE%E6%9C%A8%E3%83%BB%E5%B0%8F.png" title="カクセイの木・小.png"><img src="attach2/E382A2E382A4E38386E383A0E4B880E8A6A7_E382ABE382AFE382BBE382A4E381AEE69CA8E383BBE5B08F2E706E67.png" alt="カクセイの木・小.png" title="カクセイの木・小.png" width="40" height="32" /></a>2400pt</td></tr>
+<tr><td class="style_td" style="text-align:center; width:62px;">☆５</td><td class="style_td" style="text-align:center; width:62px;">〇</td><td class="style_td" style="text-align:center; width:62px;">〇</td><td class="style_td" style="text-align:center; width:62px;"></td><td class="style_td" style="text-align:center; width:62px;">13.5%<br class="spacer" />20回</td><td class="style_td" style="text-align:center; width:62px;"></td><td class="style_td" style="text-align:center; width:186px;"><a href="./?plugin=attach&amp;refer=%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E4%B8%80%E8%A6%A7&amp;openfile=%E5%B7%AB%E5%A5%B3%E7%B5%B5%E9%A6%AC.png" title="巫女絵馬.png"><img class="lazyload" data-src="attach2/E382A2E382A4E38386E383A0E4B880E8A6A7_E5B7ABE5A5B3E7B5B5E9A6AC2E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="巫女絵馬.png" title="巫女絵馬.png" width="40" height="33" /></a>1500pt <a href="./?plugin=attach&amp;refer=%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E4%B8%80%E8%A6%A7&amp;openfile=%E3%82%AB%E3%82%AF%E3%82%BB%E3%82%A4%E3%81%AE%E6%9C%A8%E3%83%BB%E5%B0%8F.png" title="カクセイの木・小.png"><img class="lazyload" data-src="attach2/E382A2E382A4E38386E383A0E4B880E8A6A7_E382ABE382AFE382BBE382A4E381AEE69CA8E383BBE5B08F2E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="カクセイの木・小.png" title="カクセイの木・小.png" width="40" height="32" /></a>2400pt</td></tr>
 <tr><th class="style_th" style="text-align:center; width:86px;">備考</th><td class="style_td" colspan="7" style="text-align:center;">時間停止をリレーして相手に何もさせずに倒す戦法が得意<br class="spacer" />しかし時間停止無効持ちや時間停止が有効ではない敵、<br class="spacer" />単純にスタミナが高すぎて時間停止中に倒しきれないボスも増えてきている</td></tr>
 </tbody></table></div>
 <p><span style="color:gray">※26年3月更新</span></p>
 </div></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h4 id="content_1_3">別バージョン・関連キャラクター  <a class="anchor_super" id="t3b44845" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#t3b44845" title="t3b44845">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=t3b44845" title="Edit #t3b44845"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #t3b44845" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=4" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h4>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h4 id="content_1_3">別バージョン・関連キャラクター  <a class="anchor_super" id="t3b44845" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#t3b44845" title="t3b44845">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=t3b44845" title="Edit #t3b44845"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #t3b44845" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=4" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h4>
 <ul class="list1 list-indent1"><li>補佐役
 <ul class="list2 list-indent1"><li><a href="./?%E7%A5%9E%E9%A8%8E%E3%83%AA%E3%82%B2%E3%83%AB" class="" data-mtime="">神騎リゲル</a></li></ul></li></ul>
-
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_4">小ネタ  <a class="anchor_super" id="s35001e3" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#s35001e3" title="s35001e3">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=s35001e3" title="Edit #s35001e3"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #s35001e3" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=5" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
-<ul class="list1 list-indent1"><li>戦闘狂ゆえにトキサダに模擬戦を頻繁に申込み、付き合いきれないトキサダは、ゼブリエルの「私より強い相手に会いに行きたい」との提案に「アスリートファイター5（アス５）」という格ゲーを勧める。「サイコアックス」という必殺技を使うキャラを極めつつ見事に格ゲーにハマるゼブリエル。しかし、格ゲーにおいても、中々私より強い相手に会えないと嘆いている時に、十文字ユカ（エスカリバース）と出会い、格ゲーから実際の模擬戦で対戦するシーンがある。ユカが実はゼブリエル以上の格ゲーファイターであることもわかる。</li></ul>
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
      crossorigin="anonymous"></script>
@@ -885,7 +1093,10 @@ window.addEventListener('load', handleHashChange);
      data-full-width-responsive="true"></ins>
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
-</script><br><h2 id="content_1_5">公式ツイッターの紹介  <a class="anchor_super" id="h8d2dd6d" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#h8d2dd6d" title="h8d2dd6d">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=h8d2dd6d" title="Edit #h8d2dd6d"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #h8d2dd6d" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=6" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+</script><br><h2 id="content_1_4">小ネタ  <a class="anchor_super" id="s35001e3" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#s35001e3" title="s35001e3">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=s35001e3" title="Edit #s35001e3"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #s35001e3" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=5" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<ul class="list1 list-indent1"><li>戦闘狂ゆえにトキサダに模擬戦を頻繁に申込み、付き合いきれないトキサダは、ゼブリエルの「私より強い相手に会いに行きたい」との提案に「アスリートファイター5（アス５）」という格ゲーを勧める。「サイコアックス」という必殺技を使うキャラを極めつつ見事に格ゲーにハマるゼブリエル。しかし、格ゲーにおいても、中々私より強い相手に会えないと嘆いている時に、十文字ユカ（エスカリバース）と出会い、格ゲーから実際の模擬戦で対戦するシーンがある。ユカが実はゼブリエル以上の格ゲーファイターであることもわかる。</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_5">公式ツイッターの紹介  <a class="anchor_super" id="h8d2dd6d" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#h8d2dd6d" title="h8d2dd6d">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=h8d2dd6d" title="Edit #h8d2dd6d"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #h8d2dd6d" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=6" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <div class="rgn-container" style="
     position:relative;
     padding-left:35px;
@@ -906,7 +1117,7 @@ window.addEventListener('load', handleHashChange);
 <a href="https://twitter.com/escah_pr/status/1405087763645427716"></a></blockquote><script>(function(){var s=document.currentScript;if(!s)return;var b=s.previousElementSibling;if(!b||b.tagName!=="BLOCKQUOTE")return;var d=document.documentElement.getAttribute("data-theme")==="dark"||document.cookie.indexOf("wkr_theme=dark")>=0;if(d)b.setAttribute("data-theme","dark");})();</script><script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script></p>
 </div></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_6">コメントフォーム  <a class="anchor_super" id="db467b4c" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#db467b4c" title="db467b4c">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=db467b4c" title="Edit #db467b4c"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #db467b4c" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=7" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_6">コメントフォーム  <a class="anchor_super" id="db467b4c" href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB#db467b4c" title="db467b4c">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=db467b4c" title="Edit #db467b4c"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #db467b4c" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB&amp;id=7" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <div class="rgn-container" style="
     position:relative;
     padding-left:35px;
@@ -943,48 +1154,49 @@ window.addEventListener('load', handleHashChange);
 <div><input type="hidden" name="encode_hint" value="ぷ" /></div>
 
 		<p class="pcmt-jump"><a href="#pcomment-form"><svg class="pcmt-jump-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z" /><path d="M13.5 6.5l4 4" /></svg>コメントを書く</a></p>
-<ul class="list1 list-indent1"><li class="pcmt" data-comment-id="comment_a70ca210183d9f9c06a3814fc5c72d4d"><input class="pcmt" type="radio" name="reply" value="a70ca210183d9f9c06a3814fc5c72d4d" tabindex="35" />性能はクソ高いのに特攻イベントが魔法なせいで完全に埋もれてるのな -- [/VD.DGwGVvs] <span class="comment_date">2021-06-19 (土) 07:52:01<span class="__plugin_new" data-mtime="2021-06-19T07:52:01+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_d20746584d12c7954ff5052c7dc38167"><input class="pcmt" type="radio" name="reply" value="d20746584d12c7954ff5052c7dc38167" tabindex="34" />日本語読めない系長官か？クソ強いから早く引いて優先1にいれるべきだぞ -- [hM6TqTpOO7Q] <span class="comment_date">2021-06-19 (土) 08:53:52<span class="__plugin_new" data-mtime="2021-06-19T08:53:52+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_1378574e1ecac480b107c6c4a36d3cfe"><input class="pcmt" type="radio" name="reply" value="1378574e1ecac480b107c6c4a36d3cfe" tabindex="33" />3凸にしてエクシールと並べたら必殺でゴールデンハニーに17000ダメくらい出せて面白い -- [ZN8MO3g63jA] <span class="comment_date">2021-06-19 (土) 17:21:38<span class="__plugin_new" data-mtime="2021-06-19T17:21:38+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_50385c1f93c89a7cbeb5b5d625a11654"><input class="pcmt" type="radio" name="reply" value="50385c1f93c89a7cbeb5b5d625a11654" tabindex="32" />よくわからないけどゴウカの上位互換なの？ -- [Xu5egewHtSE] <span class="comment_date">2021-06-19 (土) 20:13:46<span class="__plugin_new" data-mtime="2021-06-19T20:13:46+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_fd2f11e9aab6ea17b253b7eaf0079a6e"><input class="pcmt" type="radio" name="reply" value="fd2f11e9aab6ea17b253b7eaf0079a6e" tabindex="31" />先生どころか恒常のエクシールやエスカレイヤーより強いと思う -- [wcteJQQaEd2] <span class="comment_date">2021-06-22 (火) 16:49:32<span class="__plugin_new" data-mtime="2021-06-22T16:49:32+09:00"></span></span>
+<ul class="list1 list-indent1"><li class="pcmt" data-comment-id="comment_1378574e1ecac480b107c6c4a36d3cfe"><input class="pcmt" type="radio" name="reply" value="1378574e1ecac480b107c6c4a36d3cfe" tabindex="35" />3凸にしてエクシールと並べたら必殺でゴールデンハニーに17000ダメくらい出せて面白い -- [ZN8MO3g63jA] <span class="comment_date">2021-06-19 (土) 17:21:38<span class="__plugin_new" data-mtime="2021-06-19T17:21:38+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_50385c1f93c89a7cbeb5b5d625a11654"><input class="pcmt" type="radio" name="reply" value="50385c1f93c89a7cbeb5b5d625a11654" tabindex="34" />よくわからないけどゴウカの上位互換なの？ -- [Xu5egewHtSE] <span class="comment_date">2021-06-19 (土) 20:13:46<span class="__plugin_new" data-mtime="2021-06-19T20:13:46+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_fd2f11e9aab6ea17b253b7eaf0079a6e"><input class="pcmt" type="radio" name="reply" value="fd2f11e9aab6ea17b253b7eaf0079a6e" tabindex="33" />先生どころか恒常のエクシールやエスカレイヤーより強いと思う -- [wcteJQQaEd2] <span class="comment_date">2021-06-22 (火) 16:49:32<span class="__plugin_new" data-mtime="2021-06-22T16:49:32+09:00"></span></span>
 <ul class="list3 list-indent1"><li>レジェンド勢ってバフが自分にかからないせいで、開幕アタッカー性能は一歩劣るんよな。勢力合わせて全体みれば断トツだけど。 -- [4bMgk2HDoQ6] <span class="comment_date">2021-06-23 (水) 08:52:12<span class="__plugin_new" data-mtime="2021-06-23T08:52:12+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_827b0ed120fc2c9fa7ad3d33cc330e35"><input class="pcmt" type="radio" name="reply" value="827b0ed120fc2c9fa7ad3d33cc330e35" tabindex="30" />前提として現時点で対単体のDPS（必殺技や連撃込み）は最強。その上で固有効果で他の強アタッカーと比較する感じ -- [x.NyWO2dJ9k] <span class="comment_date">2021-06-22 (火) 19:44:43<span class="__plugin_new" data-mtime="2021-06-22T19:44:43+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_bbd947acf9a2bcef2ff6468b1369b58f"><input class="pcmt" type="radio" name="reply" value="bbd947acf9a2bcef2ff6468b1369b58f" tabindex="29" />ニル様をこの性能で出しといてくれよ… -- [RC3OmG7Iy6Y] <span class="comment_date">2021-06-19 (土) 20:54:35<span class="__plugin_new" data-mtime="2021-06-19T20:54:35+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_37fd85a914fcbecbc79181b4825d82a9"><input class="pcmt" type="radio" name="reply" value="37fd85a914fcbecbc79181b4825d82a9" tabindex="28" />20%とかの固有効果は素のステでねじ伏せられる辺り、バランス取る気無いんだなとは思う。まあ恒常でこんなの出す辺り、ボスを高HPの紙防御にする気なのかも？ -- [WmBlndqnFNw] <span class="comment_date">2021-06-22 (火) 21:00:11<span class="__plugin_new" data-mtime="2021-06-22T21:00:11+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_d2b6eeb68d05d321b8ae367f36f6b07d"><input class="pcmt" type="radio" name="reply" value="d2b6eeb68d05d321b8ae367f36f6b07d" tabindex="27" />集金に走るのは経営がヤバくなってる証かね。魚介クラスのメイン絵師も退社してるし。ランス4も無理そうね。 -- [ATHXEZi1NBg] <span class="comment_date">2021-06-23 (水) 05:51:15<span class="__plugin_new" data-mtime="2021-06-23T05:51:15+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_a57600fd0d2685003b679f564699d35b"><input class="pcmt" type="radio" name="reply" value="a57600fd0d2685003b679f564699d35b" tabindex="26" />分かった分かった、もう飽きたよその流れ -- [j1jycuBPFhI] <span class="comment_date">2021-06-23 (水) 06:09:41<span class="__plugin_new" data-mtime="2021-06-23T06:09:41+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_e119f30d17014f3113979dcde4903011"><input class="pcmt" type="radio" name="reply" value="e119f30d17014f3113979dcde4903011" tabindex="25" />集金で盛るなら直前の嫁エスカでやるはず。恒常かつぽっと出のオリキャラじゃ伸びが悪い。調整ミスか設計者の贔屓じゃねーかな -- [WmBlndqnFNw] <span class="comment_date">2021-06-23 (水) 18:53:23<span class="__plugin_new" data-mtime="2021-06-23T18:53:23+09:00"></span></span>
+<li class="pcmt" data-comment-id="comment_827b0ed120fc2c9fa7ad3d33cc330e35"><input class="pcmt" type="radio" name="reply" value="827b0ed120fc2c9fa7ad3d33cc330e35" tabindex="32" />前提として現時点で対単体のDPS（必殺技や連撃込み）は最強。その上で固有効果で他の強アタッカーと比較する感じ -- [x.NyWO2dJ9k] <span class="comment_date">2021-06-22 (火) 19:44:43<span class="__plugin_new" data-mtime="2021-06-22T19:44:43+09:00"></span></span></li></ul></li>
+<li class="pcmt" data-comment-id="comment_bbd947acf9a2bcef2ff6468b1369b58f"><input class="pcmt" type="radio" name="reply" value="bbd947acf9a2bcef2ff6468b1369b58f" tabindex="31" />ニル様をこの性能で出しといてくれよ… -- [RC3OmG7Iy6Y] <span class="comment_date">2021-06-19 (土) 20:54:35<span class="__plugin_new" data-mtime="2021-06-19T20:54:35+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_37fd85a914fcbecbc79181b4825d82a9"><input class="pcmt" type="radio" name="reply" value="37fd85a914fcbecbc79181b4825d82a9" tabindex="30" />20%とかの固有効果は素のステでねじ伏せられる辺り、バランス取る気無いんだなとは思う。まあ恒常でこんなの出す辺り、ボスを高HPの紙防御にする気なのかも？ -- [WmBlndqnFNw] <span class="comment_date">2021-06-22 (火) 21:00:11<span class="__plugin_new" data-mtime="2021-06-22T21:00:11+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_d2b6eeb68d05d321b8ae367f36f6b07d"><input class="pcmt" type="radio" name="reply" value="d2b6eeb68d05d321b8ae367f36f6b07d" tabindex="29" />集金に走るのは経営がヤバくなってる証かね。魚介クラスのメイン絵師も退社してるし。ランス4も無理そうね。 -- [ATHXEZi1NBg] <span class="comment_date">2021-06-23 (水) 05:51:15<span class="__plugin_new" data-mtime="2021-06-23T05:51:15+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_a57600fd0d2685003b679f564699d35b"><input class="pcmt" type="radio" name="reply" value="a57600fd0d2685003b679f564699d35b" tabindex="28" />分かった分かった、もう飽きたよその流れ -- [j1jycuBPFhI] <span class="comment_date">2021-06-23 (水) 06:09:41<span class="__plugin_new" data-mtime="2021-06-23T06:09:41+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_e119f30d17014f3113979dcde4903011"><input class="pcmt" type="radio" name="reply" value="e119f30d17014f3113979dcde4903011" tabindex="27" />集金で盛るなら直前の嫁エスカでやるはず。恒常かつぽっと出のオリキャラじゃ伸びが悪い。調整ミスか設計者の贔屓じゃねーかな -- [WmBlndqnFNw] <span class="comment_date">2021-06-23 (水) 18:53:23<span class="__plugin_new" data-mtime="2021-06-23T18:53:23+09:00"></span></span>
 <ul class="list3 list-indent1"><li>フェス→嫁って来て恒常の通常キャラじゃパンチが弱いから性能を強めにした、辺りだと思うけど -- [qIYYORMUwk2] <span class="comment_date">2021-06-23 (水) 23:29:07<span class="__plugin_new" data-mtime="2021-06-23T23:29:07+09:00"></span></span></li></ul></li></ul></li>
-<li class="pcmt" data-comment-id="comment_c4cda77b7ef6630fb973702e3f43aba6"><input class="pcmt" type="radio" name="reply" value="c4cda77b7ef6630fb973702e3f43aba6" tabindex="24" />ぐんぐ先生？ -- [ERr4royh1E.] <span class="comment_date">2021-06-23 (水) 22:39:06<span class="__plugin_new" data-mtime="2021-06-23T22:39:06+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_3da5fe592ed4734aebda13a4468b77ed"><input class="pcmt" type="radio" name="reply" value="3da5fe592ed4734aebda13a4468b77ed" tabindex="23" />そうだよ -- [j1jycuBPFhI] <span class="comment_date">2021-06-24 (木) 09:55:55<span class="__plugin_new" data-mtime="2021-06-24T09:55:55+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_628eb9641f5b107e9fa85837a43f9fa1"><input class="pcmt" type="radio" name="reply" value="628eb9641f5b107e9fa85837a43f9fa1" tabindex="22" />私服は結構ツボ。わたしは狐になりたい。<br class="spacer" />長袖＆モフモフとミニスカの季節感の無さはちょっと気になるけど、まあこの業界ではよくあるｗ -- [BPo2uwI2DmA] <span class="comment_date">2021-06-24 (木) 21:42:35<span class="__plugin_new" data-mtime="2021-06-24T21:42:35+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_ceef977d4e9571e6d750ece89105740a"><input class="pcmt" type="radio" name="reply" value="ceef977d4e9571e6d750ece89105740a" tabindex="21" />防御力無視なのに相手によってダメージが変わるな。というか同レベル同星同攻撃のドーン・パニッシャーと与ダメが変わらないような。(通常攻撃の6倍？) -- [v.3Knf2Vzeo] <span class="comment_date">2021-06-25 (金) 21:36:24<span class="__plugin_new" data-mtime="2021-06-25T21:36:24+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_3a3104db3c7f1c4bfea3ffd8455db38d"><input class="pcmt" type="radio" name="reply" value="3a3104db3c7f1c4bfea3ffd8455db38d" tabindex="20" />通常クエストで防御力無視が活きることはほぼないよ。元々、こっちの攻撃力が相手の防御力を大きく上回る場合はそのままダメージになる。相手によって変わるのは物理軽減持ってるんじゃない？クレイド（泥人形みたいなやつ）とかは物理軽減持ってる。 -- [xDHDwLIavc.] <span class="comment_date">2021-06-25 (金) 22:12:56<span class="__plugin_new" data-mtime="2021-06-25T22:12:56+09:00"></span></span>
+<li class="pcmt" data-comment-id="comment_c4cda77b7ef6630fb973702e3f43aba6"><input class="pcmt" type="radio" name="reply" value="c4cda77b7ef6630fb973702e3f43aba6" tabindex="26" />ぐんぐ先生？ -- [ERr4royh1E.] <span class="comment_date">2021-06-23 (水) 22:39:06<span class="__plugin_new" data-mtime="2021-06-23T22:39:06+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_3da5fe592ed4734aebda13a4468b77ed"><input class="pcmt" type="radio" name="reply" value="3da5fe592ed4734aebda13a4468b77ed" tabindex="25" />そうだよ -- [j1jycuBPFhI] <span class="comment_date">2021-06-24 (木) 09:55:55<span class="__plugin_new" data-mtime="2021-06-24T09:55:55+09:00"></span></span></li></ul></li>
+<li class="pcmt" data-comment-id="comment_628eb9641f5b107e9fa85837a43f9fa1"><input class="pcmt" type="radio" name="reply" value="628eb9641f5b107e9fa85837a43f9fa1" tabindex="24" />私服は結構ツボ。わたしは狐になりたい。<br class="spacer" />長袖＆モフモフとミニスカの季節感の無さはちょっと気になるけど、まあこの業界ではよくあるｗ -- [BPo2uwI2DmA] <span class="comment_date">2021-06-24 (木) 21:42:35<span class="__plugin_new" data-mtime="2021-06-24T21:42:35+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_ceef977d4e9571e6d750ece89105740a"><input class="pcmt" type="radio" name="reply" value="ceef977d4e9571e6d750ece89105740a" tabindex="23" />防御力無視なのに相手によってダメージが変わるな。というか同レベル同星同攻撃のドーン・パニッシャーと与ダメが変わらないような。(通常攻撃の6倍？) -- [v.3Knf2Vzeo] <span class="comment_date">2021-06-25 (金) 21:36:24<span class="__plugin_new" data-mtime="2021-06-25T21:36:24+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_3a3104db3c7f1c4bfea3ffd8455db38d"><input class="pcmt" type="radio" name="reply" value="3a3104db3c7f1c4bfea3ffd8455db38d" tabindex="22" />通常クエストで防御力無視が活きることはほぼないよ。元々、こっちの攻撃力が相手の防御力を大きく上回る場合はそのままダメージになる。相手によって変わるのは物理軽減持ってるんじゃない？クレイド（泥人形みたいなやつ）とかは物理軽減持ってる。 -- [xDHDwLIavc.] <span class="comment_date">2021-06-25 (金) 22:12:56<span class="__plugin_new" data-mtime="2021-06-25T22:12:56+09:00"></span></span>
 <ul class="list3 list-indent1"><li>ゲームシステム上、高防御の敵出すと育成状況によっては積みかねないもんね。その辺差し置いてもスペック高いから最強クラスのアタッカーではあるけども。 -- [YRQJn.Jo09.] <span class="comment_date">2021-06-25 (金) 23:32:38<span class="__plugin_new" data-mtime="2021-06-25T23:32:38+09:00"></span></span></li>
 <li>単体必殺の輝くレイドや高難度ボスは防御高い。そもそも防御無視が弱いとしたら防御デバフの立場が……。ステだけじゃなく必殺も現状アタッカー最強格で間違いない。 -- [WmBlndqnFNw] <span class="comment_date">2021-06-26 (土) 14:01:24<span class="__plugin_new" data-mtime="2021-06-26T14:01:24+09:00"></span></span></li>
 <li>うーん。どこ突っ込むか悩むけど、１つだけ。そんな話してねぇ。 -- [xDHDwLIavc.] <span class="comment_date">2021-06-26 (土) 16:15:52<span class="__plugin_new" data-mtime="2021-06-26T16:15:52+09:00"></span></span></li>
 <li>俺の発言が分かりにくかったのかな。<br class="spacer" />(通常クエストでは)ゲームシステム上、高防御の敵出すと育成状況によっては積みかねないもんね。(だから通常クエストにはレイドクラスの高防御の敵は出ないよ)<br class="spacer" />(低防御の敵相手には防御力無視が刺さらないけど)その辺差し置いてもスペック高いから最強クラスのアタッカーではあるけども。 <br class="spacer" />って感じです。 -- [YRQJn.Jo09.] <span class="comment_date">2021-06-26 (土) 17:29:48<span class="__plugin_new" data-mtime="2021-06-26T17:29:48+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_069c5a060fa3add4634296c9a1815f6e"><input class="pcmt" type="radio" name="reply" value="069c5a060fa3add4634296c9a1815f6e" tabindex="19" />相性補正or敵の被ダメカット、あとはバフが乗ってるのを見落としたとか。敵の防御が低いなら防御無視はあまり効果ないね -- [Ih7ECnMD/Ro] <span class="comment_date">2021-06-26 (土) 19:32:13<span class="__plugin_new" data-mtime="2021-06-26T19:32:13+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_268971a198093f2bd68ab29ab7c17085"><input class="pcmt" type="radio" name="reply" value="268971a198093f2bd68ab29ab7c17085" tabindex="18" />全ボス一律かどうかはわからんが、ボスには15%の被ダメカットがついてるみたいだな、12-10とか今イベの1-6のボスコマ相手だと必殺ダメが15%低い。 -- [eLbzEFxC9yo] <span class="comment_date">2021-08-12 (木) 17:35:34<span class="__plugin_new" data-mtime="2021-08-12T17:35:34+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_cd75a094c94d1a40bf2dce81d83f5dde"><input class="pcmt" type="radio" name="reply" value="cd75a094c94d1a40bf2dce81d83f5dde" tabindex="17" />ランスと相性が良さそうな性格だなと思ったが神騎だからDチャージはトキサダじゃないとだめなのか -- [Xu5egewHtSE] <span class="comment_date">2021-07-11 (日) 21:58:30<span class="__plugin_new" data-mtime="2021-07-11T21:58:30+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_683dfe4efc2e669f866116cfbeeb2199"><input class="pcmt" type="radio" name="reply" value="683dfe4efc2e669f866116cfbeeb2199" tabindex="16" />10連チケから一番エロ見たかったコレ引けてありがてえ -- [DWZOpMYnIJ6] <span class="comment_date">2021-07-28 (水) 17:21:11<span class="__plugin_new" data-mtime="2021-07-28T17:21:11+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_dfb7719cbbdbdf29de26e2b552d0009f"><input class="pcmt" type="radio" name="reply" value="dfb7719cbbdbdf29de26e2b552d0009f" tabindex="15" />この子の敗北H,どう？ -- [TqNmi1N7FX6] <span class="comment_date">2021-08-09 (月) 11:59:12<span class="__plugin_new" data-mtime="2021-08-09T11:59:12+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_182ad7823432b165a5f03718a946cf1f"><input class="pcmt" type="radio" name="reply" value="182ad7823432b165a5f03718a946cf1f" tabindex="14" />個人的には今のところこのゲームで一番好き -- [Ux3VrIBMAdQ] <span class="comment_date">2021-08-12 (木) 20:12:34<span class="__plugin_new" data-mtime="2021-08-12T20:12:34+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_3aca39a1f940976eca27271b04b82fc6"><input class="pcmt" type="radio" name="reply" value="3aca39a1f940976eca27271b04b82fc6" tabindex="13" />今回のエクシール＆セラフィールのPUガチャからすり抜けでゲット。未所持だったからこっちの方が嬉しかったりする。<br class="spacer" />早速キャラスト見たけど、見た目の印象どおりのキャラで逆にビビったｗ -- [ywFBeqBWiu6] <span class="comment_date">2021-08-11 (水) 16:53:04<span class="__plugin_new" data-mtime="2021-08-11T16:53:04+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_66507bcda14a3b8bcfc8728609f968c8"><input class="pcmt" type="radio" name="reply" value="66507bcda14a3b8bcfc8728609f968c8" tabindex="12" />シナリオ読み進めていけば意外な一面のひとつでも出るかと思ったら、通して戦闘狂脳筋だった。タイガージョーとも嬉々として殴り合えたんじゃなかろうか。 -- [k8kxwVtf1oE] <span class="comment_date">2021-08-29 (日) 18:52:45<span class="__plugin_new" data-mtime="2021-08-29T18:52:45+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_4f4e7bfef0add12e8c5697fc7f12965e"><input class="pcmt" type="radio" name="reply" value="4f4e7bfef0add12e8c5697fc7f12965e" tabindex="11" />個人的には犬的な可愛さやゲームは意外…いや神騎のゲーマー率高めだな？<br class="spacer" />あと意外と言えばユカの登場 -- [Gxe7mYUxnNI] <span class="comment_date">2021-08-30 (月) 07:02:26<span class="__plugin_new" data-mtime="2021-08-30T07:02:26+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_5997b7d88f1ac83e946fa5b356905b63"><input class="pcmt" type="radio" name="reply" value="5997b7d88f1ac83e946fa5b356905b63" tabindex="10" />この子見た目とキャラ違いすぎて笑った、好きだけど -- [GNEBoTGeoYQ] <span class="comment_date">2021-09-03 (金) 16:33:20<span class="__plugin_new" data-mtime="2021-09-03T16:33:20+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_028d4bf99fe43ff5e9e0739aa56bebb8"><input class="pcmt" type="radio" name="reply" value="028d4bf99fe43ff5e9e0739aa56bebb8" tabindex="9" />ダメージ絵だと絆創膏ついてるけど首元の狐が襟巻なのか生きてるのか・・・ -- [we9SKY4GVrw] <span class="comment_date">2021-10-14 (木) 00:18:26<span class="__plugin_new" data-mtime="2021-10-14T00:18:26+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_458fa1a871e3bb528512055b6b6522e7"><input class="pcmt" type="radio" name="reply" value="458fa1a871e3bb528512055b6b6522e7" tabindex="8" />ホームで生きた神武で普段は擬態してるって言ってたわ　クラリスの犬みたいに武器になるわけではあるまいが -- [we9SKY4GVrw] <span class="comment_date">2021-10-14 (木) 01:09:22<span class="__plugin_new" data-mtime="2021-10-14T01:09:22+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_ddfdd92344dcb4ad8868c9c56b915aaf"><input class="pcmt" type="radio" name="reply" value="ddfdd92344dcb4ad8868c9c56b915aaf" tabindex="7" />聖剣伝説3のフェンリルナイトみたいやね… -- [EQiiTzDUrGE] <span class="comment_date">2021-11-25 (木) 22:01:53<span class="__plugin_new" data-mtime="2021-11-25T22:01:53+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_e366c65d9e848a44bad81d77f7d14a3c"><input class="pcmt" type="radio" name="reply" value="e366c65d9e848a44bad81d77f7d14a3c" tabindex="6" />可愛い -- [xetlKduQigg] <span class="comment_date">2021-11-20 (土) 13:20:45<span class="__plugin_new" data-mtime="2021-11-20T13:20:45+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_861f0adf318d8a5fd2ca49718014ad1c"><input class="pcmt" type="radio" name="reply" value="861f0adf318d8a5fd2ca49718014ad1c" tabindex="5" />ゼブリエルだけ他の恒常とは頭一つとびぬけてると思う。どんな状況（レイド、高難度、EXTRA）でも防御無視は強い。 -- [jZOGBfgFjnU] <span class="comment_date">2022-01-15 (土) 19:12:14<span class="__plugin_new" data-mtime="2022-01-15T19:12:14+09:00"></span></span></li>
-<li class="pcmt" data-comment-id="comment_a04705cf32b11ee10748dcc39aae2708"><input class="pcmt" type="radio" name="reply" value="a04705cf32b11ee10748dcc39aae2708" tabindex="4" />最近は落ち目だったけど、Bユニバースで時間停止が有効そうだからまた活躍できそう -- [Nlm0EhHn5Mw] <span class="comment_date">2022-05-19 (木) 15:28:38<span class="__plugin_new" data-mtime="2022-05-19T15:28:38+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_ba8788b5232dca731c6fdb5d4b890023"><input class="pcmt" type="radio" name="reply" value="ba8788b5232dca731c6fdb5d4b890023" tabindex="3" />行動速度3の単体９倍で防御無視より強いのなんてAエスカかアステルビーくらいやろ…。恒常キャラの中じゃ未だ最強アタッカーで、恒常ゆえに凸るのに抵抗があるのが最大の欠点。 -- [dcjl/DX4.S.] <span class="comment_date">2022-05-19 (木) 15:33:56<span class="__plugin_new" data-mtime="2022-05-19T15:33:56+09:00"></span></span></li></ul></li>
-<li class="pcmt" data-comment-id="comment_4dd41eee92c54a809e239aaac527fbab"><input class="pcmt" type="radio" name="reply" value="4dd41eee92c54a809e239aaac527fbab" tabindex="2" />そろそろ季節こないかな -- [412AsLAK/os] <span class="comment_date">2024-02-14 (水) 02:08:19<span class="__plugin_new" data-mtime="2024-02-14T02:08:19+09:00"></span></span>
-<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_7f89e73f14d084d6a5b214d477b40c65"><input class="pcmt" type="radio" name="reply" value="7f89e73f14d084d6a5b214d477b40c65" tabindex="1" />絵師さん活動してないんじゃなかったか -- [Gxe7mYUxnNI] <span class="comment_date">2024-02-14 (水) 13:35:50<span class="__plugin_new" data-mtime="2024-02-14T13:35:50+09:00"></span></span></li></ul></li></ul>
-<div class="pcrt-bar" data-pcrt-key="3cb0f2501ae38e6c-0" data-pcrt-file="pcrt/3cb0f2501ae38e6c.txt" data-pcrt-seq="49" data-pcrt-x="0" data-pcrt-interval="10" data-pcrt-dir="1"></div>
+<li class="pcmt" data-comment-id="comment_069c5a060fa3add4634296c9a1815f6e"><input class="pcmt" type="radio" name="reply" value="069c5a060fa3add4634296c9a1815f6e" tabindex="21" />相性補正or敵の被ダメカット、あとはバフが乗ってるのを見落としたとか。敵の防御が低いなら防御無視はあまり効果ないね -- [Ih7ECnMD/Ro] <span class="comment_date">2021-06-26 (土) 19:32:13<span class="__plugin_new" data-mtime="2021-06-26T19:32:13+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_268971a198093f2bd68ab29ab7c17085"><input class="pcmt" type="radio" name="reply" value="268971a198093f2bd68ab29ab7c17085" tabindex="20" />全ボス一律かどうかはわからんが、ボスには15%の被ダメカットがついてるみたいだな、12-10とか今イベの1-6のボスコマ相手だと必殺ダメが15%低い。 -- [eLbzEFxC9yo] <span class="comment_date">2021-08-12 (木) 17:35:34<span class="__plugin_new" data-mtime="2021-08-12T17:35:34+09:00"></span></span></li></ul></li>
+<li class="pcmt" data-comment-id="comment_cd75a094c94d1a40bf2dce81d83f5dde"><input class="pcmt" type="radio" name="reply" value="cd75a094c94d1a40bf2dce81d83f5dde" tabindex="19" />ランスと相性が良さそうな性格だなと思ったが神騎だからDチャージはトキサダじゃないとだめなのか -- [Xu5egewHtSE] <span class="comment_date">2021-07-11 (日) 21:58:30<span class="__plugin_new" data-mtime="2021-07-11T21:58:30+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_683dfe4efc2e669f866116cfbeeb2199"><input class="pcmt" type="radio" name="reply" value="683dfe4efc2e669f866116cfbeeb2199" tabindex="18" />10連チケから一番エロ見たかったコレ引けてありがてえ -- [DWZOpMYnIJ6] <span class="comment_date">2021-07-28 (水) 17:21:11<span class="__plugin_new" data-mtime="2021-07-28T17:21:11+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_dfb7719cbbdbdf29de26e2b552d0009f"><input class="pcmt" type="radio" name="reply" value="dfb7719cbbdbdf29de26e2b552d0009f" tabindex="17" />この子の敗北H,どう？ -- [TqNmi1N7FX6] <span class="comment_date">2021-08-09 (月) 11:59:12<span class="__plugin_new" data-mtime="2021-08-09T11:59:12+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_182ad7823432b165a5f03718a946cf1f"><input class="pcmt" type="radio" name="reply" value="182ad7823432b165a5f03718a946cf1f" tabindex="16" />個人的には今のところこのゲームで一番好き -- [Ux3VrIBMAdQ] <span class="comment_date">2021-08-12 (木) 20:12:34<span class="__plugin_new" data-mtime="2021-08-12T20:12:34+09:00"></span></span></li></ul></li>
+<li class="pcmt" data-comment-id="comment_3aca39a1f940976eca27271b04b82fc6"><input class="pcmt" type="radio" name="reply" value="3aca39a1f940976eca27271b04b82fc6" tabindex="15" />今回のエクシール＆セラフィールのPUガチャからすり抜けでゲット。未所持だったからこっちの方が嬉しかったりする。<br class="spacer" />早速キャラスト見たけど、見た目の印象どおりのキャラで逆にビビったｗ -- [ywFBeqBWiu6] <span class="comment_date">2021-08-11 (水) 16:53:04<span class="__plugin_new" data-mtime="2021-08-11T16:53:04+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_66507bcda14a3b8bcfc8728609f968c8"><input class="pcmt" type="radio" name="reply" value="66507bcda14a3b8bcfc8728609f968c8" tabindex="14" />シナリオ読み進めていけば意外な一面のひとつでも出るかと思ったら、通して戦闘狂脳筋だった。タイガージョーとも嬉々として殴り合えたんじゃなかろうか。 -- [k8kxwVtf1oE] <span class="comment_date">2021-08-29 (日) 18:52:45<span class="__plugin_new" data-mtime="2021-08-29T18:52:45+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_4f4e7bfef0add12e8c5697fc7f12965e"><input class="pcmt" type="radio" name="reply" value="4f4e7bfef0add12e8c5697fc7f12965e" tabindex="13" />個人的には犬的な可愛さやゲームは意外…いや神騎のゲーマー率高めだな？<br class="spacer" />あと意外と言えばユカの登場 -- [Gxe7mYUxnNI] <span class="comment_date">2021-08-30 (月) 07:02:26<span class="__plugin_new" data-mtime="2021-08-30T07:02:26+09:00"></span></span></li></ul></li>
+<li class="pcmt" data-comment-id="comment_5997b7d88f1ac83e946fa5b356905b63"><input class="pcmt" type="radio" name="reply" value="5997b7d88f1ac83e946fa5b356905b63" tabindex="12" />この子見た目とキャラ違いすぎて笑った、好きだけど -- [GNEBoTGeoYQ] <span class="comment_date">2021-09-03 (金) 16:33:20<span class="__plugin_new" data-mtime="2021-09-03T16:33:20+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_028d4bf99fe43ff5e9e0739aa56bebb8"><input class="pcmt" type="radio" name="reply" value="028d4bf99fe43ff5e9e0739aa56bebb8" tabindex="11" />ダメージ絵だと絆創膏ついてるけど首元の狐が襟巻なのか生きてるのか・・・ -- [we9SKY4GVrw] <span class="comment_date">2021-10-14 (木) 00:18:26<span class="__plugin_new" data-mtime="2021-10-14T00:18:26+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_458fa1a871e3bb528512055b6b6522e7"><input class="pcmt" type="radio" name="reply" value="458fa1a871e3bb528512055b6b6522e7" tabindex="10" />ホームで生きた神武で普段は擬態してるって言ってたわ　クラリスの犬みたいに武器になるわけではあるまいが -- [we9SKY4GVrw] <span class="comment_date">2021-10-14 (木) 01:09:22<span class="__plugin_new" data-mtime="2021-10-14T01:09:22+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_ddfdd92344dcb4ad8868c9c56b915aaf"><input class="pcmt" type="radio" name="reply" value="ddfdd92344dcb4ad8868c9c56b915aaf" tabindex="9" />聖剣伝説3のフェンリルナイトみたいやね… -- [EQiiTzDUrGE] <span class="comment_date">2021-11-25 (木) 22:01:53<span class="__plugin_new" data-mtime="2021-11-25T22:01:53+09:00"></span></span></li></ul></li>
+<li class="pcmt" data-comment-id="comment_e366c65d9e848a44bad81d77f7d14a3c"><input class="pcmt" type="radio" name="reply" value="e366c65d9e848a44bad81d77f7d14a3c" tabindex="8" />可愛い -- [xetlKduQigg] <span class="comment_date">2021-11-20 (土) 13:20:45<span class="__plugin_new" data-mtime="2021-11-20T13:20:45+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_861f0adf318d8a5fd2ca49718014ad1c"><input class="pcmt" type="radio" name="reply" value="861f0adf318d8a5fd2ca49718014ad1c" tabindex="7" />ゼブリエルだけ他の恒常とは頭一つとびぬけてると思う。どんな状況（レイド、高難度、EXTRA）でも防御無視は強い。 -- [jZOGBfgFjnU] <span class="comment_date">2022-01-15 (土) 19:12:14<span class="__plugin_new" data-mtime="2022-01-15T19:12:14+09:00"></span></span></li>
+<li class="pcmt" data-comment-id="comment_a04705cf32b11ee10748dcc39aae2708"><input class="pcmt" type="radio" name="reply" value="a04705cf32b11ee10748dcc39aae2708" tabindex="6" />最近は落ち目だったけど、Bユニバースで時間停止が有効そうだからまた活躍できそう -- [Nlm0EhHn5Mw] <span class="comment_date">2022-05-19 (木) 15:28:38<span class="__plugin_new" data-mtime="2022-05-19T15:28:38+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_ba8788b5232dca731c6fdb5d4b890023"><input class="pcmt" type="radio" name="reply" value="ba8788b5232dca731c6fdb5d4b890023" tabindex="5" />行動速度3の単体９倍で防御無視より強いのなんてAエスカかアステルビーくらいやろ…。恒常キャラの中じゃ未だ最強アタッカーで、恒常ゆえに凸るのに抵抗があるのが最大の欠点。 -- [dcjl/DX4.S.] <span class="comment_date">2022-05-19 (木) 15:33:56<span class="__plugin_new" data-mtime="2022-05-19T15:33:56+09:00"></span></span></li></ul></li>
+<li class="pcmt" data-comment-id="comment_4dd41eee92c54a809e239aaac527fbab"><input class="pcmt" type="radio" name="reply" value="4dd41eee92c54a809e239aaac527fbab" tabindex="4" />そろそろ季節こないかな -- [412AsLAK/os] <span class="comment_date">2024-02-14 (水) 02:08:19<span class="__plugin_new" data-mtime="2024-02-14T02:08:19+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_7f89e73f14d084d6a5b214d477b40c65"><input class="pcmt" type="radio" name="reply" value="7f89e73f14d084d6a5b214d477b40c65" tabindex="3" />絵師さん活動してないんじゃなかったか -- [Gxe7mYUxnNI] <span class="comment_date">2024-02-14 (水) 13:35:50<span class="__plugin_new" data-mtime="2024-02-14T13:35:50+09:00"></span></span></li></ul></li>
+<li class="pcmt" data-comment-id="comment_f963d7d2b12baa34920b4fa8b1adee46"><input class="pcmt" type="radio" name="reply" value="f963d7d2b12baa34920b4fa8b1adee46" tabindex="2" />笹岡ぐんぐってだけでアリ -- [lirG/pPHp4Y] <span class="comment_date">2026-11-22 (日) 23:03:44<span class="__plugin_new" data-mtime="2026-11-22T23:03:44+09:00"></span></span>
+<ul class="list2 list-indent1"><li class="pcmt" data-comment-id="comment_4cda20d7cede168f12e03f838b5349b6"><input class="pcmt" type="radio" name="reply" value="4cda20d7cede168f12e03f838b5349b6" tabindex="1" />Xでの最後の呟きが2019年末、2020年にアンスリウムに掲載、確認できる最後の仕事がこのゼブリエルか。 -- [zWrtNwqMClc] <span class="comment_date">2026-11-23 (月) 00:33:26<span class="__plugin_new" data-mtime="2026-11-23T00:33:26+09:00"></span></span>
+<ul class="list3 list-indent1"><li>鬼籍に…とかじゃなければカタギの仕事に就いたのかもな。 -- [/I0WjiC5Xqk] <span class="comment_date">2026-11-23 (月) 01:28:14<span class="__plugin_new" data-mtime="2026-11-23T01:28:14+09:00"></span></span></li></ul></li></ul></li></ul>
+<div class="pcrt-bar" data-pcrt-key="3cb0f2501ae38e6c-0" data-pcrt-file="pcrt/3cb0f2501ae38e6c.txt" data-pcrt-seq="52" data-pcrt-x="0" data-pcrt-interval="10" data-pcrt-dir="1"></div>
 <script type="text/javascript" src="pcrt/pcrt.js?v=6.6.1" defer></script>
 
 		<style>
@@ -1002,6 +1214,7 @@ padding:9px 14px 9px 11px;font-size:13.5px;font-weight:bold}
 background:#215dc6;color:#fff;border-left:0;border-radius:6px;padding:13px;font-size:15px}
 .pcmt-jump a:hover{background:#1b4fa8}
 .pcmt-jump-ico{width:17px;height:17px}}
+
 /* 基本入力スタイル */
 .pcmt-name,.pcmt-msg{padding:5px 8px;border:1px solid #ccc;border-radius:4px;font-size:13px;outline:none;box-sizing:border-box}
 .pcmt-name:focus,.pcmt-msg:focus{border-color:#4a90d9}
@@ -1102,20 +1315,20 @@ background:#215dc6;color:#fff;border-left:0;border-radius:6px;padding:13px;font-
 }
 </style>
   <div id="pcomment-form">
-  <input type="hidden" name="digest" value="3743347f36a258504896696253132d88" />
+  <input type="hidden" name="digest" value="2a80761fe7dc4589bc7aa8e4e46d302b" />
   <input type="hidden" name="plugin" value="pcomment" />
   <input type="hidden" name="refer"  value="四の狩斧ゼブリエル" />
   <input type="hidden" name="page"   value="[[コメント/四の狩斧ゼブリエル]]" />
   <input type="hidden" name="nodate" value="" />
   <input type="hidden" name="dir"    value="1" />
   <input type="hidden" name="count"  value="20" />
-  <input type="radio" name="reply" value="0" tabindex="0" checked="checked" /> お名前:  <input type="text" name="name" size="15" class="pcmt-name" /> <div class="pcmt-input-area"><span class="pcmt-msg-wrap pcmt-msg-wrap-ta"><textarea name="msg" id="pcmt_79c6fe15_msg" rows="2" cols="45" class="pcomment-textarea pcmt-msg" placeholder=""></textarea><button type="button" class="pcmt-emoji-btn" id="pcmt_79c6fe15_emoji_btn" title="絵文字">😀</button><div class="pcmt-emoji-picker" id="pcmt_79c6fe15_picker"><div class="pcmt-ep-head"><input type="text" class="pcmt-ep-search" id="pcmt_79c6fe15_search" placeholder="検索"><button type="button" class="pcmt-ep-close" id="pcmt_79c6fe15_close">×</button></div><div class="pcmt-ep-cats" id="pcmt_79c6fe15_cats"></div><div class="pcmt-ep-list" id="pcmt_79c6fe15_list"></div><div class="pcmt-ep-recent-wrap" id="pcmt_79c6fe15_recent_wrap"><div class="pcmt-ep-recent-title">最近使った</div><div class="pcmt-ep-recent" id="pcmt_79c6fe15_recent"></div></div></div></span><div class="pcmt-toolbar" id="pcmt_79c6fe15_toolbar"><button type="button" class="pcmt-tb-btn" id="pcmt_79c6fe15_color_btn" title="文字色"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3L12 14L15 3"/><path d="M5 21h14" stroke-width="3" stroke="#e53935"/></svg></button><div class="pcmt-color-picker" id="pcmt_79c6fe15_color_picker"><div class="pcmt-cp-head"><span class="pcmt-cp-title">文字色</span><button type="button" class="pcmt-cp-close" id="pcmt_79c6fe15_color_close">×</button></div><div class="pcmt-cp-colors" id="pcmt_79c6fe15_colors"></div><div class="pcmt-cp-custom"><input type="text" class="pcmt-cp-hex" id="pcmt_79c6fe15_hex" placeholder="#000000" maxlength="7"><div class="pcmt-cp-preview" id="pcmt_79c6fe15_preview"></div></div><div class="pcmt-cp-actions"><button type="button" class="pcmt-cp-apply" id="pcmt_79c6fe15_color_apply">適用</button></div></div><button type="button" class="pcmt-tb-btn" id="pcmt_79c6fe15_size_btn" title="文字サイズ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><text x="3" y="17" font-size="14" font-weight="bold" fill="currentColor" stroke="none">T</text><text x="14" y="20" font-size="10" fill="currentColor" stroke="none">T</text></svg></button><div class="pcmt-size-picker" id="pcmt_79c6fe15_size_picker"><div class="pcmt-sp-head"><span class="pcmt-sp-title">文字サイズ</span><button type="button" class="pcmt-sp-close" id="pcmt_79c6fe15_size_close">×</button></div><div class="pcmt-sp-sizes" id="pcmt_79c6fe15_sizes"></div><div class="pcmt-sp-custom"><input type="number" class="pcmt-sp-input" id="pcmt_79c6fe15_size_input" placeholder="px" min="8" max="48" value="16"><span class="pcmt-sp-unit">px</span></div><div class="pcmt-sp-preview" id="pcmt_79c6fe15_size_preview">サンプル</div><div class="pcmt-sp-actions"><button type="button" class="pcmt-sp-apply" id="pcmt_79c6fe15_size_apply">適用</button></div></div><button type="button" class="pcmt-tb-btn" id="pcmt_79c6fe15_bold_btn" title="太字"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h6c2.2 0 4 1.8 4 4 0 1.5-.8 2.7-2 3.4 1.5.7 2.5 2.2 2.5 4.1 0 2.5-2 4.5-4.5 4.5H6V4zm3 3v4h3c1.1 0 2-.9 2-2s-.9-2-2-2H9zm0 7v4h3.5c1.4 0 2.5-1.1 2.5-2.5S13.9 14 12.5 14H9z"/></svg></button><button type="button" class="pcmt-tb-btn pcmt-img-btn" id="pcmt_79c6fe15_img_btn" title="画像・動画を添付"><svg width="18" height="18" viewBox="0 0 24 24"><defs><clipPath id="pcmt_79c6fe15_imgclip"><rect x="2" y="2" width="20" height="20" rx="3"/></clipPath></defs><rect x="2" y="2" width="20" height="20" rx="3" fill="#dbeafe"/><g clip-path="url(#pcmt_79c6fe15_imgclip)"><circle cx="15.5" cy="8" r="2.6" fill="#f59e0b"/><path d="M2 22L9.5 11l4.5 6 3-3.5L22 22z" fill="#22a06b"/><path d="M9.5 11l4.5 6-2.2 2.6L6 22H2z" fill="#1a8a55" opacity=".55"/></g><rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="#93c5fd" stroke-width="1.5"/></svg></button><input type="file" id="pcmt_79c6fe15_img_file" accept="image/jpeg,image/png,image/gif,image/webp,video/webm,video/mp4" style="display:none"></div></div>
+  <input type="radio" name="reply" value="0" tabindex="0" checked="checked" /> お名前:  <input type="text" name="name" size="15" class="pcmt-name" /> <div class="pcmt-input-area"><span class="pcmt-msg-wrap pcmt-msg-wrap-ta"><textarea name="msg" id="pcmt_bf665050_msg" rows="2" cols="45" class="pcomment-textarea pcmt-msg" placeholder=""></textarea><button type="button" class="pcmt-emoji-btn" id="pcmt_bf665050_emoji_btn" title="絵文字">😀</button><div class="pcmt-emoji-picker" id="pcmt_bf665050_picker"><div class="pcmt-ep-head"><input type="text" class="pcmt-ep-search" id="pcmt_bf665050_search" placeholder="検索"><button type="button" class="pcmt-ep-close" id="pcmt_bf665050_close">×</button></div><div class="pcmt-ep-cats" id="pcmt_bf665050_cats"></div><div class="pcmt-ep-list" id="pcmt_bf665050_list"></div><div class="pcmt-ep-recent-wrap" id="pcmt_bf665050_recent_wrap"><div class="pcmt-ep-recent-title">最近使った</div><div class="pcmt-ep-recent" id="pcmt_bf665050_recent"></div></div></div></span><div class="pcmt-toolbar" id="pcmt_bf665050_toolbar"><button type="button" class="pcmt-tb-btn" id="pcmt_bf665050_color_btn" title="文字色"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3L12 14L15 3"/><path d="M5 21h14" stroke-width="3" stroke="#e53935"/></svg></button><div class="pcmt-color-picker" id="pcmt_bf665050_color_picker"><div class="pcmt-cp-head"><span class="pcmt-cp-title">文字色</span><button type="button" class="pcmt-cp-close" id="pcmt_bf665050_color_close">×</button></div><div class="pcmt-cp-colors" id="pcmt_bf665050_colors"></div><div class="pcmt-cp-custom"><input type="text" class="pcmt-cp-hex" id="pcmt_bf665050_hex" placeholder="#000000" maxlength="7"><div class="pcmt-cp-preview" id="pcmt_bf665050_preview"></div></div><div class="pcmt-cp-actions"><button type="button" class="pcmt-cp-apply" id="pcmt_bf665050_color_apply">適用</button></div></div><button type="button" class="pcmt-tb-btn" id="pcmt_bf665050_size_btn" title="文字サイズ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><text x="3" y="17" font-size="14" font-weight="bold" fill="currentColor" stroke="none">T</text><text x="14" y="20" font-size="10" fill="currentColor" stroke="none">T</text></svg></button><div class="pcmt-size-picker" id="pcmt_bf665050_size_picker"><div class="pcmt-sp-head"><span class="pcmt-sp-title">文字サイズ</span><button type="button" class="pcmt-sp-close" id="pcmt_bf665050_size_close">×</button></div><div class="pcmt-sp-sizes" id="pcmt_bf665050_sizes"></div><div class="pcmt-sp-custom"><input type="number" class="pcmt-sp-input" id="pcmt_bf665050_size_input" placeholder="px" min="8" max="48" value="16"><span class="pcmt-sp-unit">px</span></div><div class="pcmt-sp-preview" id="pcmt_bf665050_size_preview">サンプル</div><div class="pcmt-sp-actions"><button type="button" class="pcmt-sp-apply" id="pcmt_bf665050_size_apply">適用</button></div></div><button type="button" class="pcmt-tb-btn" id="pcmt_bf665050_bold_btn" title="太字"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h6c2.2 0 4 1.8 4 4 0 1.5-.8 2.7-2 3.4 1.5.7 2.5 2.2 2.5 4.1 0 2.5-2 4.5-4.5 4.5H6V4zm3 3v4h3c1.1 0 2-.9 2-2s-.9-2-2-2H9zm0 7v4h3.5c1.4 0 2.5-1.1 2.5-2.5S13.9 14 12.5 14H9z"/></svg></button><button type="button" class="pcmt-tb-btn pcmt-img-btn" id="pcmt_bf665050_img_btn" title="画像・動画を添付"><svg width="18" height="18" viewBox="0 0 24 24"><defs><clipPath id="pcmt_bf665050_imgclip"><rect x="2" y="2" width="20" height="20" rx="3"/></clipPath></defs><rect x="2" y="2" width="20" height="20" rx="3" fill="#dbeafe"/><g clip-path="url(#pcmt_bf665050_imgclip)"><circle cx="15.5" cy="8" r="2.6" fill="#f59e0b"/><path d="M2 22L9.5 11l4.5 6 3-3.5L22 22z" fill="#22a06b"/><path d="M9.5 11l4.5 6-2.2 2.6L6 22H2z" fill="#1a8a55" opacity=".55"/></g><rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="#93c5fd" stroke-width="1.5"/></svg></button><input type="file" id="pcmt_bf665050_img_file" accept="image/jpeg,image/png,image/gif,image/webp,video/webm,video/mp4" style="display:none"></div></div>
   <input type="submit" value="コメントの挿入" />
 
 <script type="text/javascript" src="skin/assistant.js"></script>
 <script>
 (function(){
-var fid="pcmt_79c6fe15";
+var fid="pcmt_bf665050";
 var emojis={
 "😀":["😀","😃","😄","😁","😆","😅","🤣","😂","🙂","😊","😇","🥰","😍","🤩","😘","😗","😚","😙","🥲","😋","😛","😜","🤪","😝","🤑","🤗","🤭","🤫","🤔"],
 "😢":["😢","😭","😤","😠","😡","🤬","😈","👿","💀","☠️","😱","😨","😰","😥","😓","🤥","😶","😐","😑","😬","🙄","😯","😦","😧","😮","😲","🥱","😴","🤤"],
@@ -1326,15 +1539,15 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
     position:absolute;
     top:0;
     width:26px;
-"><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p><span style="font-size:20px;display:inline-block;line-height:130%;text-indent:0px"><span style="color:red"><strong>←板を利用する前にルールを必ずお読みください。</strong></span></span></p>
+"><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p><span style="font-size:20px;display:inline-block;line-height:130%;text-indent:0"><span style="color:red"><strong>←板を利用する前にルールを必ずお読みください。</strong></span></span></p>
 </div><div class="rgn-content" style="display: none">
-<h3 id="content_11_0">ルールについて  <a class="anchor_super" id="e94fdca9" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#e94fdca9" title="e94fdca9">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=e94fdca9" title="Edit #e94fdca9"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #e94fdca9" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=e94fdca9" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<h3 id="content_11_0">ルールについて  <a class="anchor_super" id="e94fdca9" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#e94fdca9" title="e94fdca9">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=e94fdca9" title="Edit #e94fdca9"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #e94fdca9" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=e94fdca9" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <ul class="list1 list-indent1"><li>ページの編集を行った人に対して、文句を言ったり批判することを控えて下さい。他人の編集内容に意見がある方は、「対案を出す」あるいは「自ら編集を行う」など、建設的なコミュニケーションを取るようにしてください。</li>
 <li>外部サイト(ツイッター、Youtube、画像アップローダー等)のURLを貼る際は、URLの最後にスペースを入れてください。(スペースを入れないと正常に遷移しない可能性があります。)
 <pre>『http://yahoo.co.jp/　』</pre>
 <ul class="list2 list-indent1"><li>個人サイトなどリンクを無断に貼ることを禁止しているサイトのURLは掲載しないでください。</li></ul></li></ul>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_1">ルール違反投稿について  <a class="anchor_super" id="gc9c8429" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#gc9c8429" title="gc9c8429">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=gc9c8429" title="Edit #gc9c8429"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #gc9c8429" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=gc9c8429" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_1">ルール違反投稿について  <a class="anchor_super" id="gc9c8429" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#gc9c8429" title="gc9c8429">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=gc9c8429" title="Edit #gc9c8429"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #gc9c8429" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=gc9c8429" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>以下は荒れる原因となるので投稿自体を禁止とさせていただきます。</p>
 <ul class="list1 list-indent1"><li><strong>キャラに対する誹謗中傷・蔑称</strong>
 <ul class="list2 list-indent1"><li>キャラの性能を評価する発言(強い、弱い等)は許容しておりますが、言葉遣いに注意してください。例えば、「○○のスキルが弱くて使う価値なし、雑魚」といった発言は、性能評価とキャラの誹謗中傷を同時に行っており、ルール違反対象となります。他にも「ゴミ、産廃、ブス、ハズレ、使えない」といった類の暴言ワードも違反対象になります。また、「貧乳」といったワードは書き方によって暴言になったり、好意的な文になったりしますので、注意しましょう。</li></ul></li></ul>
@@ -1353,16 +1566,16 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
 <li><strong>意味を成していない文字列の羅列による書き込み</strong></li>
 <li><strong>不正行為、バグ悪用に関する書き込み</strong></li>
 <li><strong>ルール違反投稿に対して返信すること</strong>
-<ul class="list2 list-indent1"><li><span style="color:#0000ff"><span style="font-size:20px;display:inline-block;line-height:130%;text-indent:0px"><strong>ルール違反投稿は無視することが一番</strong></span></span>です。相手の挑発に乗ったり、反論することがさらなる荒れに繋がります。</li></ul></li></ul>
+<ul class="list2 list-indent1"><li><span style="color:#0000ff"><span style="font-size:20px;display:inline-block;line-height:130%;text-indent:0"><strong>ルール違反投稿は無視することが一番</strong></span></span>です。相手の挑発に乗ったり、反論することがさらなる荒れに繋がります。</li></ul></li></ul>
 <p>※以上で示したルールのうち「誹謗中傷」とは、<strong>客観的な根拠なくそしり貶すこと</strong>を指します。批判的な文をいっしょくたに「誹謗中傷」と判断するのは誤りですので、注意してください。</p>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_2">書き込みログの改変、削除について  <a class="anchor_super" id="k35e7437" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#k35e7437" title="k35e7437">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=k35e7437" title="Edit #k35e7437"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #k35e7437" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=k35e7437" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_2">書き込みログの改変、削除について  <a class="anchor_super" id="k35e7437" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#k35e7437" title="k35e7437">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=k35e7437" title="Edit #k35e7437"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #k35e7437" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=k35e7437" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <ul class="list1 list-indent1"><li><strong>書き込みログを無断で改変、削除することを禁止します。</strong>
 <ul class="list2 list-indent1"><li>ただし、誤字・脱字・文字色の修正は認めます。(他者による善意の修正も認めます)</li>
 <li>例外として、自分の書き込みを自分で削除することを認めますが、削除後、<strong><a href="./?Wiki%E7%AE%A1%E7%90%86%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="Wiki管理掲示板" class="" data-mtime="">管理人</a></strong>にその旨を必ず報告してください。また、削除の際はコメントを丸ごと消すのではなく以下の文言に置き換えてください。
 <pre>&amp;color(#ff0000){''投稿者本人が削除しました''};</pre></li></ul></li></ul>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_3">ルール違反投稿のコメントアウトについて  <a class="anchor_super" id="r6306277" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#r6306277" title="r6306277">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=r6306277" title="Edit #r6306277"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #r6306277" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=r6306277" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_3">ルール違反投稿のコメントアウトについて  <a class="anchor_super" id="r6306277" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#r6306277" title="r6306277">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=r6306277" title="Edit #r6306277"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #r6306277" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=r6306277" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>上記のルール違反コメントは、管理人の許可なくコメントアウトすることを許可しています。<br />
 ただし、コメントアウトした際は、<strong><a href="./?CO%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">CO報告掲示板</a></strong>で必ず報告するようにしてください。<br />
 報告の書式は、<strong><a href="./?CO%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">CO報告掲示板</a></strong>のテンプレート通りにしてくたさい。</p>
@@ -1372,24 +1585,24 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
 <p>重ねてのお願いになりますが、ルールに違反していないコメントをコメントアウトするのはお止めください。<br />
 (例えば、「ルールには違反していないが、荒らしであることは誰が見ても明らかといった主観的な判断」や、「イタズラ」、「木をまるごとコメントアウトする」など)</p>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_4">ルール違反ではないが「不愉快」な書き込みについて  <a class="anchor_super" id="c6412beb" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#c6412beb" title="c6412beb">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=c6412beb" title="Edit #c6412beb"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #c6412beb" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=c6412beb" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_4">ルール違反ではないが「不愉快」な書き込みについて  <a class="anchor_super" id="c6412beb" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#c6412beb" title="c6412beb">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=c6412beb" title="Edit #c6412beb"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #c6412beb" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=c6412beb" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>不愉快な書き込みであっても、板のルールに抵触していなければコメントアウト対象ではありません。<br />
 人によって、不愉快に思う書き込みのボーダーは異なりますので、反論・煽りあいなどせず、<strong><a href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E6%AC%84%E3%81%AENGID%E6%A9%9F%E8%83%BD" title="コメント欄のNGID機能" class="" data-mtime="">NGID機能</a></strong>を使ってコメントを不可視にしてください。</p>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_5">煽りは違反対象にならないの？  <a class="anchor_super" id="p760b53b" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#p760b53b" title="p760b53b">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=p760b53b" title="Edit #p760b53b"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #p760b53b" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=p760b53b" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_5">煽りは違反対象にならないの？  <a class="anchor_super" id="p760b53b" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#p760b53b" title="p760b53b">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=p760b53b" title="Edit #p760b53b"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #p760b53b" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=p760b53b" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>煽りは人によって、煽りと思う・思わないの差が大きいので、違反とはしていません。煽りだと思ったら<strong><a href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E6%AC%84%E3%81%AENGID%E6%A9%9F%E8%83%BD" title="コメント欄のNGID機能" class="" data-mtime="">NGID機能</a></strong>を使ってコメントを不可視にしてください。</p>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_6">愚痴は違反対象にならないの？  <a class="anchor_super" id="i016b210" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#i016b210" title="i016b210">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=i016b210" title="Edit #i016b210"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #i016b210" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=i016b210" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_6">愚痴は違反対象にならないの？  <a class="anchor_super" id="i016b210" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#i016b210" title="i016b210">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=i016b210" title="Edit #i016b210"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #i016b210" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=i016b210" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>基本的に愚痴そのものを違反対象とはしていません。<br />
 ただし、本作のネガキャン、愚痴の範囲におさまらない誹謗中傷・暴言・喧嘩腰な投稿は違反対象となります。<br />
 愚痴が不快な方は、<strong><a href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E6%AC%84%E3%81%AENGID%E6%A9%9F%E8%83%BD" title="コメント欄のNGID機能" class="" data-mtime="">NGID機能</a></strong>を使ってコメントを不可視にしてください。</p>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_7">ルール違反投稿であるかどうか判断に迷った時は？  <a class="anchor_super" id="g5f3e4c1" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#g5f3e4c1" title="g5f3e4c1">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=g5f3e4c1" title="Edit #g5f3e4c1"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #g5f3e4c1" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=g5f3e4c1" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_7">ルール違反投稿であるかどうか判断に迷った時は？  <a class="anchor_super" id="g5f3e4c1" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#g5f3e4c1" title="g5f3e4c1">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=g5f3e4c1" title="Edit #g5f3e4c1"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #g5f3e4c1" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=g5f3e4c1" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>書き込みの中には、違反であるとも、違反ではないともいえるような判断に迷う投稿があります。<br />
 そのような微妙な投稿をコメントアウトするのはトラブルの元になるので、<br />
 コメントアウトをせず、<strong><a href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E6%AC%84%E3%81%AENGID%E6%A9%9F%E8%83%BD" title="コメント欄のNGID機能" class="" data-mtime="">NGID機能</a></strong>を使ってコメントを不可視にしてください。</p>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_8">違反投稿を繰り返す行為に対する処罰  <a class="anchor_super" id="ifae91c6" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#ifae91c6" title="ifae91c6">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=ifae91c6" title="Edit #ifae91c6"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #ifae91c6" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=ifae91c6" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_11_8">違反投稿を繰り返す行為に対する処罰  <a class="anchor_super" id="ifae91c6" href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB#ifae91c6" title="ifae91c6">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;id=ifae91c6" title="Edit #ifae91c6"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #ifae91c6" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%83%A0%E3%81%AE%E5%88%A9%E7%94%A8%E3%83%AB%E3%83%BC%E3%83%AB&amp;anchor=ifae91c6" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>違反投稿を何度も繰り返したり、特に悪質な投稿に対しては、<br />
 管理人の判断で、「アクセス禁止」「投稿規制」といった処罰を行うことがあります。</p>
 <hr class="full_hr" />
@@ -1398,7 +1611,7 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
 
 </div></div>
 </div>
-   <br>
+<br>
 <div class="sticky-ads">
 <table>
 <tr>
@@ -1426,9 +1639,22 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
 </td>
 </tr>
 </table>
+</div>
   </td>
  </tr>
 </table>
+
+<!-- Geniee Body Tag 1554669 -->
+<div data-cptid="1554669" style="display: block;">
+<script>
+  window.gnshbrequest.cmd.push(function() {
+    window.gnshbrequest.applyThirdPartyTag("1554669", "[data-cptid='1554669']");
+  });
+</script>
+</div>
+<!-- /Geniee Body Tag 1554669 -->
+
+
 <p id="page-top"><a href="#wrap"><b><font size="7">↑</font></b></a></p>
 
 
@@ -1438,7 +1664,7 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
 <div id="toolbar">
  <a href="./"><img src="image/top.png" width="20" height="20" alt="トップ" title="トップ" /></a>
  &nbsp;
- 	<a href="./?cmd=edit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/edit.png" width="20" height="20" alt="編集" title="編集" /></a>			<a href="./?cmd=freeze&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/freeze.png" width="20" height="20" alt="凍結" title="凍結" /></a>	  <a href="./?cmd=diff&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/diff.png" width="20" height="20" alt="差分" title="差分" /></a>	<a href="./?cmd=backup&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/backup.png" width="20" height="20" alt="バックアップ" title="バックアップ" /></a>			<a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/file.png" width="20" height="20" alt="添付" title="添付" /></a>		<a href="./?plugin=template&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/copy.png" width="20" height="20" alt="複製" title="複製" /></a>	<a href="./?plugin=rename&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/rename.png" width="20" height="20" alt="名前変更" title="名前変更" /></a> <a href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/reload.png" width="20" height="20" alt="リロード" title="リロード" /></a> &nbsp;
+ 	<a href="./?cmd=edit&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/edit.png" width="20" height="20" alt="編集" title="編集" /></a>			<a href="./?cmd=freeze&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/freeze.png" width="20" height="20" alt="凍結" title="凍結" /></a>	  <a href="./?cmd=diff&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/diff.png" width="20" height="20" alt="差分" title="差分" /></a>	<a href="./?cmd=backup&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/backup.png" width="20" height="20" alt="履歴" title="履歴" /></a>			<a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/file.png" width="20" height="20" alt="添付" title="添付" /></a>		<a href="./?plugin=template&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/copy.png" width="20" height="20" alt="複製" title="複製" /></a>	<a href="./?plugin=rename&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/rename.png" width="20" height="20" alt="名前変更" title="名前変更" /></a> <a href="./?%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/reload.png" width="20" height="20" alt="リロード" title="リロード" /></a> &nbsp;
 	<a href="./?plugin=newpage&amp;refer=%E5%9B%9B%E3%81%AE%E7%8B%A9%E6%96%A7%E3%82%BC%E3%83%96%E3%83%AA%E3%82%A8%E3%83%AB"><img src="image/new.png" width="20" height="20" alt="新規" title="新規" /></a> <a href="./?cmd=list"><img src="image/list.png" width="20" height="20" alt="一覧" title="一覧" /></a> <a href="./?cmd=search"><img src="image/search.png" width="20" height="20" alt="検索" title="検索" /></a> <a href="./?RecentChanges"><img src="image/recentchanges.png" width="20" height="20" alt="最終更新" title="最終更新" /></a> &nbsp; <a href="./?Help"><img src="image/help.png" width="20" height="20" alt="ヘルプ" title="ヘルプ" /></a> &nbsp; <a href="./?cmd=rss&amp;ver=1.0"><img src="image/rss.png" width="36" height="14" alt="最終更新のRSS" title="最終更新のRSS" /></a></div>
 
 <div id="lastmodified">Last-modified: 2026-07-16 (木) 16:32:48<span class="page_passage" data-mtime="2026-07-16T16:32:48+09:00"></span></div>
@@ -1448,20 +1674,21 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
 /* double post */
 $(function () { $("div.pcomment form").submit(function () { $(this).find(':submit').attr('disabled', 'disabled'); }); }); 
 </script>
+
 <div id="footer">
 
-運営中のwiki一覧: <a href="https://bungo.wikiru.jp/" class="exclude-icon">文豪とアルケミスト(文アル)攻略 Wiki</a> | <a href="https://otogi.wikiru.jp/" class="exclude-icon">オトギフロンティア(オトフロ)攻略 Wiki</a> | <a href="https://azurlane.wikiru.jp/" class="exclude-icon">アズールレーン(アズレン)攻略 Wiki</a> | <a href="https://taimanin-rpg.wikiru.jp/" class="exclude-icon">対魔忍RPG攻略 Wiki</a> | <a href="https://arknights.wikiru.jp/" class="exclude-icon">アークナイツ攻略 Wiki</a> | <a href="https://langrisser.wikiru.jp/" class="exclude-icon">ラングリッサーモバイル攻略 Wiki</a> | <a href="https://artwhirl.wikiru.jp/" class="exclude-icon">アートワール攻略 Wiki</a> | <a href="https://ayarabu.wikiru.jp/" class="exclude-icon">あやかしランブル！(あやらぶ)攻略 Wiki</a> | <a href="https://twst.wikiru.jp/" class="exclude-icon">ツイステッドワンダーランド(ツイステ)攻略 Wiki</a> | <a href="https://detarikiz.wikiru.jp/" class="exclude-icon">デタリキZ攻略 Wiki</a> | <a href="https://tonofura.wikiru.jp/" class="exclude-icon">Deep One 虚無と夢幻のフラグメント攻略Wiki</a> | <a href="https://bluearchive.wikiru.jp/" class="exclude-icon">ブルーアーカイブ（ブルアカ）攻略 Wiki</a> | <a href="https://misttraingirls.wikiru.jp/" class="exclude-icon">ミストトレインガールズ攻略 Wiki</a> | <a href="https://minashigo.wikiru.jp/" class="exclude-icon">ミナシゴノシゴト攻略 Wiki</a> | <a href="https://edensgrenze.wikiru.jp/" class="exclude-icon">エデンズリッターグレンツェ攻略 Wiki</a> | <a href="https://senkoi.wikiru.jp/" class="exclude-icon">戦国†恋姫オンライン～奥宴新史～攻略 Wiki</a> | <a href="https://umamusume.wikiru.jp/" class="exclude-icon">ウマ娘 プリティダービー 攻略 Wiki</a> | <a href="https://angelic.wikiru.jp/" class="exclude-icon">エンジェリックリンク（エンクリ）攻略 Wiki</a> | <a href="https://neural-cloud.wikiru.jp/" class="exclude-icon">ニューラルクラウド攻略 Wiki</a> | <a href="https://legeclo.wikiru.jp/" class="exclude-icon">れじぇくろ！ ～レジェンド・クローバー～攻略 Wiki</a> | <a href="https://tenkafuma.wikiru.jp/" class="exclude-icon">天下布魔攻略 Wiki</a> | <a href="https://monmusu-td.wikiru.jp/" class="exclude-icon">モンスター娘TD攻略 Wiki</a> | <a href="https://crimson-youmataisen.wikiru.jp/" class="exclude-icon">クリムゾン妖魔大戦攻略 Wiki</a> | <a href="https://arknights-endfield.wikiru.jp/" class="exclude-icon">アークナイツ エンドフィールド攻略 Wiki</a> | <a href="https://dollsfrontline2.wikiru.jp/" class="exclude-icon">ドールズフロントライン2：エクシリウム攻略 Wiki</a> | <a href="https://v-rising.wikiru.jp/" class="exclude-icon">V Rising日本語攻略 Wiki</a> | <a href="https://nikke.wikiru.jp/" class="exclude-icon">勝利の女神：NIKKE攻略 Wiki</a> | <a href="https://dolphin-wave.wikiru.jp/" class="exclude-icon">ドルフィンウェーブ（ドルウェブ）攻略Wiki</a> | <a href="https://jewel-reincarnation.wikiru.jp/" class="exclude-icon">宝石姫 Reincarnation攻略Wiki</a> | <a href="https://alliancesages.wikiru.jp/" class="exclude-icon">アライアンスセージ攻略Wiki</a> | <a href="https://cravesaga.wikiru.jp/" class="exclude-icon">クレイヴ・サーガ（クレサガ）攻略Wiki</a> | <a href="https://aethergazer.wikiru.jp/" class="exclude-icon">エーテルゲイザー攻略Wiki</a> | <a href="https://twinklestarknights.wikiru.jp/" class="exclude-icon">ティンクルスターナイツ（クルスタ）攻略Wiki</a> | <a href="https://reverse1999.wikiru.jp/" class="exclude-icon">リバース：1999攻略Wiki</a> | <a href="https://kfk.wikiru.jp/" class="exclude-icon">Kemono Friends：Kingdom Wiki</a> | <a href="https://snowbreak.wikiru.jp/" class="exclude-icon">スノウブレイク 攻略 Wiki</a> | <a href="https://honeycome.wikiru.jp/" class="exclude-icon">ハニカム 攻略wiki</a> | <a href="https://girlscreation.wikiru.jp/" class="exclude-icon">ガールズクリエイション（ガークリ）攻略 Wiki</a> | <a href="https://sweethomemaid.wikiru.jp/" class="exclude-icon">スイートホームメイド攻略 Wiki</a> | <a href="https://modernwarships.wikiru.jp/" class="exclude-icon">Modern Warships 攻略 Wiki</a> | <a href="https://ashechoes.wikiru.jp/" class="exclude-icon">アッシュエコーズ-白荊回廊-攻略 Wiki</a> | <a href="https://lilyange.wikiru.jp/" class="exclude-icon">りりぃあんじぇ（りりあん） 攻略Wiki</a> | <a href="https://unlightrevive.wikiru.jp/" class="exclude-icon">UNLIGHT：Revive 攻略Wiki</a> | <a href="https://azurpromilia.wikiru.jp/" class="exclude-icon">アズールプロミリア 有志Wiki</a> | <a href="https://sakurazimarpfer.wikiru.jp/" class="exclude-icon">桜島RPサーバーWiki</a> | <a href="https://madisland.wikiru.jp/" class="exclude-icon">Mad Island 攻略Wiki</a> | <a href="https://tenshoku-maou.wikiru.jp/" class="exclude-icon">転職魔王～リストラ勇者のお仕置きセレナーデ～ 攻略Wiki</a> | <a href="https://svs.wikiru.jp/" class="exclude-icon">サマバケ！すくらんぶる 攻略wiki</a> | <a href="https://orisries.wikiru.jp/" class="exclude-icon">オリスライズ 攻略wiki</a> | <a href="https://noctilucent.wikiru.jp/" class="exclude-icon">ノクティルセント：暁の前に 攻略Wiki</a> | <a href="https://suzuran.wikiru.jp/" class="exclude-icon">鈴蘭の剣攻略Wiki</a> | <a href="https://donguri.wikiru.jp/" class="exclude-icon">5chどんぐり非公式まとめwiki</a> | <a href="https://mugenrou.wikiru.jp/" class="exclude-icon">夢幻楼と眠れぬ蝶 攻略Wiki</a> | <a href="https://resonance.wikiru.jp/" class="exclude-icon">レゾナンス：無限号列車 攻略 Wiki</a> | <a href="https://vtuber-database.wikiru.jp/" class="exclude-icon">Vtuber総合データベースwiki</a> | <a href="https://aigiscenario.wikiru.jp/" class="exclude-icon">千年戦争アイギスシナリオwiki</a> | <a href="https://angelica-aster.wikiru.jp/" class="exclude-icon">ANGELICA ASTER 攻略Wiki</a> | <a href="https://elins-inn.wikiru.jp/" class="exclude-icon">Elin 攻略有志wiki</a> | <a href="https://karin-lk.wikiru.jp/" class="exclude-icon">魔王カリンちゃんRPG ～恋姫建国奔走記～攻略 Wiki</a> | <a href="https://etechrore.wikiru.jp/" class="exclude-icon">エタクロニクル：Re攻略考察wiki</a> | <a href="https://touhou-dm.wikiru.jp/" class="exclude-icon">東方ダンジョンメーカー攻略wiki</a> | <a href="https://dnabyss.wikiru.jp/" class="exclude-icon">デュエットナイトアビス(二重螺旋)攻略 Wiki</a> | <a href="https://madodra.wikiru.jp/" class="exclude-icon">魔法少女まどか☆マギカ Magia Exedra（まどドラ）攻略有志Wiki</a> | <a href="https://touhounomeikyuu-tri.wikiru.jp/" class="exclude-icon">東方の迷宮Tri 夢見る乙女と神秘の宝珠 攻略有志Wiki</a> | <a href="https://siprj.wikiru.jp/" class="exclude-icon">STELLAR IDOL PROJECT（ステラP）攻略Wiki</a> | <a href="https://adult-seiyu.wikiru.jp/" class="exclude-icon">エロゲー・エロアニメ声優総合Wiki</a> | <a href="https://stellasora.wikiru.jp/" class="exclude-icon">ステラソラ攻略有志 Wiki</a> | <a href="https://muvluv-girls-garden.wikiru.jp/" class="exclude-icon">マブラヴ ガールズガーデン攻略 Wiki</a> | <a href="https://horizon-walker.wikiru.jp/" class="exclude-icon">ホライゾンウォーカー攻略 Wiki</a> | <a href="https://reet.wikiru.jp/" class="exclude-icon">エターナルツリー新生(REエタツリ)攻略 Wiki</a> | <a href="https://aicomi.wikiru.jp/" class="exclude-icon">アイコミ 攻略wiki</a> | <a href="https://kaiitoumetsutan-trpg.wikiru.jp/" class="exclude-icon">TRPG怪異討滅譚5版対応Wiki</a> | <a href="https://koihime-taisen.wikiru.jp/" class="exclude-icon">恋姫大戦 攻略Wiki</a> | <a href="https://techcronoss.wikiru.jp/" class="exclude-icon">テクロノス攻略 Wiki</a> | <a href="https://taimaninsquad.wikiru.jp/" class="exclude-icon">対魔忍スクワッド攻略 Wiki</a> | <a href="https://bloxd.wikiru.jp/" class="exclude-icon">bloxd攻略 Wiki</a> | <a href="https://rlyehshoujotai.wikiru.jp/" class="exclude-icon">邪神戦記ルルイエ少女隊攻略 Wiki</a> | <a href="https://killer-inn.wikiru.jp/" class="exclude-icon">キラーイン攻略 Wiki</a> | <a href="https://acacia.wikiru.jp/" class="exclude-icon">Acacia総合有志wiki</a> | <a href="https://drapline.wikiru.jp/" class="exclude-icon">DRAPLINE攻略 Wiki</a> | <a href="https://rezoriri.wikiru.jp/" class="exclude-icon">レゾナンスリリウム（レゾリリ）攻略 Wiki</a> | <a href="https://dotabyss.wikiru.jp/" class="exclude-icon">ドットアビスX攻略 Wiki</a> | <a href="https://astraeoratio.wikiru.jp/" class="exclude-icon">アストラエ・オラティオ（アスオラ）攻略 Wiki</a> | <a href="https://amaloke.wikiru.jp/" class="exclude-icon">甘夏ろけーしょん 攻略wiki</a> | <a href="https://starward.wikiru.jp/" class="exclude-icon">星の翼（Starward）日本語wiki</a> | <a href="https://iv-n-tight.wikiru.jp/" class="exclude-icon">イヴンタイト攻略 Wiki</a> | <a href="https://fareidolia.wikiru.jp/" class="exclude-icon">ファレイドリア攻略 Wiki</a> | <a href="https://aroplapunch.wikiru.jp/" class="exclude-icon">アロプラパンチ Wiki</a> | <a href="https://shintousenki.wikiru.jp/" class="exclude-icon">神刀戦姫攻略 Wiki</a> | <a href="https://project-rusher.wikiru.jp/" class="exclude-icon">Project：RUSHER 非公式日本語 Wiki</a> | <a href="https://kurisute.wikiru.jp/" class="exclude-icon">クリステの遺宝攻略 Wiki</a> | <a href="https://osawari-re.wikiru.jp/" class="exclude-icon">おさわり勇者さま Re：Quest攻略 Wiki</a> | <a href="https://omngtkwn.wikiru.jp/" class="exclude-icon">大物が来たわね♥wiki</a> | <a href="https://ideal.wikiru.jp/" class="exclude-icon">ideal eve＇s room攻略 Wiki</a><br><br>
+運営中のwiki一覧: <a href="https://bungo.wikiru.jp/" class="exclude-icon">文豪とアルケミスト(文アル)攻略 Wiki</a> | <a href="https://otogi.wikiru.jp/" class="exclude-icon">オトギフロンティア(オトフロ)攻略 Wiki</a> | <a href="https://azurlane.wikiru.jp/" class="exclude-icon">アズールレーン(アズレン)攻略 Wiki</a> | <a href="https://taimanin-rpg.wikiru.jp/" class="exclude-icon">対魔忍RPG攻略 Wiki</a> | <a href="https://arknights.wikiru.jp/" class="exclude-icon">アークナイツ攻略 Wiki</a> | <a href="https://langrisser.wikiru.jp/" class="exclude-icon">ラングリッサーモバイル攻略 Wiki</a> | <a href="https://artwhirl.wikiru.jp/" class="exclude-icon">アートワール攻略 Wiki</a> | <a href="https://ayarabu.wikiru.jp/" class="exclude-icon">あやかしランブル！(あやらぶ)攻略 Wiki</a> | <a href="https://twst.wikiru.jp/" class="exclude-icon">ツイステッドワンダーランド(ツイステ)攻略 Wiki</a> | <a href="https://detarikiz.wikiru.jp/" class="exclude-icon">デタリキZ攻略 Wiki</a> | <a href="https://tonofura.wikiru.jp/" class="exclude-icon">Deep One 虚無と夢幻のフラグメント攻略Wiki</a> | <a href="https://bluearchive.wikiru.jp/" class="exclude-icon">ブルーアーカイブ（ブルアカ）攻略 Wiki</a> | <a href="https://misttraingirls.wikiru.jp/" class="exclude-icon">ミストトレインガールズ攻略 Wiki</a> | <a href="https://minashigo.wikiru.jp/" class="exclude-icon">ミナシゴノシゴト攻略 Wiki</a> | <a href="https://edensgrenze.wikiru.jp/" class="exclude-icon">エデンズリッターグレンツェ攻略 Wiki</a> | <a href="https://senkoi.wikiru.jp/" class="exclude-icon">戦国†恋姫オンライン～奥宴新史～攻略 Wiki</a> | <a href="https://umamusume.wikiru.jp/" class="exclude-icon">ウマ娘 プリティダービー 攻略 Wiki</a> | <a href="https://angelic.wikiru.jp/" class="exclude-icon">エンジェリックリンク（エンクリ）攻略 Wiki</a> | <a href="https://neural-cloud.wikiru.jp/" class="exclude-icon">ニューラルクラウド攻略 Wiki</a> | <a href="https://legeclo.wikiru.jp/" class="exclude-icon">れじぇくろ！ ～レジェンド・クローバー～攻略 Wiki</a> | <a href="https://tenkafuma.wikiru.jp/" class="exclude-icon">天下布魔攻略 Wiki</a> | <a href="https://monmusu-td.wikiru.jp/" class="exclude-icon">モンスター娘TD攻略 Wiki</a> | <a href="https://crimson-youmataisen.wikiru.jp/" class="exclude-icon">クリムゾン妖魔大戦攻略 Wiki</a> | <a href="https://arknights-endfield.wikiru.jp/" class="exclude-icon">アークナイツ エンドフィールド攻略 Wiki</a> | <a href="https://dollsfrontline2.wikiru.jp/" class="exclude-icon">ドールズフロントライン2：エクシリウム攻略 Wiki</a> | <a href="https://v-rising.wikiru.jp/" class="exclude-icon">V Rising日本語攻略 Wiki</a> | <a href="https://nikke.wikiru.jp/" class="exclude-icon">勝利の女神：NIKKE攻略 Wiki</a> | <a href="https://dolphin-wave.wikiru.jp/" class="exclude-icon">ドルフィンウェーブ（ドルウェブ）攻略Wiki</a> | <a href="https://jewel-reincarnation.wikiru.jp/" class="exclude-icon">宝石姫 Reincarnation攻略Wiki</a> | <a href="https://alliancesages.wikiru.jp/" class="exclude-icon">アライアンスセージ攻略Wiki</a> | <a href="https://cravesaga.wikiru.jp/" class="exclude-icon">クレイヴ・サーガ（クレサガ）攻略Wiki</a> | <a href="https://aethergazer.wikiru.jp/" class="exclude-icon">エーテルゲイザー攻略Wiki</a> | <a href="https://twinklestarknights.wikiru.jp/" class="exclude-icon">ティンクルスターナイツ（クルスタ）攻略Wiki</a> | <a href="https://reverse1999.wikiru.jp/" class="exclude-icon">リバース：1999攻略Wiki</a> | <a href="https://kfk.wikiru.jp/" class="exclude-icon">Kemono Friends：Kingdom Wiki</a> | <a href="https://snowbreak.wikiru.jp/" class="exclude-icon">スノウブレイク 攻略 Wiki</a> | <a href="https://honeycome.wikiru.jp/" class="exclude-icon">ハニカム 攻略wiki</a> | <a href="https://girlscreation.wikiru.jp/" class="exclude-icon">ガールズクリエイション（ガークリ）攻略 Wiki</a> | <a href="https://sweethomemaid.wikiru.jp/" class="exclude-icon">スイートホームメイド攻略 Wiki</a> | <a href="https://modernwarships.wikiru.jp/" class="exclude-icon">Modern Warships 攻略 Wiki</a> | <a href="https://ashechoes.wikiru.jp/" class="exclude-icon">アッシュエコーズ-白荊回廊-攻略 Wiki</a> | <a href="https://lilyange.wikiru.jp/" class="exclude-icon">りりぃあんじぇ（りりあん） 攻略Wiki</a> | <a href="https://unlightrevive.wikiru.jp/" class="exclude-icon">UNLIGHT：Revive 攻略Wiki</a> | <a href="https://azurpromilia.wikiru.jp/" class="exclude-icon">アズールプロミリア 有志Wiki</a> | <a href="https://sakurazimarpfer.wikiru.jp/" class="exclude-icon">桜島RPサーバーWiki</a> | <a href="https://madisland.wikiru.jp/" class="exclude-icon">Mad Island 攻略Wiki</a> | <a href="https://tenshoku-maou.wikiru.jp/" class="exclude-icon">転職魔王～リストラ勇者のお仕置きセレナーデ～ 攻略Wiki</a> | <a href="https://svs.wikiru.jp/" class="exclude-icon">サマバケ！すくらんぶる 攻略wiki</a> | <a href="https://orisries.wikiru.jp/" class="exclude-icon">オリスライズ 攻略wiki</a> | <a href="https://noctilucent.wikiru.jp/" class="exclude-icon">ノクティルセント：暁の前に 攻略Wiki</a> | <a href="https://suzuran.wikiru.jp/" class="exclude-icon">鈴蘭の剣攻略Wiki</a> | <a href="https://donguri.wikiru.jp/" class="exclude-icon">5chどんぐり非公式まとめwiki</a> | <a href="https://mugenrou.wikiru.jp/" class="exclude-icon">夢幻楼と眠れぬ蝶 攻略Wiki</a> | <a href="https://resonance.wikiru.jp/" class="exclude-icon">レゾナンス：無限号列車 攻略 Wiki</a> | <a href="https://vtuber-database.wikiru.jp/" class="exclude-icon">Vtuber総合データベースwiki</a> | <a href="https://aigiscenario.wikiru.jp/" class="exclude-icon">千年戦争アイギスシナリオwiki</a> | <a href="https://angelica-aster.wikiru.jp/" class="exclude-icon">ANGELICA ASTER 攻略Wiki</a> | <a href="https://elins-inn.wikiru.jp/" class="exclude-icon">Elin 攻略有志wiki</a> | <a href="https://karin-lk.wikiru.jp/" class="exclude-icon">魔王カリンちゃんRPG ～恋姫建国奔走記～攻略 Wiki</a> | <a href="https://etechrore.wikiru.jp/" class="exclude-icon">エタクロニクル：Re攻略考察wiki</a> | <a href="https://touhou-dm.wikiru.jp/" class="exclude-icon">東方ダンジョンメーカー攻略wiki</a> | <a href="https://dnabyss.wikiru.jp/" class="exclude-icon">デュエットナイトアビス(二重螺旋)攻略 Wiki</a> | <a href="https://madodra.wikiru.jp/" class="exclude-icon">魔法少女まどか☆マギカ Magia Exedra（まどドラ）攻略有志Wiki</a> | <a href="https://touhounomeikyuu-tri.wikiru.jp/" class="exclude-icon">東方の迷宮Tri 夢見る乙女と神秘の宝珠 攻略有志Wiki</a> | <a href="https://siprj.wikiru.jp/" class="exclude-icon">STELLAR IDOL PROJECT（ステラP）攻略Wiki</a> | <a href="https://adult-seiyu.wikiru.jp/" class="exclude-icon">エロゲー・エロアニメ声優総合Wiki</a> | <a href="https://stellasora.wikiru.jp/" class="exclude-icon">ステラソラ攻略有志 Wiki</a> | <a href="https://muvluv-girls-garden.wikiru.jp/" class="exclude-icon">マブラヴ ガールズガーデン攻略 Wiki</a> | <a href="https://horizon-walker.wikiru.jp/" class="exclude-icon">ホライゾンウォーカー攻略 Wiki</a> | <a href="https://reet.wikiru.jp/" class="exclude-icon">エターナルツリー新生(REエタツリ)攻略 Wiki</a> | <a href="https://aicomi.wikiru.jp/" class="exclude-icon">アイコミ 攻略wiki</a> | <a href="https://kaiitoumetsutan-trpg.wikiru.jp/" class="exclude-icon">TRPG怪異討滅譚5版対応Wiki</a> | <a href="https://koihime-taisen.wikiru.jp/" class="exclude-icon">恋姫大戦 攻略Wiki</a> | <a href="https://techcronoss.wikiru.jp/" class="exclude-icon">テクロノス攻略 Wiki</a> | <a href="https://taimaninsquad.wikiru.jp/" class="exclude-icon">対魔忍スクワッド攻略 Wiki</a> | <a href="https://bloxd.wikiru.jp/" class="exclude-icon">bloxd攻略 Wiki</a> | <a href="https://rlyehshoujotai.wikiru.jp/" class="exclude-icon">邪神戦記ルルイエ少女隊攻略 Wiki</a> | <a href="https://killer-inn.wikiru.jp/" class="exclude-icon">キラーイン攻略 Wiki</a> | <a href="https://acacia.wikiru.jp/" class="exclude-icon">Acacia総合有志wiki</a> | <a href="https://drapline.wikiru.jp/" class="exclude-icon">DRAPLINE攻略 Wiki</a> | <a href="https://rezoriri.wikiru.jp/" class="exclude-icon">レゾナンスリリウム（レゾリリ）攻略 Wiki</a> | <a href="https://dotabyss.wikiru.jp/" class="exclude-icon">ドットアビスX攻略 Wiki</a> | <a href="https://astraeoratio.wikiru.jp/" class="exclude-icon">アストラエ・オラティオ（アスオラ）攻略 Wiki</a> | <a href="https://amaloke.wikiru.jp/" class="exclude-icon">甘夏ろけーしょん 攻略wiki</a> | <a href="https://starward.wikiru.jp/" class="exclude-icon">星の翼（Starward）日本語wiki</a> | <a href="https://iv-n-tight.wikiru.jp/" class="exclude-icon">イヴンタイト攻略 Wiki</a> | <a href="https://fareidolia.wikiru.jp/" class="exclude-icon">ファレイドリア攻略 Wiki</a> | <a href="https://aroplapunch.wikiru.jp/" class="exclude-icon">アロプラパンチ Wiki</a> | <a href="https://shintousenki.wikiru.jp/" class="exclude-icon">神刀戦姫攻略 Wiki</a> | <a href="https://project-rusher.wikiru.jp/" class="exclude-icon">Project：RUSHER 非公式日本語 Wiki</a> | <a href="https://kurisute.wikiru.jp/" class="exclude-icon">クリステの遺宝攻略 Wiki</a> | <a href="https://osawari-re.wikiru.jp/" class="exclude-icon">おさわり勇者さま Re：Quest攻略 Wiki</a> | <a href="https://omngtkwn.wikiru.jp/" class="exclude-icon">大物が来たわね♥wiki</a> | <a href="https://ideal.wikiru.jp/" class="exclude-icon">ideal eve＇s room攻略 Wiki</a> | <a href="https://cinderia.wikiru.jp/" class="exclude-icon">Cinderia（灰燼之国）日本語攻略Wiki</a> | <a href="https://haiiro.wikiru.jp/" class="exclude-icon">【改造FE】ファイアーエムブレム 灰色の城砦攻略Wiki</a> | <a href="https://lapsus-anima.wikiru.jp/" class="exclude-icon">ラプサスアニマ攻略Wiki</a> | <a href="https://fushidaralife.wikiru.jp/" class="exclude-icon">ふしだら幻想郷生活 攻略Wiki</a> | <a href="https://crc3d3.wikiru.jp/" class="exclude-icon">カスタムロマンスシティ3D3 攻略wiki</a><br><br>
  Site admin: <a href="https://escalationheroines.wikiru.jp/script/mailform/escalationheroines/">超昂大戦エスカレーションヒロインズ攻略 Wiki管理人</a><br>
  <a href="https://wikiru.jp/">無料レンタルwiki by wikiru.jp</a><br>
  <p>
- <strong>PukiWiki 1.5.2</strong> &copy; 2001-2024 .
- Powered by PHP 7.4.33. HTML convert time: 0.094 sec.
+ <strong>PukiWiki 1.5.4</strong> &copy; 2001-2024 .
+ Powered by PHP 8.3.37. HTML convert time: 0.155 sec.
  </p>
 <a href="https://greasyfork.org/ja/scripts/393034" class="exclude-icon">wikiru.jp コメントあぼーん</a> Copyright © 2017 Shikikan. License is <a href="https://www.apache.org/licenses/LICENSE-2.0" class="exclude-icon">Apache License 2.0</a><br>
 <a href="https://wikiru.jp/privacypolicy.html">wikiru.jpのプライバシーポリシー</a> | <a href="https://wikiru.jp/emergency_support.html">wikiru.jp運営の緊急サポートについて</a>
 </div>
 </div>
-<script type="text/javascript" src="skin/modalAnimation.js?111"></script>
-<script type="text/javascript" src="skin/modal.js?111"></script>
+<div style="margin:8px 0;padding:6px 10px;border:1px solid #ccc;border-radius:4px;background:#f7f7f7;color:#555;font-size:11px;line-height:1.6;"><strong>bodycache</strong><br />このページはキャッシュ対象外です（変換 0.0ms）</div><script type="text/javascript" src="skin/modalAnimation.js"></script>
+<script type="text/javascript" src="skin/modal.js"></script>
 </body>
 </html>
