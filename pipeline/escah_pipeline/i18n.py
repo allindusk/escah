@@ -62,7 +62,10 @@ from pathlib import Path
 from lxml import html as lxml_html
 
 from . import config
+from . import pagetitles
 from .logutil import get_logger
+from .retain import is_retain_label
+from .textutil import JA_TEXT_RE, KANA_RE
 
 log = get_logger()
 
@@ -72,12 +75,12 @@ TRANSLATED_DIR = TOOLS_DIR / "_translated_texts"
 TODO_DIR = TOOLS_DIR / "_todo_translate"
 TEXTS_FOR_TRANS_DIR = TOOLS_DIR / "_texts_for_translation"
 
-# 与 parser_puki 一致的日文判定
-_JA_RE = re.compile(r"[ぁ-んァ-ヶ一-龯々〆ヵヶ]")
+# 日文判定统一在 textutil.py（新代码不要再抄正则）
+_JA_RE = JA_TEXT_RE
 # 匹配文本节点里的 key 占位符 {{keyN}}（build_page 链接壳定型提取显示名 key 用）
 _KEY_PH_RE = re.compile(r"\{\{(key\d+)\}\}")
 # 假名判定：译文与原文同形时，无假名（中日同形词如 物理/魔法）视为有效翻译
-_KANA_RE = re.compile(r"[ぁ-んァ-ヶ]")
+_KANA_RE = KANA_RE
 # 模板占位符
 _KEY_RE = re.compile(r"\{\{key(\d+)\}\}")
 # 站内跨页面跳转链接（非页内锚点）：渲染期统一**不加** target，
@@ -798,68 +801,22 @@ def _normalize_link_href(href: str) -> "tuple[str, str]":
 
 
 # 站内页面链接（跳到镜像站内页）→ 中文页面名映射。
-# 用户要求：所有跳到站内科幻镜像页的超链接文字一律显示该页中文名（如 faq→常见问题），
+# 用户要求：所有跳到站内镜像页的超链接文字一律显示该页中文名（如 faq→常见问题），
 # 无视原日文锚点词（D2P / 突破极限 等）。仅 zh 渲染生效；ja 站保留日文原貌。
 # 角色页（characters）走浮窗逻辑、不跳转，不在此覆盖（避免角色名被改成「角色一览」）。
-_PAGE_SLUG_ZH_FALLBACK = {
-    "faq": "常见问题",
-    "gacha": "扭蛋",
-    "characters": "角色一览",
-    "list-ssr": "SSR角色一览",
-    "list-sr": "SR角色一览",
-    "list-r": "R角色一览",
-    "raid": "Raid",
-    "battle": "战斗",
-    "equipment": "装备一览",
-    "awakening": "觉醒强化",
-    "main-quest": "主线任务",
-    "b-universe": "B宇宙",
-    "shop": "商店",
-    "item": "道具一览",
-    "mission": "任务一览",
-    "event": "活动一览",
-    "term-map": "日中用语对照表",
-    "bedroom-scenes": "寝室场景一览",
-    "artists": "原画索引",
-    "voice-actors": "声优一览",
-}
-
-
-def _build_page_slug_zh() -> "dict[str, str]":
-    m: "dict[str, str]" = {}
-    try:
-        g = _load_glossary()
-        pt = g.get("page_titles") if isinstance(g, dict) else None
-        if isinstance(pt, dict):
-            from .registry import load_registry
-
-            slug_map = load_registry().SLUG_MAP  # 日文页名 -> slug
-            for ja, zh in pt.items():
-                slug = slug_map.get(ja) if slug_map else None
-                if slug and isinstance(zh, str):
-                    m[slug] = zh
-    except Exception:
-        pass
-    m.update(_PAGE_SLUG_ZH_FALLBACK)
-    return m
-
-
-_PAGE_SLUG_ZH = _build_page_slug_zh()
-
-
+# ⚠️ 页名数据的唯一来源是 pagetitles.py（页面标题 / 侧栏 / 链接显示名共用）。
+# 本文件此前自建一份 `_build_page_slug_zh()`：引用了不存在的 `_load_glossary()`
+# 与 `load_registry().SLUG_MAP`，异常被 `except: pass` 吞掉，601 条 page_titles
+# 从未生效。不要再在这里复制映射表。
 def _page_name_for_href(href: str) -> "str | None":
     """若 href 指向站内镜像页（非外链、非纯锚点、非角色页），返回该页中文名；否则 None。"""
-    if not href:
+    if not href or href.startswith(("http://", "https://")):
         return None
-    if href.startswith("http://") or href.startswith("https://"):
+    path = href.split("#", 1)[0]
+    # 角色页走浮窗逻辑、不跳转，绝不能把角色名换成「角色一览」
+    if "/characters/" in path or path.rstrip("/").endswith("characters.html"):
         return None
-    base = href.split("#", 1)[0].rstrip("/").split("/")[-1]
-    if not base.endswith(".html"):
-        return None
-    slug = base[:-5]
-    if slug == "characters" or slug.startswith("characters/"):
-        return None
-    return _PAGE_SLUG_ZH.get(slug)
+    return pagetitles.name_for_href(href)
 
 
 def _classify_link(el, href: str) -> "dict[str, str]":
@@ -1014,6 +971,19 @@ def char_cell_zh(ja: str) -> "str | None":
     if _CHAR_VALUE_NORM and n in _CHAR_VALUE_NORM:
         return _CHAR_VALUE_NORM[n]
     return None
+
+
+def char_label_zh(ja: str) -> "str | None":
+    """角色浮窗「行首标签」(th) 译文：先 char_cell_zh（char_labels 标签表），
+    再站点术语表兜底（char_sections，如 フレーバーテキスト→角色背景文本）。
+
+    仅用于标签单元格；值单元格仍走 char_cell_zh / 页面 i18n（char_fill_all）。"""
+    if not ja:
+        return None
+    zh = char_cell_zh(ja)
+    if zh:
+        return zh
+    return _term_override(ja)
 
 
 def _load_site_terms() -> None:
@@ -1466,7 +1436,7 @@ def _slot_zh(v: str) -> "str | None":
         g = _glossary_zh(v)
         if g:
             return g
-        nm = _name_zh(v)
+        nm = name_zh(v)
         if nm:
             return nm
         return v if _retained_ja(v) else None
@@ -1534,18 +1504,6 @@ def _phrase_manual_zh(ja: str) -> "str | None":
     if not _PHRASE_MANUAL:
         return None
     return _PHRASE_MANUAL.get(_norm(ja))
-
-
-def _name_zh(ja: str) -> "str | None":
-    """glossary/names.yaml 的**权威专名**译文（仅专名表，不含通用术语）。
-
-    供拼装用：`四の狩斧ゼブリエル 5秒（覚醒7.5秒）` 里的角色名必须用权威译名统一，
-    整条送译会译错/不一致。
-    """
-    if not ja:
-        return None
-    _load_name_glossary()
-    return _GLOSSARY_NORM.get(_norm(ja)) if _GLOSSARY_NORM else None
 
 
 def _high_freq_override(text: str) -> str:
@@ -2924,7 +2882,7 @@ def apply_glossary() -> dict:
       2) 同形自填：纯 ASCII/全角拉丁串 与 中日同形词 → zh=ja（不进待译）
       3) 符号剥离命中：装饰符号包裹（[出撃設定]/・全員AUTO/◆大型ボス）核心词命中 gnorm
          → 符号原位保留 + 核心词译文
-      4) 链接显示名注入：站内页链接 → 页面中文名（_PAGE_SLUG_ZH）；角色链接 → names 权威译名
+      4) 链接显示名注入：站内页链接 → 页面中文名（pagetitles.slug_titles()）；角色链接 → names 权威译名
          （这两个已是「全文本进 i18n」语义的一部分，绝不在渲染期旁路）
     仅 zh 为空才填，安全幂等。
     """
@@ -3006,7 +2964,7 @@ def apply_glossary() -> dict:
                 # 否则 370 页的声优/画师值会集体变成「声优一览」「原画索引」。
                 if _retained_ja(entries[dk].get("ja", "")):
                     continue
-                pg = _PAGE_SLUG_ZH.get(ln.get("target_slug", ""))
+                pg = pagetitles.slug_titles().get(ln.get("target_slug", ""))
                 if pg:
                     entries[dk]["zh"] = pg
                     filled += 1
@@ -4228,8 +4186,8 @@ def fill_latest_todo(slugs: list[str] | None = None) -> None:
 
 # ------------------------------------------------------------ char-fill ----
 
-# 值保留日文的表头（人名/声优/画师约定）——「本名」已改为中文化（2026-11-24）
-_KEEP_JA_HEADERS = {"名前", "本名", "CV", "イラスト", "イラストレーター", "声優", "原画"}
+# 值保留日文的表头名单统一在 retain.py（chara.py / 本函数 / render_locale / 前端共用）。
+# 只约束「值」：标签格仍按词表翻译；名前 不在此列（发行名有官方译名，照译）。
 
 
 def _page_dict(slug: str) -> dict[str, str]:
@@ -4289,7 +4247,7 @@ def char_fill_all() -> None:
                 head = next((c.get("t", "").strip() for c in row if c.get("h")), "")
                 for cell in row:
                     t = cell.get("t", "")
-                    if not cell.get("h") and head in _KEEP_JA_HEADERS:
+                    if not cell.get("h") and is_retain_label(head):
                         # 人名/声优/画师/本名 的值按约定保留日文原名。
                         # 不能只 continue —— 历史遗留的 zh 会一直留着（增量抽取不重写、
                         # 本函数又只覆盖不删除），页面就显示成中文。这里顺手删掉，自愈。
@@ -4661,6 +4619,60 @@ def _rewrap_block_links(el, links: "list[tuple[str, str, bool, str]]") -> int:
     return n
 
 
+# 「值保留日文」行值格的渲染期标记（渲染结束前剥掉，不进入产物）
+_RETAIN_ATTR = "data-retain-jp"
+
+
+def _retain_value_cells(frag, keys: dict):
+    """产出模板里「值保留日文」行的值格元素。
+
+    判定：每个 <tr> 的第一个 <th>（没有 th 则第一个单元格）是行标签；标签命中
+    retain.is_retain_label 时，其后所有单元格就是「值格」。标签列写法千奇百怪
+    （{{keyN}} 占位、纯文本、带括注），统一在这里解析一次，调用方不再各自比对。
+    """
+    for tr in frag.iter("tr"):
+        cells = [c for c in tr if isinstance(c.tag, str) and c.tag in ("th", "td")]
+        if len(cells) < 2:
+            continue
+        label_i = next((i for i, c in enumerate(cells) if c.tag == "th"), 0)
+        label = _KEY_RE.sub(
+            lambda m: keys.get("key" + m.group(1), {}).get("ja", ""),
+            cells[label_i].text_content(),
+        )
+        if not is_retain_label(label):
+            continue
+        yield from cells[label_i + 1:]
+
+
+def _apply_retain_ja(slug: str, tpl: str, keys: dict) -> "tuple[str, frozenset[str]]":
+    """渲染前给「值保留日文」的单元格打标记，返回其中不可翻译的 key 集合。
+
+    为什么不再沿用 sitegen._retain_ja_char_rows（渲染成中文后再整格回滚日文）：
+      - 那种做法把同一条规则实现了两遍，且依赖「zh/ja 片段 <tr> 行数一致 + 逐格整串
+        相等」，页面结构一变（嵌套表、rowspan、标签被译）就静默失效；
+      - 更要命的是它只修「已渲染出来的中文」，块级回退、链接显示名各走各的路，漏一个
+        就是中文漏进本该保留日文的位置（真实事故：CV 标签显示了「情人节」）。
+    现在改为渲染前标记：节点译（_sub）、块级回退（data-i18n-blk 被摘掉）、块外链接
+    显示名三处都认这个标记，规则只存在于 retain.py 与这里。
+    """
+    keep: "set[str]" = set()
+    try:
+        frag = lxml_html.fragment_fromstring(tpl, create_parent="div")
+        for cell in _retain_value_cells(frag, keys):
+            cell.set(_RETAIN_ATTR, "1")
+            # 摘掉块级标记：否则块级回退会整块换成中文，覆盖值格的「不译」
+            cell.attrib.pop(_BLK_ATTR, None)
+            raw = lxml_html.tostring(cell, method="html", encoding="unicode")
+            keep.update("key" + n for n in _KEY_RE.findall(raw))
+        out = lxml_html.tostring(frag, method="html", encoding="unicode")
+        if out.startswith("<div>") and out.rstrip().endswith("</div>"):
+            out = out[len("<div>"):-len("</div>")]
+        return out, frozenset(keep)
+    except Exception as err:  # noqa: BLE001 —— 规则失败不应阻断整页渲染
+        log.warning("[i18n retain] %s 保留日文标记失败（按全译处理）：%s", slug, err)
+        return tpl, frozenset()
+
+
 def render_locale(slug: str, locale: str) -> str | None:
     """模板 → 最终 HTML。节点级查表替换；zh 局部缺译时块级整句回退。"""
     if not has_i18n(slug):
@@ -4677,6 +4689,12 @@ def render_locale(slug: str, locale: str) -> str | None:
     _CUR_JA_ZH = {v.get("ja"): v.get("zh") for v in keys.values()
                   if v.get("ja") and v.get("zh") and not _retained_ja(v.get("ja", ""))}
 
+    # 「值保留日文」的行（本名/CV/插画…，名单见 retain.py）：渲染前给值格打标记，
+    # 让节点译、块级回退、链接显示名三处统一不译。仅角色详情页有此版式。
+    keep_ja_keys: "frozenset[str]" = frozenset()
+    if locale == "zh" and slug.startswith("characters/"):
+        tpl, keep_ja_keys = _apply_retain_ja(slug, tpl, keys)
+
     # 单个节点级 key 的 zh 取值（含 glossary 覆盖）。提前定义以便块级回退分支复用。
     def _sub(m: "re.Match") -> str:
         ent = keys.get(f"key{m.group(1)}")
@@ -4684,6 +4702,9 @@ def render_locale(slug: str, locale: str) -> str | None:
             return m.group(0)
         if locale == "zh":
             ja = ent.get("ja", "")
+            if f"key{m.group(1)}" in keep_ja_keys:
+                # 「值保留日文」行：词表/译文一律不采用，直接回退原文
+                return _html.escape(ja, quote=False)
             # PukiWiki 页面元数据（最后更新时间等）：按铁律永不显示、永不翻译。
             # 解析期未剥离的残留（拼写变体最終更新時間），渲染期直接隐藏该节点。
             if _METADATA_RE.search(ja) or _METADATA_RE.search(ent.get("zh", "")):
@@ -4854,6 +4875,11 @@ def render_locale(slug: str, locale: str) -> str | None:
 
             for a in lfrag.xpath(".//a"):
                 href = (a.get("href") or "").strip()
+                # 「值保留日文」行里的链接（CV→声优一览、插画→原画索引）：整段照搬日文页，
+                # href / class / 显示名都不动。保持 `<a class="internal-link">` 原壳，
+                # 与 ja 一侧结构完全一致（改成 escah-ilink 会丢原站样式与 data-link）。
+                if a.xpath(f"ancestor::*[@{_RETAIN_ATTR}]"):
+                    continue
                 # 页内锚点（目录 .contents / 正文 #id 链接）：保留 <a> 壳，
                 # 让点击能跳转。drop 会移除 href 使目录变纯文本无法点击（回归 bug）。
                 if href.startswith("#"):
@@ -4880,6 +4906,10 @@ def render_locale(slug: str, locale: str) -> str | None:
             # → 仅把 span 原地升级为 class=char-ref（浮窗接管、不跳转），文本由后续
             #   节点级渲染填中文显示名；绝不收进 src_links 做句末【】追加。
             for sp in lfrag.xpath(".//span[@data-char]"):
+                # 「值保留日文」行里的名字：保持日文原文与原始结构，不升级成浮窗标签
+                # （与 ja 页一致；升级会把显示名换成中文）。
+                if sp.xpath(f"ancestor::*[@{_RETAIN_ATTR}]"):
+                    continue
                 # 原站角色 tooltip（class=plugin-tooltip）内的名字是装饰性蓝色气泡，
                 # 不作为链接源收集/丢弃；前端 collectBlockCharTags 会把它当纯文本角色名
                 # 在块末追加一次【角色名】浮窗标签（保留原 span 不重复处理）。
@@ -5260,6 +5290,9 @@ def render_locale(slug: str, locale: str) -> str | None:
         html = table_sync.inject_embeds(html, slug, locale)
     # 页内目录（仅 official-help 生效）
     html = _inject_toc(html, locale, slug)
+    # 剥掉「保留日文」标记：它只是渲染期路标，不进产物
+    if _RETAIN_ATTR in html:
+        html = html.replace(f' {_RETAIN_ATTR}="1"', "")
     return html
 
 

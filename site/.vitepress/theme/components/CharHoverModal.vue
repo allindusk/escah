@@ -4,6 +4,15 @@ import { useData, withBase } from 'vitepress'
 import { useI18n } from '../i18n'
 import { charModalStore as store, type HoverAnchor } from './charModalStore'
 import siteTerms from '../.gen-data/site-terms.json'
+// 角色分段标题 / 字段标签 / 「值保留日文」名单，全部由 build 生成：
+//   char_sections / char_labels ← glossary/terms.yaml
+//   retain_ja_rows              ← pipeline/escah_pipeline/retain.py（唯一规则源）
+// 前端不再自备一份字符串表，改名单只需改后端词表/retain.py。
+const terms = siteTerms as {
+  char_sections?: Record<string, string>
+  char_labels?: Record<string, string>
+  retain_ja_rows?: string[]
+}
 
 interface Cell { h: boolean; t: string; zh?: string; cs?: number; rs?: number }
 interface Section { label: string; rows: Cell[][] }
@@ -337,23 +346,38 @@ const columns = computed(() => {
   return [cols[0], cols[1], cols[2]]
 })
 
-// 这些「行标签」的值是固有名词（本名 / 声优 / 画师），项目要求保留日文原名：
-// 角色详情页已按此处理，浮窗这里再兜一层——即使 JSON 里带了 zh，也只显示 t。
-const RETAIN_JA_ROWS = new Set(['本名', 'CV', 'イラスト', 'イラストレーター', '声優', '原画'])
+// 这些「行标签」的值是固有名词（本名 / 声优 / 画师），项目要求保留日文原名。
+// 名单来自 site-terms.json（retain.py 生成）；标签本身仍按词表翻译（CV→声优）。
+function normLabel(text: string): string {
+  return (text || '').normalize('NFKC').replace(/[\s\u3000]+/g, '').replace(/[:：]+$/, '')
+}
+const RETAIN_JA_ROWS = new Set((terms.retain_ja_rows || []).map(normLabel))
 
 function rowKeepsJa(row: Cell[] | undefined): boolean {
   const head = row && row[0]
-  return !!(head && head.h && RETAIN_JA_ROWS.has((head.t || '').trim()))
+  if (!head || !head.h) return false
+  const key = normLabel(head.t || '')
+  // 与后端 retain.is_retain_label 同口径：允许「CV（声優）」这类括注
+  return RETAIN_JA_ROWS.has(key) || RETAIN_JA_ROWS.has(key.replace(/\([^()]*\)$/, ''))
+}
+
+// 标签格译文：词表 char_labels 优先，其次才用 JSON 里的 zh。
+// 兜住「值被误写进标签」这类脏数据（历史事故：CV 标签显示成「情人节」）。
+function labelText(cell: Cell): string {
+  if (!isZh()) return cell.t
+  const map = terms.char_labels || {}
+  return map[cell.t] || cell.zh || cell.t
 }
 
 function cellText(cell: Cell, row?: Cell[]): string {
-  if (row && rowKeepsJa(row) && !cell.h) return cell.t
+  if (cell.h) return labelText(cell)
+  if (row && rowKeepsJa(row)) return cell.t
   return isZh() ? cell.zh || cell.t : cell.t
 }
 
 function charSectionZh(label: string): string {
   if (!isZh()) return label
-  const map = (siteTerms as { char_sections?: Record<string, string> }).char_sections || {}
+  const map = terms.char_sections || {}
   if (map[label]) return map[label]
   for (const key of SECTION_ORDER) {
     if (label.startsWith(key) && map[key]) return map[key] + label.slice(key.length)

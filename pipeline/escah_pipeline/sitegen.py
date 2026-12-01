@@ -20,9 +20,11 @@ from lxml import html as lxml_html
 
 from . import config
 from . import i18n
+from . import pagetitles
 from .logutil import get_logger
 from .parser_puki import rewrite_lazy_images_html, safe_id
 from .registry import load_registry
+from .retain import RETAIN_VALUE_LABELS, is_retain_label
 from .snapshot import Manifest, page_filename
 
 log = get_logger()
@@ -555,64 +557,13 @@ def _read_fragment(slug: str, locale: str, name: str) -> tuple[str, bool, bool]:
     if locale == "zh":
         zh_path = config.DATA_DIR / "parsed" / "zh" / f"{slug}.html"
         if zh_path.exists():
-            html = zh_path.read_text(encoding="utf-8")
-            # 角色详情页：本名 / CV / 插画 三类字段按项目要求保留日文原名，
-            # 这里在生成站点前按同页 ja html 把取值格换回原文（页面正文与角色浮窗同口径）。
-            if slug.startswith("characters/"):
-                ja_path = config.PARSED_JA_DIR / f"{slug}.html"
-                if ja_path.exists():
-                    html = _retain_ja_char_rows(html, ja_path.read_text(encoding="utf-8"))
-            return html, True, False
+            # 注意：角色页「本名/CV/插画」的值保留日文，已在 i18n.render_locale
+            # 内部处理（retain.py 唯一规则源），这里不再做二次回滚。
+            return zh_path.read_text(encoding="utf-8"), True, False
     ja_path = config.PARSED_JA_DIR / f"{slug}.html"
     if ja_path.exists():
         return ja_path.read_text(encoding="utf-8"), locale == "ja", False
     return "", False, False
-
-
-# 角色页表头：这些字段的值是固有名词（人名/画师名/声优名），保留日文原名不译
-_RETAIN_JA_CHAR_LABELS = ("本名", "CV", "イラスト", "イラストレーター", "声優", "原画", "插画")
-_TR_RE = re.compile(r"<tr[^>]*>.*?</tr>", re.S)
-_CELL_RE = re.compile(r"<t[hd][^>]*>.*?</t[hd]>", re.S)
-_TAG_RE = re.compile(r"<[^>]+>")
-
-
-def _retain_ja_char_rows(zh_html: str, ja_html: str) -> str:
-    """把角色页「本名 / CV / 插画」行的取值单元格换回日文原文（标签格保持中文）。
-
-    逐行对照：zh 片段与 ja 片段行数一致时，按标签行定位并把第 2 格起的单元格
-    整段替换为 ja 对应格。行数/格数不一致的行直接跳过，不影响其它内容。
-    """
-    zrows = list(_TR_RE.finditer(zh_html))
-    jrows = list(_TR_RE.finditer(ja_html))
-    if not zrows or len(zrows) != len(jrows):
-        return zh_html
-    edits: list[tuple[str, str]] = []
-    for zrow_m, jrow_m in zip(zrows, jrows):
-        zrow = zrow_m.group(0)
-        zcells = _CELL_RE.findall(zrow)
-        jcells = _CELL_RE.findall(jrow_m.group(0))
-        if len(zcells) != len(jcells) or len(zcells) < 2:
-            continue
-        if _TAG_RE.sub("", zcells[0]).replace("&nbsp;", " ").strip() not in _RETAIN_JA_CHAR_LABELS:
-            continue
-        if zcells[1:] == jcells[1:]:
-            continue
-        out, pos, k = [], 0, 0
-        for m in _CELL_RE.finditer(zrow):
-            out.append(zrow[pos:m.start()])
-            out.append(jcells[k] if k >= 1 and jcells[k] != m.group(0) else m.group(0))
-            pos = m.end()
-            k += 1
-        out.append(zrow[pos:])
-        new_row = "".join(out)
-        if new_row != zrow:
-            edits.append((zrow, new_row))
-    if not edits:
-        return zh_html
-    out_html = zh_html
-    for old, new in edits:
-        out_html = out_html.replace(old, new, 1)
-    return out_html
 
 
 # ---- 站点词汇表（日→中）：仅作用于 zh 站点；角色名按约定保留日文 ----
@@ -642,39 +593,15 @@ def _load_glossary() -> dict:
     return data
 
 
-_PAGE_TITLES_EXTRA: dict | None = None
-
-
-def _page_titles_extra() -> dict:
-    """补充页名表（glossary/page_titles_missing.yaml）：只补 terms.yaml 未覆盖的页名。"""
-    global _PAGE_TITLES_EXTRA
-    if _PAGE_TITLES_EXTRA is not None:
-        return _PAGE_TITLES_EXTRA
-    data: dict = {}
-    path = config.GLOSSARY_FILE.parent / "page_titles_missing.yaml"
-    if path.exists():
-        try:
-            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-        except Exception as exc:  # noqa: BLE001
-            log.warning("补充页名表读取失败：%s", exc)
-            data = {}
-    _PAGE_TITLES_EXTRA = data
-    return data
-
-
 def _page_title_ja2zh(name: str, locale: str) -> str:
-    """zh 站点把 WIKI 日文页名翻译成中文；ja 或词表缺条目则保留日文原文。"""
+    """zh 站点把 WIKI 日文页名翻译成中文；ja 或词表缺条目则保留日文原文。
+
+    页名数据（terms.yaml:page_titles + page_titles_missing.yaml + 主线关卡规则）
+    的唯一来源是 pagetitles.py，与站内链接显示名共用，避免两处各兜一次底后不一致。
+    """
     if locale != "zh":
         return name
-    title = _load_glossary().get("page_titles", {}).get(name)
-    if not title:
-        title = _page_titles_extra().get(name)
-    if title:
-        return title
-    # 主线任务页：WIKI 用「メインクエスト/…」，中文统一为「主线任务/…」
-    if name.startswith("メインクエスト/"):
-        return "主线任务/" + name[len("メインクエスト/"):]
-    return name
+    return pagetitles.title_for(name) or name
 
 
 def _write_md(path, title: str, fragment: str, from_slug: str, source_url: str, source_updated: str, synced: str, reviewed: bool, translated: bool, locale: str, pre_sanitized: bool = False, no_prevnext: bool = False) -> None:
@@ -813,9 +740,9 @@ def sync_site() -> None:
                 fragment, translated, reviewed = _read_fragment(slug, locale, name)
             if not fragment:
                 continue
-            # 角色详情页：本名 / CV / 插画 三类字段保留日文原名（页面正文与浮窗同口径）
-            if locale == "zh" and slug.startswith("characters/") and ja_fragment:
-                fragment = _retain_ja_char_rows(fragment, ja_fragment)
+            # 角色详情页「本名/CV/插画」的值保留日文：已由 i18n.render_locale
+            # 在渲染期处理（规则唯一来源 pipeline/escah_pipeline/retain.py），
+            # 此处不再做「渲染完再按行回滚」的二次加工。
             # 术语/俗语类页面：zh 标题补原日文（ja 片段配对，已含则跳过）
             if locale == "zh" and ja_fragment and "list1 list-indent1" in fragment:
                 fragment = _augment_term_originals(fragment, ja_fragment)
@@ -894,12 +821,38 @@ def sync_site() -> None:
     # 只做了 glossary 精确匹配（无块级回退），浮窗会比详情页少译大量技能/效果文本。
     i18n.char_fill_all()
     copied = 0
+    retain_leaks = 0
     for f in config.PARSED_CHAR_DIR.glob("*.json"):
         shutil.copy2(f, char_out / f.name)
         copied += 1
+        # 就地自检（便宜）：保留行的「值」不该有 zh。有就说明抽取/回填又跑偏了，
+        # 在构建日志里显眼报出来（完整验收见 tools/check_retain_ja.py）。
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 损坏文件交给后续流程处理
+            continue
+        for sec in (d.get("sections") or {}).values():
+            for row in sec.get("rows", []):
+                head = next((c.get("t", "") for c in row if c.get("h")), "")
+                if is_retain_label(head):
+                    retain_leaks += sum(
+                        1 for c in row if not c.get("h") and c.get("zh")
+                    )
+    if retain_leaks:
+        log.warning(
+            "保留日文规则自检：%d 个值格仍带中文（应保留日文原名），详见 tools/check_retain_ja.py",
+            retain_leaks,
+        )
     _dump("updates.json", _updates_data(entries, manifest))
     _dump("page-times.json", _page_times_data(entries, manifest))
-    _dump("site-terms.json", {"char_sections": _load_glossary().get("char_sections", {})})
+    # site-terms.json：前端浮窗的术语/规则数据源。retain_ja_rows 由 retain.py 生成，
+    # 保证「值保留日文」的名单只有一份（后端改名单，前端自动跟随，不再各抄一份）。
+    _gloss = _load_glossary()
+    _dump("site-terms.json", {
+        "char_sections": _gloss.get("char_sections", {}),
+        "char_labels": _gloss.get("char_labels", {}),
+        "retain_ja_rows": list(RETAIN_VALUE_LABELS),
+    })
 
     # ---- 5. 图片同步 ----
     # 站点只部署 WebP（assets 下载时就转码，见 imgx）。这里全量覆盖拷贝，并**删掉**
@@ -1057,7 +1010,7 @@ def _updates_data(entries: list[dict], manifest: Manifest) -> dict:
     """
     last_run = manifest.data.get("last_update_run") or ""
     run_date = last_run[:10]
-    glossary_titles = _load_glossary().get("page_titles", {})
+    glossary_titles = pagetitles.titles()
 
     pages: list[dict] = []
     for e in entries:

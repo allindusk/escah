@@ -11,7 +11,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { charModalStore as store } from './charModalStore'
 import { rewriteHtml } from '../../media-rewrite.mjs'
 import charRefs from '../charRefs.json'
-import { enhanceTables, syncAllFullBtns } from '../tableEnhancer'
+import { destroyTables, enhanceTables, syncAllFullBtns } from '../tableEnhancer'
 import { scrollToAnchor, scrollToCurrentHash } from '../anchorNav'
 
 const props = defineProps<{ html: string }>()
@@ -608,6 +608,10 @@ onMounted(() => {
   window.addEventListener('hashchange', onHashChange)
 })
 onUnmounted(() => {
+  // 全屏遮罩 / 筛选下拉是 fixed 定位且被搬到 body 下，切页不清理会盖在新页面上
+  // （destroyTables 早就导出，但一直没人调用）。
+  const host = root.value
+  if (host) destroyTables(host)
   document.removeEventListener('mouseover', onOver)
   document.removeEventListener('mousemove', onMove)
   document.removeEventListener('click', onRgnClick)

@@ -4,7 +4,7 @@
 // 多级嵌套成树，并复用 MirrorContent 的平滑滚动逻辑。
 import { ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useRoute } from 'vitepress'
-import { scrollToAnchor } from '../anchorNav'
+import { resolveAnchorEl, scrollToAnchor } from '../anchorNav'
 
 interface HNode {
   id: string
@@ -103,7 +103,7 @@ function build() {
           { rootMargin: '0px 0px -70% 0px', threshold: 0 },
         )
         items.forEach((n) => {
-          const el = document.getElementById(n.id)
+          const el = resolveAnchorEl(n.id)
           if (el) observer!.observe(el)
         })
       }
@@ -194,7 +194,10 @@ function onClick(e: MouseEvent) {
   const id = href.slice(1)
   // 2026-11-25：目录项可能指向折叠 region 内的标题（目标高度为 0），
   // 交给 anchorNav 先展开折叠块再滚动，否则点了看起来没反应。
-  if (scrollToAnchor(id)) activeId.value = id
+  // 2026-12-02：wiki 的 .oh-toc 链接是百分号编码的，activeId 必须写**解码后的真实 id**，
+  // 否则右侧高亮与 IntersectionObserver 永远对不上（前者用编码串、后者用元素 id）。
+  const el = resolveAnchorEl(id)
+  if (scrollToAnchor(id) && el) activeId.value = el.id
 }
 
 onMounted(() => {

@@ -726,7 +726,12 @@ function onFsKey(e: KeyboardEvent): void {
 
 function openFullscreen(table: HTMLTableElement): void {
   closeFullscreen()
-  const container = table.closest('.escah-tbl') as HTMLElement | null
+  // 与 updateRowCount 同口径：数据统计页的 <table> 自带 .escah-tbl（那是容器 class），
+  // 直接 table.closest('.escah-tbl') 会命中表格自己 → 只把 <table> 搬进全屏层，
+  // 丢掉工具栏与 .table-scroll 包裹（统计页全屏后样式/按钮全没）。
+  const container =
+    (table.parentElement?.closest('.escah-tbl') as HTMLElement | null) ||
+    (table.parentElement as HTMLElement | null)
   if (!container) return
   const parent = container.parentNode as HTMLElement
   const next = container.nextSibling

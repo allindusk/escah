@@ -255,10 +255,8 @@ _LAZY_CLASS = "lazyload"
 
 
 def _img_local_name(src: str) -> str:
-    """源站相对/绝对地址 → 本地文件名 `<sha256(源URL)[:16]>.webp`（与 assets 下载一致）。"""
-    abs_url = urljoin(config.SOURCE_BASE, src)
-    digest = hashlib.sha256(abs_url.encode("utf-8")).hexdigest()[:16]
-    return f"{digest}.{imgx.CANONICAL_EXT}"
+    """源站地址 → 本地文件名；命名规则唯一实现在 imgx.local_name（勿在此复制）。"""
+    return imgx.local_name(src)
 
 
 def _rewrite_images(body: BeautifulSoup, pending_assets: dict[str, str]) -> None:

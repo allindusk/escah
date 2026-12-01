@@ -234,6 +234,44 @@ escah-pipeline sync-site                   # 5. 重建站点
 > （角色浮窗 `zh` 长期不更新的根因）。其中 i18n 漏译的 35 条短技能名已迁移进
 > i18n 真值，其余技能/效果一律以 i18n 为准，排版随 `_blocks` 的换行占位符保留。
 
+### 「值保留日文」规则（唯一来源：`pipeline/escah_pipeline/retain.py`）
+
+角色档案表里有几行的**值**是固有名词，必须显示日文原名（本名 / 声优 / 画师）：
+
+```python
+# pipeline/escah_pipeline/retain.py
+RETAIN_VALUE_LABELS = ("本名", "CV", "イラスト", "イラストレーター", "声優", "原画")
+```
+
+**改名单只改这里**，四个使用方都已收敛到它：
+
+| 使用方 | 作用 |
+|---|---|
+| `chara.extract_character` | 抽取浮窗 JSON 时，这些行的值格不写 `zh` |
+| `i18n.char_fill_all` | 回填浮窗 JSON 时，跳过值格并清理历史遗留的 `zh` |
+| `i18n.render_locale` | 中文详情页**渲染前**给值格打标记，节点译 / 块级回退 / 链接显示名三处都不译 |
+| `CharHoverModal.vue` | 名单经 `site-terms.json` 的 `retain_ja_rows` 下发，前端不再硬编码 |
+
+三条硬约定（都是踩过的坑）：
+
+1. **只锁「值」，不锁「标签」**。标签格永远按词表翻译（`CV→声优`、`イラスト→插画`）。
+   把两者写在同一个 `if` 里，会让上一格的中文串到标签上——2026-12 的真实事故：
+   全站 100 个角色的 CV 标签显示成「情人节 / 万圣节」（特殊属性的值）。
+2. **`名前` 不在名单**。它是发行名，站点有官方译名（`name_zh`），与页面标题同源，照译。
+3. **详情页不许「渲染完再回滚」**。旧实现 `sitegen._retain_ja_char_rows` 靠
+   zh/ja 片段 `<tr>` 行数对齐 + 整格字符串 `replace` 把中文换回日文，页面结构一变
+   （嵌套表 / rowspan / 标签被译）就静默失效，且同一条规则实现了两遍。现在规则在
+   渲染前生效（`i18n._apply_retain_ja`），产物里不会残留标记。
+
+验收（有违反退出码 1，可挂 CI）：
+
+```bash
+python tools/check_retain_ja.py
+```
+
+它同时检查：浮窗 JSON 的保留行值无 `zh`、标签译文与词表一致、标签译文不与值格译文
+相同（串值特征），以及中文详情页保留行与日文页**逐格文本一致**。
+
 ## 8. 站点（VitePress）
 
 - 双 locale：`root` = 日文（`link: /ja/`）、`zh` = 简体中文（`link: /zh/`）
@@ -772,3 +810,56 @@ python tools/_dev/_render_one.py "characters/閃忍ハルカ" zh "char-ref|ilink
 - 换言之技术上可行；放弃的理由是「3129 个 LFS 重命名 + 巨大 diff」换来的收益不值，
   而且对照表已经解决了「看名字知道是什么」这个真实痛点。
   真要改名时按同一思路重写一份 dry-run 调研脚本即可（当初那份一次性脚本已在 2026-10-21 清理中移除）。
+
+## 15. 重复实现审计（2026-12，后续改动请先读本节）
+
+项目经由多个模型/多次迭代叠加，存在同一个功能被实现多份的情况。本节登记**已统一**的
+落点与**尚未统一**的清单；新增/修改功能时，先查这里，不要凭空再造第二份。
+
+### 15.1 判定口径
+
+- **A 类（必须统一）**：同一概念多份实现，且**口径不同**——同一输入会得到不同结果，
+  或只有一处知道某条规则（其余静默漏掉）。这类问题在线上一定表现为"同一内容两种样子"。
+- **B 类（保留）**：看似重复但语义确实不同（例：`statpages._JP_ONLY` 的日式汉字启发式、
+  `sitegen._TERM_KANA_RE` 的标题补日文）。保留，但要在调用处写清"为什么不能用另一个"。
+
+### 15.2 已统一（含踩过的坑）
+
+| 概念 | 原状 | 现在唯一落点 |
+|---|---|---|
+| 「值保留日文」名单 | 4 份硬编码（chara/i18n/sitegen/Vue），成员还不一致 | `pipeline/escah_pipeline/retain.py` → 前端经 `site-terms.json.retain_ja_rows` 下发 |
+| 日文判定正则 | `parser_puki` 与 `i18n` 逐字重复；另有 7 份语义各异的就近定义 | `textutil.py`（`JA_TEXT_RE` / `KANA_RE`），语义不同的 7 份留在原地并注明用途 |
+| 图片本地命名 | `parser_puki._img_local_name` 与 `registry._img_local_name` 两份复制 | `imgx.local_name()` / `imgx.local_path()` |
+| 页面中文名 | `i18n._build_page_slug_zh()` 引用了不存在的函数与错的 API，异常被吞 → 601 条 `page_titles` **从未生效**；`sitegen` 另有一套 | `pagetitles.py`（`titles/title_for/slug_titles/name_for_href`），页面标题、侧栏、站内链接显示名共用 |
+| 角色中文名 | `name_zh()` 与 `_name_zh()` 逐行相同 | 只保留 `i18n.name_zh()` |
+| 锚点解析 | DocOutline / MobileToc / MirrorContent 各自 `getElementById`，wiki 的 `.oh-toc` 链接是百分号编码 → 点目录没反应 | `anchorNav.resolveAnchorEl()`（先原文再 decode）+ `scrollToAnchor()` 唯一滚动实现 |
+| 表格全屏容器 | `updateRowCount` 已绕开"`<table>` 自带 `.escah-tbl`"，`openFullscreen` 没绕 → 统计页全屏丢工具栏/包裹 | 两处统一用 `table.parentElement.closest('.escah-tbl')` |
+| 表格清理 | `destroyTables()` 导出了但没人调用 → 切页后全屏遮罩/筛选下拉残留 | `MirrorContent` 卸载时调用 |
+
+### 15.3 待统一（按风险排序，动之前先量影响面）
+
+| # | 概念 | 现状（证据） | 风险 | 建议落点 |
+|---|---|---|---|---|
+| 1 | 词表优先级 | 4 套链：`apply_glossary`（r18>hf>names>terms>phrases）、`_glossary_zh`（retain>phrases>terms>names>hf）、`render_locale`（terms>names>hf>…>phrases）、`char_fill_all`（页词典>terms>names>hf）。**已有实锤冲突**：`フレーバーテキスト` 在 `terms.char_values`=角色背景文本、`high_freq`=设定说明 → 节点级与块级显示不同中文 | 高：同一词两种译文 | `glossary.py`：一次加载 + 唯一 `resolve(ja, kind)` |
+| 2 | 角色浮窗 vs 详情页译文链 | `char_fill_all` 缺数字模板 / `phrases_manual` / `_correct_text` / `_enforce_block_names`；块优先与节点优先顺序也不同 | 高：同一格两种结果 | 让 `char_fill_all` 调渲染用的同一个 `resolve_zh()` |
+| 3 | base / 站内链接 | `config.py`、`config.ts`、`seo.ts`、`build.mjs` 各有一份；另有 6 种生成/修补方式（`withBase`、流水线写死 `/escah/`、`fixInternalLinks`、相对路径、手拼 `BASE_URL`） | 高：换部署路径即死链（`deploy.yml` 靠"重跑 sync + build"规避） | `site/site-meta.mjs` 单一常量 + 流水线只写 `/zh|/ja` 前缀 |
+| 4 | 语言判定 | `isZh()`（默认 ja）、`MirrorContent.deriveLocale`（默认 zh）、`langScroll.splitLocale`、`documentElement.lang`、`tableEnhancer` 不判定 | 中高：SSR/CSR 可能相反；日文站出现中文按钮 | 统一 `isZhLang(lang)`，组件一律走 `useData().lang` |
+| 5 | 滚动/锚点偏移 | `anchorNav`（navH+10）、`mobile.css`（nav+localnav+8）、`UpdateRecord`（80px）、桌面原生 0 | 中：落点差 2~16px | 只保留 CSS 变量 `--escah-anchor-offset`，`anchorNav` 读取 |
+| 6 | 前端 UI 文案 | `tableEnhancer`/`DocOutline`/`MobileToc`/`UpdateRecord`/`mobileUX` 里中文硬编码（日文站也显示中文）；`i18n/ja.json,zh.json` 有结构但没这些键 | 中：ja 站中文 UI | 文案并入 `i18n/*.json`，`enhanceTables(root,{t})` |
+| 7 | 表格内取值/表头归一化 | `tableEnhancer` 内单元格文本 4 套、表头 3 套；页面规则两张同义前缀表 | 中：排序/筛选/长文本阈值对同一格取值不同 | 抽 `cellText()` / `headerLabel()` / `PAGE_RULES` |
+| 8 | 更新记录 | `UpdateRecord` 与 `MirrorChangelog` 模板+CSS 整段复制；`UpdatesLog` 与 `RecentUpdates` 对"最近"定义不同；首页数字与 `updates.json.stats` 各存一份 | 中 | 抽 `<ChangelogList :limit>`；"最近"由 `updates.json` 定义 |
+| 9 | 页面元数据/评论签名 | 元数据 3 个正则；评论签名 6 个正则（前 3 个已被第 4 个覆盖） | 低 | `textutil.is_metadata_text()` + 一处签名清理 |
+| 10 | 标题归一化 | `table_sync._norm_heading` 与 `sitegen._plain_heading` 等价两份；`i18n._norm`（NFC、只去尾 †）是另一套 | 低（目前一致） | `textutil.heading_key()` / `glossary_key()` 明确区分 |
+
+### 15.4 硬规则（新增功能时逐条对照）
+
+1. **一个概念只允许一个来源**。动手前先 `grep` 概念名，确认没有第二份；有就先合并。
+2. **名单/规则只写后端一份**。前端需要时经 `site-terms.json` 下发（参考 `retain_ja_rows`），
+   不要在 `.vue/.ts` 里再抄一份字符串表。
+3. **渲染期解决，禁止"渲染完再用正则回滚"**。旧 `_retain_ja_char_rows` 就是反例：
+   靠 `<tr>` 行数对齐 + 整串 replace，结构一变静默失效。
+4. **异常不许裸 `except: pass`**。至少 `log.warning`；`_build_page_slug_zh` 就是因为吞异常，
+   601 条页名失效了整整一个版本没人发现。
+5. **改完必须跑验收**：`python tools/check_retain_ja.py`；站点改动再 `sync-site` + `node build.mjs build`，
+   并用真实 DOM 验证（hover 浮窗、点目录、全屏按钮），不要只看截图或只跑语法检查。
+6. **新增重复实现时，必须在本节登记**（写清为什么不能复用），否则视为回归。

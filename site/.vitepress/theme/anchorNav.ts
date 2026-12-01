@@ -6,12 +6,22 @@
 // scrollTo 等于"点了没反应"，用户看到的就是目录跳不过去。
 // 因此跳转前先把目标所在的所有折叠祖先展开，再滚动。
 //
-// 另外：展开折叠块会让上方内容**长高**，跳转前算好的 y 立刻失效；再加上 smooth
-// 滚动动画期间连续点击会互相打断。所以这里不用 smooth，改为"即时滚动 + 连续几帧
-// 按目标当前位置纠偏"，保证展开/图片加载等后续重排之后仍落在标题上。
-
+// 2026-12-01 重构：把「跳转后每 75ms 无条件 scrollTo、连刷 16 次」的旧做法整体换掉。
+//   旧做法的三个硬伤：
+//     ① 时长是拍脑袋的：布局 50ms 就稳定时白刷 1.2s，1.3s 才变化时又够不着；
+//     ② 与「页面到底变没变」无关，纯定时器驱动，天生脆弱；
+//     ③ 无条件跟用户抢滚动位置 —— 点完目录立刻往下滚，每滚 150px 就被拉回 150px，
+//        观感就是"正文被向上回滚一段距离"（真实滚轮实测复现）。
+//   现在的规则（pinTo）：
+//     · 每 40ms 量一次目标位置，**只有偏差 > 1px 才写 scrollTo**，不偏就一个字节都不写；
+//     · 窗口最多 1.2s，覆盖折叠块展开、表格工具栏按钮显隐、字体/图片撑高等迟到布局；
+//     · 任何用户输入（滚轮 / 触摸 / 按键 / 按下指针）立即终止，绝不抢滚动；
+//     · 目标已被路由换掉或移除（isConnected=false）立即终止，避免误滚新页面；
+//     · 因此不再需要「50ms 跳一次 + 500ms 再盲跳一次」的双保险（旧 scrollToCurrentHash）。
+//
 // 2026-11-26 补：折叠块里的表格在增强时 `display:none`（宽度 0），全屏/重置按钮被判为
-// 「不需要」而隐藏；这里展开后要像手动点开一样重算按钮可见性，否则跳过去看不到「表格全屏」。
+// 「不需要」而隐藏；展开后要像手动点开一样重算按钮可见性，否则跳过去看不到「表格全屏」。
+// 现在这一步放在定位之前（下一帧）执行，避免按钮显隐晚于定位、把刚对好的标题顶走。
 import { syncAllFullBtns } from './tableEnhancer'
 
 /** 展开目标元素所在的所有折叠 region（PukiWiki .rgn-container），返回是否有展开动作。 */
@@ -48,38 +58,101 @@ function desiredTop(): number {
   return navH + 10
 }
 
+/* ------------------------------------------------------------------ */
+/* 定位                                                                */
+/* ------------------------------------------------------------------ */
+
 /**
- * 即时滚动到目标，并在随后的若干帧里持续纠偏。
- * 展开折叠块、懒加载图片等都会在滚动后继续改变上方高度，单次计算容易差一大截。
- * 连续点击不同目录项时，只保留最后一次的纠偏循环，避免两套循环互抢滚动位置。
+ * 用户是否已经自己滚动过页面（滚轮 / 触摸 / 键盘 / 按下指针）。
+ *
+ * ⚠️ 只认显式输入信号，不认 scroll 事件 —— 定位自己也会触发 scroll，用 scroll 判断会自锁。
  */
-let jumpToken = 0
-function jumpTo(target: HTMLElement): void {
-  const token = (jumpToken += 1)
-  let ticks = 0
-  const correct = () => {
-    if (token !== jumpToken) return
-    const delta = target.getBoundingClientRect().top - desiredTop()
-    if (Math.abs(delta) > 2) {
+let userMoved = false
+let intentBound = false
+function trackUserIntent(): void {
+  if (intentBound) return
+  intentBound = true
+  const mark = () => {
+    userMoved = true
+  }
+  window.addEventListener('wheel', mark, { passive: true })
+  window.addEventListener('touchstart', mark, { passive: true })
+  window.addEventListener('pointerdown', mark, { passive: true })
+  window.addEventListener('keydown', mark)
+}
+
+/** 定位窗口上限：覆盖首屏字体/图片/表格宽度的迟到重排，再长只是浪费。 */
+const PIN_MAX_MS = 1200
+
+/** 复核间隔：40ms 足够让迟到布局"看得见地"被纠回来，又不会把滚动写成连续动画。 */
+const PIN_STEP_MS = 40
+
+/** 连续点击不同目录项时只保留最后一次定位（后一次作废前一次的窗口） */
+let pinToken = 0
+
+/**
+ * 把目标钉到「导航栏下方 10px」处。
+ *
+ * 先量偏差，偏了才即时 scrollTo（不用 smooth：动画期间连续点击会互相打断、且难以纠偏）；
+ * 之后在窗口内每隔 40ms 复核，只有被迟到布局顶走了才再纠一次。位置稳定时不做任何写操作。
+ *
+ * ⚠️ 复核用 setTimeout 而不是 requestAnimationFrame：rAF 在窗口被遮挡/未出帧时会被浏览器
+ * 整体冻结（实测某 webview 里 6 分钟只跑 1 帧），冻结期间发生的重排就再也纠不回来；
+ * 定时器即使不画帧也照常触发，代价只是每 40ms 读一次 rect（无写操作时几乎零成本）。
+ */
+function pinTo(target: HTMLElement): void {
+  trackUserIntent()
+  // 新一轮定位：之前（上一个锚点 / 上一次跳转）的用户输入不再作废本次定位
+  userMoved = false
+  const token = (pinToken += 1)
+  const offset = desiredTop()
+  const deadline = performance.now() + PIN_MAX_MS
+  const step = () => {
+    if (token !== pinToken || userMoved || !target.isConnected) return
+    const delta = target.getBoundingClientRect().top - offset
+    if (Math.abs(delta) > 1) {
       window.scrollTo({ top: Math.max(0, (window.scrollY || 0) + delta), behavior: 'auto' })
     }
-    // 刚展开的折叠块里，表格此刻才有宽度：重算「表格全屏 / 重置」按钮
-    if (ticks === 0 || ticks === 6) syncAllFullBtns()
-    ticks += 1
-    // 展开折叠块/图片加载会让上方内容持续长高，纠偏窗口留够 ~1.2s
-    if (ticks < 16) window.setTimeout(correct, 75)
+    if (performance.now() < deadline) window.setTimeout(step, PIN_STEP_MS)
   }
-  correct()
-  // 表格宽度也可能在图片/字体加载后变化，收尾再算一次
-  window.setTimeout(() => {
-    if (token === jumpToken) syncAllFullBtns()
-  }, 1300)
+  step()
+}
+
+/**
+ * 定位前的准备：让「表格全屏 / 重置」按钮先按真实宽度算完显隐。
+ * ① 折叠块刚展开时表格还量不到宽度（display:none → 0），必须重算，否则跳过去没有「表格全屏」；
+ * ② 读 scrollWidth 会强制一次布局，刚好也是 pinTo 需要的最终布局；
+ * ③ 图片/字体落地还可能改变溢出判定，展开过的再补一次（幂等，只动按钮显隐，不动滚动位置）。
+ */
+function settleTables(expanded: boolean): void {
+  syncAllFullBtns()
+  if (expanded) window.setTimeout(syncAllFullBtns, 800)
+}
+
+/** 解析锚点 id → 元素：先按原文查，再按 decodeURIComponent 查。
+ *
+ * wiki 正文里的页内目录（official-help 的 .oh-toc 等）链接是**百分号编码**的
+ * （`#%E5%85%B3%E4%BA%8E...`），而标题 id 是解码后的原文。各组件各自
+ * `getElementById(href.slice(1))` 时永远查不到 → 点目录没反应。
+ * 这里是全站唯一的锚点解析入口（DocOutline / MobileToc / MirrorContent 共用）。
+ */
+export function resolveAnchorEl(id: string): HTMLElement | null {
+  if (!id) return null
+  const direct = document.getElementById(id)
+  if (direct) return direct
+  try {
+    const dec = decodeURIComponent(id)
+    if (dec !== id) return document.getElementById(dec)
+  } catch {
+    /* 非法转义：按原文处理 */
+  }
+  return null
 }
 
 /** 滚动到指定 id 的标题（必要时先展开折叠块）。返回目标是否存在。 */
 export function scrollToAnchor(id: string): boolean {
   if (!id) return false
-  const target = document.getElementById(id)
+  const target = resolveAnchorEl(id)
   if (!target) {
     if (typeof history.replaceState === 'function') {
       history.replaceState(null, '', '#' + id)
@@ -87,16 +160,21 @@ export function scrollToAnchor(id: string): boolean {
     return false
   }
 
-  expandRgnAncestors(target)
-  jumpTo(target)
+  const expanded = expandRgnAncestors(target)
+  settleTables(expanded)
+  pinTo(target)
 
   if (typeof history.replaceState === 'function') {
-    history.replaceState(null, '', '#' + id)
+    // 写回真实 id（可能是解码后的形式），避免地址栏与页面锚点不一致
+    history.replaceState(null, '', '#' + target.id)
   }
   return true
 }
 
-/** 带 #hash 直接打开页面时（或刷新后），同样先展开再跳转。 */
+/**
+ * 带 #hash 直接打开页面时（或刷新 / 浏览器前进后退），同样先展开再定位。
+ * 正文是挂载后注入的：目标暂时不存在就短暂重试 —— 用户一动手就放弃，绝不把人拽走。
+ */
 export function scrollToCurrentHash(): void {
   if (typeof window === 'undefined') return
   const raw = (window.location.hash || '').replace(/^#/, '')
@@ -107,19 +185,19 @@ export function scrollToCurrentHash(): void {
   } catch {
     /* 保持原样 */
   }
-  // 正文是挂载后异步注入的，首屏这一刻目标可能还不存在 → 轮询等待
+  trackUserIntent()
+  // 本次定位开始：清掉上一页遗留的用户输入标记（否则新页的 hash 定位会被直接跳过）
+  userMoved = false
   let tries = 0
   const attempt = () => {
+    if (userMoved) return
     const target = document.getElementById(id)
     if (!target) {
-      tries += 1
-      if (tries <= 60) window.setTimeout(attempt, 100)
+      if (tries++ < 20) window.setTimeout(attempt, 100)
       return
     }
-    expandRgnAncestors(target)
-    window.setTimeout(() => jumpTo(target), 50)
-    // 首屏图片/表格陆续加载会继续改变上方高度，稍后再纠偏一次
-    window.setTimeout(() => jumpTo(target), 500)
+    settleTables(expandRgnAncestors(target))
+    pinTo(target)
   }
   attempt()
 }

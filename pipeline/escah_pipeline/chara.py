@@ -16,16 +16,16 @@ from .logutil import get_logger
 from .parser_puki import needs_translation, safe_id
 from .registry import extract_characters, load_registry
 from . import i18n
+from .retain import is_retain_label
 from .snapshot import page_filename
 
 log = get_logger()
 
 SECTION_KEYS = ("プロフィール", "入手方法", "基本ステータス", "詳細ステータス", "必殺技", "固有効果")
 
-# 这些「行标签」的值是固有名词（人名/画师名/声优名），项目要求保留日文原名：
-# 角色详情页、角色浮窗（hover 预览 + 点击固定窗）、CV 页、原画页统一不译。
-# 注意：这里只比对**行标签**；标签本身仍按中文显示（本名 / 声优 / 插画）。
-_RETAIN_JA_LABELS = ("本名", "CV", "イラスト", "イラストレーター", "声優", "原画")
+# 「值保留日文原名」的行标签名单统一在 retain.py（本文件、i18n.char_fill_all、
+# i18n.render_locale、前端浮窗共用一份），此处不再维护第二份字符串表。
+# 注意：名单只约束**值**；标签格永远按词表翻译（CV→声优）。
 
 # 私用区哨兵：用于把 <br> 先替换为占位符，get_text 后再切回换行，
 # 从而在收拢空白的同时保留原始 <br> 换行（必殺技/固有効果 多为多行文本）。
@@ -122,24 +122,36 @@ def extract_character(name: str, raw_html: str) -> dict | None:
             if any(_section_key_of(t.get_text(strip=True)) for t in r_ths):
                 break
             # 表头为「本名 / CV / イラスト（イラストレーター）」的行：值是固有名词，
-            # 项目要求保留日文原名，**不注入中文**（角色页、角色浮窗同口径）。
+            # 项目要求保留日文原名，**值不注入中文**（角色页、角色浮窗、前端共用
+            # retain.is_retain_label 这一份名单）。
             row_label = r_ths[0].get_text(strip=True) if r_ths else ""
-            row_keep_ja = row_label in _RETAIN_JA_LABELS
+            if not row_label:
+                cells_all = r.find_all(["th", "td"], recursive=False)
+                row_label = _cell_text(cells_all[0]) if cells_all else ""
+            row_keep_ja = is_retain_label(row_label)
             cells: list[dict] = []
             for c in r.find_all(["th", "td"], recursive=False):
                 text = _cell_text(c)
                 has_img = c.find("img") is not None
                 if has_img and not text:
                     continue  # 立绘单元格不进入悬浮窗（纯文本要求）
-                cell = {"h": c.name == "th", "t": text}
+                is_head = c.name == "th"
+                cell = {"h": is_head, "t": text}
                 if c.get("colspan"):
                     cell["cs"] = int(c["colspan"])
                 if c.get("rowspan"):
                     cell["rs"] = int(c["rowspan"])
                 if needs_translation(text):
                     cell["tr"] = True
-                # 本名/CV/插画 三类行：保留日文原名，不注入中文
-                if not row_keep_ja:
+                # 每个单元格独立求译文，zh 必须在本格重新赋值：此前它只在
+                # 「非保留行」分支里被赋值，保留行（本名/CV/插画）会直接沿用上一格
+                # 的中文，导致「特殊属性=情人节」串到 CV 标签上（全站 100+ 角色）。
+                # 保留行只锁「值」不锁「标签」：标签仍按词表译（CV→声优），
+                # 标签格额外走站点术语兜底（フレーバーテキスト 等）。
+                zh: "str | None" = None
+                if is_head:
+                    zh = i18n.char_label_zh(text)
+                elif not row_keep_ja:
                     zh = i18n.char_cell_zh(text)
                 if zh:
                     cell["zh"] = zh
@@ -197,13 +209,16 @@ def extract_all_characters(force: bool = False) -> None:
     entries = [e for e in load_registry() if e.get("category") == "character-detail"]
     charlist_raw = config.RAW_DIR / page_filename(config.CHARLIST_PAGE)
     # 增量依赖：这些文件比输出新时，对应角色必须重解析
-    # （一览页快照 → icon/実装日；names.yaml → name_zh 译名）
+    # （一览页快照 → icon/実装日；names.yaml / characters_generated.yaml → name_zh 译名）
     deps: "list[Path]" = []
     if charlist_raw.exists():
         deps.append(charlist_raw)
-    names_yaml = config.ROOT / "glossary" / "names.yaml"
-    if names_yaml.exists():
-        deps.append(names_yaml)
+    for yml in ("names.yaml", "characters_generated.yaml"):
+        p = config.ROOT / "glossary" / yml
+        if p.exists():
+            # 生成表由 tools/gen_char_names.py 产出；漏挂它会出现「i18n 已用新名、
+            # 角色 JSON 的 name_zh 还是旧名」的三处不一致（浮窗名/标题/charRefs）。
+            deps.append(p)
 
     # 第一遍只比 mtime 与字段完整性（不解析任何 HTML）→ 无变化时构建零开销
     todo: "list[tuple[str, Path, Path, dict]]" = []
@@ -253,8 +268,9 @@ def extract_all_characters(force: bool = False) -> None:
         data["rarity"] = e.get("rarity")
         data["icon"] = icon_map.get(name) or e.get("icon")
         data["name_zh"] = i18n.name_zh(name)
-        if name in release_map:
-            data["release_date"] = release_map[name]  # 实装日期（原样，可能为空字符串）
+        # 实装日期必须**总是**写入（无则空串）：_REQUIRED_FIELDS 里有它，缺字段会被
+        # 判成「历史产物」→ 每次增量都重提取（实测每次构建固定重抽 68 个，永远不收敛）。
+        data["release_date"] = release_map.get(name, "")
         out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         ok += 1
     log.info("角色提取完成：重提取 %d，跳过 %d（已是最新），失败 %d",

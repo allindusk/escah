@@ -12,8 +12,12 @@
 """
 from __future__ import annotations
 
+import hashlib
 import io
 from pathlib import Path
+from urllib.parse import urljoin
+
+from . import config
 
 CANONICAL_EXT = "webp"
 # 有损质量：小图（头像/图标/UI 截图）取高一点，大图（立绘/横幅）取 88 视觉上已无差异
@@ -22,6 +26,22 @@ QUALITY_LARGE = 88
 QUALITY_ANIM = 80
 METHOD = 6  # 0~6，越大越慢越小；6 对本站 3000 张量级可接受
 SMALL_EDGE = 200  # 短边 ≤ 该值视为小图
+
+
+def local_name(src: str) -> str:
+    """源站相对/绝对地址 → 本地文件名 `<sha256(源URL)[:16]>.webp`。
+
+    **全站唯一的图片命名实现**：`parser_puki`（正文 img 改写）与 `registry`
+    （角色头像 icon 字段）都必须调这里，否则 frag 里的 `/img/x.webp` 会在磁盘上找不到。
+    """
+    abs_url = urljoin(config.SOURCE_BASE, src)
+    digest = hashlib.sha256(abs_url.encode("utf-8")).hexdigest()[:16]
+    return f"{digest}.{CANONICAL_EXT}"
+
+
+def local_path(src: str) -> str:
+    """同上，但带 `img/` 前缀（用于 data/parsed 里的 `icon` 等站内相对路径字段）。"""
+    return "img/" + local_name(src)
 
 
 def _pil():

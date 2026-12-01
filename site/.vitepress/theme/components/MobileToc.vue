@@ -11,6 +11,7 @@
  */
 import { ref, onMounted, onUnmounted, nextTick, watch } from 'vue'
 import { useRoute } from 'vitepress'
+import { scrollToAnchor } from '../anchorNav'
 
 const route = useRoute()
 const hasToc = ref(false)
@@ -57,15 +58,9 @@ function onItemClick(e: MouseEvent): void {
   if (!href.startsWith('#')) return
   const id = href.slice(1)
   close()
-  const target = document.getElementById(id)
-  if (!target) {
-    history.replaceState(null, '', '#' + id)
-    return
-  }
-  window.setTimeout(() => {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    history.replaceState(null, '', '#' + id)
-  }, 60)
+  // 统一走 anchorNav：它负责百分号编码解码、展开折叠块、按固定偏移落位，
+  // 与桌面右侧目录同一个实现（此前这里是 scrollIntoView，落点和桌面差 2~16px）。
+  requestAnimationFrame(() => scrollToAnchor(id))
 }
 
 function onKey(e: KeyboardEvent): void {

@@ -302,15 +302,8 @@ def _icon_exists(icon: str) -> bool:
 
 
 def _img_local_name(src: str) -> str:
-    """把 wiki 原始图片 src 转成本地存储名（与 parser_puki._rewrite_images 完全一致）：
-    `img/<sha256(源URL)[:16]>.webp`。
-
-    角色头像图经 assets 管线以该名下载（下载时转成 WebP）到 data/assets/img（构建进 dist/img）。
-    浮窗组件据此路径 withBase('img/'+icon) 显示头像。
-    """
-    abs_url = urljoin(config.SOURCE_BASE, src)
-    digest = hashlib.sha256(abs_url.encode()).hexdigest()[:16]
-    return f"img/{digest}.{imgx.CANONICAL_EXT}"
+    """角色头像 → 站内相对路径 `img/<hash>.webp`；命名规则唯一实现在 imgx.local_path。"""
+    return imgx.local_path(src)
 
 
 def extract_char_rows(html: str,
@@ -574,9 +567,19 @@ def discover(offline: bool = False) -> None:
                     "category": "character-detail",
                     "mode": "static",
                 })
+                # 稀有度以「キャラクター一覧」的 SSR/SR/R 分区为权威：剧情 NPC / 支援者
+                # 转正成抽卡角色时（实测 幻魔リシュリー 2026-11-25 由 NPC 变为期间限定 SSR），
+                # 旧逻辑「已有 rarity 就不覆盖」会让她永远带 NPC 标签 → charRefs.json 的
+                # noPopup 名单据此把她整站排除，名字/头像悬停都不弹角色浮窗。
+                # 故允许正式稀有度覆盖非正式标签，并把头像换成角色一览页的抽卡版头像。
+                formal_rarity = c.get("rarity") if sections else None
+                if formal_rarity and entry.get("rarity") not in RARITY_SECTIONS:
+                    entry["rarity"] = formal_rarity
+                    if c.get("icon"):
+                        entry["icon"] = c["icon"]
                 # サポーター / NPC 两类没有稀有度分区，直接用目录名当分类标签
                 # （角色数据 JSON 与浮窗的 rarity 字段据此显示「サポーター」「NPC」）
-                if not entry.get("rarity"):
+                elif not entry.get("rarity"):
                     entry["rarity"] = c.get("rarity") or dir_name
                 # 图标：缺失、**或指向本地不存在的文件**时用目录页快照重算。
                 # 2026-11-13：旧逻辑「已有 icon 就永不覆盖」让懒加载占位哈希
