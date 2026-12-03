@@ -695,7 +695,7 @@ def _augment_term_originals(zh_html: str, ja_html: str) -> str:
     def repl(m: "re.Match") -> str:
         zh_txt = m.group(1)
         ja_txt = _TAG_RE.sub("", next(ja_iter, "")).strip()
-        if ja_txt and not _has_kana(zh_txt) and _has_kana(ja_txt):
+        if ja_txt and not _has_kana(zh_txt) and _has_kana(ja_txt) and "（" not in zh_txt:
             return (
                 f'<dt>{zh_txt}<span class="term-ja">（{ja_txt}）</span></dt>'
             )

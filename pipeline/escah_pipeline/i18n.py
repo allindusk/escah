@@ -452,6 +452,16 @@ def _learn_corrections() -> None:
     if _LEARNED:
         return
     _LEARNED = True
+    # ---- 2026-12-03 关闭「从全站 i18n 反推 错译→正译」的机械学习 ----
+    # 口径：词表 glossary/*.yaml 是唯一事实来源（逐条人工/AI 维护），
+    # 译文里的错名一律按页改 data/parsed/i18n 原文，不再让构建期自己推断。
+    # 起因：两个名字节点残留「天」，据此学到「天→天都」，把「每天/冬天/天津垓」全站改坏。
+    corr = {k: v for k, v in _READING_CORR.items() if k != v}
+    cp = sorted(corr.items(), key=lambda kv: len(kv[0]), reverse=True)
+    _CORR_MAP = {w: z for w, z in cp}
+    _CORR_RE = re.compile("|".join(re.escape(w) for w, _ in cp)) if cp else None
+    return
+
     _load_name_glossary()
     _load_high_freq_glossary()
     # 合并 names + high_freq（names 优先，专有名词不被通用术语覆盖），用于 JA 精确匹配学习「错译 ZH → 规范 ZH」
