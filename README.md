@@ -8,40 +8,47 @@
 
 | 站点 | 地址 | 说明 |
 |---|---|---|
-| Cloudflare Pages | <https://escah.pages.dev/> | 全球 CDN，地址最短 |
+| Cloudflare Pages | <https://escah.pages.dev/> | 全球 CDN，根路径部署，地址最短 |
 | GitHub Pages | <https://allindusk.github.io/escah/> | 与代码仓库同源，国内访问可能偏慢 |
 | 原站 | <https://escalationheroines.wikiru.jp/> | 内容与数值以原站为准 |
 
 进站默认简体中文，右上角可切换「日文 / 中文」与「访问线路」；两个镜像内容完全一致，哪个快用哪个。
+切换语言后会停在原来读到的那一节，不会跳回页首。
 
-> 个人非商业爱好项目，**随缘更新**。中文为 AI 翻译 + 人工校对，难免生硬或漏译；数据有出入时请以原站为准。
+> 个人非商业爱好项目，**随缘更新**。中文为 AI 翻译 + 人工精校，难免仍有生硬或漏译；数据有出入时请以原站为准。
 
 ---
 
 ## 站点里有什么
 
-镜像 755 个页面（450 个角色详情页 + 257 个装备 / 剧情等子页 + 48 个主页面），约 3100 张图片；
-每页都有日文原文与中文译文两版（部分译文仍在持续完善）。
+镜像原站的全站攻略内容：角色详情（SSR / SR / R / 支援者 / NPC）、装备与道具、
+主线关卡、B宇宙、Raid，以及必杀技 / 固有特效 / 声优 / 原画等一览页，
+每页都有日文原文与中文译文两版。
+
+页面数与收录角色数会随原站更新而变化，**以站点首页的统计块为准**
+（`sync-site` 时按页面注册表实时计算）；图片与译文的规模同理，不在文档里记死数字，
+避免与实际内容脱节。
 
 | 栏目 | 内容 |
 |---|---|
-| **角色** | 角色一览（SSR / SR / R）、支援者、NPC、450 个角色详情页；必杀技一览、固有特效一览、可筛选分类一览；寝室场景一览、原画索引、声优一览、实装历史 |
+| **角色** | 角色一览（SSR / SR / R）、支援者、NPC、角色详情页；必杀技一览、固有特效一览、可筛选分类一览；寝室场景一览、原画索引、声优一览、实装历史 |
 | **游戏指南** | 新手指南、常见问题、实用小技巧、扭蛋 |
-| **系统** | 战斗 → Raid（推荐角色 / 增益减益一览 / 编队示例）、B 宇宙、广域战与地图、歼灭战；界限突破、觉醒强化、等级上限提升、宝箱、交换所、角色交换所、图鉴收藏、商店（VIP 等级） |
-| **装备与道具** | 装备一览、超昂装备、道具一览、道具价值速查表 |
-| **任务与使命** | 主线剧情、全剧情实装顺序、主线任务、每日任务、任务一览、活动一览 |
+| **系统** | 战斗 → Raid（推荐角色 / 增益减益一览 / 编队示例）、B 宇宙、广域战与地图列表、歼灭战；界限突破、觉醒强化、等级上限提升、宝箱、交换所、角色交换所、图鉴收藏、商店（VIP 等级） |
+| **装备与道具** | 装备一览、超昂装备、装备详情页、道具一览、道具价值速查表 |
+| **任务与使命** | 主线剧情、全剧情实装顺序、主线关卡、每日任务、任务一览、活动一览 |
 | **其他** | 官方帮助中心、术语集、俗语集、Tips 一览、数据统计、更新记录 |
 
 **比原站多做的事**
 
-- **中日双语并排**：日文页保留原站原貌，中文页全站翻译（含正文、表格、技能说明）
-- **角色浮窗**：鼠标悬停或点击角色名 / 头像，直接弹出属性与技能卡，不用跳页
-- **表格增强**：全站表格支持表头排序、列筛选、全屏查看，横向长表可用 Shift + 滚轮横滑
-- **图片灯箱**：点正文里的图片原地放大
-- **阅读布局**：导航栏可切换超宽 / 标准宽度，随时收起左侧导航与右侧目录；阅读偏好会被记住
+- **中日双语并排**：日文页保留原站原貌，中文页全站翻译（正文、表格、技能说明、页面标题）
+- **角色浮窗**：鼠标悬停或点击角色名 / 头像，直接弹出属性、技能与人物档案，不用跳页
+- **表格增强**：表头排序、列筛选、全屏查看、Shift + 滚轮横滑；长表按规模自动冻结表头与首列
+- **图片灯箱**：点正文图片原地放大；动图默认先给首帧（鼠标设备进视口自动播放，触屏点一下才播）
+- **阅读布局**：导航栏可切换超宽 / 标准宽度，随时收起左侧导航与右侧目录，偏好会被记住
 - **页面信息**：每页底部标注原站更新日、本次同步时间、翻译状态角标，并可一键跳回原站对应页
-- **数据统计**：把攻略作者的实测数据（歼灭战报酬、D2P 扭蛋、战斗箱子掉落、宝箱开箱效率等 15 页）做成可排序表格
-- **手机适配**：移动端专门排版，含悬浮目录与回到顶部
+- **数据统计**：把攻略作者的实测数据（歼灭战报酬、D2P 扭蛋、战斗箱子掉落、宝箱开箱效率）做成可排序筛选的表格
+- **省流量与加载体验**：大图按屏幕宽度给出多档尺寸，动图先给轻量首帧、需要时再播放；换页较慢时顶部出现进度条
+- **手机适配**：页面树与页内目录改为底部弹出面板，左右两个悬浮按钮，适配 iPhone 安全区与手机 QQ 内置浏览器
 
 ---
 
@@ -53,7 +60,8 @@
 
 ### 想在本地跑起来
 
-需要 **Python ≥ 3.11**、**Node.js 20**、**Git LFS**（图片资产以 LFS 存管）。
+需要 **Python 3.11+**、**Node.js 20**、**Git LFS**（图片资产以 LFS 存管）。
+三者版本分别以 `pipeline/pyproject.toml` 与 `.github/workflows/deploy.yml` 为准。
 
 ```bash
 git lfs install
@@ -65,7 +73,7 @@ pip install -e pipeline        # 安装后可用 escah-pipeline 命令
 cd site && npm ci && cd ..
 ```
 
-> 仓库带全站图片（Git LFS，约 200 MB+），首次 `clone` / `lfs pull` 会慢一些；
+> 仓库带全站图片（Git LFS），首次 `clone` / `lfs pull` 会慢一些；
 > 如果只想要页面结构和代码、暂时不要图片，可以 `GIT_LFS_SKIP_SMUDGE=1` 克隆后再按需 `git lfs pull`。
 
 Windows 下可直接双击脚本：
@@ -86,15 +94,28 @@ node build.mjs build                       # 构建到 site/.vitepress/dist
 node build.mjs preview                     # 预览 4173
 ```
 
+`site/ja`、`site/zh`、`.vitepress/frag`、`generated/sidebar.*.json` 都是生成物，改了会在下次
+`sync-site` 被覆盖；要改内容请改 `data/parsed/i18n/` 的译文或生成器。
+
 ### 想同步原站的新内容（维护者）
 
+抓取和建站是分开的：**联网抓取只在 GitHub Actions 里做，站点与译文只在本地产生**。
+
 ```powershell
-.\update.ps1          # 联网增量同步：抓取变更页 → 重解析 → 应用翻译
-.\local-sync.ps1      # 快照已由 CI 抓好时：全程离线重建（parse → 译文回贴 → 站点）
+# 1. CI 每周自动抓取（时间见 sync-fetch.yml 的 cron，也可在 Actions 页手动触发）：
+#    读原站「更新履歴」→ 只抓变更页 / 新页 → 下载新图 → 存档更新履歴 → bot 提交
+git pull                                  # 2. 取回 data/raw、图片与存档
+
+.\local-sync.ps1                          # 3. 全程离线重建：parse → i18n 回贴 → 待译清单 → sync-site
 ```
 
-改译文、补词表、批量精校等日常作业，请照
+**为什么不直接在本地抓？** 原站 2026-10-19 起加了 Cloudflare 无感 JS 挑战，本机 HTTP 直连只会
+拿到等待页。确实要在本机联网补抓时，用 `.\update.ps1`（增量更新）并配合
+`escah-pipeline changelog fetch --browser` 或 `WIKIRU_COOKIE`，详见 `TECHNICAL.md` §10。
+
+改译文、补词表、批量精校、R18 段落导出等日常作业，请照
 [`SOP_增量同步与翻译.md`](SOP_增量同步与翻译.md) 执行（含分阶段命令与踩坑清单）。
+想核对当前页数与抓取状态，跑 `escah-pipeline manifest status`，不用去数文件。
 
 ---
 
@@ -103,21 +124,46 @@ node build.mjs preview                     # 预览 4173
 ```
 escah/
 ├── pipeline/escah_pipeline/   Python 流水线：抓取 → 解析 → 翻译 → 生成站点内容
-├── site/                      VitePress 双语站点（ja / zh）+ 前端组件与样式
-├── glossary/                  日中词表：角色名、游戏术语、固定短语、保留原文名单
+│   ├── cli.py                 所有子命令在此注册
+│   ├── registry.py / plan.py  页面注册表、镜像计划
+│   ├── fetcher.py / snapshot.py  礼貌抓取、raw 快照与 manifest
+│   ├── parser_puki.py / chara.py PukiWiki 解析、角色数据抽取
+│   ├── i18n.py                key 化翻译引擎（模板 + 双语 JSON）
+│   ├── sitegen.py / statpages.py 生成 ja/zh 站点内容、数据统计页
+│   ├── updater.py / local_sync.py 增量更新、离线重建
+│   └── changelog.py / recent.py  更新履歴存档、增量候选集
+├── site/                      VitePress 双语站点（ja / zh）
+│   ├── build.mjs              build / preview / dev（含 sitemap、_headers、图片改写）
+│   └── .vitepress/            配置、SEO、正文片段、Vue 组件与样式
+├── glossary/                  日中词表：角色名、术语、整句、链接词、保留原文、R18…
 ├── data/
-│   ├── raw/                   原站 HTML 快照
+│   ├── raw/                   原站 HTML 快照（入库，由 CI 抓取）
 │   ├── parsed/i18n/           译文真值（模板 + 双语 JSON，人工校对成果都在这里）
-│   ├── assets/img/            全站图片（WebP）
+│   ├── assets/img/            全站图片（WebP，Git LFS）
 │   ├── statdata/              攻略作者实测数据（数据统计页的数据源）
+│   ├── upstream/              原站更新履歴周存档
 │   └── registry/              页面注册表与镜像计划
-├── tools/                     辅助脚本（作业脚本在 tools/sop/）
+├── tools/                     辅助脚本（SOP 作业脚本在 tools/sop/）
+├── .github/workflows/         deploy.yml / sync-fetch.yml / probe.yml
 ├── start-*.bat / stop-*.bat   一键开发与预览
-└── update.ps1 / local-sync.ps1
+└── update.ps1 / local-sync.ps1  联网增量 / 离线重建
 ```
 
-技术栈：Python 3.11+（httpx / lxml / BeautifulSoup / PyYAML）负责抓取解析与译文管理，
-VitePress 1.x（Vue 3）生成中日双语静态站，GitHub Actions 负责抓取存档与部署。
+技术栈：Python 3.11+（httpx / lxml / BeautifulSoup / PyYAML / Pillow）负责抓取解析与译文管理，
+VitePress 1.6（Vue 3）生成中日双语静态站；GitHub Actions 负责每周抓取与版本发布，
+Cloudflare Pages 用同一份产物换 `BASE=/` 重建后直传。
+
+---
+
+## 发版与部署
+
+- 站点版本号是 `site/.vitepress/theme/components/SiteAccessSwitch.vue` 里的 `SITE_VERSION`
+  （页面右下角显示的就是它，以那里为准），玩家可见的更新记录在同目录 `theme/changelog.json`，
+  两者需同步维护。
+- `deploy.yml` 只在 **`SITE_VERSION` 所在文件被改动** 且版本号确实变化时构建并部署；
+  普通提交（译文、文档、原站抓取）不会触发构建，**要上线必须升版本号**，
+  或到 Actions 页手动 Run workflow（无视版本强制部署）。
+- 版本号每段只允许 0~9，满 9 进位（`1.3.9 → 1.4.0`）。
 
 ---
 
@@ -125,7 +171,7 @@ VitePress 1.x（Vue 3）生成中日双语静态站，GitHub Actions 负责抓�
 
 | 文档 | 内容 |
 |---|---|
-| [`TECHNICAL.md`](TECHNICAL.md) | 实现与维护手册：目录细节、流水线命令、翻译引擎与词表优先级、CI、SEO、排查工具、清理约定 |
+| [`TECHNICAL.md`](TECHNICAL.md) | 实现与维护手册：目录细节、流水线命令、翻译引擎与词表优先级、CI、SEO、排错工具、清理约定 |
 | [`SOP_增量同步与翻译.md`](SOP_增量同步与翻译.md) | 增量同步 → 导出待译 → 机器 / 人工翻译 → 回填 → 上线 的完整作业流程 |
 
 ---
