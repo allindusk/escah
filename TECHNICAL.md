@@ -735,7 +735,8 @@ python tools/_dev/_render_one.py "characters/閃忍ハルカ" zh "char-ref|ilink
 - **`recycle_bin/data/`**（约 27 MB）：攻略作者的 PDF 发布稿与 Google 表格网格 HTML
   —— 「数据统计」页的原始依据，仓库里没有第二份（`statpages.py`、`tools/_dev/validate_vs_pdf.py`
   都指向这里），**别当垃圾清掉**。
-- `recycle_bin/glossary/skills.yaml`：已移除的旧技能词表备份（入库，见 §7）。
+- `recycle_bin/glossary/skills.yaml`：已移除的旧技能词表备份，**只留本机、不入库**
+  （`recycle_bin/` 已在 `.gitignore`；内容说明见 §7）。
 - `recycle_bin/`：归档留痕区，它存在本身就是「清理可追溯」的一部分；日常只需保留
   `data/`、`glossary/` 与最近一两轮 `_cleanup_*`，更早的归档可直接删。
 
