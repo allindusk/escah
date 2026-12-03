@@ -46,8 +46,16 @@ def _cell_text(c) -> str:
 
 
 def _section_key_of(text: str) -> str | None:
+    """表头文本 → 信息区 key。只认**整段表头**：key 本身，或 key 后紧跟括号说明。
+
+    不能再用宽松的 startswith(key)：ボイス 表里的行标签「必殺技1」「固有効果発動1」
+    也满足 startswith，会被当成整段表头，于是整段抓到的是一排空的ボイス行，
+    浮窗里就出现空白的「必殺技 / 固有效果」块（2026-12 排查：17 个角色）。
+    """
     for key in SECTION_KEYS:
-        if text.startswith(key):
+        if text == key:
+            return key
+        if text.startswith(key) and text[len(key)] in ("(", "（"):
             return key
     return None
 
@@ -80,6 +88,91 @@ def _extract_release_dates() -> dict[str, str]:
                 continue
             out[name] = tds[idx].get_text("", strip=True)
     return out
+
+
+def _rows_to_cells(trs) -> list[list[dict]]:
+    """把 <tr> 序列转成浮窗行结构；遇到下一个信息区表头即停止。"""
+    out_rows: list[list[dict]] = []
+    for r in trs:
+        # 遇到下一个信息区表头则结束
+        r_ths = r.find_all("th", recursive=False)
+        if any(_section_key_of(t.get_text(strip=True)) for t in r_ths):
+            break
+        # 表头为「本名 / CV / イラスト（イラストレーター）」的行：值是固有名词，
+        # 项目要求保留日文原名，**值不注入中文**（角色页、角色浮窗、前端共用
+        # retain.is_retain_label 这一份名单）。
+        row_label = r_ths[0].get_text(strip=True) if r_ths else ""
+        if not row_label:
+            cells_all = r.find_all(["th", "td"], recursive=False)
+            row_label = _cell_text(cells_all[0]) if cells_all else ""
+        row_keep_ja = is_retain_label(row_label)
+        cells: list[dict] = []
+        for c in r.find_all(["th", "td"], recursive=False):
+            text = _cell_text(c)
+            has_img = c.find("img") is not None
+            if has_img and not text:
+                continue  # 立绘单元格不进入悬浮窗（纯文本要求）
+            is_head = c.name == "th"
+            cell = {"h": is_head, "t": text}
+            if c.get("colspan"):
+                cell["cs"] = int(c["colspan"])
+            if c.get("rowspan"):
+                cell["rs"] = int(c["rowspan"])
+            if needs_translation(text):
+                cell["tr"] = True
+            # 每个单元格独立求译文，zh 必须在本格重新赋值：此前它只在
+            # 「非保留行」分支里被赋值，保留行（本名/CV/插画）会直接沿用上一格
+            # 的中文，导致「特殊属性=情人节」串到 CV 标签上（全站 100+ 角色）。
+            # 保留行只锁「值」不锁「标签」：标签仍按词表译（CV→声优），
+            # 标签格额外走站点术语兜底（フレーバーテキスト 等）。
+            zh: "str | None" = None
+            if is_head:
+                zh = i18n.char_label_zh(text)
+            elif not row_keep_ja:
+                zh = i18n.char_cell_zh(text)
+            if zh:
+                cell["zh"] = zh
+            cells.append(cell)
+        if cells:
+            out_rows.append(cells)
+    return out_rows
+
+
+def _section_table(body, key: str):
+    """返回该信息区表头所在的 <table>（按严格表头匹配）。"""
+    for th in body.find_all("th"):
+        if _section_key_of(th.get_text(strip=True)) == key:
+            return th.find_parent("table")
+    return None
+
+
+def _recover_titleless_effect(body, sections: dict) -> None:
+    """兜底：个别页面（如 ビートボンデージ・ハザクラ）的固有效果表漏写了标题行，
+    表头直接是「名称 / 効果」，按表头文字找不到 → 整段丢失，浮窗只剩空白色块。
+
+    判定：必殺技 已识别，且它**后面紧邻**的那张表表头正是「名称 / 効果」。
+    """
+    btable = _section_table(body, "必殺技")
+    if btable is None:
+        return
+    tables = body.find_all("table")
+    try:
+        start = tables.index(btable) + 1
+    except ValueError:
+        return
+    for table in tables[start:start + 2]:
+        trs = table.find_all("tr")
+        if not trs:
+            continue
+        head = [c.get_text(strip=True) for c in trs[0].find_all(["th", "td"], recursive=False)]
+        if head[:2] != ["名称", "効果"]:
+            return
+        # 这张表自己就以「名称 / 効果」为表头行，整表转行（与其他角色的固有效果
+        # 分段结构一致：表头行 + 数据行）。
+        rows = _rows_to_cells(trs)
+        if rows:
+            sections["固有効果"] = {"label": "固有効果", "rows": rows}
+        return
 
 
 def extract_character(name: str, raw_html: str) -> dict | None:
@@ -115,50 +208,10 @@ def extract_character(name: str, raw_html: str) -> dict | None:
         # 「名前」直接开头的表：th 所在行本身就是数据首行（名前/本名/…），需包含；
         # 常规表：th=プロフィール 是标题行，数据从下一行开始。
         first_is_data = key == "プロフィール" and th_text == "名前"
-        out_rows: list[list[dict]] = []
-        for r in rows[start + (0 if first_is_data else 1):]:
-            # 遇到下一个信息区表头则结束
-            r_ths = r.find_all("th", recursive=False)
-            if any(_section_key_of(t.get_text(strip=True)) for t in r_ths):
-                break
-            # 表头为「本名 / CV / イラスト（イラストレーター）」的行：值是固有名词，
-            # 项目要求保留日文原名，**值不注入中文**（角色页、角色浮窗、前端共用
-            # retain.is_retain_label 这一份名单）。
-            row_label = r_ths[0].get_text(strip=True) if r_ths else ""
-            if not row_label:
-                cells_all = r.find_all(["th", "td"], recursive=False)
-                row_label = _cell_text(cells_all[0]) if cells_all else ""
-            row_keep_ja = is_retain_label(row_label)
-            cells: list[dict] = []
-            for c in r.find_all(["th", "td"], recursive=False):
-                text = _cell_text(c)
-                has_img = c.find("img") is not None
-                if has_img and not text:
-                    continue  # 立绘单元格不进入悬浮窗（纯文本要求）
-                is_head = c.name == "th"
-                cell = {"h": is_head, "t": text}
-                if c.get("colspan"):
-                    cell["cs"] = int(c["colspan"])
-                if c.get("rowspan"):
-                    cell["rs"] = int(c["rowspan"])
-                if needs_translation(text):
-                    cell["tr"] = True
-                # 每个单元格独立求译文，zh 必须在本格重新赋值：此前它只在
-                # 「非保留行」分支里被赋值，保留行（本名/CV/插画）会直接沿用上一格
-                # 的中文，导致「特殊属性=情人节」串到 CV 标签上（全站 100+ 角色）。
-                # 保留行只锁「值」不锁「标签」：标签仍按词表译（CV→声优），
-                # 标签格额外走站点术语兜底（フレーバーテキスト 等）。
-                zh: "str | None" = None
-                if is_head:
-                    zh = i18n.char_label_zh(text)
-                elif not row_keep_ja:
-                    zh = i18n.char_cell_zh(text)
-                if zh:
-                    cell["zh"] = zh
-                cells.append(cell)
-            if cells:
-                out_rows.append(cells)
+        out_rows = _rows_to_cells(rows[start + (0 if first_is_data else 1):])
         sections[key] = {"label": ("プロフィール" if key == "プロフィール" and th_text != "プロフィール" else th.get_text(strip=True)), "rows": out_rows}
+
+    _recover_titleless_effect(body, sections)
 
     if not sections:
         return None

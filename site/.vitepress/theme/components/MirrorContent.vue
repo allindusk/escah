@@ -360,7 +360,11 @@ function findChar(target: EventTarget | null): string | null {
     // 抽卡角色（SSR/SR/R）的 [data-char] 容器内，也到此为止，绝不继承那张卡。
     if (node.dataset?.charOff !== undefined) return null
     const c = node.dataset?.char
-    if (c) return c
+    // 只认真实角色卡 key（charRefs.names）。生成期/i18n 可能留下指向**不存在角色页**
+    // 的 data-char（如「傲慢魔影レイス」「正体は…」——名字是真 NPC 别名或整句截断），
+    // 这类 key 没有 /data/char/<key>.json，一悬停就弹空壳浮窗「数据加载失败」。
+    // 浮窗只应出现在角色卡上，故 key 不在 nameSet 一律不触发。
+    if (c) return nameSet.has(c) ? c : null
     node = node.parentElement
   }
   return null
@@ -554,7 +558,9 @@ function fixInternalLinks(el: HTMLElement): void {
 function stripPresetCharTags(el: HTMLElement) {
   el.querySelectorAll('span.char-ref[data-char]').forEach((sp) => {
     const key = sp.getAttribute('data-char') || ''
-    if (!noPopup(key)) return
+    // 两种情况要摘：① 支援者/NPC（noPopup）；② key 根本不是角色卡（生成期把 NPC 别名
+    // 或整句文本（如「正体は…」）写成了 data-char）。②类没有角色 JSON，浮窗加载必 404。
+    if (!noPopup(key) && nameSet.has(key)) return
     const txt = (sp.textContent || '').trim()
     if (/^【[\s\S]*】$/.test(txt)) {
       sp.remove()
