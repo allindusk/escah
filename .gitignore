@@ -74,7 +74,8 @@ tools/_texts_for_translation/
 site/_build*.log
 site/_preview*.log
 
-# 其他 agent 运行时记忆副本（主记忆在 .codebuddy/memory/）
+# agent 运行时数据（本地记忆/会话，只留在本机，不入库）
+.codebuddy/
 .workbuddy/
 prompt.md
 output
