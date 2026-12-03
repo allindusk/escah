@@ -4329,11 +4329,430 @@ def _insert_tail_before_tag(html: str, tail: str) -> str:
     return html[:i] + tail + html[i:]
 
 
-def _set_block_html(el: "_Element", html_str: str) -> None:
+# 行内排版标签：块级整块回退（blk.zh 纯文本铺满）时原文的粗体/斜体/删除线/
+# 彩色 span 会全部丢失。原站大量表格用粗体标注数值（如 raid-recommended
+# 「(太字は覚醒後)」的觉醒后数值），压平后与原文不一致（用户 2026-12-04 反馈）。
+_FMT_TAGS = frozenset({
+    "strong", "b", "em", "i", "u", "s", "del", "ins", "strike",
+    "sub", "sup", "mark", "big", "small", "code", "kbd", "font",
+})
+
+
+def _fmt_el_of(e) -> bool:
+    """该元素是否是「行内排版」（保留粗体等外观）而非结构容器。
+
+    span 只在带 style 且不带 class 时算排版：class=char-ref / plugin-tooltip /
+    escah-ilink 等是功能壳，不能当成排版套回译文。
+    """
+    if not isinstance(e.tag, str):
+        return False
+    t = e.tag.lower()
+    if t in _FMT_TAGS:
+        return True
+    return t == "span" and bool(e.get("style")) and not e.get("class")
+
+
+def _start_tag(e) -> str:
+    attrs = "".join(
+        f' {k}="{_html.escape(v, quote=True)}"' for k, v in e.attrib.items()
+    )
+    return f"<{e.tag}{attrs}>"
+
+
+# 匹配用的字符折叠（1:1，不改变长度，便于把命中位置映射回原文）：
+# 全角英数/括号/标点、英文大小写在中日译文里经常互换，折叠后才能对上。
+_FMT_FOLD = str.maketrans(
+    {"　": " "}
+    | {chr(0xFF01 + i): chr(0x21 + i) for i in range(94)}   # 全角 ASCII → 半角
+    | {chr(0x41 + i): chr(0x61 + i) for i in range(26)}     # A-Z → a-z
+)
+
+
+def _fmt_norm(text: str) -> str:
+    return re.sub(r"\s+", "", (text or "").translate(_FMT_FOLD))
+
+
+# 括号对：原文与译文的措辞不同，但括号结构是**同顺序**的（「[確定]」→「[必定]」、
+# 「[スタミナ]」→「〔体力〕」）。按「同段里第 k 个括号组」对齐，就不受译法差异影响。
+_BRACKET_PAIRS = {
+    "[": "]", "(": ")", "「": "」", "【": "】", "〔": "〕", "{": "}",
+}
+
+
+def _bracket_groups(text: str) -> "list[tuple[int, int]]":
+    """返回 text 里所有最外层括号组的 (start, end)，按出现顺序。"""
+    out: "list[tuple[int, int]]" = []
+    stack: "list[tuple[str, int]]" = []
+    for i, ch in enumerate(text or ""):
+        if ch in _BRACKET_PAIRS:
+            stack.append((ch, i))
+        elif ch in _BRACKET_PAIRS.values() and stack:
+            _op, start = stack.pop()
+            if not stack:
+                out.append((start, i + 1))
+    return out
+
+
+def _strip_tags(text: str) -> str:
+    return re.sub(r"<[^>]+>", "", text or "")
+
+
+_FMT_OVERRIDES_FILE = config.DATA_DIR / "fmt_overrides.json"
+
+
+@lru_cache(maxsize=1)
+def _load_fmt_overrides() -> dict:
+    """离线核对过的「句中排版」定位表（data/fmt_overrides.json）。
+
+    块级整块回退用的是**块级整句译文**，句中排版片段的 key 级译文常与它措辞不同
+    （「[確定]」块译「[必定]」、「スタミナ」块译「体力」），纯文本匹配找不到。
+    这些条目由离线逐条核对生成，命中时作为首选候选；找不到对应中文片段就静默
+    跳过，绝不影响正文与其它排版。
+
+    结构：{"<slug>": {"runs": {"<片段 ja>": "<译文片段>" | ["候选1", "候选2"]},
+                      "segments": [{"seg": "...", "run": "...", "zh": "..."}]}}
+    同一个 ja 片段在不同句子里译法不同时，给 runs 值一个候选数组，
+    渲染时按「当前译文段里实际出现的那个」优先选用。
+    """
+    try:
+        data = json.loads(_FMT_OVERRIDES_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    out: dict = {}
+    for slug, spec in (data or {}).items():
+        if not isinstance(spec, dict):
+            continue
+        runs: "dict[str, tuple[str, ...]]" = {}
+        for run, zh in (spec.get("runs") or {}).items():
+            vals = [zh] if isinstance(zh, str) else list(zh or [])
+            vals = tuple(v for v in (_fmt_norm(x) for x in vals) if v)
+            if vals:
+                runs[_fmt_norm(run)] = vals
+        segs: "dict[tuple[str, str], tuple[str, ...]]" = {}
+        for it in spec.get("segments") or []:
+            seg = _fmt_norm(it.get("seg") or "")
+            run = _fmt_norm(it.get("run") or "")
+            zh = _fmt_norm(it.get("zh") or "")
+            if seg and run and zh:
+                segs[(seg, run)] = (zh,)
+        if runs or segs:
+            out[slug] = {"runs": runs, "segs": segs}
+    return out
+
+
+def _collect_fmt_runs(el: "_Element", keys: dict, blk_ja: str = "", slug: str = "") -> list:
+    """压平块之前，抽出原文里每个「带排版的文本段」→ (候选文本, 开标签, 闭标签)。
+
+    文本段按文档顺序记录。候选文本有三种：
+      - 普通文本节点 → 该节点解析成中文后的串（block 级译文里按它定位）；
+      - 整个段（两个换行之间）都被某个排版元素包住 → 段号（int），
+        匹配时直接用块级译文对应段，避免 key 级与块级措辞不同导致对不上
+        （实测「[10秒間、自軍全体の与ダメ20％アップ]」key 译「[10秒内…]」
+        与 blk 译「持续10秒…」不一致，粗体就套不回去）；
+      - 离线核对表（data/fmt_overrides.json）给出的译文片段（句中散文类）。
+    空白与全半角差异在匹配时忽略（见 _fmt_norm）。
+    """
+    # 绝大多数块里没有任何行内排版（纯文字/表格链接）→ 直接返回，避免逐块遍历
+    # 文本节点拖慢 sync-site（渲染全站 790 页，这点开销会被放大）。
+    if not any(_fmt_el_of(d) for d in el.iterdescendants() if isinstance(d.tag, str)):
+        return []
+    seg_norms = [_fmt_norm(s) for s in (blk_ja or "").split(_BR_PH)]
+    seg_map: "dict[str, list[int]]" = {}
+    for i, s in enumerate(seg_norms):
+        if s:
+            seg_map.setdefault(s, []).append(i)
+    overrides = _load_fmt_overrides().get(slug, {}) if slug else {}
+    runs: "list[tuple[list, str, str]]" = []
+
+    def resolve(text: str, field: str) -> str:
+        def repl(m):
+            ent = keys.get("key" + m.group(1)) or {}
+            return ent.get(field) or ""
+        return _KEY_RE.sub(repl, text)
+
+    def tags(chain) -> "tuple[str, str]":
+        opens = "".join(_start_tag(c) for c in chain)
+        closes = "".join(f"</{c.tag}>" for c in reversed(chain))
+        return opens, closes
+
+    def add_text(text, chain) -> None:
+        if not chain or not text:
+            return
+        cands: "list" = []
+        for val in (_fmt_norm(_correct_text(resolve(text, "zh"))),
+                    _fmt_norm(resolve(text, "ja"))):
+            if val and val not in cands:
+                cands.append(val)
+        jn = _fmt_norm(resolve(text, "ja"))
+        if jn:
+            si = -1
+            for i, seg in enumerate(seg_norms):
+                if jn in seg:
+                    si = i
+                    break
+            if si >= 0:
+                # 离线核对表优先：句中散文片段（译法与 key 级不同）按人工确认的位置加粗。
+                vals = (overrides.get("segs", {}).get((seg_norms[si], jn))
+                        or overrides.get("runs", {}).get(jn))
+                if vals:
+                    cands.insert(0, ("ov", si, vals))
+                # 该文本节点若恰好是原段里的一个完整括号组，按「同段第 k 组」对齐：
+                # 中文译文里的第 k 个括号组就是它（措辞不同也能对上）。
+                for gi, (s, e) in enumerate(_bracket_groups(seg_norms[si])):
+                    if seg_norms[si][s:e] == jn:
+                        digits = tuple(re.findall(r"\d+", jn))
+                        cands.insert(0, ("brk", si, gi, digits))
+                        break
+        if cands:
+            opens, closes = tags(chain)
+            runs.append((cands, opens, closes))
+
+    def match_segments(jn: str):
+        """把「排版元素覆盖整段/连续多段」的 ja 文本映射到段号。
+
+        返回 (i, j, digits)：段区间 i..j 与区间内数字串（用于错位校验）。
+        单段优先并消费段不再复用；多段用拼接比对（整段粗体跨多个 <br> 很常见，
+        如 raid-recommended 的「觉醒后说明」整块加粗）。
+        """
+        idxs = seg_map.get(jn)
+        if idxs:
+            i = idxs.pop(0)
+            return (i, i, tuple(re.findall(r"\d+", seg_norms[i])))
+        n = len(seg_norms)
+        for i in range(n):
+            acc = ""
+            for j in range(i, n):
+                acc += seg_norms[j]
+                if acc == jn:
+                    digits = tuple(re.findall(r"\d+", acc))
+                    return (i, j, digits)
+                if len(acc) >= len(jn):
+                    break
+        return None
+
+    def walk(node, chain, covered: bool) -> None:
+        if node.text and not covered:
+            add_text(node.text, chain)
+        for ch in node:
+            if not isinstance(ch.tag, str):
+                continue
+            nchain, ncov = chain, covered
+            if _fmt_el_of(ch):
+                nchain = chain + [ch]
+                if not covered:
+                    # 只在「没有嵌套排版子元素」时按整元素对齐：若 span 里还套着
+                    # strong/del，整元素对齐会用外层链（丢内层标签，如标签色 span
+                    # 里的 strong 会消失），必须继续下钻按文本节点处理。
+                    has_fmt_child = any(
+                        _fmt_el_of(d) for d in ch.iterdescendants() if isinstance(d.tag, str)
+                    )
+                    jn = "" if has_fmt_child else _fmt_norm(resolve(ch.text_content() or "", "ja"))
+                    seg = match_segments(jn) if jn else None
+                    if seg is not None:
+                        opens, closes = tags(nchain)
+                        runs.append(([("seg",) + seg], opens, closes))
+                        ncov = True
+            walk(ch, nchain, ncov)
+            if ch.tail and not covered:
+                add_text(ch.tail, chain)
+
+    walk(el, [], False)
+    return runs
+
+
+def _wrap_text_range(el: "_Element", s: int, e: int, opens: str, closes: str) -> int:
+    """把 el 子树里字符区间 [s,e)（按纯文本偏移）用 opens/closes 包起来。
+
+    只切文本节点，不移动任何文本内容 → 包装前后纯文本完全一致，上层记录的
+    偏移量继续有效，可连续处理多个区间。跨多个文本节点的区间逐段各包一次
+    （视觉等价于一个连续的粗体）。
+    """
+    slots: "list[tuple[_Element, str, str]]" = []
+
+    def collect(node) -> None:
+        if node.text:
+            slots.append((node, "text", node.text))
+        for ch in node:
+            if isinstance(ch.tag, str):
+                collect(ch)
+            if ch.tail:
+                slots.append((ch, "tail", ch.tail))
+
+    collect(el)
+    off = 0
+    wrapped = 0
+    for node, attr, text in slots:
+        t0, t1 = off, off + len(text)
+        off = t1
+        if t1 <= s or t0 >= e:
+            continue
+        a = max(s, t0) - t0
+        b = min(e, t1) - t0
+        mid = text[a:b]
+        if not mid:
+            continue
+        try:
+            new = lxml_html.fragment_fromstring(
+                opens + _html.escape(mid, quote=False) + closes, create_parent="span"
+            )
+        except Exception:
+            continue
+        wrap_el = new[0] if len(new) else None
+        if wrap_el is None:
+            continue
+        before, after = text[:a], text[b:]
+        if attr == "text":
+            node.text = before
+            node.insert(0, wrap_el)
+            wrap_el.tail = after
+        else:
+            node.tail = before
+            parent = node.getparent()
+            if parent is None:
+                continue
+            parent.insert(parent.index(node) + 1, wrap_el)
+            wrap_el.tail = after
+        wrapped += 1
+    return wrapped
+
+
+def _apply_fmt_runs(el: "_Element", runs: list, blk_zh: str = "") -> int:
+    """按文档顺序在压平后的块里，把原文的行内排版标签套回对应文本。
+
+    候选文本按顺序尝试：普通节点用其 zh 再退 ja；整段排版用块级译文对应段。
+    """
+    if not runs:
+        return 0
+    segs_zh = [_fmt_norm(_strip_tags(s)) for s in (blk_zh or "").split(_BR_PH)]
+    segs_grp: "dict[int, list[tuple[int, int]]]" = {}
+    slots: "list[str]" = []
+
+    def collect(node) -> None:
+        if node.text:
+            slots.append(node.text)
+        for ch in node:
+            if isinstance(ch.tag, str):
+                collect(ch)
+            if ch.tail:
+                slots.append(ch.tail)
+
+    collect(el)
+    concat = "".join(slots)
+    nmap = []
+    nchars = []
+    for i, ch in enumerate(concat):
+        folded = ch.translate(_FMT_FOLD)
+        if folded.isspace():
+            continue
+        nmap.append(i)
+        nchars.append(folded)
+    ntext = "".join(nchars)
+
+    matches: "list[tuple[int, int, str, str]]" = []
+    used: "list[tuple[int, int]]" = []
+
+    def overlaps(s: int, e: int) -> bool:
+        return any(not (e <= us or s >= ue) for us, ue in used)
+
+    def cand_needles(cand) -> "list[str]":
+        """把一个候选展开成若干可尝试的译文片段（离线核对表可能有多个变体）。"""
+        if isinstance(cand, tuple):
+            if cand[0] == "ov":
+                _, si, vals = cand
+                if 0 <= si < len(segs_zh):
+                    zs = segs_zh[si]
+                    present = [v for v in vals if v in zs]
+                    if present:
+                        return present
+                # 当前段里找不到（块级译文个别段错位）时，仅对「带数字/括号」这种
+                # 可以确认不会撞车的片段回退到全段搜索；散文片段宁可不加粗。
+                if any(re.search(r"[\d\[\]()【】「」〔〕]", v) for v in vals):
+                    return list(vals)
+                return []
+            if cand[0] == "brk":
+                _, si, gi, digits = cand
+                if si >= len(segs_zh):
+                    return []
+                grps = segs_grp.get(si)
+                if grps is None:
+                    grps = _bracket_groups(segs_zh[si])
+                    segs_grp[si] = grps
+                if gi >= len(grps):
+                    return []
+                gs, ge = grps[gi]
+                needle = segs_zh[si][gs:ge]
+                # 数字是跨语言最可靠的锚点：原文括号里有数字而译文括号里没有
+                # （或对不上）说明段/括号错位，宁可不加粗。
+                if digits:
+                    zh_digits = set(re.findall(r"\d+", needle))
+                    if any(d not in zh_digits for d in digits):
+                        return []
+                return [needle]
+            _, i, j, seg_digits = cand
+            if i >= len(segs_zh):
+                return []
+            needle = "".join(segs_zh[i:j + 1])
+            # 段级错位校验：块级译文偶尔漏段/串段（zh 段比 ja 段少一条），
+            # 按段号对齐会把粗体套到完全无关的句子上。数字集合对不上就放弃。
+            if seg_digits:
+                zh_digits = set(re.findall(r"\d+", needle))
+                if any(d not in zh_digits for d in seg_digits):
+                    return []
+            return [needle]
+        if isinstance(cand, int):
+            return [segs_zh[cand]] if cand < len(segs_zh) else []
+        return [cand] if cand else []
+
+    cursor = 0
+    for cands, opens, closes in runs:
+        hit = None
+        for cand in cands:
+            for needle in cand_needles(cand):
+                if not needle:
+                    continue
+                # 优先从游标往后找（保持句内顺序）；找不到再回退到全段搜索。
+                # 块级译文个别段错位（zh 段与 ja 段不同步）时，回退能把该明确的
+                # 片段补回去；重叠检查保证不会重复包裹同一段文字。
+                positions: "list[int]" = []
+                p = ntext.find(needle, cursor)
+                while p >= 0:
+                    positions.append(p)
+                    p = ntext.find(needle, p + 1)
+                if cursor:
+                    p = ntext.find(needle, 0)
+                    while 0 <= p < cursor:
+                        positions.append(p)
+                        p = ntext.find(needle, p + 1)
+                for pos in positions:
+                    start, end = nmap[pos], nmap[pos + len(needle) - 1] + 1
+                    if not overlaps(start, end):
+                        hit = (pos, start, end, needle)
+                        break
+                if hit:
+                    break
+            if hit:
+                break
+        if hit is None:
+            continue
+        pos, start, end, needle = hit
+        matches.append((start, end, opens, closes))
+        used.append((start, end))
+        if pos >= cursor:
+            cursor = pos + len(needle)
+    matches.sort(key=lambda m: m[0])
+    n = 0
+    for start, end, opens, closes in matches:
+        n += _wrap_text_range(el, start, end, opens, closes)
+    return n
+
+
+def _set_block_html(el: "_Element", html_str: str, fmt_runs=None, fmt_zh: str = "") -> None:
     """把含 <a> 的 HTML 片段解析后写入 el，避免直接赋值 el.text 导致标签被实体转义。
 
     先清空 el（文本与子节点），再把 html_str 解析为 fragments 依次挂回。
     html_str 中的换行占位符 _BR_PH 在此统一还原为 <br>（排版随 blk 字符串携带）。
+    fmt_runs：压平前用 _collect_fmt_runs 抽出的行内排版记号，写入后按文本套回；
+    fmt_zh：该块的整段译文（按 _BR_PH 分段），供「整段排版」候选定位。
     """
     # 换行占位符 → 真实 <br>：让「排版」成为 blk 字符串自身属性，与句尾链接/
     # 角色名浮窗等后处理彻底正交（链接只在下一个标签 '<' 之前插入，互不干扰）。
@@ -4358,6 +4777,11 @@ def _set_block_html(el: "_Element", html_str: str) -> None:
         else:
             el.append(frag)
         first = False
+    if fmt_runs:
+        try:
+            _apply_fmt_runs(el, fmt_runs, fmt_zh)
+        except Exception:
+            log.warning("[i18n render] 行内排版还原失败")
 
 
 def _wrap_block_links(blk_zh: str, src_links: "list[tuple[str, str]]") -> str:
@@ -4777,9 +5201,36 @@ def render_locale(slug: str, locale: str) -> str | None:
     if _HAS_LINK_SRC:
         try:
             _efrag = lxml_html.fragment_fromstring(tpl, create_parent="div")
+            _EDIT_LINK_RE = re.compile(
+                r"cmd=(edit|table_edit|backup|source|freeze|unfreeze|upload|referer|log|guiedit)")
+            # PukiWiki 在**每张表末尾**单独加一行「編集」（除这一个编辑链接外整行都是空格子）。
+            # 只把链接去壳会留下一条空行：行数徽标因此比实际条数多 1（角色一览 SSR/SR/R
+            # 合计 393 而首页「收录角色」是 390），页面上也多一条空行。整行删除。
+            _edit_rows = []
+            for _etr in _efrag.xpath(".//tr"):
+                _elinks = [_ea for _ea in _etr.xpath(".//a")
+                           if _EDIT_LINK_RE.search((_ea.get("href") or "").strip())]
+                if len(_elinks) != 1 or len(_elinks[0]):
+                    continue  # 一行多个编辑链接 / 链接里还夹着图片文字 → 不是纯编辑行
+                _pure = True
+                for _ecell in _etr.xpath("./td|./th"):
+                    if (_ecell.text or "").strip():
+                        _pure = False
+                        break
+                    _kids = list(_ecell)
+                    if _kids and (len(_kids) > 1 or _kids[0] is not _elinks[0]):
+                        _pure = False
+                        break
+                    if (_ecell.tail or "").strip():
+                        _pure = False
+                        break
+                if _pure:
+                    _edit_rows.append(_etr)
+            for _etr in _edit_rows:
+                _etr.getparent().remove(_etr)
             for _ea in _efrag.xpath(".//a"):
                 _eh = (_ea.get("href") or "").strip()
-                if re.search(r"cmd=(edit|table_edit|backup|source|freeze|unfreeze|upload|referer|log|guiedit)", _eh):
+                if _EDIT_LINK_RE.search(_eh):
                     _ea.drop_tag()
             _etpl = lxml_html.tostring(_efrag, method="html", encoding="unicode")
             if _etpl.startswith("<div>") and _etpl.rstrip().endswith("</div>"):
@@ -4962,6 +5413,9 @@ def render_locale(slug: str, locale: str) -> str | None:
                 if _plugin_directive_block(blk.get("ja", "")):
                     _set_block_html(el, blk.get("ja", ""))
                     continue
+                # 压平前抽出行内排版（粗体/删除线/彩色 span），压平后按文本套回，
+                # 保证 zh 页与原 WIKI raw 的加粗位置一致（见 _collect_fmt_runs）。
+                fmt_runs = _collect_fmt_runs(el, keys, blk.get("ja", ""), slug)
                 # 块内含角色名标记（char-ref / data-char / plugin-tooltip，排除头像 img）：
                 # 整块纯文本替换会丢失其原位（被丢到块末 ul 之后），违背原排版，
                 # 且会清空 plugin-tooltip 结构导致浮窗丢失、块级 blk.zh 残留的评论签名
@@ -5004,7 +5458,10 @@ def render_locale(slug: str, locale: str) -> str | None:
                                 f'{_html.escape(_name, quote=True)}">'
                                 f'【{_html.escape(_disp, quote=False)}】</span>'
                             )
-                        _set_block_html(el, _insert_tail_before_tag(blk_zh_out, extra))
+                        _set_block_html(
+                            el, _insert_tail_before_tag(blk_zh_out, extra),
+                            fmt_runs, blk_zh_out,
+                        )
                         continue
                     # 块级也无译文 → 退回节点级（日文兜底， unavoidable）
                     continue
@@ -5099,7 +5556,7 @@ def render_locale(slug: str, locale: str) -> str | None:
                 # 导致正文/角色名后拼接评论复发。此处统一兜底。
                 blk_zh = _strip_comment_sig(blk_zh)
                 if not src_links:
-                    _set_block_html(el, blk_zh)  # 无链接：整块纯文本替换（清空内部残留占位）
+                    _set_block_html(el, blk_zh, fmt_runs, blk_zh)  # 无链接：整块纯文本替换（清空内部残留占位）
                     continue
                 # 表格单元格特例：单元格纯文本恰为该单链接词（原文就只有这个词）
                 # → 直接【中文名】，不显示括号外译文（单元格文本本身就是译文）。
@@ -5179,7 +5636,7 @@ def render_locale(slug: str, locale: str) -> str | None:
                 if wrap_pairs:
                     wrap_pairs.sort(key=lambda p: -len(p[0]))
                     blk_zh_out = _wrap_needles_outside_tags(blk_zh_out, wrap_pairs, wrap_boundaries)
-                _set_block_html(el, _insert_tail_before_tag(blk_zh_out, extra))
+                _set_block_html(el, _insert_tail_before_tag(blk_zh_out, extra), fmt_runs, blk_zh_out)
             tpl = lxml_html.tostring(frag, method="html", encoding="unicode")
             if tpl.startswith("<div>") and tpl.rstrip().endswith("</div>"):
                 tpl = tpl[len("<div>"):-len("</div>")]

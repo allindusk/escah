@@ -1338,6 +1338,25 @@ export function enhanceTables(root: HTMLElement, pageSlug?: string): void {
 /* 相邻表格拼接（2026-11-26）                                            */
 /* ------------------------------------------------------------------ */
 /**
+ * 当前 URL 是否为角色详情页（/ja|zh/characters/<角色名>[.html]）。
+ *
+ * 为什么不能只看 slug：slug 来自 deriveSlug()，它的 location 正则
+ * `/\/(ja|zh)\/([^/]+?)(?:\.html)?$/` 匹配不到带子目录的路径，
+ * 而客户端水合时 relativePath 又常为 ''，于是角色页的 pageSlug 实际是空串
+ * （控制台 `[escah-tbl] slug=` 后为空可印证）。
+ *
+ * 为什么不能只靠「变身立绘 / 変身画像」表头：全站 458 个角色页里有 5 个
+ * （レジェンド・エスカレイヤー / サイゼル / 天空洞 / エスカアメイズ・ファンタスマ /
+ * レジェンドヒロイン【5周年】）的「基本信息」表没有这一行表头，原站直接从立绘 + 名称
+ * 开始。缺了这个判据它们就被当成普通页，基础属性/详细属性/必杀技/固有效果 四张表
+ * 各按自身内容定宽、宽度五花八门（用户 2026-12-04 反馈）。
+ */
+function isCharDetailPath(): boolean {
+  const path = (typeof window !== 'undefined' && window.location?.pathname) || ''
+  return /\/(?:ja|zh)\/characters\/[^/]+(?:\/|\.html)?$/i.test(path)
+}
+
+/**
  * 角色详情页的「基础属性 / 详细属性 / 必杀技 / 固有效果」在原站（raw）就是 4 个
  * **紧贴**的 PukiWiki style_table 小节表，每张只带一行 colspan 表头，视觉上像一个整块。
  * 本站每张都被包成 .escah-tbl（0.8em 外边距 + 一整套大按钮工具栏），手机上看起来像被
@@ -1371,12 +1390,12 @@ function joinAdjacentTables(root: HTMLElement, pageSlug?: string): void {
   //   .escah-tbl-samew → width:100% + table-layout:fixed + max-width:min(100%,688px)
   //   列数 2 的表额外插 <colgroup>（26% / 74%），两表列宽天然相同。
   // 清理旧版本可能留在 DOM 上的 inline 宽度。
-  // 是否角色详情页：slug 命中，或页面里存在「变身立绘 / 変身画像」这个**只有角色页才有**的
-  // 表头（比 rowspan 图片可靠得多 —— raid-formations 的编队表也有 rowspan 图片，
-  // 用那种判断会被误伤成 100%/fixed，图片全叠在一起）。
-  // 实测 dev 环境 relativePath 有时拿不到 `characters/` 前缀，光靠 slug 会漏。
+  // 是否角色详情页：slug 命中 URL 路径，或页面里存在「变身立绘 / 変身画像」这个
+  // **只有角色页才有**的表头（比 rowspan 图片可靠得多 —— raid-formations 的编队表也有
+  // rowspan 图片，用那种判断会被误伤成 100%/fixed，图片全叠在一起）。
   const isCharPage =
     (!!pageSlug && pageSlug.includes('characters/')) ||
+    isCharDetailPath() ||
     Array.from(root.querySelectorAll('table th')).some((th) =>
       /变身立绘|変身画像|変身立絵/.test((th.textContent || '').trim()),
     )

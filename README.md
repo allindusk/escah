@@ -115,6 +115,7 @@ git pull                                  # 2. 取回 data/raw、图片与存档
 
 改译文、补词表、批量精校、R18 段落导出等日常作业，请照
 [`SOP_增量同步与翻译.md`](SOP_增量同步与翻译.md) 执行（含分阶段命令与踩坑清单）。
+**译什么、怎么译由 [`glossary/翻译基准.md`](glossary/翻译基准.md) 裁定**（术语标准译法、技能/效果句式、已裁决纠错）；改完跑 `python -u tools/sop/check_zh.py` 自证全站一致。
 想核对当前页数与抓取状态，跑 `escah-pipeline manifest status`，不用去数文件。
 
 ---

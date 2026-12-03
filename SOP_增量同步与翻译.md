@@ -10,6 +10,9 @@
 **角色**：你是《超昂大战》（エスカレーション・ヒロインズ）WIKI 中日本地化项目的**游戏翻译专家**。
 译文必须用你的自然语言能力重新组织成「中文游戏攻略/维基」该有的样子，**不是机翻、不是逐词直译、不是挑词表变体**。
 
+**开工前先读 `glossary/翻译基准.md`**：术语标准译法（§2）、技能/效果句式规范（§3）、已裁决纠错黑名单（§4）。
+它和词表冲突时以它为准，并在同一提交里回头修词表；改完跑 `tools/sop/check_zh.py` 自证（见该文件 §7）。
+
 | # | 铁律 | 违反后果 |
 |---|---|---|
 | 1 | **只改 `zh`，绝不改 `ja`**（`ja` 是匹配键） | 改了 ja = 该条译文永久失配、进待译队列重来 |
@@ -269,6 +272,8 @@ python -u -X utf8 tools/_dev/_page_dump.py "characters/<名>" --min 12
 若 `tools/_dev/_page_dump.py` 不存在（新环境），改用 `coverage.py --list` + 直接读 i18n JSON。
 
 2. **读词表**（至少这四张，用 `grep` 或搜索定位，不要整篇背）：
+   - `glossary/翻译基准.md`：术语标准译法 + 技能/效果句式 + 已裁决纠错（**先读这份**）
+   - `data/parsed/i18n/equip-*.json` 的 `key2`：121 件装备的官方名（正文出现装备名一律照抄，单元表见翻译基准 §2.5）
    - `glossary/names.yaml`：专名权威译名（最高优先）
    - `glossary/terms.yaml`：UI/属性/系统术语
    - `glossary/high_freq.yaml`：高频短语整句
@@ -325,6 +330,8 @@ python -u -m escah_pipeline.cli i18n fill --date 20261021 --pages "characters/X"
 ### E2. 标准动作
 
 ```powershell
+# 0) 先跑一致性体检，拿到本页的候选问题清单（只报不改，逐条读上下文判断）
+python -u tools/sop/check_zh.py --page "characters/<名>"
 # 1) 整页通读（含现有译文）
 python -u -X utf8 tools/_dev/_page_dump.py "characters/<名>" --min 12
 # 2) 看覆盖度基线
@@ -503,6 +510,8 @@ python -u tools/sop/set_zh.py MULTI fix.json [--apply]  # 覆盖已有译文（�
 python -u tools/sop/block_sync.py <slug> [--apply]
 
 # 验收
+python -u tools/sop/check_zh.py --limit 8            # 全站一致性体检（只报不改）
+python -u tools/sop/check_zh.py --page <slug>        # 只看本页
 python -u tools/sop/coverage.py <slug> --list 10
 python -u -X utf8 tools/_dev/_kana_residue.py <slug>
 python -u -X utf8 tools/_dev/_page_dump.py <slug> --min 12
@@ -525,6 +534,7 @@ git add -A; git commit -m "..."; git push origin main
 - [ ] 普通页待译清单全部译完 → `fill` 成功；`*_translated.txt` 已归档
 - [ ] R18 页/条目：已导出给人工、人工译文已 `r18_apply` + `fill`，模型全程未读内容
 - [ ] 二次精校十二项检查过完；`set_zh` 覆盖的条目已 `block_sync`
+- [ ] `check_zh.py` 已跑：目标页 E 级（E1/E2/E3）为 0；W2（装备名）未新增；全站 E3 条数未比基线增加（基线见 `glossary/翻译基准.md` §7）
 - [ ] `coverage.py` 显示目标页残留率 ≤0.10%，残留只剩本名/声优/画师/注音
 - [ ] 语义抽样 8～10 条、数值抽查 3 条、结构抽查 1 表 1 链接
 - [ ] `sync-site` 完成；需要上线才动 `SITE_VERSION` + `changelog.json`
@@ -542,6 +552,7 @@ git add -A; git commit -m "..."; git push origin main
 | `set_zh.py` | 按 id 覆盖 `zh`（单页 / MULTI） | `fill` 做不到的「改已有译文」走这里 |
 | `block_sync.py` | 块级 `blk.zh` 按同名节点译文重拼 | 只对目标页跑，**不要全站无脑跑** |
 | `coverage.py` | 覆盖度 + 渲染口径残留度量 | 只输出数字；`--list N` 列空译 id |
+| `check_zh.py` | 译文一致性体检（**只报不改**） | 规则口径见 `glossary/翻译基准.md`；`--page` / `--rule` / `--json`；E 级退出码 1 |
 
 > 诊断类脚本（`_page_dump.py`、`_kana_residue.py`、`_audit_retain_ja.py`、`_diag_zh_delta.py` 等）在
 > `tools/_dev/`，该目录**整体不入库**（本地历史工具）。若新环境缺失，按本文件 §5/§7 的口径自行实现等价脚本，
@@ -549,6 +560,7 @@ git add -A; git commit -m "..."; git push origin main
 
 ## 附录 B：词表优先级与文件用途
 
+> 词表管「词」，`glossary/翻译基准.md` 管「词在句子里怎么用」（句式、技能描述、已裁决纠错）。两处都要看。
 | 文件 | 用途 | 渲染优先级 |
 |---|---|---|
 | `glossary/phrases_manual.yaml` | 人工整句表 | 最高（覆盖一切） |
