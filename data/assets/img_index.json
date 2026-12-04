@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-01T05:59:43+00:00",
+ "generated_at": "2026-12-04T17:34:29+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2849,
-  "on_disk": 3173,
-  "mapped": 2849,
+  "pending": 2856,
+  "on_disk": 3180,
+  "mapped": 2856,
   "orphan": 324,
-  "total_bytes": 470826,
-  "with_page_refs": 1267
+  "total_bytes": 893013,
+  "with_page_refs": 1270
  },
  "entries": [
   {
@@ -4534,6 +4534,7 @@
     "CV一覧",
     "SR",
     "キャラクター一覧",
+    "キャラクター交換所",
     "テーブル/全ストーリー実装順",
     "バフ・デバフ能力キャラ　一覧まとめ",
     "ビートクイーン・リア",
@@ -4572,6 +4573,7 @@
     "SR",
     "イベント22_レイドイベント『堕威大仏』",
     "キャラクター一覧",
+    "キャラクター交換所",
     "テーブル/全ストーリー実装順",
     "バフ・デバフ能力キャラ　一覧まとめ",
     "ビートサムライ・アオイ",
@@ -6400,10 +6402,8 @@
    "exists": true,
    "pages": [
     "アイテム一覧",
-    "テーブル/全ストーリー実装順",
     "レイド用編成例",
     "仁王ドリル",
-    "縛り仁王",
     "装備リスト",
     "装備一覧",
     "超昂装備"
@@ -7180,12 +7180,14 @@
    "file": "5eb599e677282f4c.webp",
    "name": "img_幻魔リシュリー_icon",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC5F69636F6E2E706E67.png",
-   "bytes": 6344,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "CV一覧",
     "SSR",
     "キャラクター一覧",
+    "テーブル/全ストーリー実装順",
+    "レイドおすすめキャラ",
     "原画別索引",
     "実装履歴",
     "寝室シーン一覧",
@@ -9183,6 +9185,7 @@
     "R",
     "イベント22_レイドイベント『堕威大仏』",
     "キャラクター一覧",
+    "キャラクター交換所",
     "テーブル/全ストーリー実装順",
     "バフ・デバフ能力キャラ　一覧まとめ",
     "レイド",
@@ -9455,6 +9458,7 @@
     "CV一覧",
     "R",
     "キャラクター一覧",
+    "キャラクター交換所",
     "テーブル/全ストーリー実装順",
     "原画別索引",
     "実装履歴",
@@ -9878,6 +9882,24 @@
     "聖夜メイファール"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/68e57a757ef75474.webp"
+  },
+  {
+   "file": "4d4bbe18e3805e7f.webp",
+   "name": "img_聖夜ヴィアール_icon",
+   "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E88196E5A49CE383B4E382A3E382A2E383BCE383AB5F69636F6E2E706E67.png",
+   "bytes": 8146,
+   "exists": true,
+   "pages": [
+    "CV一覧",
+    "SSR",
+    "キャラクター一覧",
+    "テーブル/全ストーリー実装順",
+    "原画別索引",
+    "実装履歴",
+    "寝室シーン一覧",
+    "聖夜ヴィアール"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/4d4bbe18e3805e7f.webp"
   },
   {
    "file": "0784fbcabad120fc.webp",
@@ -11360,6 +11382,7 @@
     "R",
     "イベント60_レイドイベント『ヴリトラ』",
     "キャラクター一覧",
+    "キャラクター交換所",
     "テーブル/全ストーリー実装順",
     "バフ・デバフ能力キャラ　一覧まとめ",
     "レイド",
@@ -11934,6 +11957,7 @@
     "CV一覧",
     "R",
     "キャラクター一覧",
+    "キャラクター交換所",
     "テーブル/全ストーリー実装順",
     "原画別索引",
     "実装履歴",
@@ -12207,14 +12231,18 @@
     "オルバ（Bユニバース）",
     "ガチャ",
     "ガッツのあるベルト",
+    "ガッツ王子",
     "キャラクター一覧",
     "キャラクター交換所",
+    "クリア・ゲタスキー",
     "コレクション",
     "サイエンフラスト（Bユニバース）",
     "サポーター",
+    "スタン帽子",
     "チョコットGPT",
     "テーブル/全ストーリー実装順",
     "ディストバーン（Bユニバース）",
+    "ハニ噛みドリル",
     "バフ・デバフ能力キャラ　一覧まとめ",
     "ミッション一覧",
     "ムービーフラスト（Bユニバース）",
@@ -12227,6 +12255,7 @@
     "メインクエスト/第3部/Area34",
     "レイド",
     "レイドおすすめキャラ",
+    "レイド用編成例",
     "交換所",
     "原画別索引",
     "固有効果一覧",
@@ -12236,17 +12265,21 @@
     "広域戦マップ/マップリスト",
     "序盤の手引き",
     "必殺技一覧",
+    "怨念がおんねん",
     "戦闘",
     "死神ライト",
     "殲忍カゲリ（Bユニバース）",
     "殲忍ハガネ（Bユニバース）",
     "滅忍キクリ＆コテツ（Bユニバース）",
     "絞り込めるカテゴリ一覧",
+    "縛り仁王",
     "装備リスト",
     "装備一覧",
+    "覚醒強化",
     "超昂装備",
     "超昂金 ソル・クラウン(攻撃)",
     "超昂金 パルシオン(攻撃)",
+    "超昂金 滴－シズク－(スタミナ)",
     "超昂金 滴－シズク－(攻撃)",
     "青竜天クチナワ（Bユニバース）"
    ],
@@ -14276,10 +14309,7 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883130395FE58C85E38280E5A4A2E38081E68A97E38186E9BC93E58B95_62616E6E65722E706E67.png",
    "bytes": 130,
    "exists": true,
-   "pages": [
-    "イベント一覧",
-    "キャラクター交換所"
-   ],
+   "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/b5968e79098fb251.webp"
   },
   {
@@ -14341,10 +14371,21 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E3838832325FE383ACE382A4E38389E382A4E38399E383B3E38388E3808EE5A095E5A881E5A4A7E4BB8FE3808F_62616E6E65722E6A7067.jpg",
    "bytes": 131,
    "exists": true,
-   "pages": [
-    "イベント22_レイドイベント『堕威大仏』"
-   ],
+   "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a76de50699937983.webp"
+  },
+  {
+   "file": "8dfa13fa3b4a4d87.webp",
+   "name": "イベント22_レイドイベント『堕威大仏』_banner2",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E3838832325FE383ACE382A4E38389E382A4E38399E383B3E38388E3808EE5A095E5A881E5A4A7E4BB8FE3808F_62616E6E6572322E6A7067.jpg",
+   "bytes": 228304,
+   "exists": true,
+   "pages": [
+    "イベント22_レイドイベント『堕威大仏』",
+    "イベント一覧",
+    "キャラクター交換所"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/8dfa13fa3b4a4d87.webp"
   },
   {
    "file": "61bd5cc055a10c41.webp",
@@ -23196,6 +23237,19 @@
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/778491bde8dd007d.webp"
   },
   {
+   "file": "37a5fd2ad0794d9a.webp",
+   "name": "怨念がおんねん_怨念がおんねん",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E680A8E5BFB5E3818CE3818AE38293E381ADE38293_E680A8E5BFB5E3818CE3818AE38293E381ADE382932E706E67.png",
+   "bytes": 4424,
+   "exists": true,
+   "pages": [
+    "怨念がおんねん",
+    "装備リスト",
+    "装備一覧"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/37a5fd2ad0794d9a.webp"
+  },
+  {
    "file": "79b6706af01e892b.webp",
    "name": "恋のみらくる☆スイート_恋のみらくる☆スイート",
    "url": "https://escalationheroines.wikiru.jp/attach2/E6818BE381AEE381BFE38289E3818FE3828BE29886E382B9E382A4E383BCE38388_E6818BE381AEE381BFE38289E3818FE3828BE29886E382B9E382A4E383BCE383882E706E67.png",
@@ -24514,7 +24568,7 @@
    "file": "d8a0fc7eb5931d71.webp",
    "name": "烏丸羅喉_魔女マウラ_NPC",
    "url": "https://escalationheroines.wikiru.jp/attach2/E7838FE4B8B8E7BE85E59689_E9AD94E5A5B3E3839EE382A6E383A95F4E50432E706E67.png",
-   "bytes": 52678,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d8a0fc7eb5931d71.webp"
@@ -26914,6 +26968,19 @@
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/3589cc39ed2a4606.webp"
   },
   {
+   "file": "d9db05ba44976448.webp",
+   "name": "縛り仁王_縛り仁王",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E7B89BE3828AE4BB81E78E8B_E7B89BE3828AE4BB81E78E8B2E706E67.png",
+   "bytes": 4626,
+   "exists": true,
+   "pages": [
+    "縛り仁王",
+    "装備リスト",
+    "装備一覧"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d9db05ba44976448.webp"
+  },
+  {
    "file": "14dfda78e34f78e2.webp",
    "name": "翼竜剣聖アカネ_翼竜剣聖アカネ",
    "url": "https://escalationheroines.wikiru.jp/attach2/E7BFBCE7AB9CE589A3E88196E382A2E382ABE3838D_E7BFBCE7AB9CE589A3E88196E382A2E382ABE3838D2E706E67.png",
@@ -27245,6 +27312,24 @@
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/212d71ded15283a4.webp"
+  },
+  {
+   "file": "3fbefb9e1f3a88fd.webp",
+   "name": "聖夜ヴィアール_聖夜ヴィアール",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE383B4E382A3E382A2E383BCE383AB_E88196E5A49CE383B4E382A3E382A2E383BCE383AB2E706E67.png",
+   "bytes": 107474,
+   "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/3fbefb9e1f3a88fd.webp"
+  },
+  {
+   "file": "946155f5bb3a7e6f.webp",
+   "name": "聖夜ヴィアール_聖夜ヴィアール_強化",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE383B4E382A3E382A2E383BCE383AB_E88196E5A49CE383B4E382A3E382A2E383BCE383AB5FE5BCB7E58C962E706E67.png",
+   "bytes": 123126,
+   "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/946155f5bb3a7e6f.webp"
   },
   {
    "file": "72823e87c7c9b4c6.webp",
@@ -29309,6 +29394,19 @@
     "超昂装備"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/9aa1c71cf2b836e7.webp"
+  },
+  {
+   "file": "b733a8b431a830b2.webp",
+   "name": "超昂金 滴－シズク－(スタミナ)_超昂金 滴－シズク－(スタミナ)",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E8B685E69882E9879120E6BBB4EFBC8DE382B7E382BAE382AFEFBC8D28E382B9E382BFE3839FE3838A29_E8B685E69882E9879120E6BBB4EFBC8DE382B7E382BAE382AFEFBC8D28E382B9E382BFE3839FE3838A292E706E67.png",
+   "bytes": 4850,
+   "exists": true,
+   "pages": [
+    "装備リスト",
+    "装備一覧",
+    "超昂金 滴－シズク－(スタミナ)"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/b733a8b431a830b2.webp"
   },
   {
    "file": "b0effb7fbd71ecb0.webp",

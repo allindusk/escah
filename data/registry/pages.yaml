@@ -4012,3 +4012,19 @@ pages:
   category: subpage
   subgroup: main-quest
   mode: static
+- name: 聖夜ヴィアール
+  slug: characters/聖夜ヴィアール
+  category: character-detail
+  mode: static
+  rarity: SSR
+  icon: img/4d4bbe18e3805e7f.webp
+- name: ハニ噛みドリル
+  slug: equip-122
+  category: subpage
+  subgroup: equipment
+  mode: static
+- name: ガッツ王子
+  slug: equip-123
+  category: subpage
+  subgroup: equipment
+  mode: static
