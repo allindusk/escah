@@ -42,21 +42,28 @@ def _comment_key_start(d):
     return max(keys) if keys else None
 
 
-def extract(d, with_comments=False):
-    limit = None if with_comments else _comment_key_start(d)
+def extract(d, mode="body"):
+    """mode: body=正文（默认，排除评论区）｜comments=只取评论区｜all=全页"""
+    limit = _comment_key_start(d)
     nodes = {}
     for k, v in d.items():
         if k == "_blocks" or not isinstance(v, dict):
             continue
         m = re.search(r"(\d+)$", k)
-        if limit is not None and m and int(m.group(1)) >= limit:
-            continue
+        num = int(m.group(1)) if m else None
+        if limit is not None and num is not None:
+            if mode == "body" and num >= limit:
+                continue
+            if mode == "comments" and num < limit:
+                continue
         ja, zh = v.get("ja") or "", v.get("zh") or ""
         if not ja.strip() and not zh.strip():
             continue
         nodes[k] = {"ja": ja, "zh": zh}
 
     blocks = {}
+    ordered = sorted(d.get("_blocks", {}), key=lambda x: int(re.sub(r"\D", "", x) or 0))
+    cut = None
     if limit is not None:
         # 用「块段文字 == 某节点文字」把块段对回节点，从而判断是否落在评论区
         text2key = {}
@@ -71,8 +78,6 @@ def extract(d, with_comments=False):
             m = re.search(r"(\d+)$", k)
             return int(m.group(1)) if m else 0
 
-        ordered = sorted(d.get("_blocks", {}), key=lambda x: int(re.sub(r"\D", "", x) or 0))
-        cut = None
         for bk in ordered:
             bv = d["_blocks"][bk]
             ja = (bv.get("ja") or "").split("\x01")
@@ -83,11 +88,13 @@ def extract(d, with_comments=False):
                     break
             if cut:
                 break
-        if cut:
-            ordered = [b for b in ordered if int(re.sub(r"\D", "", b) or 0) < int(re.sub(r"\D", "", cut) or 0)]
 
-    else:
-        ordered = sorted(d.get("_blocks", {}), key=lambda x: int(re.sub(r"\D", "", x) or 0))
+    if cut is not None and mode != "all":
+        cutn = int(re.sub(r"\D", "", cut) or 0)
+        if mode == "body":
+            ordered = [b for b in ordered if int(re.sub(r"\D", "", b) or 0) < cutn]
+        else:
+            ordered = [b for b in ordered if int(re.sub(r"\D", "", b) or 0) >= cutn]
 
     for bk in ordered:
         bv = d["_blocks"][bk]
@@ -108,13 +115,15 @@ def main():
     ap.add_argument("page")
     ap.add_argument("patch", nargs="?")
     ap.add_argument("--out")
-    ap.add_argument("--with-comments", action="store_true")
+    ap.add_argument("--with-comments", action="store_true", help="整页（含评论区）")
+    ap.add_argument("--comments-only", action="store_true", help="只导出评论区")
     args = ap.parse_args()
 
     path, d = _load(args.page)
+    mode = "comments" if args.comments_only else ("all" if args.with_comments else "body")
 
     if args.action == "dump":
-        data = extract(d, args.with_comments)
+        data = extract(d, mode)
         data = {"page": args.page, **data}
         text = json.dumps(data, ensure_ascii=False, indent=1)
         if args.out:
