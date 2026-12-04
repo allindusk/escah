@@ -8,7 +8,8 @@
 
 规则分三层：
   E*  error   几乎一定是错，必须处理（残留假名、空译、禁用译法、术语被译反）
-  W*  warn    很可能是错，需要读上下文确认（技能片段丢了动词、装备名未用官方译名）
+  W*  warn    很可能是错，需要读上下文确认（技能片段丢了动词、装备名未用官方译名、
+              页标题绕过词表、names.yaml 装备条目与 equip key2 不一致）
   I*  info    结构提示（块段数不一致，页面可能不显示新译文）
 
 用法：
@@ -116,6 +117,128 @@ def load_equip_pairs():
 EQUIP_PAIRS = load_equip_pairs()
 
 
+# ------------------------------------------------------- W3 页标题绕过词表
+# page_titles_missing.yaml 的优先级高于 terms.yaml 的 page_titles，
+# 渲染出来的 <h1> 走的是这条链，而不是 equip key2 / names.yaml。
+# 早前它无人校验，出现过「超昂金帕露西昂（防御）」这类陈旧译名。
+GLOSSARY = REPO / "glossary"
+
+
+def _load_kv_yaml(path: Path):
+    kv = {}
+    if not path.exists():
+        return kv
+    for line in path.read_text(encoding="utf-8").splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or ":" not in s:
+            continue
+        ja, zh = s.split(":", 1)
+        ja, zh = ja.strip().strip('"'), zh.strip().strip('"')
+        if ja and zh:
+            kv[ja] = zh
+    return kv
+
+
+def _load_section_yaml(path: Path, section: str):
+    """取 terms.yaml 里 page_titles: 这类顶层段落，按 ja: zh 逐行读。"""
+    if not path.exists():
+        return {}
+    kv, inside = {}, False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if re.match(rf"^{section}:\s*$", line):
+            inside = True
+            continue
+        if inside and re.match(r"^[A-Za-z_]+:\s*$", line):
+            break
+        if not inside:
+            continue
+        s = line.strip()
+        if not s or s.startswith("#") or ":" not in s:
+            continue
+        ja, zh = s.split(":", 1)
+        ja, zh = ja.strip().strip("'\""), zh.strip().strip("'\"")
+        if ja and zh:
+            kv[ja] = zh
+    return kv
+
+
+def _load_equip():
+    """返回 {归一ja: (ja, zh, page)}，跳过未翻译（zh==ja）的条目。"""
+    equip = {}
+    for p in sorted(EQUIP_DIR.glob("equip-*.json")):
+        try:
+            k2 = (json.loads(p.read_text(encoding="utf-8")).get("key2") or {})
+        except Exception:
+            continue
+        ja, zh = (k2.get("ja") or "").strip(), (k2.get("zh") or "").strip()
+        if ja and zh and ja != zh:
+            equip[_norm(ja)] = (ja, zh, p.stem)
+    return equip
+
+
+def _load_chars():
+    """角色权威名：characters/*.json 的 name → name_zh（精确匹配，不做归一，
+    避免 エスカ・アメイズ（艾斯卡·阿梅兹）和 エスカアメイズ（超昂阿梅兹）撞车）。"""
+    m = {}
+    for p in sorted((REPO / "data" / "parsed" / "characters").glob("*.json")):
+        try:
+            d = json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        ja = (d.get("name") or d.get("name_ja") or "").strip()
+        zh = (d.get("name_zh") or d.get("name_zh_cn") or "").strip()
+        if ja and zh:
+            m[ja] = zh
+    return m
+
+
+def check_titles():
+    """页标题覆盖表 / names.yaml 装备条目 vs 权威名。"""
+    out = []
+    equip = _load_equip()
+    chars = _load_chars()
+    names_kv = _load_kv_yaml(GLOSSARY / "names.yaml")
+    tables = [("page_titles_missing.yaml", _load_kv_yaml(GLOSSARY / "page_titles_missing.yaml")),
+              ("terms.yaml#page_titles", _load_section_yaml(GLOSSARY / "terms.yaml", "page_titles"))]
+    for fname, table in tables:
+        for ja, zh in table.items():
+            key = _norm(ja)
+            src = auth = None
+            if key in equip:
+                _, auth, page = equip[key]
+                src = f"equip key2 ({page})"
+            elif ja in chars:
+                auth, src = chars[ja], "characters 数据"
+            elif ja in names_kv:
+                auth, src = names_kv[ja], "names.yaml"
+            else:
+                base = re.sub(r"[（(]Bユニバース[)）]", "", ja).strip()
+                if base in chars:
+                    auth, src = chars[base], "characters 数据"
+                elif base in names_kv:
+                    auth, src = names_kv[base], "names.yaml"
+            if not auth:
+                continue
+            if _norm(auth) not in _norm(zh):
+                out.append(("W3", f"titles/{fname}", ja, f"页标题与权威名不一致：应为「{auth}」（{src}）", ja, zh))
+    # names.yaml 里的装备条目也要跟 equip key2 对齐
+    for ja, zh in names_kv.items():
+        key = _norm(ja)
+        if key in equip and _norm(equip[key][1]) not in _norm(zh):
+            out.append(("W4", "glossary/names.yaml", ja,
+                        f"names.yaml 装备名与 equip key2 不一致：应为「{equip[key][1]}」（{equip[key][2]}）", ja, zh))
+    # 装备页标题自身未翻译（key2 中日同形）
+    for p in sorted(EQUIP_DIR.glob("equip-*.json")):
+        try:
+            k2 = (json.loads(p.read_text(encoding="utf-8")).get("key2") or {})
+        except Exception:
+            continue
+        ja, zh = (k2.get("ja") or "").strip(), (k2.get("zh") or "").strip()
+        if ja and ja == zh and not re.fullmatch(r"[\x00-\x7f]*", ja):
+            out.append(("W4", f"i18n/{p.stem}", "key2", "装备页标题未翻译（key2 中日同形）", ja, zh))
+    return out
+
+
 def _norm(s: str) -> str:
     """比较前归一：括号/空格/全角符号差异不算错，只比名字本体。"""
     s = re.sub(r"[（）()\s　・·\-－—]", "", s)
@@ -203,6 +326,8 @@ def main(argv=None):
     rows = []
     for f in files:
         rows.extend(check_page(f))
+    if not args.page:
+        rows.extend(check_titles())
 
     if args.rule:
         rows = [r for r in rows if r[0] == args.rule]
@@ -217,7 +342,7 @@ def main(argv=None):
         print(f"  {rule}: {by_rule[rule]}")
     print()
 
-    order = {"E1": 0, "E2": 1, "E3": 2, "W1": 3, "W2": 4, "I1": 5}
+    order = {"E1": 0, "E2": 1, "E3": 2, "W1": 3, "W2": 4, "W3": 5, "I1": 6}
     rows.sort(key=lambda r: (order.get(r[0], 9), r[1], r[2]))
     shown = Counter()
     cur = None

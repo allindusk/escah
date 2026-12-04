@@ -655,7 +655,22 @@ def _name_override(ja: str) -> "str | None":
         return None
     nb = _norm(base)
     if _GLOSSARY_NORM and nb in _GLOSSARY_NORM:
-        return _term_sub_override(_GLOSSARY_NORM[nb] + suffix)
+        name_zh = _GLOSSARY_NORM[nb]
+        # 「全角空格 + 日文描述」后缀（変身前スキン／魔界天使スキン／正月スキン）本身
+        # 常是词表里的整词：只换基词会把半截日文当最终译文返回，而本函数优先级高于
+        # i18n 真值 → 整行日文回退（2026-12-05 exchange 28 行的根因）。后缀只有整词
+        # 命中词表才拼进结果（用半角空格连接，与全站已译皮肤行排版一致）；
+        # 整词查不到（如「能力別キャラ一覧」）一律返回 None，交给 i18n 真值，
+        # 绝不输出「中文名 + 半截日文」的混合串。
+        if suffix.startswith("　"):
+            tail = suffix[1:]
+            tail_zh = (_term_override(tail) or _high_freq_all(tail)
+                       or _phrase_zh(tail) or _high_freq_exact(tail))
+            if tail_zh:
+                return name_zh + " " + tail_zh
+            return None
+        # 括号读音注 / 稀有度 R / ※：保持原样，只做行内术语替换（读音注不该被翻译）
+        return _term_sub_override(name_zh + suffix)
     return None
 
 
