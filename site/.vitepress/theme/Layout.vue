@@ -256,9 +256,12 @@ function stabilizeQQNav() {
       </div>
       <!-- 语言开关独立于 .escah-nav-controls：后者 ≤960px 会整组隐藏，
            但手机上也需要一键切换语言（原版语言入口在抽屉里，要点两下）。 -->
-      <LangToggle />
-      <!-- 明暗开关：≤1279px 显示（桌面用 VitePress 自带的），手机顶栏一点即切 -->
-      <ThemeToggle />
+      <!-- 两个开关包在一组里，组件之间用竖线分隔：|菜单|语言|明暗| -->
+      <div class="escah-header-switches">
+        <LangToggle />
+        <span class="switch-sep" aria-hidden="true"></span>
+        <ThemeToggle />
+      </div>
     </template>
     <template #doc-bottom>
       <MetaBar />

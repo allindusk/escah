@@ -47,11 +47,18 @@ const switchTitle = computed(() =>
 </script>
 
 <template>
-  <div class="escah-lang-toggle" role="group" aria-label="语言切换" :title="switchTitle">
-    <a v-if="isZh" class="seg" :href="jaHref" title="日本語に切り替え" aria-label="日本語に切り替え">日</a>
-    <span v-else class="seg is-cur" title="現在の言語：日本語" aria-label="現在の言語：日本語" aria-current="true">日</span>
-    <span class="sep" aria-hidden="true"></span>
+  <div
+    class="escah-lang-toggle"
+    :class="{ 'is-ja': !isZh }"
+    role="group"
+    aria-label="语言切换"
+    :title="switchTitle"
+  >
+    <!-- 顺序：左「中」右「日」（2026-12-08 用户要求）；当前语言一段亮、另一段暗 -->
     <span v-if="isZh" class="seg is-cur" title="当前语言：简体中文" aria-label="当前语言：简体中文" aria-current="true">中</span>
     <a v-else class="seg" :href="zhHref" title="切换到简体中文" aria-label="切换到简体中文">中</a>
+    <span class="sep" aria-hidden="true"></span>
+    <a v-if="isZh" class="seg" :href="jaHref" title="日本語に切り替え" aria-label="日本語に切り替え">日</a>
+    <span v-else class="seg is-cur" title="現在の言語：日本語" aria-label="現在の言語：日本語" aria-current="true">日</span>
   </div>
 </template>

@@ -5,6 +5,9 @@
   --escah-pink-soft: #f06292;
   --escah-grad: linear-gradient(135deg, #e91e63, #9c27b0);
   --escah-grad-soft: linear-gradient(135deg, rgba(233, 30, 99, 0.12), rgba(156, 39, 176, 0.12));
+  --escah-seg-active-bg: #ffffff;
+  --escah-seg-track: rgba(142, 150, 170, 0.22);
+  --escah-seg-line: rgba(142, 150, 170, 0.35);
 
   --vp-c-brand-1: #e91e63;
   --vp-c-brand-2: #9c27b0;
@@ -59,6 +62,9 @@
   --vp-c-text-1: #e2e6ef; /* 比 IDE 的薰衣草白再亮一档、略微中性，长时间阅读更舒服 */
   --vp-c-text-2: #9d9d9d;
   --escah-chrome-text: #bfc3ce; /* 顶/左/右导航：与正文同色系但暗一档，不抢正文 */
+  --escah-seg-active-bg: #36384a; /* CodeBuddy list.activeSelectionBackground：当前半区明显亮一档 */
+  --escah-seg-track: rgba(48, 49, 65, 0.5); /* 轨道底色 */
+  --escah-seg-line: rgba(82, 82, 111, 0.35); /* 中间竖线，回到之前的淡色 */
   --vp-c-text-3: #6e7681;
 
   --vp-c-border: #3c3c3c;
@@ -114,35 +120,41 @@
   border-color: #3c3c3c;
   color: var(--vp-c-text-1);
 }
-/* 语言开关：input.background #292A39，当前语言用 textLink 蓝 */
+/* 暗色语言开关：当前半区直接改胶囊轨道的底色（不是给文字底下贴色块），
+   两半严格贴合圆角；分隔线保留但压弱 */
 .dark .escah-lang-toggle {
-  background: #292a39;
+  height: 24px;
   border-color: #3c3c3c;
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--escah-seg-active-bg) 0 50%, var(--escah-seg-track) 50% 100%);
+}
+.dark .escah-lang-toggle.is-ja {
+  background: linear-gradient(90deg, var(--escah-seg-track) 0 50%, var(--escah-seg-active-bg) 50% 100%);
 }
 .dark .escah-lang-toggle .seg {
-  color: #6e7681;
+  box-sizing: border-box;
+  min-width: 25px;
+  width: 25px;
+  height: 22px;
+  padding: 0;
+  font-size: 12.5px;
+  border-radius: 0;
+  color: var(--escah-chrome-text);
 }
 .dark .escah-lang-toggle a.seg:hover {
   color: var(--vp-c-text-1);
   background: #303141;
 }
 .dark .escah-lang-toggle .seg.is-cur {
-  color: #ffffff;
-  background: var(--escah-grad);
+  color: var(--vp-c-text-1);
 }
 .dark .escah-lang-toggle .sep {
-  background: #3c3c3c;
+  background: var(--escah-seg-line);
 }
-/* 明暗开关：与输入框同色，hover 用 list.hoverBackground */
+/* 明暗开关：同款轨道渐变，暗色令牌由变量给出 */
 .dark .escah-theme-toggle {
-  background: #292a39;
   border-color: #3c3c3c;
   color: var(--escah-chrome-text);
-}
-.dark .escah-theme-toggle:hover {
-  background: #303141;
-  border-color: #3c3c3c;
-  color: var(--vp-c-text-1);
 }
 /* 版本号：badge.background / badge.foreground */
 .dark .site-access-wrap .site-version {
@@ -1007,10 +1019,36 @@
   align-items: center;
   gap: 6px;
   margin-left: 14px;
-  /* 语言开关在 DOM 里排在本组之后（nav-bar-content-after 槽位），
-     1280 及以下顶栏本来就偏挤，把控制条顺延到语言开关后面，
-     保证新加的语言开关不会被裁到屏幕外。 */
+  /* 顶栏顺序（2026-12-08）：语言开关 → 明暗开关 → 控制条。
+     语言/明暗按钮在 DOM 里排在控制条之前，这里用 order 让控制条最后，
+     保证窄屏下先看到两个开关。 */
+  order: 2;
+}
+/* 桌面端原生的明暗开关排在 nav-bar-content-after 槽位之前（DOM 顺序），
+   用 order 挪到语言开关右侧，和手机端的「语言 → 明暗」保持一致。 */
+.VPNavBarAppearance {
   order: 1;
+}
+/* 两个开关一起放大到 52×28 / 24px 圆钮，避免语言开关显得局促 */
+.VPNavBarAppearance .VPSwitch {
+  width: 52px;
+  height: 28px;
+  border-radius: 14px;
+}
+.VPNavBarAppearance .VPSwitch .check {
+  width: 24px;
+  height: 24px;
+}
+.VPNavBarAppearance .VPSwitch .icon {
+  width: 24px;
+  height: 24px;
+}
+.VPNavBarAppearance .VPSwitch .icon [class^='vpi-'] {
+  top: 6px;
+  left: 6px;
+}
+.dark .VPNavBarAppearance .VPSwitch .check {
+  transform: translateX(25px);
 }
 .escah-ctrl-btn {
   font-size: 14px;
@@ -1065,28 +1103,37 @@
    （ctrl / 中键可新开标签页）。 */
 .escah-lang-toggle {
   display: inline-flex;
-  align-items: stretch;
+  align-items: center;
   flex: none;
-  height: 26px;
+  /* 与明暗开关同款轨道 52×24，两种主题都不再用突兀的品牌红块 */
+  height: 24px;
   margin-left: 10px;
-  border: 1px solid var(--escah-border);
-  border-radius: 999px;
-  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-input-border-color);
+  border-radius: 12px;
+  background: linear-gradient(90deg, var(--escah-seg-active-bg) 0 50%, var(--escah-seg-track) 50% 100%);
   overflow: hidden;
   user-select: none;
 }
+/* 日文页：亮区必须换到右半（原先只在 .dark 写了反向规则，亮色模式漏掉） */
+.escah-lang-toggle.is-ja {
+  background: linear-gradient(90deg, var(--escah-seg-track) 0 50%, var(--escah-seg-active-bg) 50% 100%);
+}
 .escah-lang-toggle .seg {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 26px;
-  padding: 0 7px;
-  font-size: 14px;
+  min-width: 24px;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  font-size: 12.5px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.02em;
-  color: var(--vp-c-text-3);
+  letter-spacing: 0;
+  color: var(--vp-c-text-2);
   text-decoration: none;
+  border-radius: 0;
   transition: color 0.15s, background-color 0.15s;
 }
 .escah-lang-toggle a.seg:hover {
@@ -1097,13 +1144,15 @@
   outline: 2px solid var(--vp-c-brand-2);
   outline-offset: -2px;
 }
+/* 当前段只提亮文字；底色由胶囊轨道的渐变负责，圆角处完全贴合 */
 .escah-lang-toggle .seg.is-cur {
-  color: #fff;
-  background: var(--escah-grad);
+  color: var(--vp-c-text-1);
 }
 .escah-lang-toggle .sep {
+  flex: none;
   width: 1px;
-  background: var(--escah-border);
+  height: 100%;
+  background: var(--escah-seg-line);
 }
 
 /* GitHub 图标：不再挂在语言开关旁边，改到「版本号」这组末尾；
@@ -1133,32 +1182,55 @@
    这个同款按钮 ≤1279 直接放在标题栏，和语言开关并排，一点即切；
    isDark 与原生开关共享 localStorage，桌面端不重复显示。 */
 .escah-theme-toggle {
-  display: none;
+  display: inline-flex;
+  align-items: stretch;
+  flex: none;
+  order: 1;
+  width: 52px;
+  height: 24px;
+  margin-left: 6px;
+  padding: 0;
+  color: var(--escah-chrome-text);
+  background: linear-gradient(90deg, var(--escah-seg-active-bg) 0 50%, var(--escah-seg-track) 50% 100%);
+  border: 1px solid var(--vp-input-border-color);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.escah-theme-toggle.is-dark {
+  background: linear-gradient(90deg, var(--escah-seg-track) 0 50%, var(--escah-seg-active-bg) 50% 100%);
+}
+.escah-theme-toggle .half {
+  box-sizing: border-box;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex: none;
-  width: 28px;
-  height: 28px;
-  margin-left: 8px;
-  padding: 0;
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--escah-border);
-  border-radius: 999px;
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
+  flex: 1 1 0;
+  height: 100%;
+  color: var(--escah-chrome-text);
 }
-.escah-theme-toggle:hover {
+.escah-theme-toggle .half.active {
   color: var(--vp-c-text-1);
-  border-color: var(--vp-c-brand-1);
+}
+.escah-theme-toggle .sep {
+  flex: none;
+  width: 1px;
+  height: 100%;
+  background: var(--escah-seg-line);
 }
 .escah-theme-toggle .ico {
   display: block;
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
-@media (max-width: 1279px) {
-  .escah-theme-toggle { display: inline-flex; }
+/* 汉堡必须排在语言/明暗两个开关之后 */
+.VPNavBarHamburger {
+  order: 3;
+}
+/* 原生 VitePress 开关全宽度隐藏（含它的英文 title） */
+.VPNavBarAppearance,
+.VPNavScreenAppearance {
+  display: none !important;
 }
 
 /* 原版语言入口全部让位给自绘开关：≥1280 的地球下拉、768–1279 的
@@ -2044,3 +2116,43 @@
 .mirror-content .contents ul ul { margin: 0.2em 0 0.2em 0.15em; padding-left: 0.6em; }
 .mirror-content .contents ul ul li > a { font-size: 1em; color: var(--vp-c-text-2); }
 .mirror-content .contents ul ul li > a::before { content: "› "; color: var(--escah-border); }
+
+/* 桌面：语言开关已在明暗开关左侧，两个开关之间补 6px 间距；
+   同时把语言开关原来 10px 的左外距收成 6px，总宽度不增加。 */
+@media (min-width: 1280px) {
+  .escah-lang-toggle { margin-left: 6px; }
+  .escah-theme-toggle { margin-left: 6px; }
+}
+/* HMR nudge 2026-12-08 05:00 — 顶栏双分段开关 24px / 竖分隔线 */
+
+/* ========== 顶栏组件之间的竖线：|菜单|语言|明暗| ==========
+   简化写法：包裹层左右各一条 border，中间一个 span；
+   两个开关自身的 overflow:hidden 不影响 border。 */
+.escah-header-switches {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  order: 0;
+  border-left: 1px solid var(--escah-seg-line);
+  border-right: 1px solid var(--escah-seg-line);
+  padding: 0 10px;
+}
+.escah-header-switches .switch-sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 8px;
+  background: var(--escah-seg-line);
+}
+.escah-header-switches .escah-lang-toggle,
+.escah-header-switches .escah-theme-toggle {
+  margin-left: 0;
+}
+@media (max-width: 1439px) {
+  .escah-header-switches { padding: 0 6px; }
+  .escah-header-switches .switch-sep { margin: 0 5px; }
+}
+@media (max-width: 959px) {
+  .escah-header-switches { border: none; padding: 0; }
+  /* 手机只留两个开关之间那根线，左右外框的线撤掉 */
+  .escah-header-switches .switch-sep { display: block; margin: 0 4px; }
+}
