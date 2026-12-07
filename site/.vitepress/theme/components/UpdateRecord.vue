@@ -227,7 +227,7 @@ onMounted(() => {
   margin-top: 0;
 }
 .upd-count {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--vp-c-text-2);
 }
 .upd-toggle,
@@ -237,7 +237,7 @@ onMounted(() => {
   gap: 6px;
   margin-left: auto;
   padding: 4px 12px;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--vp-c-brand-1);
   background: var(--vp-c-bg-soft);
@@ -285,12 +285,12 @@ onMounted(() => {
   color: var(--vp-c-brand-1);
 }
 .changelog-date {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--vp-c-text-2);
 }
 .changelog-count {
   padding: 1px 8px;
-  font-size: 11.5px;
+  font-size: 14px;
   color: var(--vp-c-text-2);
   background: var(--vp-c-default-soft);
   border-radius: 999px;
@@ -335,7 +335,7 @@ onMounted(() => {
   .upd-toggle,
   .upd-all {
     padding: 3px 10px;
-    font-size: 12px;
+    font-size: 14px;
   }
   .changelog-item {
     padding: 10px 12px;

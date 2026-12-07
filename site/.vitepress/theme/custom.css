@@ -35,39 +35,252 @@
   /* 表格冻结区（表头 / 首列）底色：必须不透明，否则滚动时下层数据文字透出来糊成一片。
      见「表格冻结（重构）」段。 */
   --escah-freeze-bg: #fbf6fd;      /* 首列数据格 */
-  --escah-freeze-head: #ecdbf4;    /* 表头 / 筛选行 */
+  --escah-freeze-head: #ecdbf4;    /* 表头 */
+  --escah-freeze-filter: #ecdbf4;  /* 筛选行（浅色主题与表头同色） */
   --escah-freeze-line: rgba(156, 39, 176, 0.28); /* 冻结贴边细线 */
 }
+/* ========== 暗色主题：照抄 CodeBuddy IDE「IDE Dark Plus」的令牌 ==========
+   来源：resources/app/extensions/theme-genie/themes/dark_genie_modern.json
+   （include dark_genie_plus / dark_genie）。
+   editor #1C1D2A · sideBar/panel #161722 · titleBar/statusBar #11121C
+   editorWidget/menu #232432 · input/dropdown #292A39
+   正文 #CDD6F4 · 次级 #9D9D9D（descriptionForeground）· 弱化 #6E7681
+   链接 #46A8F0（hover #5EA9F2）· 高亮/角色名 #B79DF1
+   选中 #36384A · 行悬停 #303141 · 菜单分隔 #313248 · 输入边框 #3C3C3C
+   表格表头保留站点的红色分组色（#4A2533），避免整页只有灰蓝、抓不住重点 */
 .dark {
-  --vp-c-bg: #15151c;
-  --vp-c-bg-soft: #1e1e28;
-  --vp-c-bg-el: #262633;
-  --vp-c-text-1: #ffffff;
-  --vp-c-text-2: #c9cdd6;
-  --escah-border: #34344a;
-  --escah-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
-  --escah-shadow-hover: 0 10px 28px rgba(233, 30, 99, 0.35);
-  /* 暗色模式：原 --escah-grad-soft 是浅紫半透明，叠在深色背景上发灰发亮，白字看不清。
-     改为明显深于背景的深紫，保证白字清晰（所有引用该变量的 th/筛选行/hover 行自动受益）。 */
-  --escah-grad-soft: linear-gradient(135deg, rgba(156, 39, 176, 0.40), rgba(233, 30, 99, 0.34));
-  /* 冻结区暗色：比页面底色(#15151c)亮一档，保证白字可读、又不刺眼 */
-  --escah-freeze-bg: #241b31;
-  --escah-freeze-head: #362a49;
-  --escah-freeze-line: rgba(255, 255, 255, 0.18);
+  --vp-c-bg: #1c1d2a;
+  --vp-c-bg-alt: #161722;
+  --vp-c-bg-soft: #232432;
+  --vp-c-bg-el: #292a39;
+  --vp-c-bg-elv: #232432;
+  --vp-nav-bg-color: #11121c;
+
+  --vp-c-text-1: #e2e6ef; /* 比 IDE 的薰衣草白再亮一档、略微中性，长时间阅读更舒服 */
+  --vp-c-text-2: #9d9d9d;
+  --escah-chrome-text: #bfc3ce; /* 顶/左/右导航：与正文同色系但暗一档，不抢正文 */
+  --vp-c-text-3: #6e7681;
+
+  --vp-c-border: #3c3c3c;
+  --vp-c-divider: #313248;
+  --vp-c-gutter: #11121c;
+  --vp-c-default-soft: rgba(48, 49, 65, 0.5); /* list.hoverBackground #30314180 */
+  --escah-border: #313248;
+
+  /* 链接/高亮令牌：textLink / list.highlightForeground，不再用品红粉 */
+  --escah-pink: #46a8f0;
+  --escah-purple: #b79df1;
+  --escah-pink-soft: #46a8f0;
+  --vp-c-brand-1: #46a8f0;
+  --vp-c-brand-2: #5ea9f2;
+  --vp-c-brand-3: #2488db;
+  --vp-c-brand-soft: rgba(70, 168, 240, 0.16);
+  /* 站点的紫红渐变（原来的表格/分组条就是这种调），暗色下压暗一档 */
+  --escah-grad: linear-gradient(135deg, #7d2448, #5a2a6e);
+  --escah-grad-soft: linear-gradient(135deg, rgba(125, 36, 72, 0.22), rgba(90, 42, 110, 0.20));
+
+  --escah-ssr: #e2c08d;
+  --escah-sr: #a6adc8;
+  --escah-r: #b08560;
+  --escah-ok: #529f80;
+  --escah-warn: #e2c08d;
+  --escah-err: #f85149;
+
+  --escah-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --escah-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
+
+  /* 冻结区：表头/筛选行回到红色分组色（与正文表格一致），数据首列仍用面板色 */
+  --escah-freeze-bg: #232432;
+  --escah-freeze-head: #6f2a5c;
+  --escah-freeze-filter: #3f2240;
+  --escah-freeze-line: rgba(255, 205, 220, 0.35);
+
+  --vp-code-block-bg: #1c1c1c; /* textCodeBlock.background */
+  --vp-code-bg: #3c3c3c; /* textPreformat.background */
+}
+.dark ::selection {
+  background: #add6ff26; /* editor.selectionHighlightBackground */
 }
 
-/* 暗色模式：PukiWiki 原始 HTML 表格单元格常带内联浅色背景（如 rgb(255,240,245)），
-   叠在深色主题上是「浅底 + 白字」导致看不清。内联 background-color 优先级高于类样式，
-   故用 background-image 半透明深色遮罩（!important）压暗——它与 background-color 是不同
-   属性互不覆盖，仅把浅底变暗、隐约保留原色相，白字恢复可读。只命中带内联背景的单元格，
-   不影响我们自己在 CSS 类里设的表头/筛选行背景。 */
-.dark .table-scroll td[style*="background"],
-.dark .table-scroll th[style*="background"],
-.dark .escah-tbl-fs-scroll td[style*="background"],
-.dark .escah-tbl-fs-scroll th[style*="background"],
-.dark .char-modal-body td[style*="background"],
-.dark .char-modal-body th[style*="background"] {
-  background-image: linear-gradient(rgba(12, 12, 20, 0.62), rgba(12, 12, 20, 0.62)) !important;
+/* ========== 暗色下的组件外观（全部落回 CodeBuddy 的令牌） ========== */
+/* 顶栏按钮：button.secondaryBackground / secondaryHoverBackground */
+.dark .escah-ctrl-btn {
+  background: #313131;
+  border-color: #3c3c3c;
+  color: var(--escah-chrome-text);
+}
+.dark .escah-ctrl-btn:hover {
+  background: #3c3c3c;
+  border-color: #3c3c3c;
+  color: var(--vp-c-text-1);
+}
+/* 语言开关：input.background #292A39，当前语言用 textLink 蓝 */
+.dark .escah-lang-toggle {
+  background: #292a39;
+  border-color: #3c3c3c;
+}
+.dark .escah-lang-toggle .seg {
+  color: #6e7681;
+}
+.dark .escah-lang-toggle a.seg:hover {
+  color: var(--vp-c-text-1);
+  background: #303141;
+}
+.dark .escah-lang-toggle .seg.is-cur {
+  color: #ffffff;
+  background: var(--escah-grad);
+}
+.dark .escah-lang-toggle .sep {
+  background: #3c3c3c;
+}
+/* 明暗开关：与输入框同色，hover 用 list.hoverBackground */
+.dark .escah-theme-toggle {
+  background: #292a39;
+  border-color: #3c3c3c;
+  color: var(--escah-chrome-text);
+}
+.dark .escah-theme-toggle:hover {
+  background: #303141;
+  border-color: #3c3c3c;
+  color: var(--vp-c-text-1);
+}
+/* 版本号：badge.background / badge.foreground */
+.dark .site-access-wrap .site-version {
+  background: linear-gradient(135deg, #4a2438, #38324e);
+  color: #ffe3ea;
+}
+/* GitHub 图标 */
+.dark .escah-gh-link {
+  color: var(--escah-chrome-text);
+}
+.dark .escah-gh-link:hover {
+  color: #46a8f0;
+}
+/* 侧栏当前页：list.activeSelectionBackground #36384A */
+.dark .VPSidebarItem.is-active > .item {
+  background: linear-gradient(90deg, #3f2a52, #36384a);
+  border-radius: 6px;
+}
+.dark .VPSidebarItem.is-active > .item .text {
+  color: var(--vp-c-text-1) !important;
+}
+/* 首页 hero：editorWidget 面板 + 一点 selectionHighlight 蓝光 */
+.dark .home-hero {
+  background:
+    radial-gradient(circle at 88% 12%, rgba(90, 140, 230, 0.20), transparent 58%),
+    linear-gradient(135deg, #3a1c33, #24233f);
+  border: 1px solid #3a2a44;
+  color: var(--vp-c-text-1);
+}
+.dark .home-hero h1 {
+  color: #ffffff;
+}
+.dark .home-hero p {
+  color: #9d9d9d;
+  opacity: 1;
+}
+.dark .home-hero::after {
+  background: radial-gradient(circle, rgba(190, 80, 140, 0.22), transparent 70%);
+}
+/* 表格工具按钮 / 最新 SSR 头像环：不再带粉色光晕 */
+.dark .escah-tbl-btn {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.dark .escah-tbl-btn:hover {
+  box-shadow: 0 4px 14px rgba(125, 36, 72, 0.45);
+}
+.dark .latest-ssr-avatar {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5);
+}
+/* 稀有度角标：用编辑器令牌压掉原来的橙→荧光粉渐变 */
+.dark .rarity-badge.SSR { background: linear-gradient(135deg, #9e6a03, #6f6d9e); }
+.dark .rarity-badge.SR { background: linear-gradient(135deg, #515c67, #6e7681); }
+.dark .rarity-badge.R { background: linear-gradient(135deg, #7d503b, #5a4038); }
+/* 角色浮窗：分组条恢复红色强调，数据标签列用同色系深底 */
+.dark .char-modal-body .section h5 {
+  color: #ffe3ea;
+  background: linear-gradient(90deg, #7d2448, #5a2a6e 55%, transparent);
+}
+.dark .char-modal-body th {
+  background: #3f2338;
+  color: #ffe3ea;
+}
+/* 角色浮窗标题栏 / 表格全屏工具条：面板色 + 分隔线 */
+.dark .char-modal-header {
+  background: linear-gradient(135deg, #6a2346, #3f2a5c);
+  border-bottom: 1px solid #4a3a5c;
+  color: #ffffff;
+}
+
+/* ========== 文字层级：正文最亮，导航同色系暗一档 ========== */
+/* 顶栏：站名用正文色；菜单未激活用 chrome 色，当前项/悬停用正文色 */
+.dark .VPNavBar .VPNavBarTitle .title {
+  color: var(--vp-c-text-1);
+}
+.dark .VPNavBar .VPNavBarMenuLink {
+  color: var(--escah-chrome-text);
+}
+.dark .VPNavBar .VPNavBarMenuLink:hover,
+.dark .VPNavBar .VPNavBarMenuLink.active {
+  color: var(--vp-c-text-1);
+}
+/* 左侧栏：各级页面项同色系暗一档；分组标题/当前页用正文色 */
+.dark .VPSidebar .VPSidebarItem.level-1 .text,
+.dark .VPSidebar .VPSidebarItem.level-2 .text,
+.dark .VPSidebar .VPSidebarItem.level-3 .text {
+  color: var(--escah-chrome-text);
+}
+/* 正文标题纯白，正文 #E2E6EF，说明文字 #9D9D9D */
+.dark .vp-doc .escah-page-h1,
+.dark .vp-doc h2,
+.dark .vp-doc h3 {
+  color: #ffffff;
+}
+/* 右侧目录：同色系暗一档，当前项用正文色 + 选中底 */
+.dark .escah-doc-outline-title {
+  color: var(--escah-chrome-text);
+}
+.dark .escah-ol-item > a {
+  color: var(--escah-chrome-text);
+}
+.dark .escah-ol-item > a:hover {
+  color: var(--vp-c-text-1);
+  background: #303141;
+}
+.dark .escah-ol-item > a.active {
+  color: var(--vp-c-text-1);
+  background: linear-gradient(90deg, #3f2a52, #36384a);
+  border-left-color: var(--vp-c-text-1);
+}
+
+/* ========== 左右栏与正文同底 ==========
+   之前左侧栏/右侧目录栏用更深的 #161722，正文夹在中间像被两条色带压住；
+   现在统一用正文底色 --vp-c-bg，三栏连成一块，靠文字列宽和顶栏分隔。
+   目录内容仍是 fixed 的 224px 块，不再需要单独的右栏背景条。 */
+.VPSidebar {
+  background-color: var(--vp-c-bg) !important;
+  box-shadow: none !important;
+}
+.dark .escah-tbl-fs-bar {
+  background: linear-gradient(135deg, #4a1f3a, #33294d);
+  border-bottom: 1px solid #4a3a5c;
+  color: #ffffff;
+}
+
+/* 暗色模式：PukiWiki 原始 HTML 常带内联浅色背景——不只在 td/th 上，
+   也在 span 上（如角色页 `<span style="background-color:#ffff00">高亮</span>`）。
+   内联 background-color 优先级高于类样式，故用 background-image 半透明深色遮罩
+   （!important）压暗：它与 background-color 是不同属性，互不覆盖，只把浅底变暗、
+   隐约保留原色相，亮字恢复可读。限定在正文/全屏表格/浮窗内，不影响站点 UI。 */
+.dark .mirror-content [style*="background"],
+.dark .escah-tbl-fs-scroll [style*="background"],
+.dark .char-modal-body [style*="background"] {
+  background-image: linear-gradient(rgba(12, 12, 20, 0.72), rgba(12, 12, 20, 0.72)) !important;
+}
+
+/* 全站最小字号 14px：VitePress 默认的页脚「上一页/下一页」标签是 12px */
+.VPDocFooter .desc {
+  font-size: 14px;
 }
 
 /* ========== 全局微调 ========== */
@@ -177,11 +390,11 @@
 .mirror-content .oh-toc li.toc-l1:first-child { margin-top: 0; }
 .mirror-content .oh-toc li.toc-l1 > a { font-weight: 700; color: var(--escah-purple); }
 .mirror-content .oh-toc li.toc-l2 > a::before { content: "› "; color: var(--escah-border); }
-.mirror-content .oh-toc li.toc-l2 > a { font-size: 0.95em; color: var(--vp-c-text-2); }
+.mirror-content .oh-toc li.toc-l2 > a { font-size: 1em; color: var(--vp-c-text-2); }
 .mirror-content p { margin: 0.4em 0; }
 .mirror-content a { color: #d63384; text-decoration: none; }
 .mirror-content a:hover { text-decoration: underline; }
-.dark .mirror-content a { color: var(--escah-pink-soft); }
+.dark .mirror-content a { color: var(--vp-c-brand-1); }
 .mirror-content a.source-link { color: #7a7f8a; }
 /* 句末【中文名】链接标签（i18n 新链接方案，2026-08-11）：链接数据取自日文原页 <a>，
    渲染时在中文句末追加【中文名】标签（绑定原日文 href，不依赖中文名匹配）。
@@ -203,12 +416,13 @@
   background: rgba(156, 39, 176, 0.22);
   text-decoration: none;
 }
+/* 句末链接标签：chat.slashCommandBackground/Foreground (#34414B / #40A6FF) */
 .dark .mirror-content a.escah-ilink {
-  background: rgba(156, 39, 176, 0.18);
-  color: var(--escah-pink-soft);
+  background: #34414b;
+  color: #40a6ff;
 }
 .dark .mirror-content a.escah-ilink:hover {
-  background: rgba(156, 39, 176, 0.3);
+  background: #3e4f5b;
 }
 /* 角色名句末【角色名】浮窗标签（i18n 新链接方案的「角色」分支，2026-08-11）：
    与 escah-ilink（紫底白字实心，表示可跳转）严格区分——角色标签为浅描边胶囊，
@@ -235,13 +449,14 @@
   color: #fff;
   text-decoration: none;
 }
+/* 角色名标签：list.highlightForeground #B79DF1（与蓝色链接区分） */
 .dark .mirror-content .char-ref {
-  color: var(--escah-pink-soft);
-  border-color: var(--escah-pink-soft);
+  color: #b79df1;
+  border-color: #b79df1;
 }
 .dark .mirror-content .char-ref:hover {
-  background: var(--escah-pink-soft);
-  color: #1b1b1f;
+  background: #b79df1;
+  color: #161722;
 }
 /* 头像链接（char-ref 包裹 img）去掉角色名标签的虚线底边，避免图像下方出现虚线；
    文本型【角色名】浮窗标签的虚线底边保留。
@@ -272,7 +487,7 @@
 .mirror-content table {
   border-collapse: collapse;
   margin: 0.6em 0;
-  font-size: 13px;
+  font-size: 14px;
   background: var(--vp-c-bg-soft);
   border-radius: 8px;
   overflow: hidden;
@@ -289,7 +504,35 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.dark .mirror-content th { background: rgba(156, 39, 176, 0.18); }
+.dark .mirror-content th {
+  background: #6f2a5c; /* 表头平涂紫红，不跟标题抢渐变 */
+  color: #ffe3ea;
+}
+/* 正文 h1/h2 标题条：比表格头更亮、带渐变和左侧高亮条，
+   否则在暗底上比表头还暗，读者找不到章节起点 */
+.dark .mirror-content h1,
+.dark .mirror-content h2 {
+  background: linear-gradient(135deg, #7d2448, #5a2a6e);
+  color: #ffffff;
+  border-left-color: #b79df1;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+}
+/* 标题条里的链接不要显示成蓝色小标签：跟标题一起白字、透明底 */
+.dark .mirror-content h1 a,
+.dark .mirror-content h2 a,
+.dark .mirror-content h1 a.escah-ilink,
+.dark .mirror-content h2 a.escah-ilink {
+  color: #ffffff;
+  background: transparent;
+  border-bottom: none;
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: 0;
+}
+.dark .mirror-content h1 a:hover,
+.dark .mirror-content h2 a:hover {
+  text-decoration: underline;
+}
 .mirror-content tbody tr:hover td { background: var(--escah-grad-soft); }
 
 /* PukiWiki 折叠区域(region)：原站靠 JS(tglRgn) 切换展开/折叠。镜像站用
@@ -315,7 +558,7 @@
 }
 
 /* 评论区样式（页底网友留言） */
-.mirror-content .pcomment { margin-top: 1em; font-size: 13px; }
+.mirror-content .pcomment { margin-top: 1em; font-size: 14px; }
 .mirror-content .pcomment dt { font-weight: 600; margin-top: 0.8em; color: var(--vp-c-text-2); }
 .mirror-content .pcomment dd { margin: 0.2em 0 0.6em 1.2em; padding: 8px 12px; background: var(--vp-c-bg-soft); border-radius: 8px; box-shadow: 0 0 0 1px var(--escah-border); }
 
@@ -330,9 +573,9 @@
   box-shadow: var(--escah-shadow);
 }
 .charlist-toolbar .group { display: flex; align-items: center; gap: 6px; }
-.charlist-toolbar label { font-size: 12px; color: var(--vp-c-text-2); white-space: nowrap; }
+.charlist-toolbar label { font-size: 14px; color: var(--vp-c-text-2); white-space: nowrap; }
 .charlist-toolbar input[type="text"], .charlist-toolbar select {
-  padding: 6px 10px; font-size: 13px;
+  padding: 6px 10px; font-size: 14px;
   border: 1px solid var(--escah-border); border-radius: 8px;
   background: var(--vp-c-bg); color: var(--vp-c-text-1);
   outline: none; transition: border-color 0.15s, box-shadow 0.15s;
@@ -341,7 +584,7 @@
   border-color: var(--escah-pink);
   box-shadow: 0 0 0 3px var(--vp-c-brand-soft);
 }
-.charlist-count { margin-left: auto; font-size: 12px; color: var(--vp-c-text-2); }
+.charlist-count { margin-left: auto; font-size: 14px; color: var(--vp-c-text-2); }
 
 .char-grid {
   display: grid;
@@ -361,13 +604,13 @@
 .char-card:hover { transform: translateY(-4px); box-shadow: var(--escah-shadow-hover); border-color: var(--escah-pink-soft); }
 .char-card img { width: 72px; height: 72px; border-radius: 10px; object-fit: cover; }
 .char-card .name {
-  margin-top: 8px; font-size: 12px; font-weight: 600; text-align: center;
+  margin-top: 8px; font-size: 14px; font-weight: 600; text-align: center;
   line-height: 1.35; word-break: break-all;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
 .char-card .rarity-badge {
   position: absolute; top: 6px; left: 6px;
-  padding: 1px 7px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px;
+  padding: 1px 7px; font-size: 14px; font-weight: 700; letter-spacing: 0.5px;
   border-radius: 999px; color: #fff;
 }
 .rarity-badge.SSR { background: linear-gradient(135deg, #f5a623, #e91e63); }
@@ -413,26 +656,29 @@
 }
 .char-modal-header .rarity-badge { position: static; }
 .char-modal-header .spacer { flex: 1; }
-.char-modal-header .hint { font-size: 11px; opacity: 0.8; }
+.char-modal-header .hint { font-size: 14px; opacity: 0.8; }
 /* 右侧操作组：桌面端横排（间距与 header 一致），手机端在 mobile.css 里变成独立一行 */
 .char-modal-actions { display: flex; align-items: center; gap: 12px; }
-.char-modal-header button {
-  padding: 4px 12px; font-size: 12px; font-weight: 600;
-  color: #fff; background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 8px;
-  cursor: pointer; transition: background 0.15s;
-}
-.char-modal-header button:hover { background: rgba(255, 255, 255, 0.32); }
+.char-modal-header button,
 .char-modal-header a.fullpage {
-  padding: 4px 12px; font-size: 12px; font-weight: 600;
-  color: #fff; background: rgba(255, 255, 255, 0.28);
-  border-radius: 8px; text-decoration: none;
+  padding: 4px 12px; font-size: 14px; font-weight: 600;
+  color: #fff; background: var(--escah-grad);
+  border: none; border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  text-decoration: none; cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+.char-modal-header button:hover,
+.char-modal-header a.fullpage:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  filter: brightness(1.06);
 }
 .char-modal-body {
   padding: 14px 18px;
   overflow-y: auto; /* 内容超出一屏时出现滚轮，浮窗高度受 .char-modal max-height 限制 */
   overflow-x: hidden;
-  font-size: 13px;
+  font-size: 14px;
 }
 /* 浮窗滚动条：细窄柔和，明确提示可滚动 */
 .char-modal-body::-webkit-scrollbar { width: 9px; }
@@ -449,11 +695,11 @@
 .char-modal-body .section h5 {
   margin: 0 0 6px;
   padding: 3px 10px;
-  font-size: 13px; font-weight: 700; color: #fff;
+  font-size: 14px; font-weight: 700; color: #fff;
   background: linear-gradient(90deg, var(--escah-purple), transparent);
   border-radius: 6px;
 }
-.char-modal-body table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.char-modal-body table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .char-modal-body th, .char-modal-body td { border: 1px solid var(--escah-border); padding: 3px 8px; text-align: left; }
 .char-modal-body th { background: var(--escah-grad-soft); font-weight: 600; white-space: nowrap; }
 /* 数据单元格保留 <br> 换行（必殺技/固有効果 多行文本须与日文一致，不合并成一行） */
@@ -465,7 +711,7 @@
 .meta-bar {
   display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
   margin-top: 32px; padding: 10px 16px;
-  font-size: 12px; color: var(--vp-c-text-2);
+  font-size: 14px; color: var(--vp-c-text-2);
   background: var(--vp-c-bg-soft);
   border: 1px dashed var(--escah-border);
   border-radius: var(--escah-radius);
@@ -495,7 +741,7 @@
 .home-stats { display: flex; gap: 24px; margin-top: 22px; flex-wrap: wrap; }
 .home-stats .stat { text-align: center; }
 .home-stats .stat b { display: block; font-size: 26px; }
-.home-stats .stat span { font-size: 12px; opacity: 0.85; }
+.home-stats .stat span { font-size: 14px; opacity: 0.85; }
 
 .category-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin: 18px 0 28px; }
 .category-card {
@@ -509,7 +755,7 @@
 .category-card:hover { transform: translateY(-3px); box-shadow: var(--escah-shadow-hover); border-color: var(--escah-pink-soft); }
 .category-card .icon { font-size: 22px; }
 .category-card h3 { margin: 8px 0 4px; font-size: 15px; color: var(--vp-c-text-1); border: none; padding: 0; }
-.category-card p { margin: 0; font-size: 12px; color: var(--vp-c-text-2); }
+.category-card p { margin: 0; font-size: 14px; color: var(--vp-c-text-2); }
 
 /* ========== 首页「最新收录 SSR」 ========== */
 .latest-ssr {
@@ -586,7 +832,7 @@
   word-break: break-word;
 }
 .latest-ssr-ja {
-  font-size: 11.5px;
+  font-size: 14px;
   line-height: 1.35;
   text-align: center;
   color: var(--vp-c-text-2);
@@ -594,7 +840,7 @@
 }
 .latest-ssr-date {
   margin-top: 3px;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.2;
   color: var(--vp-c-text-3);
   font-variant-numeric: tabular-nums;
@@ -616,10 +862,10 @@
     border-radius: 13px;
   }
   .latest-ssr-name {
-    font-size: 13px;
+    font-size: 14px;
   }
   .latest-ssr-ja {
-    font-size: 11px;
+    font-size: 14px;
   }
 }
 
@@ -630,11 +876,11 @@
   background: var(--vp-c-bg-soft);
   border: 1px solid var(--escah-border);
   border-radius: 10px;
-  font-size: 13px;
+  font-size: 14px;
 }
 .recent-updates .date {
   flex-shrink: 0; padding: 1px 8px;
-  font-size: 11px; font-weight: 600;
+  font-size: 14px; font-weight: 600;
   color: var(--escah-purple); background: rgba(156, 39, 176, 0.1);
   border-radius: 999px;
 }
@@ -643,7 +889,7 @@
 .filter-input {
   width: 260px; max-width: 100%;
   padding: 8px 14px; margin-bottom: 14px;
-  font-size: 13px;
+  font-size: 14px;
   border: 1px solid var(--escah-border); border-radius: 10px;
   background: var(--vp-c-bg-soft); color: var(--vp-c-text-1);
 }
@@ -658,8 +904,8 @@
 .lightbox-mask {
   position: fixed; inset: 0; z-index: 300;
   display: flex; align-items: center; justify-content: center;
-  /* 灯箱本身透明：只让图片区域有底色。立绘多为透明底 webp，整屏加暗色会和图片
-     细节糊在一起（用户 2026-12-07 要求）。遮罩仍覆盖全屏，负责点击关闭。 */
+  /* 亮色主题下遮罩透明，只让图片区域有底色；暗色主题在下方单独加暗遮罩。
+     遮罩始终覆盖全屏，负责点击关闭。 */
   background: transparent;
   cursor: zoom-out;
   animation: escah-fade 0.15s ease;
@@ -667,9 +913,20 @@
 .lightbox-mask img {
   max-width: 92vw; max-height: 92vh;
   border-radius: 10px;
-  /* 只给图片本身的矩形区域铺浅色底：透明像素显示为白底，不与页面元素重叠 */
+  /* 亮色主题：透明立绘显示为白底（原有行为） */
   background: #fff;
   box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+}
+/* 暗色主题：整屏先压暗，再给图片矩形象素铺中深灰，
+   避免从暗色页面一点开就突然整片纯白（用户 2026-12-08 反馈刺眼）。
+   #3A3A46 比页面底色亮一档：深色头发能分辨，浅色衣服/武器也不会过曝。 */
+.dark .lightbox-mask {
+  background: rgba(10, 11, 18, 0.88);
+}
+.dark .lightbox-mask img {
+  background: #3a3a46;
+  border: 1px solid rgba(82, 82, 111, 0.7); /* menu.border #52526F70 */
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
 }
 
 /* ========== 动图海报（省流量）==========
@@ -702,13 +959,14 @@
 }
 /* 暗黑主题：底色换深色、文字提亮 */
 .dark .VPSidebarItem.collapsible > .item {
-  background: rgba(156, 39, 176, 0.22);
+  background: linear-gradient(135deg, #5a1d3c, #3f2a5c); /* 原来的紫红分组条，压暗版 */
+  border-left-color: #a24a6d;
 }
 .dark .VPSidebarItem.collapsible > .item .text {
-  color: #f3c0ec !important;
+  color: var(--escah-chrome-text) !important;
 }
 .dark .VPSidebarItem.level-1.collapsible > .item {
-  background: rgba(156, 39, 176, 0.12);
+  background: linear-gradient(135deg, #47203a, #352a4e);
 }
 
 /* ========== 侧栏分隔符（SIDEBAR_TREE 中的 _SB_DIV 节点） ========== */
@@ -737,7 +995,7 @@
    在 zh 渲染时于中文后补入「（日文）」并包 .term-ja，便于弱化显示。 */
 .term-ja {
   font-weight: 400;
-  font-size: 0.82em;
+  font-size: 1em;
   color: var(--vp-c-text-2);
   margin-left: 2px;
   white-space: nowrap;
@@ -749,9 +1007,13 @@
   align-items: center;
   gap: 6px;
   margin-left: 14px;
+  /* 语言开关在 DOM 里排在本组之后（nav-bar-content-after 槽位），
+     1280 及以下顶栏本来就偏挤，把控制条顺延到语言开关后面，
+     保证新加的语言开关不会被裁到屏幕外。 */
+  order: 1;
 }
 .escah-ctrl-btn {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1;
   padding: 6px 10px;
@@ -767,8 +1029,154 @@
   color: var(--escah-pink);
   border-color: var(--escah-pink);
 }
-@media (max-width: 960px) {
+/* 1280–1439：顶栏是按 1440 排的，全标签放不下（1280 时右侧会裁掉版本号/GitHub）。
+   三个布局按钮改两字短标签、收起问号，把这组压窄 100 多 px，
+   保证语言开关、版本号、GitHub 图标这一行完整可见。 */
+@media (max-width: 1439px) {
+  .escah-ctrl-btn[data-short] {
+    font-size: 0;
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+  .escah-ctrl-btn[data-short]::after {
+    content: attr(data-short);
+    font-size: 14px;
+  }
+  .site-help { display: none; }
+}
+/* 1280–1339 内容区刚好卡满，短标签按钮再收 2px 内边距，
+   给最右侧 GitHub 图标留一点呼吸位 */
+@media (max-width: 1339px) {
+  .escah-ctrl-btn[data-short] {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+}
+/* 960–1279 顶栏本来就放不下这组控件（会裁掉一半），干脆整组收起，
+   只留语言开关 + 明暗开关；GitHub 在「extra」下拉里仍有入口。 */
+@media (max-width: 1279px) {
   .escah-nav-controls { display: none; }
+}
+
+/* ========== 顶栏语言开关（中 / 日 双段） ==========
+   只有两种语言，直接双段开关取代原版「地球图标 + 下拉列表」：
+   当前语言一段亮（品牌渐变白字）、另一段暗（灰字），点暗的那段即切换。
+   结构由 LangToggle.vue 输出；用 <a> 是为了保留链接语义
+   （ctrl / 中键可新开标签页）。 */
+.escah-lang-toggle {
+  display: inline-flex;
+  align-items: stretch;
+  flex: none;
+  height: 26px;
+  margin-left: 10px;
+  border: 1px solid var(--escah-border);
+  border-radius: 999px;
+  background: var(--vp-c-bg-soft);
+  overflow: hidden;
+  user-select: none;
+}
+.escah-lang-toggle .seg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  padding: 0 7px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--vp-c-text-3);
+  text-decoration: none;
+  transition: color 0.15s, background-color 0.15s;
+}
+.escah-lang-toggle a.seg:hover {
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-default-soft);
+}
+.escah-lang-toggle a.seg:focus-visible {
+  outline: 2px solid var(--vp-c-brand-2);
+  outline-offset: -2px;
+}
+.escah-lang-toggle .seg.is-cur {
+  color: #fff;
+  background: var(--escah-grad);
+}
+.escah-lang-toggle .sep {
+  width: 1px;
+  background: var(--escah-border);
+}
+
+/* GitHub 图标：不再挂在语言开关旁边，改到「版本号」这组末尾；
+   原版顶栏的 social-links 位置隐藏（手机抽屉里的那份保留）。 */
+.VPNavBarSocialLinks { display: none !important; }
+.escah-gh-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 8px;
+  color: var(--vp-c-text-2);
+}
+.escah-gh-link:hover {
+  color: var(--vp-c-text-1);
+}
+.escah-gh-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* ========== 移动端顶栏明暗开关 ==========
+   VitePress 自带的开关只在 ≥1280 顶栏显示，手机/平板要进菜单才能切。
+   这个同款按钮 ≤1279 直接放在标题栏，和语言开关并排，一点即切；
+   isDark 与原生开关共享 localStorage，桌面端不重复显示。 */
+.escah-theme-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  margin-left: 8px;
+  padding: 0;
+  color: var(--vp-c-text-2);
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--escah-border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.escah-theme-toggle:hover {
+  color: var(--vp-c-text-1);
+  border-color: var(--vp-c-brand-1);
+}
+.escah-theme-toggle .ico {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+@media (max-width: 1279px) {
+  .escah-theme-toggle { display: inline-flex; }
+}
+
+/* 原版语言入口全部让位给自绘开关：≥1280 的地球下拉、768–1279 的
+   「extra」菜单语言分组、手机抽屉里的语言列表都不再显示，
+   避免同一处出现两套语言切换。 */
+@media (min-width: 768px) {
+  .VPNavBarExtra .group.translations { display: none; }
+}
+@media (min-width: 1280px) {
+  .VPNavBarTranslations { display: none !important; }
+}
+.VPNavScreenTranslations { display: none; }
+
+/* 明暗开关同理：≤1279 用标题栏的自绘按钮，原版入口从菜单里撤掉。
+   768–1279 的「extra」下拉保留 GitHub 一项（≥1280 才挪到版本号旁边）。 */
+@media (max-width: 1279px) {
+  .VPNavScreenAppearance { display: none !important; }
+  .VPNavBarExtra .group:has(.item.appearance) { display: none; }
 }
 
 /* ========== 宽度模式 + 侧栏/目录收起 ========== */
@@ -858,8 +1266,8 @@
 @media (max-width: 959px) {
   /* 组内后续表的工具栏收敛：否则手机上每张表都顶着「表格全屏 · 共 N 行」一整排 */
   .escah-tbl-sub > .escah-tbl-toolbar { margin-bottom: 4px; gap: 6px; }
-  .escah-tbl-sub > .escah-tbl-toolbar .escah-tbl-btn { padding: 5px 9px; font-size: 11px; }
-  .escah-tbl-sub > .escah-tbl-toolbar .escah-tbl-count { padding: 5px 8px; font-size: 11px; }
+  .escah-tbl-sub > .escah-tbl-toolbar .escah-tbl-btn { padding: 5px 9px; font-size: 14px; }
+  .escah-tbl-sub > .escah-tbl-toolbar .escah-tbl-count { padding: 5px 8px; font-size: 14px; }
 }
 .escah-tbl-toolbar {
   display: flex;
@@ -873,7 +1281,7 @@
 .escah-tbl-count {
   display: inline-flex;
   align-items: center;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -890,7 +1298,7 @@
   background: var(--vp-c-brand-soft);
 }
 .escah-tbl-btn {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1;
   padding: 6px 12px;
@@ -911,7 +1319,7 @@
   width: 240px;
   max-width: 50%;
   padding: 6px 12px;
-  font-size: 13px;
+  font-size: 14px;
   border: 1px solid var(--escah-border);
   border-radius: 8px;
   background: var(--vp-c-bg);
@@ -933,7 +1341,7 @@
   min-width: 60px;
   box-sizing: border-box;
   padding: 3px 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 400;
   border: 1px solid var(--escah-border);
   border-radius: 6px;
@@ -985,7 +1393,7 @@
 .escah-sortable::after {
   content: "⇅";
   margin-left: 4px;
-  font-size: 11px;
+  font-size: 14px;
   color: var(--escah-purple);
   opacity: 0.5;
 }
@@ -1032,8 +1440,16 @@
 .escah-tbl-fs-scroll table {
   width: max-content;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
   overflow: visible !important; /* 同正文：table 不能是裁剪容器，否则单元格 sticky 失效 */
+}
+/* 全屏后表格脱离 .vp-doc，VitePress 的 `.vp-doc tr:nth-child(2n)` 隔行底色失效，
+   这里按同一套变量补回来，保证正文与全屏的条纹完全一致 */
+.escah-tbl-fs-scroll tbody tr {
+  background-color: var(--vp-c-bg);
+}
+.escah-tbl-fs-scroll tbody tr:nth-child(2n) {
+  background-color: var(--vp-c-bg-soft);
 }
 /* 全屏下若表格带 escah-tbl-shrink（与正文同一张表移入的），沿用 fixed 布局。
    ⚠️ 这里只能设 table-layout:fixed（与正文一致），绝不能写 width:auto/min-width:0 的
@@ -1073,7 +1489,28 @@
   font-weight: 600;
   white-space: normal;
 }
-.dark .escah-tbl-fs-scroll th { background: rgba(156, 39, 176, 0.55); }
+.dark .escah-tbl-fs-scroll th {
+  background: #6f2a5c;
+  color: #ffe3ea;
+}
+/* enhanced 表格的冻结表头/筛选行默认是 background-color !important，
+   这里用多一层 .dark 提高特异性，把平涂色盖回去（表头不渐变） */
+.dark .escah-tbl .table-scroll > table thead th,
+.dark .escah-tbl-fs-scroll thead th {
+  background-color: #6f2a5c !important;
+  background-image: none !important;
+}
+.dark .escah-tbl .table-scroll > table thead td.escah-tbl-filter-row,
+.dark .escah-tbl .table-scroll > table thead .escah-tbl-filter-row td,
+.dark .escah-tbl-fs-scroll thead .escah-tbl-filter-row td {
+  background-color: #3f2240 !important;
+  background-image: none !important;
+}
+.dark .escah-tbl .table-scroll > table.escah-frozen-1 .escah-tbl-filter-row td:first-child,
+.dark .escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:first-child,
+.dark .escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
+  background-image: none !important;
+}
 
 /* 全屏表格脱离了 .mirror-content，需在此补回链接样式（否则 escah-ilink/char-ref
    的正文前缀规则不匹配，链接掉回默认 <a> 外观）。 */
@@ -1091,8 +1528,8 @@
   vertical-align: baseline;
 }
 .escah-tbl-fs-scroll a.escah-ilink:hover { background: rgba(156, 39, 176, 0.22); text-decoration: none; }
-.dark .escah-tbl-fs-scroll a.escah-ilink { background: rgba(156, 39, 176, 0.18); color: var(--escah-pink-soft); }
-.dark .escah-tbl-fs-scroll a.escah-ilink:hover { background: rgba(156, 39, 176, 0.3); }
+.dark .escah-tbl-fs-scroll a.escah-ilink { background: #34414b; color: #40a6ff; }
+.dark .escah-tbl-fs-scroll a.escah-ilink:hover { background: #3e4f5b; }
 /* 与正文 .mirror-content .char-ref 完全一致的「底部虚线」样式（2026-08-12 统一：
    全屏前是底部虚线、全屏后被椭圆实线包住文字，用户要求统一样式为底部虚线）。
    保留 position:relative;z-index:5 层级提升（防吸顶表头遮挡），但不改变外观。 */
@@ -1120,12 +1557,12 @@
   text-decoration: none;
 }
 .dark .escah-tbl-fs-scroll .char-ref {
-  color: var(--escah-pink-soft);
-  border-color: var(--escah-pink-soft);
+  color: #b79df1;
+  border-color: #b79df1;
 }
 .dark .escah-tbl-fs-scroll .char-ref:hover {
-  background: var(--escah-pink-soft);
-  color: #1b1b1f;
+  background: #b79df1;
+  color: #161722;
 }
 
 /* 2026-11-24：正文链接不再抬到表头之上。旧版给链接 z-index:5（高于吸顶表头 4），
@@ -1189,7 +1626,7 @@
   position: sticky;
   top: var(--escah-thead-h, 0px);
   z-index: 6;
-  background-color: var(--escah-freeze-head) !important;
+  background-color: var(--escah-freeze-filter) !important;
   background-image: none !important;
   box-shadow: inset 0 -1px 0 var(--escah-freeze-line);
 }
@@ -1295,7 +1732,7 @@
 .escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
   position: sticky;
   z-index: 8;
-  background-color: var(--escah-freeze-head) !important;
+  background-color: var(--escah-freeze-filter) !important;
   background-image: none !important;
 }
 .escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
@@ -1318,7 +1755,7 @@
 /* 多选筛选下拉 */
 .escah-filter-multi { position: relative; display: inline-block; }
 .escah-filter-btn {
-  font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+  font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 6px; cursor: pointer;
   border: 1px solid var(--escah-border); background: var(--vp-c-bg-soft); color: var(--vp-c-text-1);
   white-space: nowrap;
 }
@@ -1354,7 +1791,7 @@
 }
 .escah-filter-pop.open { display: block; }
 .escah-filter-opt {
-  display: block; font-size: 12px; line-height: 1.7; white-space: nowrap; cursor: pointer;
+  display: block; font-size: 14px; line-height: 1.7; white-space: nowrap; cursor: pointer;
   color: var(--vp-c-text-1);
 }
 .escah-filter-opt:hover { color: var(--escah-pink); }
@@ -1367,7 +1804,7 @@
   gap: 4px;
 }
 .escah-date-sel {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   padding: 2px 4px;
   max-width: 88px;
@@ -1458,14 +1895,14 @@
   top: calc(var(--vp-nav-height, 64px) + 24px);
   max-height: calc(100vh - var(--vp-nav-height, 64px) - 48px);
   overflow-y: auto;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
   padding-bottom: 24px;
 }
 .escah-doc-outline-title {
   margin: 0 0 8px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--vp-c-text-1);
 }
 .escah-outline-list {
@@ -1499,7 +1936,7 @@
   padding: 28px 12px;
   text-align: center;
   color: var(--vp-c-text-2);
-  font-size: 13px;
+  font-size: 14px;
 } */
 .escah-ol-item > a:hover {
   color: var(--vp-c-text-1);
@@ -1518,13 +1955,13 @@
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;
   background: var(--vp-c-bg-soft);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.5;
 }
 .escah-table-toc-title {
   margin: 0 0 8px;
   font-weight: 700;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--vp-c-text-1);
 }
 .escah-table-toc ul {
@@ -1556,7 +1993,7 @@
   line-height: 1.5;
   white-space: nowrap; /* 单项标题不长，禁止换行导致高度不一致 */
   padding: 4px 12px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   color: var(--vp-c-text-2);
   text-decoration: none;
@@ -1605,5 +2042,5 @@
 .mirror-content .contents > ul > li > a { font-weight: 700; color: var(--escah-purple); }
 /* 二级条目（嵌套 ul.list2）：缩进 + 前缀符号 + 更小更浅 */
 .mirror-content .contents ul ul { margin: 0.2em 0 0.2em 0.15em; padding-left: 0.6em; }
-.mirror-content .contents ul ul li > a { font-size: 0.95em; color: var(--vp-c-text-2); }
+.mirror-content .contents ul ul li > a { font-size: 1em; color: var(--vp-c-text-2); }
 .mirror-content .contents ul ul li > a::before { content: "› "; color: var(--escah-border); }

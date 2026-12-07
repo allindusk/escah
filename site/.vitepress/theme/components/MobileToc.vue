@@ -146,7 +146,7 @@ watch(
     height: 44px;
     margin-bottom: 6px;
     padding: 0;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 700;
     line-height: 1;
     color: #fff;
@@ -162,12 +162,15 @@ watch(
     opacity: 1;
     transform: scale(0.96);
   }
+  :global(.dark) .escah-mtoc-btn {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  }
   .escah-mtoc-ico {
     font-size: 14px;
     line-height: 1;
   }
   .escah-mtoc-txt {
-    font-size: 9.5px;
+    font-size: 14px;
     letter-spacing: 0.5px;
   }
 }
@@ -214,7 +217,7 @@ watch(
   justify-content: center;
   min-height: 40px;
   padding: 8px 14px;
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--vp-c-text-1);
   background: var(--vp-c-default-soft);

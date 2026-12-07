@@ -206,4 +206,21 @@ onUnmounted(clearTimers)
     animation-duration: 3s;
   }
 }
+/* 暗色（CodeBuddy）：进度条与光晕改用 textLink 蓝 #46A8F0，不再用品牌粉 */
+.dark .escah-route-loading-bar {
+  background: rgba(70, 168, 240, 0.16);
+}
+.dark .escah-route-loading-bar span {
+  background: linear-gradient(
+    90deg,
+    rgba(70, 168, 240, 0) 0%,
+    #46a8f0 50%,
+    rgba(70, 168, 240, 0) 100%
+  );
+}
+.dark .escah-route-loading-hint {
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.5),
+    0 0 0 4px rgba(70, 168, 240, 0.12);
+}
 </style>

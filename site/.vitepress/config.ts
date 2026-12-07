@@ -246,6 +246,9 @@ export default defineConfig({
         lastUpdated: { text: '最終更新' },
         returnToTopLabel: 'トップへ戻る',
         darkModeSwitchLabel: 'ダークモード',
+        // 原生明暗开关的 title/无障碍名称（默认是英文 Switch to light/dark theme）
+        darkModeSwitchTitle: 'ダークモードに切り替え',
+        lightModeSwitchTitle: 'ライトモードに切り替え',
       },
     },
     zh: {
@@ -265,6 +268,9 @@ export default defineConfig({
         lastUpdated: { text: '最后更新' },
         returnToTopLabel: '返回顶部',
         darkModeSwitchLabel: '深色模式',
+        // 原生明暗开关的 title/无障碍名称（默认是英文 Switch to light/dark theme）
+        darkModeSwitchTitle: '切换到深色模式',
+        lightModeSwitchTitle: '切换到浅色模式',
       },
     },
   },

@@ -34,9 +34,11 @@ export function expandRgnAncestors(el: HTMLElement): boolean {
       !cur.classList.contains('expanded')
     ) {
       const content = cur.querySelector('.rgn-content') as HTMLElement | null
-      if (content) {
+      const desc = cur.querySelector('.rgn-description') as HTMLElement | null
+      // 目标在「折叠时的说明文字」里：展开会把它藏起来（display:none），反而找不到目标。
+      // 这类目标本身是可见的，不需要展开，直接跳过这一层继续往上找外层 region。
+      if (content && !(desc && desc.contains(el))) {
         cur.classList.add('expanded')
-        const desc = cur.querySelector('.rgn-description') as HTMLElement | null
         const plus = cur.querySelector('.plus-icon') as HTMLElement | null
         const minus = cur.querySelector('.minus-icon') as HTMLElement | null
         if (desc) desc.style.display = 'none'
@@ -89,6 +91,15 @@ const PIN_STEP_MS = 40
 
 /** 连续点击不同目录项时只保留最后一次定位（后一次作废前一次的窗口） */
 let pinToken = 0
+
+/**
+ * 作废当前正在进行的定位循环（语言切换恢复阅读位置时调用）。
+ * 否则「带 #hash 打开新页」触发的锚点定位会与 langScroll 的块级定位同时写 scrollTo，
+ * 两边互相拉扯最多 1.2s。
+ */
+export function cancelAnchorPin(): void {
+  pinToken += 1
+}
 
 /**
  * 把目标钉到「导航栏下方 10px」处。

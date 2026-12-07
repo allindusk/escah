@@ -61,6 +61,9 @@ function down() {
 .dark .escah-sb {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
+.dark .escah-sb:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
 /* 移动端：位置/尺寸统一交给 mobile.css 的 .escah-dock 控制，
    这里只做「砍掉两个翻页按钮」。断点与 dock 一致（959px）。 */
 @media (max-width: 959px) {

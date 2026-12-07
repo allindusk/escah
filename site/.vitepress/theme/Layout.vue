@@ -9,6 +9,8 @@ import MobileToc from './components/MobileToc.vue'
 import RouteLoading from './components/RouteLoading.vue'
 import ScrollButtons from './components/ScrollButtons.vue'
 import SiteAccessSwitch from './components/SiteAccessSwitch.vue'
+import LangToggle from './components/LangToggle.vue'
+import ThemeToggle from './components/ThemeToggle.vue'
 // 搜索功能已禁用（性能开销）
 // import SearchLoading from './components/SearchLoading.vue'
 // import VPNavBarSearch from './components/VPNavBarSearch.vue'
@@ -20,7 +22,7 @@ import { initLangScroll, restoreLangScroll } from './langScroll'
 
 const { Layout } = DefaultTheme
 const { t } = useI18n()
-const { lang } = useData()
+const { lang, theme } = useData()
 const route = useRoute()
 
 // 图片灯箱（镜像内容图片点击放大）
@@ -65,6 +67,7 @@ function onShiftWheel(e: WheelEvent) {
 
 onMounted(() => {
   document.addEventListener('click', onDocClick)
+  document.addEventListener('click', onAppearanceClick)
   window.addEventListener('wheel', onShiftWheel, { passive: false })
   window.addEventListener('resize', stabilizeQQNav)
   window.addEventListener('orientationchange', stabilizeQQNav)
@@ -80,10 +83,17 @@ onMounted(() => {
   nextTick(() => {
     refreshAnimMedia()
     stabilizeQQNav()
+    localizeThemeSwitch()
   })
+  window.setTimeout(localizeThemeSwitch, 300)
+  // 主题切换后 VitePress 会重写 title；观察 html.dark 变化再改回中日文
+  themeSwitchObserver = new MutationObserver(() => localizeThemeSwitch())
+  themeSwitchObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
 })
 onUnmounted(() => {
   document.removeEventListener('click', onDocClick)
+  document.removeEventListener('click', onAppearanceClick)
+  themeSwitchObserver?.disconnect()
   window.removeEventListener('wheel', onShiftWheel)
   window.removeEventListener('resize', stabilizeQQNav)
   window.removeEventListener('orientationchange', stabilizeQQNav)
@@ -99,6 +109,7 @@ watch(
       stabilizeQQNav()
       // 语言切换（同 slug 换 /zh ↔ /ja）后恢复阅读位置；普通跳转不受影响
       restoreLangScroll(path)
+      localizeThemeSwitch()
     }),
 )
 
@@ -106,6 +117,36 @@ const homeHref = () => {
   const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '')
   return `${base}/${lang.value.startsWith('zh') ? 'zh' : 'ja'}/`
 }
+
+// GitHub 仓库地址（取自 themeConfig.socialLinks，搬到「版本号」这一组，
+// 原版顶栏的图标位置让给语言开关）
+const ghLink = computed(
+  () => theme.value.socialLinks?.find((l) => l.icon === 'github')?.link || '',
+)
+
+// VitePress 原生明暗开关的 title 默认是英文（Switch to light/dark theme）。
+// config.ts 里已配中文/日文，但 dev 下改 config 不一定即时热更；这里在 DOM
+// 层兜底，并在主题/语言切换后同步，保证鼠标悬停与无障碍名称都是当前语言。
+function localizeThemeSwitch() {
+  const btn = document.querySelector<HTMLElement>('.VPSwitchAppearance')
+  if (!btn) return
+  const zh = lang.value.startsWith('zh')
+  const dark = document.documentElement.classList.contains('dark')
+  const label = dark
+    ? (zh ? '切换到浅色模式' : 'ライトモードに切り替え')
+    : (zh ? '切换到深色模式' : 'ダークモードに切り替え')
+  if (btn.title !== label) btn.title = label
+  if (btn.getAttribute('aria-label') !== label) btn.setAttribute('aria-label', label)
+}
+
+function onAppearanceClick(e: MouseEvent) {
+  const target = e.target as HTMLElement | null
+  if (!target?.closest?.('.VPSwitchAppearance')) return
+  window.setTimeout(localizeThemeSwitch, 0)
+  window.setTimeout(localizeThemeSwitch, 150)
+}
+
+let themeSwitchObserver: MutationObserver | null = null
 
 // 移动端左下角「全站页面」入口（2026-11-26）：
 // 原来这条入口是 VPLocalNav 整行（「≡ 全站页面」+「返回顶部」），占 68px 高的文档流；
@@ -172,6 +213,7 @@ function stabilizeQQNav() {
       <div class="escah-nav-controls">
         <button
           class="escah-ctrl-btn"
+          :data-short="uiPrefs.ultraWide ? '超宽' : '标准'"
           :title="uiPrefs.ultraWide ? '切换为标准宽度' : '切换为超宽模式'"
           @click="uiPrefs.ultraWide = !uiPrefs.ultraWide"
         >
@@ -179,6 +221,7 @@ function stabilizeQQNav() {
         </button>
         <button
           class="escah-ctrl-btn"
+          data-short="侧栏"
           :title="uiPrefs.navCollapsed ? '展开左侧导航栏' : '收起左侧导航栏'"
           @click="uiPrefs.navCollapsed = !uiPrefs.navCollapsed"
         >
@@ -186,13 +229,36 @@ function stabilizeQQNav() {
         </button>
         <button
           class="escah-ctrl-btn"
+          data-short="目录"
           :title="uiPrefs.tocCollapsed ? '展开右侧目录栏' : '收起右侧目录栏'"
           @click="uiPrefs.tocCollapsed = !uiPrefs.tocCollapsed"
         >
           {{ uiPrefs.tocCollapsed ? '展开目录' : '收起目录' }}
         </button>
         <SiteAccessSwitch />
+        <!-- 原版 GitHub 图标在语言开关旁边，这里改挂到「版本号」这组末尾 -->
+        <a
+          v-if="ghLink"
+          class="escah-ctrl-btn escah-gh-link"
+          :href="ghLink"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub 仓库"
+          aria-label="GitHub 仓库"
+        >
+          <svg class="escah-gh-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"
+              fill="currentColor"
+            />
+          </svg>
+        </a>
       </div>
+      <!-- 语言开关独立于 .escah-nav-controls：后者 ≤960px 会整组隐藏，
+           但手机上也需要一键切换语言（原版语言入口在抽屉里，要点两下）。 -->
+      <LangToggle />
+      <!-- 明暗开关：≤1279px 显示（桌面用 VitePress 自带的），手机顶栏一点即切 -->
+      <ThemeToggle />
     </template>
     <template #doc-bottom>
       <MetaBar />
@@ -257,4 +323,8 @@ function stabilizeQQNav() {
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .home-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233, 30, 99, 0.35); }
+/* 暗色：404 继续用渐变标题/按钮，只把光晕压暗 */
+.dark .home-btn:hover {
+  box-shadow: 0 8px 24px rgba(125, 36, 72, 0.45);
+}
 </style>

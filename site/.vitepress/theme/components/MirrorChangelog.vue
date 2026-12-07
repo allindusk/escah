@@ -52,7 +52,7 @@ const versions = computed<Version[]>(() => {
   color: var(--vp-c-brand-1);
 }
 .changelog-date {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--vp-c-text-2);
 }
 .changelog-list {

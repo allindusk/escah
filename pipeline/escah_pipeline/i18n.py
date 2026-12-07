@@ -4345,23 +4345,48 @@ def char_fill_all() -> None:
 
 # --------------------------------------------------------------- render ----
 
-def _insert_tail_before_tag(html: str, tail: str) -> str:
-    """把句尾链接片段 tail 插入到 html「最后一个真实标签 '<' 之前」。
+_TAIL_VOID_TAGS = frozenset({"br", "img", "wbr", "hr", "input", "meta", "source", "col"})
+_TAIL_BLOCK_TAGS = frozenset({
+    "li", "td", "th", "tr", "p", "div", "ul", "ol", "dl", "dd", "dt", "table",
+    "tbody", "thead", "tfoot", "blockquote", "section", "article", "figure",
+    "h1", "h2", "h3", "h4", "h5", "h6",
+})
 
-    设计意图（与用户确认）：句尾超链接应贴着正文，且在任何标签起点（<br> /
-    子标签闭合 </x> / 原地包裹 <a>）之前插入，从而：
-      - 块尾是 <br class="spacer"> → 链接落在换行之前（正文末尾），不被吞、不越界；
-      - 块尾是 </ul> 等子标签闭合 → 链接落在其之前，不跑到标签外破坏结构；
-      - 块尾是纯文本 → 无 '<' 则直接追加到末尾。
-    与「排版换行」(blk 字符串内 _BR_PH) 完全正交：两者各管各的，互不纠缠。
-    html 内真实 '<' 仅来自 <br>/<a> 等标签（正文 < 已被 _html.escape 转义为 &lt;），
-    故 rfind('<') 安全，不会误判转义字符。
+
+def _insert_tail_before_tag(html: str, tail: str) -> str:
+    """把句尾片段 tail 落到 html 的「正文末尾」，不钻进行内元素内部。
+
+    设计意图（与用户确认）：句尾链接/角色浮窗应贴着正文末尾，且只跨过**尾部的
+    结构标签**：
+      - 块尾是 <br class="spacer"> 或 </li>/</td>/</ul> 等 → tail 落在其之前，
+        仍属同一段落/列表项，不被吞、不越界；
+      - 块尾是纯文本 → 直接追加到末尾；
+      - 块尾是行内元素（<a>…</a>、<span>、<strong> …）→ **追加在其后**。
+
+    2026-12-08 修复（用户报「圣剑科斯莫斯【幻境】」）：旧实现用 rfind('<') 一刀切，
+    当正文中段有内链、行尾又是纯文本时，最后一个 '<' 其实是那个内链的 `</a>`，
+    于是整块的【角色名】浮窗全被塞进「圣剑科斯莫斯」这个链接内部，并堆在一起
+    （raid-recommended 表、以及所有「一格多链接」的格子都中招）。现在只从尾部
+    向前跨越结构标签，遇到行内标签立刻停手。
     """
     if not tail:
         return html
-    i = html.rfind("<")
-    if i < 0:
-        return html + tail
+    i = len(html)
+    while True:
+        lt = html.rfind("<", 0, i)
+        if lt < 0:
+            break
+        gt = html.find(">", lt, i)
+        # 尾部这个 '<' 必须正好构成收尾的完整标签，否则说明它属于行内元素内部
+        if gt != i - 1:
+            break
+        tag = html[lt + 1:gt].strip()
+        closing = tag.startswith("/")
+        name = re.split(r"[\s/]", tag.lstrip("/").strip())[0].lower()
+        if (not closing and name in _TAIL_VOID_TAGS) or (closing and name in _TAIL_BLOCK_TAGS):
+            i = lt
+            continue
+        break
     return html[:i] + tail + html[i:]
 
 
@@ -5477,6 +5502,7 @@ def render_locale(slug: str, locale: str) -> str | None:
                             _enforce_block_names(blk.get("ja", ""), _correct_text(blk_zh_full))
                         )
                         extra = ""
+                        _seen_disp = set()
                         for _sp in char_span_in_block:
                             _cls = _sp.get("class") or ""
                             if "plugin-tooltip" in _cls:
@@ -5489,6 +5515,15 @@ def render_locale(slug: str, locale: str) -> str | None:
                             if not _name:
                                 continue
                             _disp = _disp_name(_name, "", True, locale)
+                            if not _disp:
+                                continue
+                            # 2026-12-08：正文里已经写出这个角色名（非链接）时不再追加【名】徽标。
+                            # 徽标的作用是「中文正文没提到该角色时补一个可浮窗的名字」；名字已经
+                            # 在句中出现，再挂一个【幻境】只会变成噪声（用户报 raid-recommended
+                            # 表格句末多出「【幻境】」）。缺名时仍然补，浮窗功能不变。
+                            if _disp in blk_zh_out or _disp in _seen_disp:
+                                continue
+                            _seen_disp.add(_disp)
                             extra += (
                                 f'<span class="char-ref" data-char="'
                                 f'{_html.escape(_name, quote=True)}">'
@@ -5638,11 +5673,31 @@ def render_locale(slug: str, locale: str) -> str | None:
                         continue
                     seen_links.add((disp, is_char))
                     if is_char:
-                        extra += (
-                            f'<span class="char-ref" data-char="'
-                            f'{_html.escape(ja_text, quote=True)}">'
-                            f'【{_html.escape(disp, quote=False)}】</span>'
-                        )
+                        # 2026-12-08（用户报「圣剑科斯莫斯【幻境】」）：
+                        #   ① 名字在正文里只出现一次 → 原位包成浮窗，不另挂徽标；
+                        #   ② 出现多次 → 什么也不加（句末堆两三个【名】比不加更吵）；
+                        #   ③ 正文没提到这名角色 → 仍按旧行为句末补【名】徽标，
+                        #      保留浮窗入口（这是徽标原本的唯一用途）。
+                        cnt_disp = _count_outside_tags(blk_zh, disp) if disp else 0
+                        cnt_ja = _count_outside_tags(blk_zh, ja_text) if ja_text else 0
+                        needle = None
+                        if cnt_disp == 1:
+                            needle = disp
+                        elif cnt_ja == 1:
+                            needle = ja_text
+                        if needle:
+                            wrap_pairs.append((
+                                needle,
+                                f'<span class="char-ref" data-char="'
+                                f'{_html.escape(ja_text, quote=True)}">'
+                                f'{_html.escape(disp, quote=False)}</span>',
+                            ))
+                        elif cnt_disp == 0 and cnt_ja == 0:
+                            extra += (
+                                f'<span class="char-ref" data-char="'
+                                f'{_html.escape(ja_text, quote=True)}">'
+                                f'【{_html.escape(disp, quote=False)}】</span>'
+                            )
                         continue
                     needle = None
                     for cand in (ja_text, disp):

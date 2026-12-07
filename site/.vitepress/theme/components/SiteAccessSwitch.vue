@@ -58,7 +58,7 @@ function onChange(e: Event) {
     <select
       class="escah-ctrl-btn site-access-switch"
       :value="current"
-      title="切换站点访问方式"
+      title="切换站点访问方式（GitHub Pages / Cloudflare Pages 两个镜像内容一致，哪个打开快就用哪个）"
       @change="onChange"
     >
       <option v-for="o in options" :key="o.key" :value="o.key">{{ o.label }}</option>
@@ -106,7 +106,7 @@ function onChange(e: Event) {
   border: 1px solid var(--vp-c-divider, #ddd);
   border-radius: 8px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: normal;
   line-height: 1.6;
   text-align: left;
@@ -130,7 +130,7 @@ function onChange(e: Event) {
   padding: 0 8px;
   margin-left: 2px;
   border-radius: 6px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1;
   color: var(--vp-c-white, #fff);

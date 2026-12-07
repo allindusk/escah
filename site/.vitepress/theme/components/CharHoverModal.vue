@@ -756,7 +756,7 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
 .hover-col { min-width: 0; }
 .char-hover-body .section { margin-bottom: 10px; }
 .char-hover-body .section h5 {
-  margin: 0 0 4px; font-size: 12px; color: var(--vp-c-text-2, #57606a);
+  margin: 0 0 4px; font-size: 14px; color: var(--vp-c-text-2, #57606a);
   border-left: 3px solid var(--vp-c-brand-1, #3451b2); padding-left: 6px;
 }
 .char-hover-body table {

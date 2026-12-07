@@ -59,6 +59,13 @@
     scroll-margin-top: calc(var(--vp-nav-height) + var(--escah-localnav-h) + 8px);
   }
 
+  /* VitePress 在 <960 默认让顶栏参与文档流（relative），所以内容区没有顶部留白；
+     本项目 custom.css 把顶栏强制成 fixed（滚动时始终可见），必须在这里补回 56px，
+     否则每页 h1 顶部会被导航栏盖住（2026-12-08 实测 /zh/characters.html）。 */
+  .VPContent {
+    padding-top: var(--vp-nav-height);
+  }
+
   .VPNavBarTitle .title {
     font-size: 15px;
     white-space: nowrap;
@@ -110,7 +117,7 @@
     border-radius: 12px;
     background: var(--escah-grad);
     color: #fff;
-    font-size: 11px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1;
     box-shadow: 0 4px 14px rgba(233, 30, 99, 0.32);
@@ -120,6 +127,9 @@
   }
   .escah-sitemenu-btn:active {
     opacity: 1;
+  }
+  .dark .escah-sitemenu-btn {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
   }
   /* 与右下悬浮栈同一套「滚动时淡出、停手 0.7s 恢复」的行为（mobileUX.ts 同时打 class） */
   .escah-sitemenu-btn.escah-dock-dim {
@@ -131,7 +141,7 @@
     color: #fff;
   }
   .escah-sitemenu-text {
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1;
     letter-spacing: 0;
   }
@@ -203,7 +213,7 @@
     justify-content: center;
     min-height: 40px;
     padding: 8px 14px;
-    font-size: 12.5px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--vp-c-text-1);
     background: var(--vp-c-default-soft);
@@ -274,7 +284,7 @@
   }
   .mirror-content pre {
     padding: 10px 12px;
-    font-size: 12.5px;
+    font-size: 14px;
   }
   /* 行内【中文名】链接：手机上手指点不准，放大触摸区 */
   .mirror-content a.escah-ilink {
@@ -309,7 +319,7 @@
   .mirror-content .oh-toc li {
     break-inside: avoid;
     margin: 0.12em 0;
-    font-size: 13px;
+    font-size: 14px;
     line-height: 1.45;
   }
   /* 折叠态：只露一屏内的量，底部渐隐 + 「展开全部」按钮（mobileUX.ts 注入） */
@@ -326,7 +336,7 @@
     width: 100%;
     margin: -6px 0 1.1em;
     padding: 9px 12px;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--escah-pink);
     background: var(--vp-c-bg-soft);
@@ -341,14 +351,14 @@
   /* 表格内目录（bedroom-scenes 的胶囊目录）*/
   .escah-table-toc {
     padding: 10px 12px;
-    font-size: 12.5px;
+    font-size: 14px;
   }
   .escah-table-toc ul {
     gap: 6px;
   }
   .escah-table-toc a {
     padding: 4px 10px;
-    font-size: 12.5px;
+    font-size: 14px;
   }
 }
 
@@ -358,7 +368,7 @@
      原 max-width:30vw（390px 屏 = 117px）把描述列压成“一字一竖排”，
      行高爆炸（技能表 3.6 万 px 高）。放宽到 58vw 后折行大幅减少。 */
   .mirror-content table {
-    font-size: 12.5px;
+    font-size: 14px;
   }
   /* 角色详情页「基本信息」表：首列是 rowspan 的变身立绘（原 style 写死 width:480px）。
      通用规则 `width: max-content !important` 会按图片固有宽把表格撑到 600px 左右，
@@ -452,7 +462,7 @@
     justify-content: center;
     min-height: 38px;
     padding: 0 14px;
-    font-size: 13px;
+    font-size: 14px;
     text-align: center;
   }
   /* 行数徽标：恢复桌面样式（跟按钮同行的小胶囊），不再独占一行 */
@@ -479,7 +489,7 @@
     align-items: center;
     justify-content: center;
     padding: 7px 6px;
-    font-size: 12.5px;
+    font-size: 14px;
   }
   .escah-tbl-filter-row > .escah-tbl-filter-cell {
     padding: 3px 4px;
@@ -507,7 +517,7 @@
     max-width: none;
     min-width: 0;
     min-height: 30px;
-    font-size: 11px;
+    font-size: 14px;
     padding: 2px 1px;
   }
   /* 移动端：筛选行不再吸顶。它和表头叠成「双表头」，滑动时压掉太多内容；
@@ -644,7 +654,7 @@
   .escah-sitemenu-btn {
     width: 32px !important;
     height: 32px !important;
-    font-size: 13px;
+    font-size: 14px;
     border-radius: 9px;
   }
   /* 左下「全站页面」同步缩小并与右侧同高（左右对称） */
@@ -654,7 +664,7 @@
     gap: 1px;
   }
   .escah-sitemenu-icon {
-    font-size: 13px;
+    font-size: 14px;
   }
   .escah-sitemenu-text {
     display: none;
@@ -666,7 +676,7 @@
     margin-bottom: 0 !important;
   }
   .escah-mtoc-ico {
-    font-size: 12px;
+    font-size: 14px;
   }
   .escah-mtoc-txt {
     display: none;
@@ -685,7 +695,7 @@
     gap: 8px;
   }
   .charlist-toolbar label {
-    font-size: 12.5px;
+    font-size: 14px;
   }
   .charlist-toolbar input[type='text'],
   .charlist-toolbar select {
@@ -697,7 +707,7 @@
   }
   .charlist-count {
     margin-left: 0;
-    font-size: 12px;
+    font-size: 14px;
   }
   .char-grid {
     grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
@@ -714,10 +724,10 @@
   }
   .char-card .name {
     margin-top: 6px;
-    font-size: 11.5px;
+    font-size: 14px;
   }
   .rarity-badge {
-    font-size: 9px;
+    font-size: 14px;
     padding: 1px 5px;
   }
   .char-modal-body .sections {
@@ -740,7 +750,7 @@
     line-height: 1.35;
   }
   .home-hero p {
-    font-size: 13px;
+    font-size: 14px;
     margin-top: 8px;
   }
   .home-stats {
@@ -751,7 +761,7 @@
     font-size: 22px;
   }
   .home-stats .stat span {
-    font-size: 11px;
+    font-size: 14px;
   }
   .category-cards {
     grid-template-columns: repeat(2, 1fr);
@@ -770,7 +780,7 @@
     margin: 6px 0 3px;
   }
   .category-card p {
-    font-size: 11.5px;
+    font-size: 14px;
     line-height: 1.45;
   }
   /* 最新收录 SSR：手机上改成横滑条，5 个角色挤成一行会窄到看不清名字 */
@@ -807,19 +817,19 @@
     font-size: 20px;
   }
   .latest-ssr-name {
-    font-size: 12px;
+    font-size: 14px;
   }
   .latest-ssr-ja {
-    font-size: 10px;
+    font-size: 14px;
   }
   .latest-ssr-date {
-    font-size: 10px;
+    font-size: 14px;
   }
   .recent-updates .item {
     flex-wrap: wrap;
     gap: 6px 10px;
     padding: 8px 12px;
-    font-size: 12.5px;
+    font-size: 14px;
   }
 }
 
@@ -872,7 +882,7 @@
     text-overflow: ellipsis;
   }
   .char-modal-header .title .name-zh { font-size: 15px; font-weight: 700; }
-  .char-modal-header .title .name-ja { font-size: 12px; font-weight: 400; opacity: 0.72; }
+  .char-modal-header .title .name-ja { font-size: 14px; font-weight: 400; opacity: 0.72; }
   /* 两行展示时不需要括号（括号只在桌面端同一行时才有意义） */
   .char-modal-header .title .name-ja::before,
   .char-modal-header .title .name-ja::after { content: none !important; }
@@ -883,7 +893,7 @@
     white-space: nowrap;
     align-self: center;
     padding: 2px 7px;
-    font-size: 10.5px;
+    font-size: 14px;
     line-height: 1.5;
     border-radius: 8px;
   }
@@ -901,7 +911,7 @@
     justify-content: center;
     min-height: 42px;
     padding: 8px 6px;
-    font-size: 12.5px;
+    font-size: 14px;
     line-height: 1.2;
     white-space: nowrap;
     text-align: center;
@@ -926,11 +936,11 @@
     gap: 8px;
   }
   .escah-tbl-fs-bar span {
-    font-size: 13px;
+    font-size: 14px;
   }
   .escah-tbl-fs-close {
     padding: 9px 14px;
-    font-size: 13px;
+    font-size: 14px;
     margin-left: auto;
   }
   .escah-tbl-fs-scroll {
@@ -951,13 +961,13 @@
     margin-top: 22px;
     padding: 9px 12px;
     gap: 6px 12px;
-    font-size: 11.5px;
+    font-size: 14px;
     line-height: 1.6;
   }
   .update-toc {
     padding: 9px 12px;
     gap: 8px 14px;
-    font-size: 13px;
+    font-size: 14px;
   }
   .changelog-item {
     padding: 11px 13px;
@@ -1011,6 +1021,21 @@
     width: 40px !important;
     height: 40px !important;
   }
+  /* ≤420：顶栏塞了站名 + 语言开关 + 明暗开关 + 汉堡，320px 上会溢出，
+     收紧站名宽度与两个开关的间距/尺寸，保证最后一个按钮仍完整可点。 */
+  .VPNavBarTitle .title {
+    max-width: 38vw;
+  }
+  .escah-lang-toggle {
+    margin-left: 6px;
+  }
+  .escah-lang-toggle .seg {
+    min-width: 24px;
+    padding: 0 5px;
+  }
+  .escah-theme-toggle {
+    margin-left: 6px;
+  }
 }
 
 /* ========== 11. 触控细节 / 滚动边界 / 全屏 sheet 锁滚动（2026-11-24） ========== */
@@ -1018,6 +1043,10 @@
   /* 点击高亮：浏览器默认是刺眼的蓝灰矩形，换成品牌淡粉（该属性会向下继承） */
   :root {
     -webkit-tap-highlight-color: rgba(233, 30, 99, 0.16);
+  }
+  /* 暗色（CodeBuddy）：点按高亮改成 textLink 蓝 */
+  .dark {
+    -webkit-tap-highlight-color: rgba(70, 168, 240, 0.16);
   }
   /* touch-action: manipulation 去掉双击缩放判定，按钮按下即时响应（正文链接 custom.css 已设置） */
   button,
