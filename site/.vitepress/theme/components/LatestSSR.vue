@@ -1,0 +1,78 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useData, withBase } from 'vitepress'
+import latestData from '../.gen-data/latest-ssr.json'
+
+interface LatestItem {
+  name: string
+  zhName?: string
+  icon?: string
+  date?: string
+}
+
+// 数据由 sync-site 生成（pipeline/escah_pipeline/sitegen.py::_latest_ssr_data），
+// 每次构建按实装日重算前 5 个 SSR，新角色入库后首页自动跟随，前端不写死名单。
+const { lang } = useData()
+const isZh = computed(() => lang.value.startsWith('zh'))
+const label = computed(() => (isZh.value ? '最新收录 SSR' : '新着SSR'))
+const items = computed<LatestItem[]>(() => {
+  const raw = (latestData as { items?: LatestItem[] }).items || []
+  return raw.filter((it) => it && it.name)
+})
+
+function avatarSrc(icon?: string): string {
+  return icon ? withBase(`/${icon}`) : ''
+}
+
+// 中文站：主名用译名、副名用日文本名；日文站只显示日文名。
+function primaryName(it: LatestItem): string {
+  return isZh.value && it.zhName ? it.zhName : it.name
+}
+
+function secondaryName(it: LatestItem): string {
+  if (!isZh.value || !it.zhName || it.zhName === it.name) return ''
+  return it.name
+}
+
+// 卡片不再挂 href：VitePress 的路由拦截在 window 捕获阶段执行，会先于我们的
+// click 委托跳转。与正文角色名一致，点击只负责打开固定浮窗（浮窗里有「完整页面」）。
+// 键盘用户按 Enter / 空格时手动派发 click，复用同一套委托。
+function activateCard(e: KeyboardEvent): void {
+  if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
+  e.preventDefault()
+  ;(e.currentTarget as HTMLElement).click()
+}
+</script>
+
+<template>
+  <nav v-if="items.length" class="latest-ssr" :aria-label="label">
+    <!-- 与正文角色名/头像同一套方案：打 data-char，由全局委托负责悬停预览与点击固定浮窗 -->
+    <div
+      v-for="it in items"
+      :key="it.name"
+      class="latest-ssr-card"
+      role="button"
+      tabindex="0"
+      :data-char="it.name"
+      @keydown="activateCard"
+    >
+      <span class="latest-ssr-avatar">
+        <img
+          v-if="it.icon"
+          :src="avatarSrc(it.icon)"
+          :alt="it.name"
+          loading="lazy"
+          decoding="async"
+          width="100"
+          height="100"
+        />
+        <span v-else class="latest-ssr-fallback">{{ it.name.slice(0, 1) }}</span>
+      </span>
+      <span class="latest-ssr-names">
+        <span class="latest-ssr-name">{{ primaryName(it) }}</span>
+        <span v-if="secondaryName(it)" class="latest-ssr-ja">{{ secondaryName(it) }}</span>
+        <time v-if="it.date" class="latest-ssr-date" :datetime="it.date">{{ it.date }}</time>
+      </span>
+    </div>
+  </nav>
+</template>

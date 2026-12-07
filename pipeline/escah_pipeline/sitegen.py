@@ -851,6 +851,9 @@ def sync_site() -> None:
         )
     _dump("updates.json", _updates_data(entries, manifest))
     _dump("page-times.json", _page_times_data(entries, manifest))
+    # 首页「最新收录 SSR」：每次构建按 data/parsed/characters 的实装日重算，
+    # 新角色同步进仓库后首页自动跟随，md 里只放组件占位、不写死名单。
+    _dump("latest-ssr.json", _latest_ssr_data())
     # site-terms.json：前端浮窗的术语/规则数据源。retain_ja_rows 由 retain.py 生成，
     # 保证「值保留日文」的名单只有一份（后端改名单，前端自动跟随，不再各抄一份）。
     _gloss = _load_glossary()
@@ -948,10 +951,40 @@ def _compute_stats(entries: list[dict]) -> dict:
     return {"pages": len(entries), "watch": watch, "chars": chars}
 
 
+def _latest_ssr_data(limit: int = 5) -> dict:
+    """首页「最新收录 SSR」数据：按实装日倒序取前 N 个 SSR。
+
+    数据源是 data/parsed/characters/*.json（含 rarity / release_date / icon / name_zh），
+    与角色页、浮窗同源；每次 sync-site 重新计算，新角色入库后首页自动更新。
+    没写实装日期的 SSR 无法定位「最新」，直接跳过（那 8 个多是开服前的旧角）。
+    """
+    items: list[dict] = []
+    for f in config.PARSED_CHAR_DIR.glob("*.json"):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 单个坏文件不影响首页
+            continue
+        if d.get("rarity") != "SSR":
+            continue
+        date = (d.get("release_date") or "").strip()
+        if not date:
+            continue
+        name = d.get("name") or f.stem
+        items.append({
+            "name": name,
+            "zhName": d.get("name_zh") or name,
+            "icon": d.get("icon") or "",
+            "date": date.replace("/", "-"),
+        })
+    items.sort(key=lambda x: (x["date"], x["name"]), reverse=True)
+    return {"items": items[:limit]}
+
+
 def _home_md(locale: str, stats: dict) -> str:
     if locale == "zh":
         hero_title, hero_tag, recent = "超昂大战 Escalation Heroines", "攻略 Wiki 中日双语镜像站", "镜像站更新记录"
         pages_label, chars_label = "镜像页面", "收录角色"
+        latest_ssr = "最新收录 SSR"
         about = """## 关于本站
 
 本站是日文攻略 Wiki「超昂大戦エスカレーションヒロインズ 攻略 Wiki」（escalationheroines.wikiru.jp）的非官方**中日双语镜像**：把原站的攻略页面同步过来并译成中文，角色数据、必杀技 / 固有特效一览、觉醒与装备、Raid 与活动、数据统计与用语对照等都能直接在这里查。
@@ -968,6 +1001,7 @@ def _home_md(locale: str, stats: dict) -> str:
     else:
         hero_title, hero_tag, recent = "超昂大戦エスカレーションヒロインズ", "攻略 Wiki 日中バイリンガルミラー", "ミラーサイト更新履歴"
         pages_label, chars_label = "ミラーページ", "収録キャラクター"
+        latest_ssr = "新着SSR"
         about = """## このサイトについて
 
 当サイトは「超昂大戦エスカレーションヒロインズ 攻略 Wiki」（escalationheroines.wikiru.jp）の非公式**日中バイリンガルミラー**です。原作 Wiki の攻略ページを同期し、中国語訳を併記しています。キャラクターデータ、必殺技／固有効果一覧、覚醒・装備、レイド・イベント、データ統計、用語対照表などをそのまま閲覧できます。
@@ -996,6 +1030,10 @@ layout: doc
 </div>
 
 <CategoryCards />
+
+## {latest_ssr}
+
+<LatestSSR />
 
 {about}## {recent}
 

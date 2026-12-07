@@ -511,6 +511,118 @@
 .category-card h3 { margin: 8px 0 4px; font-size: 15px; color: var(--vp-c-text-1); border: none; padding: 0; }
 .category-card p { margin: 0; font-size: 12px; color: var(--vp-c-text-2); }
 
+/* ========== 首页「最新收录 SSR」 ========== */
+.latest-ssr {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 22px 0 30px;
+}
+.latest-ssr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 8px 14px;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--escah-border);
+  border-radius: var(--escah-radius);
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+.latest-ssr-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--escah-shadow-hover);
+  border-color: var(--escah-pink-soft);
+}
+.latest-ssr-card:focus-visible {
+  outline: 2px solid var(--escah-pink);
+  outline-offset: 2px;
+}
+.latest-ssr-avatar {
+  width: 76px;
+  height: 76px;
+  padding: 3px;
+  border-radius: 18px;
+  background: var(--escah-grad);
+  box-shadow: 0 5px 16px rgba(233, 30, 99, 0.22);
+  flex: 0 0 auto;
+}
+.latest-ssr-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  object-fit: cover;
+  background: var(--vp-c-bg);
+}
+.latest-ssr-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  background: var(--vp-c-bg);
+  color: var(--escah-pink);
+  font-size: 24px;
+  font-weight: 700;
+}
+.latest-ssr-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+}
+.latest-ssr-name {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--vp-c-text-1);
+  word-break: break-word;
+}
+.latest-ssr-ja {
+  font-size: 11.5px;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--vp-c-text-2);
+  word-break: break-word;
+}
+.latest-ssr-date {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--vp-c-text-3);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+/* 960~1100px 时侧栏 + 目录同时占位，内容区会缩到 ~560px，5 列每格只有 100px；
+   头像缩一档，避免头像把卡片撑满、名字被挤成三行。 */
+@media (max-width: 1100px) {
+  .latest-ssr-card {
+    padding: 14px 6px 12px;
+  }
+  .latest-ssr-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+  }
+  .latest-ssr-avatar img,
+  .latest-ssr-fallback {
+    border-radius: 13px;
+  }
+  .latest-ssr-name {
+    font-size: 13px;
+  }
+  .latest-ssr-ja {
+    font-size: 11px;
+  }
+}
+
 .recent-updates { display: flex; flex-direction: column; gap: 8px; }
 .recent-updates .item {
   display: flex; align-items: center; gap: 12px;

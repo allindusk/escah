@@ -2,6 +2,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useData, withBase } from 'vitepress'
 import { useI18n } from '../i18n'
+import charRefs from '../charRefs.json'
 import { charModalStore as store, type HoverAnchor } from './charModalStore'
 import siteTerms from '../.gen-data/site-terms.json'
 // 角色分段标题 / 字段标签 / 「值保留日文」名单，全部由 build 生成：
@@ -37,6 +38,83 @@ const data = ref<CharData | null>(null)
 const loading = ref(false)
 const loadError = ref(false)
 const cache = new Map<string, CharData>()
+
+// 角色浮窗的 document 级事件委托。
+// 2026-12-07 从 MirrorContent 上移到这里：任何页面（首页「最新收录 SSR」、更新记录等）
+// 只要给元素打 data-char，就得到与镜像正文完全一致的悬停预览 / 点击固定，各页面不必另做方案。
+const nameSet = new Set<string>((charRefs as { names?: string[] }).names || [])
+
+function findChar(target: EventTarget | null): string | null {
+  let node = target as HTMLElement | null
+  while (node && node !== document.body) {
+    // 支援者/NPC 用 data-char-off 隔断，绝不继承外层抽卡角色的浮窗
+    if (node.dataset?.charOff !== undefined) return null
+    const c = node.dataset?.char
+    // 只认真实角色卡 key（charRefs.names）：没有 /data/char/<key>.json 的伪 key 不弹空壳浮窗
+    if (c) return nameSet.has(c) ? c : null
+    node = node.parentElement
+  }
+  return null
+}
+
+function onCharOver(e: MouseEvent): void {
+  const name = findChar(e.target)
+  if (name) {
+    const el = (e.target as HTMLElement).closest('[data-char]') as HTMLElement
+    const r = el.getBoundingClientRect()
+    store.showHover(name, {
+      left: r.left,
+      top: r.top,
+      right: r.right,
+      bottom: r.bottom,
+      width: r.width,
+      height: r.height,
+      mx: e.clientX,
+      my: e.clientY,
+      // 表格里「画像」和「名称」是两列：避让右边界扩到该行冻结身份块的右缘，
+      // 否则浮窗会紧贴头像右侧、把同一行的角色名盖掉。
+      safeRight: (function () {
+        const tr = el.closest('tr') as HTMLTableRowElement | null
+        const tbl = tr ? (tr.closest('table') as HTMLTableElement | null) : null
+        if (!tr || !tbl) return r.right
+        let right = r.right
+        if (tbl.classList.contains('escah-frozen-2') && tr.children[1]) {
+          right = Math.max(right, (tr.children[1] as HTMLElement).getBoundingClientRect().right)
+        } else if (tbl.classList.contains('escah-frozen-1') && tr.children[0]) {
+          right = Math.max(right, (tr.children[0] as HTMLElement).getBoundingClientRect().right)
+        }
+        return right
+      })(),
+    })
+  } else if (store.mode === 'hover' && store.visible) {
+    store.scheduleHide()
+  }
+}
+
+// 鼠标在同一锚点内移动时刷新真实坐标，避免浮窗按旧位置摆放又盖住光标
+function onCharMove(e: MouseEvent): void {
+  if (!store.visible || store.mode !== 'hover') return
+  const name = findChar(e.target)
+  if (!name || name !== store.name) return
+  const a = store.anchor
+  if (!a) return
+  if (e.clientX === a.mx && e.clientY === a.my) return
+  store.updateHoverPointer(e.clientX, e.clientY)
+}
+
+// 点击角色引用：不跳转，改为固定（pin）浮窗（全部信息、居中、可拖动）
+function onCharClick(e: MouseEvent): void {
+  const name = findChar(e.target)
+  if (!name) return
+  // 仍带 href 的普通超链接优先跳转（其内部恰好出现的角色名不劫持）；
+  // 角色卡片自身带 data-char，走下面的固定浮窗。
+  const a = (e.target as HTMLElement).closest('a') as HTMLAnchorElement | null
+  if (a && a.getAttribute('href') && !a.hasAttribute('data-char')) return
+  e.preventDefault()
+  e.stopPropagation()
+  store.pin(name)
+}
+
 
 // 中文站标题：桌面端显示「中文名（日文名）」，手机端折成两行（译名 / 本名）。
 // 2026-11-26：原先把两者拼成一个字符串，窄屏放不下就整体折行，长名字会占三行、
@@ -451,6 +529,10 @@ onMounted(() => {
   document.addEventListener('keydown', onKeydown)
   document.addEventListener('mousemove', onDrag)
   document.addEventListener('mouseup', stopDrag)
+  // 全站角色浮窗委托（首页/更新记录/镜像正文统一走这一套，见上方说明）
+  document.addEventListener('mouseover', onCharOver)
+  document.addEventListener('mousemove', onCharMove)
+  document.addEventListener('click', onCharClick)
   window.addEventListener('resize', onHoverViewportChange)
   window.addEventListener('scroll', onHoverViewportChange, true)
 })
@@ -462,6 +544,9 @@ onUnmounted(() => {
   document.removeEventListener('keydown', onKeydown)
   document.removeEventListener('mousemove', onDrag)
   document.removeEventListener('mouseup', stopDrag)
+  document.removeEventListener('mouseover', onCharOver)
+  document.removeEventListener('mousemove', onCharMove)
+  document.removeEventListener('click', onCharClick)
   document.documentElement.classList.remove(SHEET_OPEN_CLASS)
 })
 

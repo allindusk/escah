@@ -773,6 +773,48 @@
     font-size: 11.5px;
     line-height: 1.45;
   }
+  /* 最新收录 SSR：手机上改成横滑条，5 个角色挤成一行会窄到看不清名字 */
+  .latest-ssr {
+    display: flex;
+    gap: 10px;
+    margin: 14px 0 22px;
+    padding-bottom: 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .latest-ssr::-webkit-scrollbar {
+    display: none;
+  }
+  .latest-ssr-card {
+    flex: 0 0 96px;
+    gap: 8px;
+    padding: 12px 6px 10px;
+    border-radius: 10px;
+    scroll-snap-align: start;
+  }
+  .latest-ssr-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+  }
+  .latest-ssr-avatar img,
+  .latest-ssr-fallback {
+    border-radius: 11px;
+  }
+  .latest-ssr-fallback {
+    font-size: 20px;
+  }
+  .latest-ssr-name {
+    font-size: 12px;
+  }
+  .latest-ssr-ja {
+    font-size: 10px;
+  }
+  .latest-ssr-date {
+    font-size: 10px;
+  }
   .recent-updates .item {
     flex-wrap: wrap;
     gap: 6px 10px;

@@ -8,6 +8,7 @@ import UpdateRecord from './components/UpdateRecord.vue'
 import RecentUpdates from './components/RecentUpdates.vue'
 import MirrorChangelog from './components/MirrorChangelog.vue'
 import CategoryCards from './components/CategoryCards.vue'
+import LatestSSR from './components/LatestSSR.vue'
 import MirrorContent from './components/MirrorContent.vue'
 import './custom.css'
 import './mobile.css' // 移动端专项布局（≤959px，全部在媒体查询内，桌面零影响）
@@ -25,6 +26,7 @@ export default {
     app.component('RecentUpdates', RecentUpdates)
     app.component('MirrorChangelog', MirrorChangelog)
     app.component('CategoryCards', CategoryCards)
+    app.component('LatestSSR', LatestSSR)
     app.component('MirrorContent', MirrorContent)
   },
 } satisfies Theme

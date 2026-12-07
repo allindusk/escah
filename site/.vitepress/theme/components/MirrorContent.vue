@@ -8,7 +8,6 @@
 // 因此预渲染的静态 HTML 中即包含镜像正文，利于 SEO。
 import { withBase, useData } from 'vitepress'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { charModalStore as store } from './charModalStore'
 import { rewriteHtml } from '../../media-rewrite.mjs'
 import charRefs from '../charRefs.json'
 import { destroyTables, enhanceTables, syncAllFullBtns } from '../tableEnhancer'
@@ -33,8 +32,8 @@ const pageSlug = computed(deriveSlug)
 // ===== 角色详情页：页面内的图片不挂角色浮窗 =====
 // characters/<角色名> 这页本身就是该角色的资料页，正文里的图（立绘 / 差分 / sd 图 / 图标）
 // 唯一用途是点击放大看图。但头像识别有 alt 兜底（alt="角色名.png" → 认成该角色头像），
-// 于是立绘被打上 data-char：悬停弹预览小窗挡住图、点击被 onClick 的 pin 浮窗吞掉
-// （那里 stopPropagation，Layout 的灯箱收不到），图片再也打不开。
+// 于是立绘被打上 data-char：悬停弹预览小窗挡住图、点击被全局委托（CharHoverModal）
+// 的 pin 浮窗吞掉（那里 stopPropagation，Layout 的灯箱收不到），图片再也打不开。
 // 故这类页面整页摘掉「图片」及其「纯图片容器」上的 data-char，让点击回到灯箱放大；
 // 正文里的角色名文字标签（.char-ref）保持原样，浮窗仍可用于其它角色。
 function isCharDetailPage(): boolean {
@@ -205,7 +204,7 @@ function tagAvatars(el: HTMLElement) {
     // 注意必须在 img 祖先已有 [data-char] 的分支之前判断——否则上面因「名字相同」
     // 误打上的标签不会被去掉。
     // 同时打 data-char-off 隔断：即便它落在某个抽卡角色的 [data-char] 容器内，
-    // 也不会继承那张卡（见 findChar）。
+    // 也不会继承那张卡（见 CharHoverModal 的 findChar）。
     if (name && noPopup(name)) {
       img.setAttribute('data-char-off', '')
       return
@@ -350,78 +349,8 @@ function nameAliasesInv(key: string): string {
   return _nameAliasesInvMap[key] || key
 }
 
-function findChar(target: EventTarget | null): string | null {
-  // 向上查找 data-char：终止条件用 document.body 而非 root，
-  // 因为「表格页面内全屏」会把表格移出 root（挂到 body 的全屏遮罩里），
-  // 若止步于 root 就会漏掉全屏表格内的角色头像/名字触发。
-  let node = target as HTMLElement | null
-  while (node && node !== document.body) {
-    // 支援者/NPC 的名字/头像会打 data-char-off 隔断：即便它意外落在某个
-    // 抽卡角色（SSR/SR/R）的 [data-char] 容器内，也到此为止，绝不继承那张卡。
-    if (node.dataset?.charOff !== undefined) return null
-    const c = node.dataset?.char
-    // 只认真实角色卡 key（charRefs.names）。生成期/i18n 可能留下指向**不存在角色页**
-    // 的 data-char（如「傲慢魔影レイス」「正体は…」——名字是真 NPC 别名或整句截断），
-    // 这类 key 没有 /data/char/<key>.json，一悬停就弹空壳浮窗「数据加载失败」。
-    // 浮窗只应出现在角色卡上，故 key 不在 nameSet 一律不触发。
-    if (c) return nameSet.has(c) ? c : null
-    node = node.parentElement
-  }
-  return null
-}
-
-function onOver(e: MouseEvent) {
-  const name = findChar(e.target)
-  if (name) {
-    const el = (e.target as HTMLElement).closest('[data-char]') as HTMLElement
-    const r = el.getBoundingClientRect()
-    store.showHover(name, {
-      left: r.left,
-      top: r.top,
-      right: r.right,
-      bottom: r.bottom,
-      width: r.width,
-      height: r.height,
-      mx: e.clientX,
-      my: e.clientY,
-      // 表格里「画像」和「名称」是两列：只避让头像本身的话，浮窗会紧贴头像右侧、把同一行
-      // 的角色名盖掉（用户看到的正是「浮窗挡住头像和名字」）。这里把避让右边界扩到该行
-      // 冻结身份块的右缘（只冻 1 列时就是首列右缘）。
-      safeRight: (function () {
-        const tr = el.closest('tr') as HTMLTableRowElement | null
-        const tbl = tr ? (tr.closest('table') as HTMLTableElement | null) : null
-        if (!tr || !tbl) return r.right
-        let right = r.right
-        if (tbl.classList.contains('escah-frozen-2') && tr.children[1]) {
-          right = Math.max(right, (tr.children[1] as HTMLElement).getBoundingClientRect().right)
-        } else if (tbl.classList.contains('escah-frozen-1') && tr.children[0]) {
-          right = Math.max(right, (tr.children[0] as HTMLElement).getBoundingClientRect().right)
-        }
-        return right
-      })(),
-    })
-  } else if (store.mode === 'hover' && store.visible) {
-    store.scheduleHide()
-  }
-}
-
-// mouseover 只在「进入元素」时触发一次，鼠标在同一个锚点内部移动（宽表格单元格、
-// 大图）时坐标会过期，导致浮窗按旧鼠标位置摆放又盖住光标。这里跟踪移动中的
-// 真实坐标并刷新锚点，让定位始终基于当前光标。
-function onMove(e: MouseEvent) {
-  if (!store.visible || store.mode !== 'hover') return
-  const name = findChar(e.target)
-  if (!name || name !== store.name) return
-  const a = store.anchor
-  if (!a) return
-  if (e.clientX === a.mx && e.clientY === a.my) return
-  store.updateHoverPointer(e.clientX, e.clientY)
-}
-
-// 离开正文内容区：仅 hover 预览收起，固定窗保持
-function onOut() {
-  if (store.mode === 'hover') store.scheduleHide()
-}
+// 角色浮窗的悬停/点击委托已上移到 CharHoverModal（全站统一），这里只负责正文的
+// data-char 标记与处理，不再单独注册事件，避免同一事件触发两次。
 
 // PukiWiki region 折叠块：默认折叠（rgn-content 内联 display:none），
 // 点击左侧 rgn-button 在展开/折叠间切换，并切换 plus/minus 图标显隐。
@@ -482,21 +411,6 @@ function onRgnClick(e: MouseEvent) {
   e.preventDefault()
   e.stopPropagation()
   toggleRgn(btn)
-}
-
-function onClick(e: MouseEvent) {
-  const name = findChar(e.target)
-  if (!name) return // 非角色名：普通正文超链接，保持默认跳转
-  // 仍带 href 的正文超链接（句末【术语/页面】等 escah-ilink）优先跳转，
-  // 不被其内部恰好出现的角色名浮窗劫持（角色链接的 href 已由 tagCharLinks 摘除，
-  // 并打了 data-char，走不到这里）。
-  const a = (e.target as HTMLElement).closest('a') as HTMLAnchorElement | null
-  if (a && a.getAttribute('href') && !a.hasAttribute('data-char')) return
-  // 点击角色引用：不跳转，改为固定（pin）浮窗（全部信息、居中、可拖动）；
-  // 阻断冒泡，避免头像同时触发 Layout 的图片灯箱
-  e.preventDefault()
-  e.stopPropagation()
-  store.pin(name)
 }
 
 // 页内锚点跳转（wiki .contents 目录 / 正文内 #xxx 链接）：
@@ -598,15 +512,11 @@ onMounted(() => {
   const el = root.value
   if (!el) return
   processEl(el)
-  // 悬停/点击监听挂到 document 而非 root：表格「页面内全屏」会把表格移出 root，
-  // 挂 root 会让全屏表格里的角色头像/名字无法触发悬停预览与点击固定。
-  document.addEventListener('mouseover', onOver)
-  document.addEventListener('mousemove', onMove)
+  // 角色浮窗的悬停/点击委托由 CharHoverModal 全局注册（全站统一），此处只挂
+  // 本页需要的 region 折叠与页内锚点。两者同样挂 document：表格「页面内全屏」
+  // 会把表格移出 root，挂 root 会漏掉全屏表格里的交互。
   document.addEventListener('click', onRgnClick)
-  document.addEventListener('click', onClick)
   document.addEventListener('click', onAnchorClick)
-  // 离开正文内容区（mouseleave 在 document 上不可靠）：仅在 root 上收起 hover 预览
-  el.addEventListener('mouseleave', onOut)
   // 带 #hash 直接打开 / 刷新：目标若在折叠块内，VitePress 自带的滚动也会失效，
   // 这里补一次「先展开再定位」（对已展开的块是空操作，不会破坏默认行为）。
   setTimeout(scrollToCurrentHash, 0)
@@ -618,14 +528,9 @@ onUnmounted(() => {
   // （destroyTables 早就导出，但一直没人调用）。
   const host = root.value
   if (host) destroyTables(host)
-  document.removeEventListener('mouseover', onOver)
-  document.removeEventListener('mousemove', onMove)
   document.removeEventListener('click', onRgnClick)
-  document.removeEventListener('click', onClick)
   document.removeEventListener('click', onAnchorClick)
   window.removeEventListener('hashchange', onHashChange)
-  const el = root.value
-  if (el) el.removeEventListener('mouseleave', onOut)
 })
 
 // 片段内容随路由/语言切换变化时，重新处理（角色标记 + 表格增强）
