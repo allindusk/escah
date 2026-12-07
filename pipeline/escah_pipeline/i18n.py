@@ -438,6 +438,27 @@ def _load_name_glossary() -> None:
     _GLOSSARY_NORM = {_norm(k): v for k, v in pairs}
 
 
+def reload_name_glossary() -> None:
+    """丢弃已加载的专名表并重新加载（char_names.regenerate() 之后必须调用）。
+
+    词表在进程内是「首次使用时加载 + 常驻」，构建期若在运行中途重生成
+    characters_generated.yaml（例如本次新加的角色名），不重载就永远用旧表 ——
+    实测就是这条导致「渲染已用新名、浮窗 name_zh 仍是 None」。
+    """
+    global _NAME_RE, _NAME_MAP, _GLOSSARY_NORM, _SHORT_RE, _SHORT_MAP
+    _NAME_RE = None
+    _NAME_MAP = None
+    _GLOSSARY_NORM = None
+    _SHORT_RE = None
+    _SHORT_MAP = {}
+    # 专名替换结果有 lru_cache，词表变了必须一并清掉，否则旧译名照旧返回
+    try:
+        _correct_text.cache_clear()  # type: ignore[name-defined]
+    except (NameError, AttributeError):
+        pass
+    _load_name_glossary()
+
+
 # 读音归一化（手动纠正）：names.yaml 读音调整后，旧读音在「变体短语」（如 真夏のメガエル→盛夏梅加艾尔）
 # 中以子串形式残留，无法被「整词精确」纠正层捕获。此处按子串纠正（名字唯一，无上下文误伤风险）。
 _READING_CORR = {

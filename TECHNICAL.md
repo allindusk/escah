@@ -232,7 +232,7 @@ escah-pipeline sync-site                   # 5. 重建站点
 | `page_titles_missing.yaml` | 补充页名；优先于 `terms.yaml` 的 `page_titles` |
 | `names.yaml` | 专有名词（角色、声优、画师等）；**人工例外，优先级最高** |
 | `characters.yaml` | **角色名唯一真相源**：`base`（形态基名）/ `prefix` / `suffix` / `alias` |
-| `characters_generated.yaml` | 由 `tools/gen_char_names.py` 从 `characters.yaml` + 角色页 `name` 生成，**勿手改** |
+| `characters_generated.yaml` | 由 `pipeline/escah_pipeline/char_names.py` 从 `characters.yaml` + 角色页 `name` 生成，**勿手改**；`sync-site` / `parse` 会自动重算（内容不变则不写盘） |
 | `high_freq.yaml` | 全站高频游戏术语，含假名的走子串替换，纯汉字走整词精确匹配 |
 | `link_terms.yaml` | 正文内链接文字 |
 | `link_aliases.yaml` | 上游表页外链 → 站内小节的手写映射（自动映射算不出时用，见 §8.3） |
@@ -242,9 +242,12 @@ escah-pipeline sync-site                   # 5. 重建站点
 | `r18.yaml` | R18 术语（翻译前预替换） |
 | `stat_labels.yaml` | 「数据统计」页的结构性标签（表头 / 栏目 / 汇总词） |
 
-**角色名走三层（单向）**：`characters.yaml` → `gen_char_names.py` → `characters_generated.yaml`
+**角色名走三层（单向）**：`characters.yaml` → `char_names.regenerate()` → `characters_generated.yaml`
 → 渲染期加载（`i18n._load_name_glossary()`：生成表打底、`names.yaml` 人工例外覆盖）。
-新角色/新形态**只改 `characters.yaml` 的 `base`/`prefix`/`suffix`** 再跑生成器，
+新角色/新形态**只改 `characters.yaml` 的 `base`/`prefix`/`suffix`**，生成表由
+`sync-site`（`sitegen.sync_site` 开头）与 `parse`（`chara.extract_all_characters` 开头/结尾）
+自动重算并热重载，**不需要手动跑生成器**，也不存在「改了 characters.yaml 忘了跑」的窗口；
+`tools/gen_char_names.py` 只是手动重算 + 打印报告的外壳。
 不要逐页改 i18n；体检用 `python tools/check_char_names.py`（`--render` 加渲染层半截名扫描）。
 
 词表在渲染期由 `sitegen` → `i18n.render_locale` 自动套用，**仅对 zh 生效**，

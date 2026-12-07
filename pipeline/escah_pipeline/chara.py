@@ -15,7 +15,7 @@ from . import config
 from .logutil import get_logger
 from .parser_puki import needs_translation, safe_id
 from .registry import extract_characters, load_registry
-from . import i18n
+from . import char_names, i18n
 from .retain import is_retain_label
 from .snapshot import page_filename
 
@@ -259,6 +259,11 @@ def extract_all_characters(force: bool = False) -> None:
     i18n.char_fill_all() 补齐——故调用顺序必须是：本函数 → char_fill_all。
     """
     config.ensure_dirs()
+    # 先把 characters.yaml 拼出的角色名表刷新一遍（内容不变则不写盘）。
+    # 它既是下面 name_zh 的唯一来源，也是 deps 的 mtime 依据；漏跑就会出现
+    # 「characters.yaml 加了新角色、生成表没跟上、浮窗只剩日文名」（2026-12-05 聖夜ヴィアール）。
+    if char_names.regenerate():
+        i18n.reload_name_glossary()
     entries = [e for e in load_registry() if e.get("category") == "character-detail"]
     charlist_raw = config.RAW_DIR / page_filename(config.CHARLIST_PAGE)
     # 增量依赖：这些文件比输出新时，对应角色必须重解析
@@ -328,3 +333,22 @@ def extract_all_characters(force: bool = False) -> None:
         ok += 1
     log.info("角色提取完成：重提取 %d，跳过 %d（已是最新），失败 %d",
              ok, len(entries) - len(todo), failed)
+
+    # 补第二遍：本次才第一次生成 JSON 的角色，上面重算名表时它还没进列表，
+    # 于是 name_zh 取到 None（新角色第一次构建就丢译名）。提取完成后 JSON 已齐全，
+    # 再算一次表（有变化才 reload + 回填），保证新角色本轮构建就有中文名。
+    if char_names.regenerate():
+        i18n.reload_name_glossary()
+        fixed = 0
+        for name, _raw_path, out_path, _e in todo:
+            try:
+                d = json.loads(out_path.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                continue
+            zh = i18n.name_zh(name)
+            if zh and d.get("name_zh") != zh:
+                d["name_zh"] = zh
+                out_path.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+                fixed += 1
+        if fixed:
+            log.info("补写角色中文名 name_zh：%d 个", fixed)

@@ -427,7 +427,12 @@ function onModalLeave() {
   if (store.mode === 'pinned') store.scheduleHide()
 }
 function startDrag(e: MouseEvent) {
-  if (!store.pinned || (e.target as HTMLElement).closest('button, a')) return
+  const target = e.target as HTMLElement
+  if (!store.pinned || target.closest('button, a')) return
+  // 标题是可选中的文本（.title，见 custom.css）：从标题上按下不启动拖动。
+  // 拖动必须 preventDefault()，它会吃掉 mousedown 的默认行为 → 选区根本起不来，
+  // 用户点标题只能拖窗、无法复制角色名。拖动改由 header 其余区域（头像/提示/空白）承担。
+  if (target.closest('.title')) return
   dragging.value = true
   const rect = (e.currentTarget as HTMLElement).parentElement!.getBoundingClientRect()
   dragOffset.dx = e.clientX - rect.left

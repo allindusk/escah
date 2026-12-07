@@ -19,6 +19,7 @@ from lxml import etree
 from lxml import html as lxml_html
 
 from . import config
+from . import char_names
 from . import i18n
 from . import pagetitles
 from .logutil import get_logger
@@ -706,6 +707,11 @@ def _augment_term_originals(zh_html: str, ja_html: str) -> str:
 
 def sync_site() -> None:
     config.ensure_dirs()
+    # 渲染前先刷新角色名表：下面写 md 时 i18n 会加载专名表（进程内常驻），
+    # 若此表过期，「渲染已用新名、角色浮窗 name_zh 仍是旧/空」就会长期不一致。
+    # 内容没变化时不写盘，不影响 chara 的增量判断。
+    if char_names.regenerate():
+        i18n.reload_name_glossary()
     entries = load_registry()
     manifest = Manifest()
     now = manifest.data.get("last_update_run") or ""

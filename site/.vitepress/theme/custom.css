@@ -404,7 +404,13 @@
   color: #fff;
   user-select: none;
 }
-.char-modal-header .title { font-size: 17px; font-weight: 700; }
+/* 标题文字要能选中复制：header 整体 user-select:none（拖动时不该误选），
+   但角色名是页面里最容易想复制的文本，这里单独放开，并配套
+   CharHoverModal.startDrag 里的「从 .title 按下不启动拖动」。 */
+.char-modal-header .title {
+  font-size: 17px; font-weight: 700;
+  user-select: text; -webkit-user-select: text; cursor: text;
+}
 .char-modal-header .rarity-badge { position: static; }
 .char-modal-header .spacer { flex: 1; }
 .char-modal-header .hint { font-size: 11px; opacity: 0.8; }

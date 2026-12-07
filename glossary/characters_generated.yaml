@@ -1,4 +1,4 @@
-# 自动生成，请勿手改。改 glossary/characters.yaml 后重跑 tools/gen_char_names.py
+# 自动生成，请勿手改。改 glossary/characters.yaml 后重跑 sync-site（或 tools/gen_char_names.py）即可。
 names:
   Ms.ライトニング: Ms.闪电
   どうぶつきぐるみ・カペラ: 动物布偶·卡佩拉
@@ -342,6 +342,7 @@ names:
   聖夜ハルカ: 圣诞遥
   聖夜ブロクミエル: 圣诞布罗库米艾尔
   聖夜メイファール: 圣诞梅法尔
+  聖夜ヴィアール: 圣诞维阿尔
   花のチルカ: 花之知留香
   花のチルカ【5周年】: 花之知留香【5周年】
   血の切裂余命: 血之切裂余命
