@@ -590,6 +590,12 @@
   .escah-dock .escah-mtoc-btn {
     margin-bottom: 0 !important;
   }
+  /* 无目录的页面：.escah-mtoc 空壳（高 0）仍占一个 flex 子项，
+     加上 gap:6px 会把「返回顶部」顶高 6px，和左下「全站页面」不齐。
+     没有目录按钮时整个壳隐藏，右按钮回到底部，与左侧同高。 */
+  .escah-dock .escah-mtoc:not(:has(.escah-mtoc-btn)) {
+    display: none;
+  }
   .escah-dock .escah-scroll-btns {
     position: static;
     right: auto;
@@ -607,9 +613,10 @@
     font-size: 16px;
     opacity: 0.9;
   }
-  /* 悬浮栈只留「目录 + 返回顶部」（2026-11-26 用户要求）：
-     前往底部按钮删掉；上一页/下一页整块也不再显示（见下方 .prev-next 规则）。 */
-  .escah-dock .escah-scroll-btns .escah-sb-bottom {
+  /* 2026-12-08 用户定稿：移动端右侧不再显示「返回顶部」——
+     无目录页左右各一个按钮看着不平衡；有目录页右侧只留目录。
+     整组隐藏，避免空容器仍占 flex 子项与 6px gap。 */
+  .escah-dock .escah-scroll-btns {
     display: none !important;
   }
   .escah-dock .escah-sb:active {
@@ -1026,17 +1033,19 @@
   .VPNavBarTitle .title {
     max-width: 38vw;
   }
+  /* 两个开关在手机上保持同样的 44×24，避免长短不一 */
   .escah-lang-toggle {
-    width: 49px;
+    width: 44px;
     margin-left: 6px;
   }
   .escah-lang-toggle .seg {
-    min-width: 23px;
-    width: 23px;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
     padding: 0;
   }
   .escah-theme-toggle {
-    width: 40px;
+    width: 44px;
     margin-left: 6px;
   }
   .escah-theme-toggle .ico {
