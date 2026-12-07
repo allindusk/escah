@@ -47,18 +47,17 @@ const switchTitle = computed(() =>
 </script>
 
 <template>
-  <div
+  <!-- 整个开关是一个链接：点任意一半（包括当前高亮的那半）都切到另一种语言，
+       和明暗开关「点哪半都切换」的体验保持一致；href 始终是目标语言页 -->
+  <a
     class="escah-lang-toggle"
     :class="{ 'is-ja': !isZh }"
-    role="group"
-    aria-label="语言切换"
+    :href="isZh ? jaHref : zhHref"
     :title="switchTitle"
+    :aria-label="switchTitle"
   >
-    <!-- 顺序：左「中」右「日」（2026-12-08 用户要求）；当前语言一段亮、另一段暗 -->
-    <span v-if="isZh" class="seg is-cur" title="当前语言：简体中文" aria-label="当前语言：简体中文" aria-current="true">中</span>
-    <a v-else class="seg" :href="zhHref" title="切换到简体中文" aria-label="切换到简体中文">中</a>
+    <span class="seg" :class="{ 'is-cur': isZh }" :aria-current="isZh ? 'true' : undefined">中</span>
     <span class="sep" aria-hidden="true"></span>
-    <a v-if="isZh" class="seg" :href="jaHref" title="日本語に切り替え" aria-label="日本語に切り替え">日</a>
-    <span v-else class="seg is-cur" title="現在の言語：日本語" aria-label="現在の言語：日本語" aria-current="true">日</span>
-  </div>
+    <span class="seg" :class="{ 'is-cur': !isZh }" :aria-current="!isZh ? 'true' : undefined">日</span>
+  </a>
 </template>

@@ -141,7 +141,7 @@
   border-radius: 0;
   color: var(--escah-chrome-text);
 }
-.dark .escah-lang-toggle a.seg:hover {
+.dark .escah-lang-toggle:hover .seg:not(.is-cur) {
   color: var(--vp-c-text-1);
   background: #303141;
 }
@@ -957,8 +957,8 @@
   background: var(--escah-grad-soft);   /* 品红紫淡渐变整行底色 */
   border-left: 3px solid var(--escah-pink);
   border-radius: 8px;
-  padding: 5px 10px !important;
-  margin: 6px 0 2px;
+  padding: 4px 10px !important;
+  margin: 5px 0 1px;
 }
 .VPSidebarItem.collapsible > .item .text {
   font-weight: 700;
@@ -1136,11 +1136,11 @@
   border-radius: 0;
   transition: color 0.15s, background-color 0.15s;
 }
-.escah-lang-toggle a.seg:hover {
+.escah-lang-toggle:hover .seg:not(.is-cur) {
   color: var(--vp-c-text-1);
   background: var(--vp-c-default-soft);
 }
-.escah-lang-toggle a.seg:focus-visible {
+.escah-lang-toggle:focus-visible {
   outline: 2px solid var(--vp-c-brand-2);
   outline-offset: -2px;
 }
@@ -1288,11 +1288,16 @@
 }
 
 /* ========== 侧栏 / 目录行间距收紧 ========== */
-.VPSidebarItem { padding: 1px 0 !important; }
-.VPSidebarItem > .item > .text { line-height: 1.35 !important; }
+.VPSidebarItem { padding: 0 !important; }
+/* VitePress 默认每项 padding:4px + line-height:24px（约 32px 高），收紧到约 22px */
+/* 普通链接的 .text 在 .link 里面，不能用 > .item > .text，否则只命中分组头 */
+.VPSidebarItem .text {
+  padding: 3px 0 !important;
+  line-height: 1.35 !important;
+}
 .VPSidebarItem .items { padding-left: 14px; }
 .VPSidebarItem.collapsed > .item,
-.VPSidebarItem > .item { padding-top: 3px !important; padding-bottom: 3px !important; }
+.VPSidebarItem > .item { padding-top: 2px !important; padding-bottom: 2px !important; }
 .VPDocAside a { line-height: 1.3; }
 .VPDocAside .VPDocOutlineItem { padding: 1px 0; }
 .VPDocAside .outline-title { margin-bottom: 6px; }
