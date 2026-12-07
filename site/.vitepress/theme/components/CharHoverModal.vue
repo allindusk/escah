@@ -115,6 +115,31 @@ function onCharClick(e: MouseEvent): void {
   store.pin(name)
 }
 
+/* 固定（pinned）窗是「透明遮罩」状态：遮罩 pointer-events:none，页面照常可点。
+   这种状态下点浮窗外面的空白/正文应当收起浮窗（用户 2026-12-07 要求），
+   但下面三种 click 不能算「点外部」：
+     1) 点在浮窗内部（按钮、表格、选文字）——浮窗自己处理；
+     2) 点的是另一个角色引用——交给 onCharClick 直接切换角色，避免先关再开；
+     3) 从浮窗内部按下、拖到外面松开时浏览器仍会补发一次 click（拖动 = 移动浮窗，
+        不是关窗），所以用 mousedown 的落点判断。 */
+let downInsideModal = false
+
+function onDocMouseDown(e: MouseEvent): void {
+  downInsideModal = !!(e.target as HTMLElement | null)?.closest?.('.char-modal')
+}
+
+function onDocClickOutside(e: MouseEvent): void {
+  const downInside = downInsideModal
+  downInsideModal = false   // 只跟紧挨着的这一次 click 配对，防止上次拖动留下的 true 吞掉键盘点击
+  if (!store.visible || store.mode !== 'pinned' || !store.pinned) return
+  const t = e.target as HTMLElement | null
+  if (!t) return
+  if (t.closest('.char-modal, .char-modal-mask')) return
+  if (downInside) return
+  if (findChar(t)) return
+  store.close()
+}
+
 
 // 中文站标题：桌面端显示「中文名（日文名）」，手机端折成两行（译名 / 本名）。
 // 2026-11-26：原先把两者拼成一个字符串，窄屏放不下就整体折行，长名字会占三行、
@@ -543,6 +568,8 @@ onMounted(() => {
   document.addEventListener('mouseover', onCharOver)
   document.addEventListener('mousemove', onCharMove)
   document.addEventListener('click', onCharClick)
+  document.addEventListener('mousedown', onDocMouseDown)
+  document.addEventListener('click', onDocClickOutside)
   window.addEventListener('resize', onHoverViewportChange)
   window.addEventListener('scroll', onHoverViewportChange, true)
 })
@@ -557,6 +584,8 @@ onUnmounted(() => {
   document.removeEventListener('mouseover', onCharOver)
   document.removeEventListener('mousemove', onCharMove)
   document.removeEventListener('click', onCharClick)
+  document.removeEventListener('mousedown', onDocMouseDown)
+  document.removeEventListener('click', onDocClickOutside)
   document.documentElement.classList.remove(SHEET_OPEN_CLASS)
 })
 
