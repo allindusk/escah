@@ -364,6 +364,10 @@ const allSections = computed(() => {
 
 // 星阶成长说明：如「基本ステータス(⭐︎1時点)※⭐︎1つ増加毎に+50%、⭐︎5で⭐︎1時点の3倍」
 // 这是分段「标题」里附加的说明，占空间大。小浮窗（hover 预览）隐藏，放大固定窗再显示。
+// 固定窗要显示时，整句按中文角色页的既有口径翻译（见下方 STAR_NOTE_ZH）。
+const STAR_NOTE_JA = '(⭐︎1時点)※⭐︎1つ増加毎に+50%、⭐︎5で⭐︎1時点の3倍'
+const STAR_NOTE_ZH = '（★1时点）※★每增加1颗则+50%，★5时为★1时点的3倍'
+
 function stripStarNote(label: string): string {
   const i = label.indexOf('(⭐︎1時点)')
   if (i < 0) return label
@@ -457,6 +461,12 @@ function charSectionZh(label: string): string {
   if (!isZh()) return label
   const map = terms.char_sections || {}
   if (map[label]) return map[label]
+  // 带星阶说明的「基本ステータス(⭐︎1時点)※…」：基础名查表 + 说明按中文角色页口径整体翻译，
+  // 否则前缀能翻、后半句仍会露日文（用户 2026-12-07 反馈）。
+  if (label.endsWith(STAR_NOTE_JA)) {
+    const base = label.slice(0, -STAR_NOTE_JA.length)
+    if (map[base]) return map[base] + STAR_NOTE_ZH
+  }
   for (const key of SECTION_ORDER) {
     if (label.startsWith(key) && map[key]) return map[key] + label.slice(key.length)
   }

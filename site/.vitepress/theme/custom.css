@@ -658,11 +658,19 @@
 .lightbox-mask {
   position: fixed; inset: 0; z-index: 300;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(8, 8, 14, 0.82);
+  /* 灯箱本身透明：只让图片区域有底色。立绘多为透明底 webp，整屏加暗色会和图片
+     细节糊在一起（用户 2026-12-07 要求）。遮罩仍覆盖全屏，负责点击关闭。 */
+  background: transparent;
   cursor: zoom-out;
   animation: escah-fade 0.15s ease;
 }
-.lightbox-mask img { max-width: 92vw; max-height: 92vh; border-radius: 10px; box-shadow: 0 24px 64px rgba(0,0,0,0.5); }
+.lightbox-mask img {
+  max-width: 92vw; max-height: 92vh;
+  border-radius: 10px;
+  /* 只给图片本身的矩形区域铺浅色底：透明像素显示为白底，不与页面元素重叠 */
+  background: #fff;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+}
 
 /* ========== 动图海报（省流量）==========
    HTML 里的动图已被换成首帧海报（角落烧了 ▶ 角标），点按才加载原动图；
