@@ -56,8 +56,8 @@ const switchTitle = computed(() =>
     :title="switchTitle"
     :aria-label="switchTitle"
   >
-    <span class="seg" :class="{ 'is-cur': isZh }" :aria-current="isZh ? 'true' : undefined">中</span>
+    <span lang="zh-CN" class="seg seg-zh" :class="{ 'is-cur': isZh }" :aria-current="isZh ? 'true' : undefined">中</span>
     <span class="sep" aria-hidden="true"></span>
-    <span class="seg" :class="{ 'is-cur': !isZh }" :aria-current="!isZh ? 'true' : undefined">日</span>
+    <span lang="zh-CN" class="seg seg-ja" :class="{ 'is-cur': !isZh }" :aria-current="!isZh ? 'true' : undefined">日</span>
   </a>
 </template>

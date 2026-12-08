@@ -90,6 +90,8 @@ const variantMap: Record<string, any> | undefined = Object.values(
 const resolved = computed(() => {
   let html = props.html || ''
   // 即便清单缺失也要跑一次：rewriteHtml 还负责给所有 <img> 补 loading="lazy"。
+  // 先按原始 src 打标，再走媒体改写（动图会把 src 换成海报图，hash 就对不上了）
+  if (html) html = markAvatarImages(html)
   if (html) html = rewriteHtml(html, variantMap as any) || html
   return html.replace(/\/img\//g, withBase('/img/'))
 })
@@ -100,6 +102,28 @@ const resolved = computed(() => {
 // 统一接入与「角色一览」一致的悬停展示 / 点击固定逻辑。
 const nameSet = new Set<string>(charRefs.names)
 const avatarMap: Record<string, string> = charRefs.avatarHashes
+
+// ===== 全站头像尺寸适配：给正文里的角色头像打统一标记 =====
+// 原站头像在 frag 里写死了 30/40/50/60/80/100px，此前只有 6 个角色列表页
+// （.escah-tbl-shrink）把头像压到 56px，其余几百页在手机上仍按原尺寸显示。
+// 以 avatarHashes（头像文件 hash→角色名，由 gen_char_refs.py 生成）为判据打标，
+// 再用 alt 兜底 _icon*.png/jpg（以及角色列表里偶发的 100px _sd.png 代替头像）：
+// 道具图标 / 大立绘 / 攻略截图不会被误伤。
+// 在 resolved（SSR 与客户端共用）里打标，避免 SSR 首屏先大后小的跳动。
+const avatarHashSet = new Set(Object.keys(avatarMap))
+function markAvatarImages(html: string): string {
+  return html.replace(/<img\b[^>]*>/g, (tag) => {
+    if (/\sdata-avatar\b/.test(tag)) return tag
+    const srcM = tag.match(/\ssrc="[^"]*\/img\/([^"?#]+)"/)
+    const alt = (tag.match(/\s(?:alt|title)="([^"]*)"/) || [])[1] || ''
+    const w = Number((tag.match(/\swidth="(\d+)"/) || [])[1] || 0)
+    const isAvatar = (srcM && avatarHashSet.has(srcM[1]))
+      || /_icon\d*\.(?:png|gif|jpe?g|webp)$/i.test(alt)
+      || (w > 0 && w <= 120 && /_sd\.png$/i.test(alt))
+    if (isAvatar) return tag.replace(/^<img/, '<img data-avatar')
+    return tag
+  })
+}
 
 // ===== 支援者 / NPC 不弹角色浮窗 =====
 // 判据一（页面语境）：list-supporter / list-npc 整页都是支援者 / NPC，按用户要求

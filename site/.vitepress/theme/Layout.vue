@@ -84,8 +84,9 @@ onMounted(() => {
     refreshAnimMedia()
     stabilizeQQNav()
     localizeThemeSwitch()
+    pinTitleLang()
   })
-  window.setTimeout(localizeThemeSwitch, 300)
+  window.setTimeout(() => { localizeThemeSwitch(); pinTitleLang() }, 300)
   // 主题切换后 VitePress 会重写 title；观察 html.dark 变化再改回中日文
   themeSwitchObserver = new MutationObserver(() => localizeThemeSwitch())
   themeSwitchObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -110,6 +111,7 @@ watch(
       // 语言切换（同 slug 换 /zh ↔ /ja）后恢复阅读位置；普通跳转不受影响
       restoreLangScroll(path)
       localizeThemeSwitch()
+      pinTitleLang()
     }),
 )
 
@@ -147,6 +149,16 @@ function onAppearanceClick(e: MouseEvent) {
 }
 
 let themeSwitchObserver: MutationObserver | null = null
+
+/* 站名「超昂大戦 Wiki」固定按中文渲染：Android Edge 在 ja 页会按文档 lang
+   把这段字换成日文字体，即使 CSS font-family 写了中文字体栈也可能落到
+   sans-serif 的系统日文字体。给元素本身标 lang=zh-CN 才能真正锁住。 */
+function pinTitleLang() {
+  document.querySelectorAll<HTMLElement>('.VPNavBarTitle .title').forEach((el) => {
+    el.setAttribute('lang', 'zh-CN')
+    el.querySelectorAll('span').forEach((s) => s.setAttribute('lang', 'zh-CN'))
+  })
+}
 
 // 移动端左下角「全站页面」入口（2026-11-26）：
 // 原来这条入口是 VPLocalNav 整行（「≡ 全站页面」+「返回顶部」），占 68px 高的文档流；
@@ -289,7 +301,7 @@ function stabilizeQQNav() {
     :aria-label="siteMenuLabel"
     @click="openSiteMenu"
   >
-    <span class="escah-sitemenu-icon" aria-hidden="true">≡</span>
+    <span class="escah-sitemenu-icon" aria-hidden="true">☰</span>
     <span class="escah-sitemenu-text">{{ siteMenuShort }}</span>
   </button>
   <!-- 右下角悬浮控件栈：桌面端 .escah-dock 为 display:contents（子元素各自 fixed 定位，

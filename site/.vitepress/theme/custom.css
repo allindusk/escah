@@ -34,6 +34,9 @@
   --escah-shadow: 0 2px 10px rgba(31, 35, 41, 0.08);
   --escah-shadow-hover: 0 10px 28px rgba(233, 30, 99, 0.18);
   --escah-border: #e3e6ee;
+  --escah-ctrl-border: var(--escah-border); /* 顶栏控件 / 两个开关 / 中间竖线共用 */
+  /* 中/日两字与站名固定用中文字体栈，不随 html lang 切换 */
+  --escah-fixed-zh-font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
 
   /* 表格冻结区（表头 / 首列）底色：必须不透明，否则滚动时下层数据文字透出来糊成一片。
      见「表格冻结（重构）」段。 */
@@ -72,6 +75,7 @@
   --vp-c-gutter: #11121c;
   --vp-c-default-soft: rgba(48, 49, 65, 0.5); /* list.hoverBackground #30314180 */
   --escah-border: #313248;
+  --escah-ctrl-border: #3c3c3c;
 
   /* 链接/高亮令牌：textLink / list.highlightForeground，不再用品红粉 */
   --escah-pink: #46a8f0;
@@ -112,7 +116,7 @@
 /* 顶栏按钮：button.secondaryBackground / secondaryHoverBackground */
 .dark .escah-ctrl-btn {
   background: #313131;
-  border-color: #3c3c3c;
+  border-color: var(--escah-ctrl-border);
   color: var(--escah-chrome-text);
 }
 .dark .escah-ctrl-btn:hover {
@@ -124,7 +128,7 @@
    两半严格贴合圆角；分隔线保留但压弱 */
 .dark .escah-lang-toggle {
   height: 24px;
-  border-color: #3c3c3c;
+  border-color: var(--escah-ctrl-border);
   border-radius: 12px;
   background: linear-gradient(90deg, var(--escah-seg-active-bg) 0 50%, var(--escah-seg-track) 50% 100%);
 }
@@ -132,28 +136,24 @@
   background: linear-gradient(90deg, var(--escah-seg-track) 0 50%, var(--escah-seg-active-bg) 50% 100%);
 }
 .dark .escah-lang-toggle .seg {
-  box-sizing: border-box;
-  min-width: 25px;
-  width: 25px;
-  height: 22px;
-  padding: 0;
-  font-size: 12.5px;
-  border-radius: 0;
+  /* 只改颜色；尺寸一律由基础规则 + mobile.css 的 flex 等分决定。
+     之前这里重复写了 min-width/width:25px，特异性高于手机端规则，
+     暗色下把两半撑到 53px、溢出 44px 胶囊，日字右移且分隔线偏离 50%。 */
   color: var(--escah-chrome-text);
 }
-.dark .escah-lang-toggle:hover .seg:not(.is-cur) {
+.escah-lang-toggle:hover .seg:not(.is-cur) {
   color: var(--vp-c-text-1);
   background: #303141;
 }
 .dark .escah-lang-toggle .seg.is-cur {
   color: var(--vp-c-text-1);
 }
-.dark .escah-lang-toggle .sep {
-  background: var(--escah-seg-line);
+.escah-lang-toggle .sep {
+  background: var(--escah-ctrl-border);
 }
 /* 明暗开关：同款轨道渐变，暗色令牌由变量给出 */
 .dark .escah-theme-toggle {
-  border-color: #3c3c3c;
+  border-color: var(--escah-ctrl-border);
   color: var(--escah-chrome-text);
 }
 /* 版本号：badge.background / badge.foreground */
@@ -318,6 +318,11 @@
   height: var(--vp-nav-logo-height);
 }
 .VPNavBar .title { font-weight: 700; }
+/* 站名「超昂大戦 Wiki」固定中文字体，切到日文页也不换字形 */
+.VPNavBarTitle .title,
+.VPNavBarTitle .title span {
+  font-family: var(--escah-fixed-zh-font);
+}
 
 /* ========== 正文页可见标题（SEO：每页唯一 h1）========== */
 /* 此前全站 0 个 h1（标题只在 <title> 与侧栏里），搜索引擎只能靠 h2 猜主题。
@@ -1013,6 +1018,14 @@
   white-space: nowrap;
 }
 
+/* 顶栏右侧锚定：VitePress 的 .content/.content-body 默认 min-width:auto，
+   会跟着菜单文字长短一起变宽，切语言时把开关/控制条/GitHub 整组往右推。
+   归零 min-width 后容器不溢出，右侧组件位置在两种语言下完全一致。 */
+.VPNavBar .content,
+.VPNavBar .content-body {
+  min-width: 0;
+}
+
 /* ========== 顶栏控制条：宽度模式 / 收起侧栏 / 收起目录 ========== */
 .escah-nav-controls {
   display: flex;
@@ -1060,7 +1073,7 @@
   white-space: nowrap;
   color: var(--vp-c-text-1);
   background: var(--vp-c-bg-soft);
-  border: 1px solid var(--escah-border);
+  border: 1px solid var(--escah-ctrl-border);
   transition: color 0.15s, border-color 0.15s, background 0.15s;
 }
 .escah-ctrl-btn:hover {
@@ -1108,7 +1121,7 @@
   /* 与明暗开关同款轨道 52×24，两种主题都不再用突兀的品牌红块 */
   height: 24px;
   margin-left: 10px;
-  border: 1px solid var(--vp-input-border-color);
+  border: 1px solid var(--escah-ctrl-border);
   border-radius: 12px;
   background: linear-gradient(90deg, var(--escah-seg-active-bg) 0 50%, var(--escah-seg-track) 50% 100%);
   overflow: hidden;
@@ -1131,6 +1144,11 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0;
+  /* 灰度抗锯齿：去掉「中」字上的红蓝子像素彩边，
+     彩边会让字看起来偏向一侧，切换语言后背景一换更明显 */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  font-family: var(--escah-fixed-zh-font);
   color: var(--vp-c-text-2);
   text-decoration: none;
   border-radius: 0;
@@ -1152,7 +1170,7 @@
   flex: none;
   width: 1px;
   height: 100%;
-  background: var(--escah-seg-line);
+  background: var(--escah-ctrl-border);
 }
 
 /* GitHub 图标：不再挂在语言开关旁边，改到「版本号」这组末尾；
@@ -1192,7 +1210,7 @@
   padding: 0;
   color: var(--escah-chrome-text);
   background: linear-gradient(90deg, var(--escah-seg-active-bg) 0 50%, var(--escah-seg-track) 50% 100%);
-  border: 1px solid var(--vp-input-border-color);
+  border: 1px solid var(--escah-ctrl-border);
   border-radius: 12px;
   overflow: hidden;
   cursor: pointer;
@@ -1216,7 +1234,7 @@
   flex: none;
   width: 1px;
   height: 100%;
-  background: var(--escah-seg-line);
+  background: var(--escah-ctrl-border);
 }
 .escah-theme-toggle .ico {
   display: block;

@@ -750,6 +750,13 @@ def _disp_name(ja_text: str, href: str, is_char: bool, locale: str = "") -> str:
     nm = _name_override(ja_text)
     if nm:
         return nm
+    # 2026-12-08（用户报 list-r：一行里「SSR / SR / R」三种字号，且 SR 变成「SR角色一览」）：
+    # 纯拉丁短标签（SSR / SR / R / UR / NPC / D2P …）本身没有语义，它就是导航标签，
+    # 必须照抄原文；不能按目标页标题改写（SR → SR角色一览、SSR → SSR角色一览），
+    # 否则一行导航里全是长短不一的页面名，视觉上还会因字号/粗细不一致而错位。
+    _latin = (ja_text or "").strip()
+    if re.fullmatch(r"[A-Za-z0-9]{1,4}", _latin):
+        return _latin
     # 站内页面链接（zh 站）→ 显示页面中文名，无视原日文锚点词（D2P/突破极限 等）。
     # ja 站保留日文原貌；角色页走浮窗逻辑不在此处理。
     # ⚠️ 例外：显示名在「保留原文」名单里（人名/声优名/画师名）时**不替换** ——
@@ -4617,6 +4624,25 @@ def _collect_fmt_runs(el: "_Element", keys: dict, blk_ja: str = "", slug: str = 
             if ch.tail and not covered:
                 add_text(ch.tail, chain)
 
+    _kids = [c for c in el if isinstance(c.tag, str)]
+    if (len(_kids) == 1 and _kids[0].tag == "span" and _fmt_el_of(_kids[0])
+            and not (el.text or "").strip() and not (_kids[0].tail or "").strip()):
+        # 2026-12-08：整块被单一排版 span 包住（原站常见的「整行 18px」包裹）。
+        # 这种 span 不能按文本片段还原：块级译文与原文长度不同，片段 needle 会错位，
+        # 出现「SS + 加粗 R」「| 被单独放大」这种同一行三种字号的结果
+        # （用户报 list-r 相关页面行）。改为把字号/行高/颜色并入块元素，子节点继承，
+        # 外层 span 不再产出片段 run；内层 <strong> 等仍按文本还原。
+        _style = _kids[0].get("style") or ""
+        _keep = [p.strip() for p in _style.split(";")
+                 if p.strip() and p.split(":")[0].strip().lower()
+                 in ("font-size", "line-height", "text-indent", "color",
+                     "font-weight", "font-family")]
+        if _keep:
+            _cur = (el.get("style") or "").rstrip(";")
+            el.set("style", (_cur + ";" if _cur else "") + ";".join(_keep))
+            walk(_kids[0], [], False)
+            return runs
+
     walk(el, [], False)
     return runs
 
@@ -4786,6 +4812,14 @@ def _apply_fmt_runs(el: "_Element", runs: list, blk_zh: str = "") -> int:
                         p = ntext.find(needle, p + 1)
                 for pos in positions:
                     start, end = nmap[pos], nmap[pos + len(needle) - 1] + 1
+                    # 2026-12-08（用户报 list-r「SSR / SR / R」字体三种大小）：
+                    # 短拉丁串（R / SR / NPC …）必须整词命中。旧逻辑 find("r") 会撞进
+                    # 「SSR」里把粗体套到第三个字母上，导致 SSR 被拆成 SS + 加粗 R。
+                    if (len(needle) <= 3 and needle.isascii() and needle.isalnum()
+                            and ((pos > 0 and ntext[pos - 1].isalnum())
+                                 or (pos + len(needle) < len(ntext)
+                                     and ntext[pos + len(needle)].isalnum()))):
+                        continue
                     if not overlaps(start, end):
                         hit = (pos, start, end, needle)
                         break
@@ -4862,6 +4896,12 @@ def _wrap_block_links(blk_zh: str, src_links: "list[tuple[str, str]]") -> str:
     cands = []
     for href, ja_text in src_links:
         zh_text = None
+        # 2026-12-08（用户报 list-r「SR角色一览」顶替「SR」）：链接文字本身就是
+        # 无语义的短拉丁标签（SSR / SR / R / NPC / UR …）时，一律照抄原文，
+        # 不查 link_terms，避免被目标页标题（SR角色一览）替换掉。
+        if re.fullmatch(r"[A-Za-z0-9]{1,4}", (ja_text or "").strip()):
+            cands.append((ja_text.strip(), href))
+            continue
         # link_terms 配置：ja 精确命中（用全局 ja→zh 索引 O(1) 查找，避免遍历全站）
         if _LINK_JA_ZH and ja_text in _LINK_JA_ZH:
             cand = _LINK_JA_ZH[ja_text]

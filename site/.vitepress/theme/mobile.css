@@ -135,8 +135,9 @@
   .escah-sitemenu-btn.escah-dock-dim {
     opacity: 0.22;
   }
+  /* 与右侧「目录」按钮用同一个 ☰ 字形、同一个字号，三横线长度才一致 */
   .escah-sitemenu-icon {
-    font-size: 16px;
+    font-size: 14px;
     line-height: 1;
     color: #fff;
   }
@@ -299,6 +300,22 @@
   /* 头像、缩略图不撑破屏幕 */
   .mirror-content img {
     border-radius: 5px;
+  }
+  /* 全站角色头像：原站 frag 把头像写成 30~100px，手机上大图会占满整行/整张表。
+     统一以 56px 为上限（与角色一览等 6 个列表页已有的口径一致），只压大的、
+     不放大原本的小图，避免正文里的小图标被撑开。标记由 MirrorContent 按
+     avatarHashes + _icon*.png 打，SSR 首屏即生效，道具图标与立绘不受影响。
+     alt 兜底选择器让未打标的旧缓存 HTML 也能正确收缩。
+     表格「页面内全屏」会把真实表格搬进 body 下的 .escah-tbl-fs-scroll，
+     脱离 .mirror-content，因此全屏容器必须一并写进选择器。 */
+  .mirror-content img[data-avatar],
+  .mirror-content img[alt$="_icon.png"],
+  .mirror-content img[alt$="_icon2.png"],
+  .escah-tbl-fs-scroll img[data-avatar],
+  .escah-tbl-fs-scroll img[alt$="_icon.png"],
+  .escah-tbl-fs-scroll img[alt$="_icon2.png"] {
+    max-width: 56px;
+    height: auto;
   }
 
   /* 页内目录（原站 .contents / official-help 的 .oh-toc）：
@@ -1123,4 +1140,31 @@ html.escah-qq-nav .VPNavBar .logo {
   height: 32px !important;
   max-width: 32px !important;
   max-height: 32px !important;
+}
+
+/* ========== 常驻半透明预览（2026-12-08 用户要看效果）==========
+   左下「页面」与右下「目录」不再随滚动淡出到 0.22/恢复，
+   固定 0.55 半透明；按下/悬停时回到不透明。 */
+.escah-sitemenu-btn,
+.escah-dock,
+.escah-sitemenu-btn.escah-dock-dim,
+.escah-dock.escah-dock-dim {
+  opacity: 1 !important;
+}
+/* 透明做在背景上，而不是整个元素 opacity：
+   否则底下的正文会连图标/文字一起透出来，三横线看着长短不一 */
+.escah-sitemenu-btn,
+.escah-dock .escah-mtoc-btn {
+  opacity: 1 !important;
+  background: linear-gradient(135deg, rgba(233, 30, 99, 0.55), rgba(156, 39, 176, 0.55)) !important;
+}
+.dark .escah-sitemenu-btn,
+.dark .escah-dock .escah-mtoc-btn {
+  background: linear-gradient(135deg, rgba(125, 36, 72, 0.55), rgba(90, 42, 110, 0.55)) !important;
+}
+.escah-sitemenu-btn:active,
+.escah-sitemenu-btn:hover,
+.escah-dock:active,
+.escah-dock:hover {
+  filter: brightness(1.12);
 }
