@@ -1173,7 +1173,7 @@
   background: var(--escah-ctrl-border);
 }
 
-/* GitHub 图标：不再挂在语言开关旁边，改到「版本号」这组末尾；
+/* GitHub 图标：不再挂在语言开关旁边，由 SiteAccessSwitch 渲染在版本号左侧；
    原版顶栏的 social-links 位置隐藏（手机抽屉里的那份保留）。 */
 .VPNavBarSocialLinks { display: none !important; }
 .escah-gh-link {
