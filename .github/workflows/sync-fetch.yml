@@ -12,7 +12,7 @@ name: Fetch Upstream (raw + images)
 #
 # ⏸️→▶️ 定时已启用（2026-10-19）：当天手动成功跑通 3 轮（raw / 新页 / 图片全部入库），
 #   证实 Actions 出口能穿过原站 Cloudflare 无感挑战，当初"先手动验证再开定时"的前提已满足。
-#   每周一 UTC 15:00（日本周二 00:00）跑：更新履歴驱动的增量抓取 + 新图入库。
+#   每周四 UTC 15:30（日本周五 00:30）跑：更新履歴驱动的增量抓取 + 新图入库。
 #
 # ---- ⚠️ 2026-10-20：sync-cron.yml 已删除 ----
 #   原先 `Weekly Upstream Changelog` 是单独一条工作流、15:00 跑，只为在**抓之前**
@@ -31,7 +31,7 @@ name: Fetch Upstream (raw + images)
 #   data/upstream/**           更新履歴存档 / 构建报告
 on:
   schedule:
-    - cron: '30 15 * * 1'
+    - cron: '30 15 * * 4'
   workflow_dispatch:
     inputs:
       full:

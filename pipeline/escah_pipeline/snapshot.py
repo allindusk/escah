@@ -29,29 +29,86 @@ def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-# 原站每次请求都会变的片段（2026-12-01 实测，连抓两次同页对比得出）：
+# 原站每页都会内嵌、且**每次请求都在变**的区块（2026-12-01 / 2026-12-08 两轮实测）：
 #   · pcomment 表单的随机 id：`pcmt_3f2a9c1e`（整页出现几十次，每次不同）
 #   · 页脚耗时：`HTML convert time: 0.117 sec`
-# 只有这两类。其余字节（含 `data-pcrt-key`）逐次稳定。
+#   · 在线人数：`<p>現在、<strong>207人</strong>が閲覧中です</p>`
+#   · 「更新履歴」区块（相对分组「1時間以内に更新」，每次抓都不同）
+#   · 「カウンター」区块（合計/今日/昨日 访问计数）
+#   · AdSense 广告块（每次随机插到不同 h2 之前，连带挪动 `<br>`）
+#   · 「New!」徽标（`#new` 插件按天数显隐，会自己过期）
+# 只抹前两类是不够的（2026-12-08 那轮 77 个候选仍然 100% 判「变了」）：广告块挪位、
+# 履歴区块换行，字节层面永远不等。因此这里改成**按要素取指纹**——正文文本 + 链接地址
+# + 图片地址，见 `content_key`。raw 仍按原样入库，指纹只用于判"要不要落快照"。
 _NOISE_PCMT = re.compile(rb"pcmt_[0-9a-f]{8}")
 _NOISE_CONVERT = re.compile(rb"HTML convert time: [0-9.]+ sec")
+_WS = re.compile(r"\s+")
+
+
+def _strip_volatile(soup) -> None:
+    """就地删掉与正文无关、且会逐次变化 / 自行过期的节点（内容指纹专用）。"""
+    from bs4 import Comment
+
+    for tag in soup.find_all(["script", "style", "noscript"]):
+        tag.decompose()
+    for node in soup.find_all(string=lambda s: isinstance(s, Comment)):
+        node.extract()
+    # 「New!」徽标：`#new` 插件按"最近 N 天"显隐，会自己消失 → 不是正文改动
+    for span in soup.select("span.new1, span.new5, span.__plugin_new"):
+        span.decompose()
+    for p in soup.find_all("p"):
+        if "人が閲覧中です" in p.get_text():
+            p.decompose()
+    # 「更新履歴」「カウンター」两节：从自己的 h2 一直删到下一个 h2 之前
+    # （`カウンター` 往往在文末，删到末尾也没关系——页脚各页一致）
+    for h2 in soup.find_all("h2"):
+        title = h2.get_text(" ", strip=True)
+        if not (title.startswith("更新履歴") or title.startswith("カウンター")):
+            continue
+        node = h2
+        while True:
+            nxt = node.next_sibling
+            if nxt is None or getattr(nxt, "name", None) == "h2":
+                break
+            nxt.extract()
+        h2.decompose()
 
 
 def content_key(data: bytes) -> str:
-    """抹掉**逐次变化的噪音**后再取 sha256 —— 变更检测专用指纹。
+    """抹掉**逐次变化的噪音**后取指纹 —— 变更检测专用（不是 raw 的 sha256）。
 
-    为什么不直接用原始 sha256：上面那两处噪音每次抓都不同，于是**任何页面每次都被判
-    「变了」**。实测 2026-12-01 那轮 69 个候选 100% changed，其中不少页的
-    「最終更新日時」根本没动（如 レイドおすすめキャラ 2026-11-20 → 2026-11-20）——
-    等于每周白抓 69 页、白提交 69 个文件，`unchanged` 这条捷径从未生效。
+    为什么不直接用原始 sha256：原站每页都内嵌在线人数 / 更新履歴 / カウンター / 广告，
+    这些都逐次变化，于是**任何页面每次都被判「变了」**（2026-12-08 实测：77 个候选
+    77 个 changed，其中 73 页的「最終更新日時」一字未动）。等于每周白提交几十个文件，
+    `unchanged` 这条捷径从未生效。
+    所以指纹只取**正文要素**：`div#body` 的可见文本 + 全部链接 href + 全部图片 src。
+    广告挪位、`<br>` 漂移、属性洗牌都不影响；正文改一个字、换一张图就变。
     `sha256` 仍然保留（parse 的 `parsed_sha256 == sha256` 靠它判断"要不要重解析"），
     两者用途不同，不要合并。
     """
     if not data:
         return sha256_bytes(data)
-    norm = _NOISE_PCMT.sub(b"pcmt_XXXXXXXX", data)
-    norm = _NOISE_CONVERT.sub(b"HTML convert time: 0.000 sec", norm)
-    return sha256_bytes(norm)
+    norm = _NOISE_PCMT.sub(b"pcmt_X", data)
+    norm = _NOISE_CONVERT.sub(b"HTML convert time: 0 sec", norm)
+    try:
+        from bs4 import BeautifulSoup
+    except ImportError:      # 理论不会发生（requirements 里有 beautifulsoup4）
+        return sha256_bytes(norm)
+    try:
+        soup = BeautifulSoup(norm, "lxml")
+    except Exception:        # noqa: BLE001 没有 lxml 时退回纯 Python 解析器
+        soup = BeautifulSoup(norm, "html.parser")
+    _strip_volatile(soup)
+    body = soup.find("div", id="body") or soup
+    lines = [
+        line for line in (
+            _WS.sub(" ", raw_line).strip()
+            for raw_line in body.get_text("\n").splitlines()
+        ) if line
+    ]
+    refs = [a.get("href") or "" for a in body.find_all("a")]
+    refs += [img.get("src") or "" for img in body.find_all("img")]
+    return sha256_bytes(("\n".join(lines) + "\n#REFS#\n" + "\n".join(refs)).encode("utf-8"))
 
 
 def save_snapshot(name: str, content: bytes) -> Path:

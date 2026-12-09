@@ -238,10 +238,11 @@ def _probe_and_save(
         old = old_entry.get("wiki_last_modified")
         if name in force:
             # 时间戳不可信（表格绑定页 / 更新履歴已确认改过的页）→ 内容指纹才是判据。
-            # ⚠️ 用 `content_key`（抹掉 pcmt 随机 id / 页脚耗时的指纹），不是原始 sha256：
-            #    原站每次请求这两处都变，比 sha256 的话**永远判"变了"**（2026-12-01 实测
-            #    69/69 全 changed，其中多页时间戳一字未动）。老 manifest 没有 content_key
-            #    时按"变了"处理 —— 一次性重抓后即进入稳态。
+            # ⚠️ 用 `content_key`（按正文文本/链接/图片取的指纹，见 snapshot.content_key），
+            #    不是原始 sha256：原站每页都内嵌在线人数 / 更新履歴 / カウンター / 广告，
+            #    且广告每次随机挪到不同 h2 之前，比字节的话**永远判"变了"**（2026-12-08 实测
+            #    77/77 全 changed，其中 73 页时间戳一字未动）。老 manifest 的 content_key
+            #    是旧算法 → 首次会被判"变了"，重抓一次后即进入稳态。
             old_key = old_entry.get("content_key")
             if old_key and old_key == content_key(resp.content):
                 return "unchanged", None
@@ -498,6 +499,45 @@ def _last_ok_date() -> "str | None":
     return day if len(day) == 10 else None
 
 
+def _verified_after(entry_day: "str | None", ent: "dict | None") -> bool:
+    """该页是否已经在「履歴日期当天结束之后」被确认过一次（是 → 本轮不必再探测）。
+
+    为什么需要它（2026-12-08 那轮 CI 实测，用户 12-09 反馈"别被风控拉黑"）：更新履歴是
+    "最近 100 条"的滚动窗口，同一页会连续好几轮挂在窗口里；此前每轮都把整个窗口重探一遍，
+    实测 77 页/轮里有 74 页与 4 天前那一轮完全重合 —— 纯粹的重复请求，会招来限流/封禁。
+
+    判据（宁多探一天，绝不漏）：
+      · 履歴只给到**日期** D（JST，无时分秒），这一次改成发生在 JST D 日 00:00 ~ 24:00；
+      · 换算成 UTC 就是 [D-1 15:00, D 15:00)，所以只要确认时刻 >= **D 15:00 UTC**
+        （= JST 当天最后一刻），就说明我们看过的版本已包含这一天的任何时刻的改动；
+      · 确认时刻取 `checked_at`/`fetched_at` —— 前者是"探测确认"，后者是"落快照时刻"，
+        任一够新即可（与 `registry._checked_recently` 同一套口径）。
+    同一天内的二次编辑：下一轮 `checked_at` 仍早于当天结束 → 会再探一次，不会漏。
+    ⚠️ 只认 `status == ok`：challenged/error 也写 checked_at，但 raw 里是更早的内容，
+       拿它当"已验证"会把旧内容永久钉住。
+    """
+    if not entry_day:
+        return False
+    if str((ent or {}).get("status") or "") != "ok":
+        return False
+    from datetime import datetime, timezone
+
+    deadline = datetime.fromisoformat(entry_day + "T15:00:00+00:00")
+    for key in ("checked_at", "fetched_at"):
+        ts = str((ent or {}).get(key) or "")
+        if not ts:
+            continue
+        try:
+            at = datetime.fromisoformat(ts)
+        except ValueError:
+            continue
+        if at.tzinfo is None:
+            at = at.replace(tzinfo=timezone.utc)
+        if at >= deadline:
+            return True
+    return False
+
+
 def sync_recent_pages(
     dry_run: bool = False,
     workers: int = 13,
@@ -527,6 +567,9 @@ def sync_recent_pages(
       ⑤ 宿主页**只按履歴连带**，不再每轮全探（2026-11-28）：履歴里的 `テーブル/X` 与
          `コメント/X` 就是"哪个宿主页的正文会变"的完整信号（见 `_source_hosts`）。
          之前每轮无条件探 201 个宿主页，叠加回退全量后单轮近千次请求，会招来限流/封禁；
+      ⑤b **同一页不重复探**（2026-12-08）：履歴是滚动窗口，同一页会连着几轮挂在里面。
+         若该页在履歴日期之后已被确认过（`_verified_after`），本轮直接跳过 —— 只探
+         "上次确认之后又真正改过"的页。实测一轮 77 页可降到十几页；
       ⑥ **通道本身不可用 → 本轮直接跳过**（抓取失败 / 反爬挑战页），绝不回退全量：
          原站已经在拦我们的时候再发几百个请求，只会把封禁做实。跳过时不推进 `last_ok`，
          连续失败若干轮后窗口自然覆盖不上，那时才会尝试一次全量。
@@ -550,6 +593,7 @@ def sync_recent_pages(
         "from_sources": 0,       # 由内容来源页连带引入的宿主页数
         "always_probe": 0,       # pages.yaml 手工点名「时间戳冻死」的必探页数
         "hash_forced": 0,        # 按正文 sha256 判定（忽略时间戳）的页数
+        "dedup_skipped": [],     # 履歴里的改动在"最后一次确认"之前 → 本轮不再探测的页
         "changed": [],
         "failed": [],
         "unregistered": [],      # 未登记、且非导航类 → 多为新增角色页（允许自动登记的那类）
@@ -581,6 +625,7 @@ def sync_recent_pages(
             "from_sources": report["from_sources"],
             "always_probe": report["always_probe"],
             "hash_forced": report["hash_forced"],
+            "dedup_skipped": report["dedup_skipped"],
             "changed": report["changed"],
             "failed": report["failed"],
             "fell_back": report["fell_back"],
@@ -645,14 +690,33 @@ def sync_recent_pages(
 
     # 宿主页名 → 命中它的内容来源页（`コメント/…` ・ `テーブル/…` ・被内嵌的普通内容页）
     source_hits: "dict[str, list[str]]" = {}
-    for name in hist.names:
+    # 候选页 → 本轮履歴里"最晚一条会影响到它"的日期（JST `YYYY-MM-DD`）。②d 用它去重：
+    # 这一页在这天之后已被确认过一次，就没必要再探一遍。来源页连带宿主页时取来源页的日期。
+    # `signal_unknown`：命中它的某条履歴只有相对分组（「1日以内」）没有精确日期 —— 这种情况下
+    #   无法证明"改动早于上次确认"，一律不参与去重（宁可多探一次，绝不漏）。
+    #   ⚠️ 实测坑：`寝室シーン一覧` 被 `テーブル/寝室SSR（限定）`(12-03) 与
+    #   `コメント/寝室シーン一覧`(仅"1日以内") 同时影响，只看前者会把 12-04 之后的评论改动漏掉。
+    signal: "dict[str, str]" = {}
+    signal_unknown: "set[str]" = set()
+
+    def _signal(name: str, entry) -> None:
+        if entry.date:
+            if entry.date > signal.get(name, ""):
+                signal[name] = entry.date
+        else:
+            signal_unknown.add(name)
+
+    for entry in hist.entries:
+        name = entry.name
         # 先看它是不是"给别人供内容"的来源页：这与它自己是否镜像无关
         # （`テーブル/全ストーリー実装順` 既自己镜像、又被 `メインストーリー` 内嵌）。
         hosts = _source_hosts(name, known)
         for host in hosts:
             source_hits.setdefault(host, []).append(name)
+            _signal(host, entry)
         if name in by_name:
             _add_candidate(name)
+            _signal(name, entry)
         elif hosts:
             # 内容来源页（`コメント/…`・`テーブル/…`）：自己不镜像，只用来连带宿主页。
             report["sources"] += 1
@@ -699,6 +763,32 @@ def sync_recent_pages(
         log.info("[sync-recent] 必探（%s: true）%d 页：%s",
                  "always_probe", len(always), "、".join(always[:8]))
     report["always_probe"] = len(always)
+
+    # ---- ②d 去重：履歴窗口是"最近 100 条"，同一页会连续几轮挂在窗口里 ----
+    # 之前每轮都把整个窗口重探一遍（2026-12-08 实测：窗口 9 天，77 页/轮，其中 74 页
+    # 与 4 天前那一轮完全重合）。履歴只给到**日期**，判据见 `_verified_after`。
+    always_set = set(always)
+    probe: "list[dict]" = []
+    dedup_skipped: "list[str]" = []
+    for e in candidates:
+        # `always_probe` 的页本来就是"时间戳不可信"，不吃去重；
+        # 命中的履歴里只要有一条没有精确日期（`signal_unknown`），也无法证明"已确认过"。
+        if (e["name"] not in always_set
+                and e["name"] not in signal_unknown
+                and _verified_after(signal.get(e["name"]), manifest.page(e["name"]))):
+            dedup_skipped.append(e["name"])
+        else:
+            probe.append(e)
+    report["dedup_skipped"] = dedup_skipped
+    if dedup_skipped:
+        log.info("[sync-recent] 去重跳过 %d 页（履歴里的改动早于上次确认时刻，镜像已含）：%s",
+                 len(dedup_skipped), "、".join(dedup_skipped[:8]))
+    candidates = probe
+    # 分项统计只算"真要探的"（被去重跳过的已不在 candidates 里）
+    _src_names = set(source_hits)
+    probed_from_sources = sum(1 for e in probe if e["name"] in _src_names)
+    probed_always = sum(1 for e in probe if (by_name.get(e["name"]) or {}).get("always_probe"))
+
     # 本轮所有候选一律按正文 sha256 判定（更新履歴里出现的页同样不信时间戳：
     # 实测原站有 114 页共享 2022-12-22 这个冻死的时间戳，装备页/原画別索引都在其中）
     force = {e["name"] for e in candidates}
@@ -751,12 +841,13 @@ def sync_recent_pages(
 
     log.info(
         "[sync-recent] 窗口 %s→%s（%d 条，触顶=%s）｜候选 %d 页"
-        "（履歴直接命中 %d ＋ 来源页连带 %d ＋ 必探 %d；均按内容指纹判定）｜"
+        "（履歴直接命中 %d ＋ 来源页连带 %d ＋ 必探 %d；去重跳过 %d；均按内容指纹判定）｜"
         "%s %d 页｜回退=%s｜跳过=%s｜自动更新排除命中 %d 页",
         report["window"][0], report["window"][1], report["entries"], report["truncated"],
         report["candidates"],
-        report["candidates"] - report["from_sources"] - report["always_probe"],
-        report["from_sources"], report["always_probe"], "将更新" if dry_run else "已更新",
+        report["candidates"] - probed_from_sources - probed_always,
+        probed_from_sources, probed_always, len(report["dedup_skipped"]),
+        "将更新" if dry_run else "已更新",
         len(report["changed"]), report["fell_back"], report["skipped"],
         len(report["frozen"]),
     )
