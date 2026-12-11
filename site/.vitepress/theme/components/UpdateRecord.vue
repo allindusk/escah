@@ -138,7 +138,7 @@ onMounted(() => {
             <tr>
               <th>页面日文名</th>
               <th>页面中文名</th>
-              <th>原WIKI站点最后编辑时间</th>
+              <th>原WiKi站点最后编辑时间</th>
               <th>镜像站点更新时间</th>
             </tr>
           </thead>
@@ -173,7 +173,7 @@ onMounted(() => {
             <tr>
               <th>页面日文名</th>
               <th>页面中文名</th>
-              <th>原WIKI站点最后编辑时间</th>
+              <th>原WiKi站点最后编辑时间</th>
               <th>镜像站点更新时间</th>
             </tr>
           </thead>

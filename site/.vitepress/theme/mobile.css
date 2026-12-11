@@ -764,78 +764,93 @@
 @media (max-width: 767px) {
   /* 2026-11-26：移动端已隐藏 VPLocalNav 整条（原占 56~104px），hero 不必再为它让位，
      顶部间距收到 18px，首屏能多露一行内容。 */
+  /* 2026-12-12：hero 改成信息带后，手机上竖排（标题 / 副标题 / 统计），不再用两列 grid */
   .home-hero {
-    margin: 18px 0 18px;
-    padding: 28px 18px;
-    border-radius: 16px;
+    display: block;
+    margin: 12px 0 14px;
+    padding: 20px 18px 19px;
+    border-radius: 14px;
   }
   .home-hero h1 {
     font-size: 22px;
-    line-height: 1.35;
+    line-height: 1.3;
+  }
+  /* 英文名另起一行，避免「Escalation / Heroines」被挤成半截 */
+  .home-hero h1 .hero-en {
+    display: block;
+    margin-left: 0;
+    font-size: 20px;
+    line-height: 1.3;
   }
   .home-hero p {
     font-size: 14px;
-    margin-top: 8px;
+    margin-top: 3px;
   }
   .home-stats {
-    gap: 20px;
-    margin-top: 16px;
+    gap: 4px 14px;
+    margin-top: 8px;
+    padding-left: 0;
+    border-left: none;
   }
   .home-stats .stat b {
-    font-size: 22px;
+    font-size: 14px;
   }
   .home-stats .stat span {
     font-size: 14px;
   }
   .category-cards {
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin: 14px 0 22px;
+    gap: 8px;
+    margin: 0 0 14px;
   }
   .category-card {
-    padding: 13px 12px;
-    border-radius: 10px;
+    padding: 8px 10px;
+    column-gap: 7px;
+    border-radius: 9px;
   }
   .category-card .icon {
-    font-size: 19px;
+    height: 25px;
+    font-size: 25px;
+    line-height: 1;
   }
   .category-card h3 {
     font-size: 14px;
-    margin: 6px 0 3px;
+    margin: 0;
   }
   .category-card p {
     font-size: 14px;
-    line-height: 1.45;
+    line-height: 1.4;
   }
   /* 最新收录 SSR：手机上改成横滑条，5 个角色挤成一行会窄到看不清名字 */
   .latest-ssr {
-    display: flex;
-    gap: 10px;
-    margin: 14px 0 22px;
-    padding-bottom: 4px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-  .latest-ssr::-webkit-scrollbar {
-    display: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
   }
   .latest-ssr-card {
-    flex: 0 0 96px;
-    gap: 8px;
-    padding: 12px 6px 10px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 6px 9px;
     border-radius: 10px;
-    scroll-snap-align: start;
+  }
+  .latest-ssr-names {
+    align-items: center;
+    width: 100%;
+  }
+  .latest-ssr-name,
+  .latest-ssr-ja {
+    text-align: center;
   }
   .latest-ssr-avatar {
-    width: 60px;
-    height: 60px;
+    width: 52px;
+    height: 52px;
     border-radius: 14px;
   }
   .latest-ssr-avatar img,
   .latest-ssr-fallback {
-    border-radius: 11px;
+    border-radius: 13px;
   }
   .latest-ssr-fallback {
     font-size: 20px;
@@ -848,6 +863,30 @@
   }
   .latest-ssr-date {
     font-size: 14px;
+  }
+  /* 最新收录活动：手机上恢复成竖卡（banner 占满整宽），右端箭头去掉（整卡可点） */
+  .latest-event-card {
+    flex-direction: column;
+    min-height: 0;
+  }
+  .latest-event-banner {
+    flex: none;
+    width: 100%;
+    aspect-ratio: 264 / 148;
+  }
+  .latest-event-meta {
+    padding: 9px 12px 11px;
+  }
+  .latest-event-name {
+    font-size: 14px;
+  }
+  .latest-event-go {
+    display: none;
+  }
+  .latest-event-go--external {
+    display: flex;
+    align-self: flex-start;
+    margin: 0 12px 11px;
   }
   .recent-updates .item {
     flex-wrap: wrap;

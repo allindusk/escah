@@ -33,9 +33,9 @@ const cards = computed(() => {
 
 <template>
   <div class="category-cards">
+    <!-- 图标放进 h3 内联：与标题同一条基线，避免「图标浮在标题左侧、上下都对不齐」 -->
     <a v-for="c in cards" :key="c.title" class="category-card" :href="c.href">
-      <div class="icon">{{ c.icon }}</div>
-      <h3>{{ c.title }}</h3>
+      <h3><span class="icon" aria-hidden="true">{{ c.icon }}</span>{{ c.title }}</h3>
       <p>{{ c.desc }}</p>
     </a>
   </div>

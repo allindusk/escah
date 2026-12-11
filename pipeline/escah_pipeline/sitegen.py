@@ -935,7 +935,7 @@ def _compute_stats(entries: list[dict]) -> dict:
     return {"pages": len(entries), "watch": watch, "chars": chars}
 
 
-def _latest_ssr_data(limit: int = 5) -> dict:
+def _latest_ssr_data(limit: int = 3) -> dict:
     """首页「最新收录 SSR」数据：按实装日倒序取前 N 个 SSR。
 
     数据源是 data/parsed/characters/*.json（含 rarity / release_date / icon / name_zh），
@@ -973,10 +973,10 @@ EXTERNAL_CARDS: "list[dict]" = [
         "href": "https://pd.qq.com/s/czzd32n48i",
         "name": "序列号＆外部活动",
         "title": "序列号＆外部活动",
-        "zhName": "序列号 ＆ 外部活动",
-        "jaName": "シリアル＆外部イベント",
-        "zhNote": "本站 AI 自动维护 · 每周五检查更新",
-        "jaNote": "当サイトの AI が自動更新・毎週金曜",
+        "zhName": "游戏官方序列号 ＆ 外部活动",
+        "jaName": "ゲーム公式シリアル＆外部イベント",
+        "zhNote": "由AI机器人定期维护",
+        "jaNote": "AI ボットが定期更新",
         "zhNote2": "收录：博客 / 广播局 / BugBugNews 的序列号，以及 FANZA 等外部联动",
         "jaNote2": "ブログ／ラジオ／BugBugNews のシリアル、FANZA などの外部連動",
         "zhCta": "前往频道 ↗",
@@ -1069,13 +1069,21 @@ def _home_md(locale: str, stats: dict) -> str:
 :::
 
 """
+    # 中文标题里的英文名单独包一层：手机端整段换行，避免「Escalation / Heroines」
+    # 这种从中间断开的观感（2026-12-12 用户要求）。桌面端仍是同一行。
+    hero_title_html = hero_title
+    if locale == "zh":
+        hero_title_html = '超昂大战<span class="hero-en">Escalation Heroines</span>'
+    else:
+        hero_title_html = '超昂大戦<span class="hero-ja">エスカレーションヒロインズ</span>'
+
     return f"""---
 title: "{hero_title}"
 layout: doc
 ---
 
 <div class="home-hero">
-  <h1>{hero_title}</h1>
+  <h1>{hero_title_html}</h1>
   <p>{hero_tag}</p>
   <div class="home-stats">
     <div class="stat"><b>{stats['pages']}</b><span>{pages_label}</span></div>
@@ -1083,9 +1091,9 @@ layout: doc
   </div>
 </div>
 
-<HomeLatest />
-
 <CategoryCards />
+
+<HomeLatest />
 
 {about}## {recent}
 

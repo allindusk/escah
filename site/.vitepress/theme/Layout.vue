@@ -19,6 +19,7 @@ import { uiPrefs, applyUiClasses } from './uiPrefs'
 import { initMobileUX, refreshMobileUX } from './mobileUX'
 import { initAnimMedia, refreshAnimMedia, playAnimImage } from './animMedia'
 import { initLangScroll, restoreLangScroll } from './langScroll'
+import { initOverlayScrollbars, refreshOverlayScrollbars } from './overlayScrollbar'
 
 const { Layout } = DefaultTheme
 const { t } = useI18n()
@@ -70,6 +71,7 @@ onMounted(() => {
   document.addEventListener('click', onAppearanceClick)
   window.addEventListener('wheel', onShiftWheel, { passive: false })
   window.addEventListener('resize', stabilizeQQNav)
+  window.addEventListener('resize', refreshOverlayScrollbars)
   window.addEventListener('orientationchange', stabilizeQQNav)
   applyUiClasses()
   stabilizeQQNav()
@@ -79,14 +81,18 @@ onMounted(() => {
   initAnimMedia()
   // 语言切换后回到「同一处内容」（中/日页结构同源，按标题序号对齐，见 langScroll.ts）
   initLangScroll()
+  // 侧栏 / 目录的悬停淡入滚动条（原生滚动条无法做过渡，见 overlayScrollbar.ts）
+  initOverlayScrollbars()
   // v-html 正文可能晚于 Layout 挂载落地，下一拍再扫一次
   nextTick(() => {
     refreshAnimMedia()
     stabilizeQQNav()
     localizeThemeSwitch()
     pinTitleLang()
+    // SPA 切页后 aside / 目录是新建的 DOM，需要重新挂滑块
+    initOverlayScrollbars()
   })
-  window.setTimeout(() => { localizeThemeSwitch(); pinTitleLang() }, 300)
+  window.setTimeout(() => { localizeThemeSwitch(); pinTitleLang(); initOverlayScrollbars() }, 300)
   // 主题切换后 VitePress 会重写 title；观察 html.dark 变化再改回中日文
   themeSwitchObserver = new MutationObserver(() => localizeThemeSwitch())
   themeSwitchObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -97,6 +103,7 @@ onUnmounted(() => {
   themeSwitchObserver?.disconnect()
   window.removeEventListener('wheel', onShiftWheel)
   window.removeEventListener('resize', stabilizeQQNav)
+  window.removeEventListener('resize', refreshOverlayScrollbars)
   window.removeEventListener('orientationchange', stabilizeQQNav)
 })
 
@@ -150,13 +157,19 @@ function onAppearanceClick(e: MouseEvent) {
 
 let themeSwitchObserver: MutationObserver | null = null
 
-/* 站名「超昂大戦 Wiki」固定按中文渲染：Android Edge 在 ja 页会按文档 lang
-   把这段字换成日文字体，即使 CSS font-family 写了中文字体栈也可能落到
-   sans-serif 的系统日文字体。给元素本身标 lang=zh-CN 才能真正锁住。 */
+/* 站名按语言切换：中文页「超昂大战 Wiki」/ 日文页「超昂大戦 Wiki」
+   （与首页 <h1> 一致，2026-12-12 用户要求）。
+   同时给元素本身标 lang：Android Edge 在 ja 页会按文档 lang 把这段字换成日文字体，
+   即使 CSS font-family 写了中文字体栈也可能落到系统日文字体，标对应语言才能真正锁住。 */
 function pinTitleLang() {
+  const zh = lang.value.startsWith('zh')
+  const label = zh ? '超昂大战 Wiki' : '超昂大戦 Wiki'
+  const tag = zh ? 'zh-CN' : 'ja-JP'
   document.querySelectorAll<HTMLElement>('.VPNavBarTitle .title').forEach((el) => {
-    el.setAttribute('lang', 'zh-CN')
-    el.querySelectorAll('span').forEach((s) => s.setAttribute('lang', 'zh-CN'))
+    el.setAttribute('lang', tag)
+    el.querySelectorAll('span').forEach((s) => s.setAttribute('lang', tag))
+    const target = el.querySelector('span') ?? el
+    if ((target.textContent || '').trim() !== label) target.textContent = label
   })
 }
 

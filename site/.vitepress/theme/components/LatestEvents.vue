@@ -64,6 +64,11 @@ function note2Text(it: EventItem): string {
   return isZh.value ? it.zhNote2 || '' : it.jaNote2 || ''
 }
 
+// 外部情报卡的说明合成一行：维护方式 + 收录范围，避免在小卡里堆成四段
+function descText(it: EventItem): string {
+  return [noteText(it), note2Text(it)].filter(Boolean).join(' · ')
+}
+
 function ctaText(it: EventItem): string {
   return isZh.value ? it.zhCta || '' : it.jaCta || ''
 }
@@ -113,17 +118,20 @@ function pageHref(it: EventItem): string {
           <span v-if="secondaryName(it)" class="latest-event-ja">{{ secondaryName(it) }}</span>
           <time v-if="periodText(it)" class="latest-event-period">{{ periodText(it) }}</time>
         </span>
+        <span class="latest-event-go" aria-hidden="true">›</span>
       </template>
 
-      <!-- 外部卡：同尺寸的卡，但按「情报卡」排（无 banner），与活动卡并排不违和 -->
+      <!-- 外部卡：同一条横向卡但没有 banner，内部排「胶囊 + 名称 / 一行说明」，
+           右端换成外链 CTA（不是本站页面，所以不用箭头） -->
       <template v-else>
         <span class="latest-event-meta latest-event-meta--external">
-          <span class="latest-event-kicker">{{ isZh ? '自维护情报' : '自主更新' }}</span>
-          <span class="latest-event-name">{{ primaryName(it) }}</span>
-          <span class="latest-event-ja">{{ noteText(it) }}</span>
-          <span v-if="note2Text(it)" class="latest-event-note2">{{ note2Text(it) }}</span>
-          <span class="latest-event-cta">{{ ctaText(it) }}</span>
+          <span class="latest-event-head">
+            <span class="latest-event-kicker">{{ isZh ? '自维护情报' : '自主更新' }}</span>
+            <span class="latest-event-name">{{ primaryName(it) }}</span>
+          </span>
+          <span v-if="descText(it)" class="latest-event-desc">{{ descText(it) }}</span>
         </span>
+        <span class="latest-event-go latest-event-go--external">{{ ctaText(it) }}</span>
       </template>
     </a>
   </nav>

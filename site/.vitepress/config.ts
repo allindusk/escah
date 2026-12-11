@@ -169,15 +169,13 @@ const navJa = [
   { text: 'ホーム', link: '/ja/' },
   { text: '公式ヘルプ', link: '/ja/official-help.html' },
   { text: 'キャラクター', link: '/ja/characters.html' },
-  { text: '更新履歴', link: '/ja/updates.html' },
-  { text: '原WIKI站点', link: 'https://escalationheroines.wikiru.jp/' },
+  { text: '原WiKi站点', link: 'https://escalationheroines.wikiru.jp/' },
 ]
 const navZh = [
   { text: '首页', link: '/zh/' },
   { text: '官方帮助中心', link: '/zh/official-help.html' },
   { text: '角色一览', link: '/zh/characters.html' },
-  { text: '更新记录', link: '/zh/updates.html' },
-  { text: '原WIKI站点', link: 'https://escalationheroines.wikiru.jp/' },
+  { text: '原WiKi站点', link: 'https://escalationheroines.wikiru.jp/' },
 ]
 
 // 首屏预置阅读布局：theme 的 JS 启动前先按 localStorage 里的偏好挂好 html 类，
@@ -250,6 +248,7 @@ export default defineConfig({
       // 这是本类站点最主要的中日文搜索意图词
       titleTemplate: ':title | 超昂大戦 攻略Wiki',
       themeConfig: {
+        siteTitle: '超昂大戦 Wiki',
         nav: navJa,
         sidebar: sidebarJaFixed,
         // 移动端本地导航条（VPLocalNav）上「打开全站页面树」的按钮文案
@@ -269,9 +268,13 @@ export default defineConfig({
       label: '简体中文',
       lang: 'zh-CN',
       link: '/zh/',
+      // 顶栏站名按语言切换（与首页 <h1> 一致）：日文页「超昂大戦」、中文页「超昂大战」
+      title: '超昂大战 Wiki',
       // 中文页用简体游戏名 + 「攻略」，匹配中文用户的搜索词（超昂大战 攻略 / wiki）
       titleTemplate: ':title | 超昂大战攻略Wiki',
       themeConfig: {
+        // 顶栏站名（VitePress 优先取 themeConfig.siteTitle，其次才是 locale.title）
+        siteTitle: '超昂大战 Wiki',
         nav: navZh,
         sidebar: sidebarZhFixed,
         // 移动端本地导航条（VPLocalNav）上「打开全站页面树」的按钮文案

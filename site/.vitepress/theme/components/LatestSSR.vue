@@ -11,13 +11,14 @@ interface LatestItem {
 }
 
 // 数据由 sync-site 生成（pipeline/escah_pipeline/sitegen.py::_latest_ssr_data），
-// 每次构建按实装日重算前 5 个 SSR，新角色入库后首页自动跟随，前端不写死名单。
+// 每次构建按实装日重算，新角色入库后首页自动跟随，前端不写死名单。
+// 首页只展示最近 3 个（2026-12-12 用户要求：5 个摊在正文里每格太窄，名字会被劈成两三行）。
 const { lang } = useData()
 const isZh = computed(() => lang.value.startsWith('zh'))
 const label = computed(() => (isZh.value ? '最新收录 SSR' : '新着SSR'))
 const items = computed<LatestItem[]>(() => {
   const raw = (latestData as { items?: LatestItem[] }).items || []
-  return raw.filter((it) => it && it.name)
+  return raw.filter((it) => it && it.name).slice(0, 3)
 })
 
 function avatarSrc(icon?: string): string {
