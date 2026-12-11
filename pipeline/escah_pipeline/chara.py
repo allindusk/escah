@@ -222,33 +222,45 @@ def extract_character(name: str, raw_html: str) -> dict | None:
 _REQUIRED_FIELDS = ("rarity", "icon", "name_zh", "release_date")
 
 
-def _needs_update(out_path: Path, raw_path: Path, deps: "list[Path]") -> bool:
-    """增量判断：角色 JSON 是否需要重新提取。
+def _stale_kind(out_path: Path, raw_path: Path, deps: "list[Path]") -> "str | None":
+    """增量判断：返回 'full'（须重解析正文）/ 'meta'（只刷新元信息）/ None（最新）。
 
     旧逻辑是「文件存在且未 force 就跳过」，后果是：源站角色页更新、一览页快照刷新
     （icon/実装日）、glossary/names.yaml 译名订正、以及缺失字段的补齐，全都不会生效，
-    必须人工跑 `parse --force`。改为：
-      1) 输出不存在 → 重建；
-      2) 任一依赖（角色 raw 页 / 一览页 / names.yaml）比输出新 → 重建；
-      3) 输出缺关键字段 → 重建（兼容历史产物）。
+    必须人工跑 `parse --force`。故改为按依赖判断，但**区分两种依赖**（2026-12-12）：
+
+      - 角色自己的 raw 页更新 / 输出缺失 / 输出损坏 / 缺关键字段 → 'full'，重解析正文；
+      - 仅共享依赖（キャラクター一覧 快照、names.yaml、characters_generated.yaml）更新
+        → 'meta'，只重算 icon / 実装日 / name_zh / rarity，不碰正文。
+
+    为什么必须分开：共享依赖一变（每周抓取都会刷新一览页快照，git 拉取也会改 mtime），
+    旧逻辑会把 459 个角色全部重解析一遍——实测约 4 分钟，而产物与仓库逐字节相同，
+    纯属白跑。'meta' 路径是 459 次小 JSON 读改写，秒级完成。
     """
     if not out_path.exists():
-        return True
+        return "full"
     try:
         out_m = out_path.stat().st_mtime
     except OSError:
-        return True
-    for p in (raw_path, *deps):
-        try:
-            if p.exists() and p.stat().st_mtime > out_m:
-                return True
-        except OSError:
-            continue
+        return "full"
+    try:
+        if raw_path.exists() and raw_path.stat().st_mtime > out_m:
+            return "full"
+    except OSError:
+        pass
     try:
         data = json.loads(out_path.read_text(encoding="utf-8"))
     except Exception:
-        return True
-    return any(k not in data for k in _REQUIRED_FIELDS)
+        return "full"
+    if any(k not in data for k in _REQUIRED_FIELDS):
+        return "full"
+    for p in deps:
+        try:
+            if p.exists() and p.stat().st_mtime > out_m:
+                return "meta"
+        except OSError:
+            continue
+    return None
 
 
 def extract_all_characters(force: bool = False) -> None:
@@ -280,15 +292,19 @@ def extract_all_characters(force: bool = False) -> None:
 
     # 第一遍只比 mtime 与字段完整性（不解析任何 HTML）→ 无变化时构建零开销
     todo: "list[tuple[str, Path, Path, dict]]" = []
+    meta_only: "list[tuple[str, Path, Path, dict]]" = []
     for e in entries:
         name = e["name"]
         raw_path = config.RAW_DIR / page_filename(name)
         if not raw_path.exists():
             continue
         out_path = config.PARSED_CHAR_DIR / f"{safe_id(name)}.json"
-        if force or _needs_update(out_path, raw_path, deps):
+        kind = "full" if force else _stale_kind(out_path, raw_path, deps)
+        if kind == "full":
             todo.append((name, raw_path, out_path, e))
-    if not todo:
+        elif kind == "meta":
+            meta_only.append((name, raw_path, out_path, e))
+    if not todo and not meta_only:
         log.info("角色浮窗数据均为最新（%d 个，无需重提取）", len(entries))
         return
 
@@ -331,8 +347,36 @@ def extract_all_characters(force: bool = False) -> None:
         data["release_date"] = release_map.get(name, "")
         out_path.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         ok += 1
-    log.info("角色提取完成：重提取 %d，跳过 %d（已是最新），失败 %d",
-             ok, len(entries) - len(todo), failed)
+    # 只刷新元信息（共享依赖更新，正文未变）：不重解析 HTML，只改四个派生字段。
+    # 缺值一律「保留旧值」—— 共享依赖解析失败时 release_map 会是空 dict，
+    # 若照 full 路径那样无条件写入，会把已有的実装日整批清空。
+    meta_ok = 0
+    for name, _raw_path, out_path, e in meta_only:
+        try:
+            d = json.loads(out_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        changed = False
+        if e.get("rarity") != d.get("rarity"):
+            d["rarity"] = e.get("rarity")
+            changed = True
+        icon = icon_map.get(name) or e.get("icon")
+        if icon and icon != d.get("icon"):
+            d["icon"] = icon
+            changed = True
+        zh = i18n.name_zh(name)
+        if zh and zh != d.get("name_zh"):
+            d["name_zh"] = zh
+            changed = True
+        if name in release_map and release_map[name] != d.get("release_date"):
+            d["release_date"] = release_map[name]
+            changed = True
+        if changed:
+            out_path.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+            meta_ok += 1
+
+    log.info("角色提取完成：重提取 %d，元信息刷新 %d，跳过 %d（已是最新），失败 %d",
+             ok, meta_ok, len(entries) - len(todo) - len(meta_only), failed)
 
     # 补第二遍：本次才第一次生成 JSON 的角色，上面重算名表时它还没进列表，
     # 于是 name_zh 取到 None（新角色第一次构建就丢译名）。提取完成后 JSON 已齐全，
