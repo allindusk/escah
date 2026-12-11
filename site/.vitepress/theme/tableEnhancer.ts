@@ -219,9 +219,8 @@ function alwaysShowCount(pageSlug?: string): boolean {
  * 都必须调用本函数，否则会出现「筛了但数字不动」。
  */
 function updateRowCount(table: HTMLTableElement): void {
-  // ⚠️ 不能用 table.closest('.escah-tbl')：数据统计等页面的 <table> **本身**就带
-  // .escah-tbl（那是容器 class，statpages 生成时直接挂在 table 上），closest 会命中自己，
-  // 于是查不到工具栏里的徽标、行数永远空白。必须从父级往上找真正的容器。
+  // ⚠️ 不能用 table.closest('.escah-tbl')：若 <table> **本身**也带 .escah-tbl（容器 class），
+  // closest 会命中自己，于是查不到工具栏里的徽标、行数永远空白。必须从父级往上找真正的容器。
   const container = (table.parentElement?.closest('.escah-tbl') as HTMLElement | null) || null
   const el = container?.querySelector(
     ':scope > .escah-tbl-toolbar > .escah-tbl-count'
@@ -726,9 +725,9 @@ function onFsKey(e: KeyboardEvent): void {
 
 function openFullscreen(table: HTMLTableElement): void {
   closeFullscreen()
-  // 与 updateRowCount 同口径：数据统计页的 <table> 自带 .escah-tbl（那是容器 class），
-  // 直接 table.closest('.escah-tbl') 会命中表格自己 → 只把 <table> 搬进全屏层，
-  // 丢掉工具栏与 .table-scroll 包裹（统计页全屏后样式/按钮全没）。
+  // 与 updateRowCount 同口径：从父级找容器，不能直接 table.closest('.escah-tbl')——
+  // 若表格自身带该 class 会命中自己 → 只把 <table> 搬进全屏层，
+  // 丢掉工具栏与 .table-scroll 包裹（全屏后样式/按钮全没）。
   const container =
     (table.parentElement?.closest('.escah-tbl') as HTMLElement | null) ||
     (table.parentElement as HTMLElement | null)
@@ -1317,10 +1316,8 @@ function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
 // 不能给 table 挂 .escah-tbl：那是**容器** class，table.closest('.escah-tbl') 会命中自己，
 // 导致工具栏/全屏/重置按钮查找全部落空。
 export function enhanceTables(root: HTMLElement, pageSlug?: string): void {
-  // table.stat-tbl：数据统计页里直接嵌入的作者原始小表（无 class 标记，也不该有排序/筛选），
-  // 但行数显示要覆盖全站表格，故一并纳入（行数徽标 + 溢出时的全屏，不进排序/筛选）。
   for (const tbl of Array.from(
-    root.querySelectorAll('table.style_table, table.escah-tbl, table.stat-tbl, table[data-escah-enhance]')
+    root.querySelectorAll('table.style_table, table[data-escah-enhance]')
   )) {
     enhanceTable(tbl as HTMLTableElement, pageSlug)
   }

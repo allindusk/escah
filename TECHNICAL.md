@@ -73,7 +73,6 @@ cd site && npm ci
 │   ├── gtrans.py              # 谷歌免费翻译（translate-pa 内部接口）
 │   ├── glossary_scan.py       # 词表扫描（high_freq 构建）
 │   ├── sitegen.py             # 生成 VitePress 内容（md / frag / public / sidebar / 首页）
-│   ├── statpages.py           # 「数据统计」页生成（data/statdata → md + frag）
 │   ├── updater.py / local_sync.py  # update 子命令、离线重建（local-sync）
 │   ├── recent.py / changelog.py    # 更新履歴候选集、原站履歴周存档
 │   ├── mt.py / manifest_merge.py   # 机翻留档（送翻前原文）、manifest 冲突合并
@@ -110,7 +109,6 @@ cd site && npm ci
 │   ├── assets/img_index.json  # 图片可读名 ↔ 磁盘哈希名对照（自动生成，入库）
 │   ├── assets/img_index.md    # 人读版对照表：找图请 Ctrl+F 这里（见 §14.4）
 │   ├── registry/              # pages.yaml、mirror_plan.yaml（入库）
-│   ├── statdata/              # ★ 攻略作者实测数据 JSON（入库；「数据统计」页数据源）
 │   └── manifest.json / pending_assets.json
 └── .github/workflows/         # deploy.yml、sync-fetch.yml、probe.yml
 ```
@@ -240,7 +238,6 @@ escah-pipeline sync-site                   # 5. 重建站点
 | `phrases_manual.yaml` | 手工整句译文；渲染期优先级高于 i18n 已有 `zh`，`build_phrases.py` 不覆盖 |
 | `retain_ja.yaml` | 保留原文名单（不译、不进待译清单、渲染保留日文） |
 | `r18.yaml` | R18 术语（翻译前预替换） |
-| `stat_labels.yaml` | 「数据统计」页的结构性标签（表头 / 栏目 / 汇总词） |
 
 **角色名走三层（单向）**：`characters.yaml` → `char_names.regenerate()` → `characters_generated.yaml`
 → 渲染期加载（`i18n._load_name_glossary()`：生成表打底、`names.yaml` 人工例外覆盖）。
@@ -307,14 +304,6 @@ python tools/check_retain_ja.py
 - 正文：镜像页 `.md` 只 `import frag` 后交给 `MirrorContent.vue` 用 `v-html` 渲染
 - 搜索功能已禁用（`config.ts` 中相关代码注释保留）
 - 自定义目录树 `DocOutline.vue` 取代默认 outline
-- 「数据统计」栏目：由 `pipeline/escah_pipeline/statpages.py` 依据 `data/statdata/*.json`
-  直接渲染（**不是镜像页** ⇒ 不进 `data/registry`、不计入首页统计与更新履历），
-  在 `sync_site` 里落 md + frag，侧栏由 `_write_sidebars` 显式注入「其他 → 数据统计」。
-  表格加 `class="escah-tbl"` 即自动获得排序 / 列筛选 / 全屏（见 `tableEnhancer.ts`）。
-  ⚠️ 两条硬约束：① 片段经 `v-html` 注入，**其中的链接不会被 base 重写** ⇒ 站内链接必须写相对路径；
-  ② 表格增强器靠 `<th>` 行识别表头 ⇒ 生成的表必须带真正的表头行。
-  质量自检：`python -m escah_pipeline.statpages --kana`（还剩多少日文）与
-  `python tools/_dev/verify_statpages.py`（表格数 / 表头数 / 非空单元格数与数据源是否一致）。
 
 ### 8.1 SEO（Google / 百度）
 
@@ -399,9 +388,6 @@ warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收
 
 - `data/raw/` — 原站 HTML 快照
 - `data/parsed/i18n/` — 译文真值（CI 构建 zh 站依赖它）
-- `data/statdata/` — 攻略作者实测统计数据（「数据统计」页的数据源；原始素材（PDF / 网格 HTML）
-  不入库，只在本机 `recycle_bin/data/` 保留一份，**别清掉**。要改只能改这里，
-  或按 `tools/_dev/parse_shiraberu.py` 的说明用那些素材重新解析）
 - `data/assets/img/` — 图片（Git LFS 跟踪，换机器 `git lfs pull` 即可）
 - `data/registry/`、`data/manifest.json`、`charRefs.json`
 - `glossary/`、`pipeline/`、`site/` 与 `tools/` 源码
@@ -735,9 +721,6 @@ python tools/_dev/_render_one.py "characters/閃忍ハルカ" zh "char-ref|ilink
   这也是当初敢删的前提。**日常不要再指望这个目录**， recovery 走历史。
 - `site/node_modules/`：依赖，删了要重 `npm install`。
 - **`data/parsed/`**：尤其 `i18n/` 是**入库的译文真值**，整目录删 = 人工重翻。
-- **`recycle_bin/data/`**（约 27 MB）：攻略作者的 PDF 发布稿与 Google 表格网格 HTML
-  —— 「数据统计」页的原始依据，仓库里没有第二份（`statpages.py`、`tools/_dev/validate_vs_pdf.py`
-  都指向这里），**别当垃圾清掉**。
 - `recycle_bin/glossary/skills.yaml`：已移除的旧技能词表备份，**只留本机、不入库**
   （`recycle_bin/` 已在 `.gitignore`；内容说明见 §7）。
 - `recycle_bin/`：归档留痕区，它存在本身就是「清理可追溯」的一部分；日常只需保留
@@ -853,8 +836,8 @@ python tools/_dev/_render_one.py "characters/閃忍ハルカ" zh "char-ref|ilink
 
 - **A 类（必须统一）**：同一概念多份实现，且**口径不同**——同一输入会得到不同结果，
   或只有一处知道某条规则（其余静默漏掉）。这类问题在线上一定表现为"同一内容两种样子"。
-- **B 类（保留）**：看似重复但语义确实不同（例：`statpages._JP_ONLY` 的日式汉字启发式、
-  `sitegen._TERM_KANA_RE` 的标题补日文）。保留，但要在调用处写清"为什么不能用另一个"。
+- **B 类（保留）**：看似重复但语义确实不同（例：`sitegen._TERM_KANA_RE` 的标题补日文）。
+  保留，但要在调用处写清"为什么不能用另一个"。
 
 ### 15.2 已统一（含踩过的坑）
 

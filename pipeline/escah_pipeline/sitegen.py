@@ -772,25 +772,6 @@ def sync_site() -> None:
             )
             (site_dir / f"{slug_key}.md").write_text(body, encoding="utf-8")
 
-    # ---- 2.5 统计数据页（攻略作者「しらべるくん」的实测数据）----
-    # 为什么走这条路径（2026-09-28）：这些页**不是镜像页** ✗ —— 原站没有、registry 里也没有；
-    # 数据来自 `data/statdata/*.json`（由 tools/_dev/parse_shiraberu.py 从作者的 Google 表格
-    # HTML 解析而来，**已入库** ✓，因为原始素材在被 .gitignore 的 recycle_bin/ 里、CI 拿不到 ✗）。
-    # 若把它们注册成 registry 页，会污染首页统计/进度表、并触发"镜像页自动进导航"的硬约束 ✗；
-    # 故直接渲染 md + frag ✓，侧栏由 `_write_sidebars` 显式注入「数据统计」分组 ✓。
-    # 表格带 `class="escah-tbl"` → 站点既有 tableEnhancer 自动加排序/筛选/全屏 ✓。
-    try:
-        from . import statpages  # 局部 import：避免与 sitegen 形成模块级循环
-        # 先出「原样镜像」静态页 ✓：数据页里有指向它们的链接，而链接按"文件是否存在"决定
-        # 是否输出 ✓ ⇒ 必须先生成镜像、再渲染数据页 ✓（2026-09-30）。
-        n_mirror = statpages.write_mirror_pages(config.SITE_PUBLIC_DIR)
-        stat_written = statpages.write_pages(
-            _write_md, {"ja": config.SITE_JA_DIR, "zh": config.SITE_ZH_DIR}
-        )
-        log.info("统计数据页：写入 %d 个 md（原样镜像 %d 页）", stat_written, n_mirror)
-    except Exception as e:  # noqa: BLE001 数据页失败不应阻断整站构建
-        log.warning("统计数据页生成失败：%s", e)
-
     # ---- 3. 首页门户 ----
     stats = _compute_stats(entries)
     for locale, site_dir in (("ja", config.SITE_JA_DIR), ("zh", config.SITE_ZH_DIR)):
@@ -924,7 +905,7 @@ def sync_site() -> None:
         '  <h1>超昂大戦エスカレーションヒロインズ 攻略 Wiki'
         '（超昂大战 中日双语镜像站）</h1>\n'
         '  <p>本站为原 WIKI（escalationheroines.wikiru.jp）的中日双语镜像，'
-        '收录角色、必杀技、觉醒、装备、Raid、活动与数据统计等攻略资料。</p>\n'
+        '收录角色、必杀技、觉醒、装备、Raid、活动等攻略资料。</p>\n'
         '  <p><a href="./zh/">简体中文</a> ｜ <a href="./ja/">日本語</a></p>\n'
         '</div>\n'
         '</noscript>\n\n'
@@ -987,7 +968,7 @@ def _home_md(locale: str, stats: dict) -> str:
         latest_ssr = "最新收录 SSR"
         about = """## 关于本站
 
-本站是日文攻略 Wiki「超昂大戦エスカレーションヒロインズ 攻略 Wiki」（escalationheroines.wikiru.jp）的非官方**中日双语镜像**：把原站的攻略页面同步过来并译成中文，角色数据、必杀技 / 固有特效一览、觉醒与装备、Raid 与活动、数据统计与用语对照等都能直接在这里查。
+本站是日文攻略 Wiki「超昂大戦エスカレーションヒロインズ 攻略 Wiki」（escalationheroines.wikiru.jp）的非官方**中日双语镜像**：把原站的攻略页面同步过来并译成中文，角色数据、必杀技 / 固有特效一览、觉醒与装备、Raid 与活动、用语对照等都能直接在这里查。
 
 - 内容版权归原 Wiki 及各位投稿者所有，本站只做搬运与中文化；数据如有出入，请以[原站](https://escalationheroines.wikiru.jp/)为准。
 - 页面排版照搬原站，中文为AI翻译，难免仍有生硬或漏译之处，见谅。
@@ -1004,7 +985,7 @@ def _home_md(locale: str, stats: dict) -> str:
         latest_ssr = "新着SSR"
         about = """## このサイトについて
 
-当サイトは「超昂大戦エスカレーションヒロインズ 攻略 Wiki」（escalationheroines.wikiru.jp）の非公式**日中バイリンガルミラー**です。原作 Wiki の攻略ページを同期し、中国語訳を併記しています。キャラクターデータ、必殺技／固有効果一覧、覚醒・装備、レイド・イベント、データ統計、用語対照表などをそのまま閲覧できます。
+当サイトは「超昂大戦エスカレーションヒロインズ 攻略 Wiki」（escalationheroines.wikiru.jp）の非公式**日中バイリンガルミラー**です。原作 Wiki の攻略ページを同期し、中国語訳を併記しています。キャラクターデータ、必殺技／固有効果一覧、覚醒・装備、レイド・イベント、用語対照表などをそのまま閲覧できます。
 
 - 内容の著作権は原作 Wiki および各投稿者に帰属します。当サイトは転載と中国語化のみを行っており、数値などの正確性は[原作 Wiki](https://escalationheroines.wikiru.jp/) が優先です。
 - ページ構成は原作 Wiki に準拠しています。中国語はAI翻訳のため、不自然な表現や未訳が残ることがあります。ご了承ください。
@@ -1235,26 +1216,6 @@ def _write_sidebars(entries: list[dict]) -> None:
                             "link": f"/{locale}/{s}.html",
                         })
             if cat == "misc":
-                # 站点栏目：**数据统计**（2026-09-28 新增）
-                # 它和下面的「更新记录」一样**不是 registry 条目** ✗，所以不能走 SIDEBAR_TREE 的
-                # slug 查找（`_sb_node` 在 registry 里找不到就返回 None ✗）→ 这里直接注入 ✓。
-                # 页面本体由 sync_site 的 2.5 节生成（statpages.write_pages ✓）。
-                try:
-                    from . import statpages as _sp
-                    hub = _sp.PAGES[0]
-                    items.append({
-                        "text": hub["title_ja"] if locale == "ja" else hub["title_zh"],
-                        "link": f"/{locale}/{hub['slug']}.html",
-                        "items": [
-                            {
-                                "text": ja if locale == "ja" else zh,
-                                "link": f"/{locale}/{slug}.html",
-                            }
-                            for slug, zh, ja in hub.get("children", [])
-                        ],
-                    })
-                except Exception:  # noqa: BLE001 数据页缺失不应让侧栏生成失败
-                    pass
                 # 站点栏目：更新记录（非 registry 条目）
                 items.append({
                     "text": "更新履歴" if locale == "ja" else "更新记录",
