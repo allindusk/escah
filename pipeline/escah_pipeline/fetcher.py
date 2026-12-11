@@ -192,7 +192,9 @@ def fetch_registered_pages(
     # 排除 `no_auto_update: true` 的页（如反爬挑战页「公式ヘルプ」，见 registry.AUTO_UPDATE_FLAG）：
     # 它们的**内容已镜像完成**、站点照常渲染，只是永远读不出更新时刻，
     # 继续抓取只会白耗请求（`--force` 时更可能把好快照换成挑战页提示）。
-    entries = auto_update_entries(load_registry())
+    registry = load_registry()
+    entries = auto_update_entries(registry)
+    not_auto = len(registry) - len(entries)
     if mode != "all":
         entries = [e for e in entries if e.get("mode") == mode]
     if only:
@@ -243,4 +245,15 @@ def fetch_registered_pages(
             if ok % 20 == 0:
                 manifest.save()
     manifest.save()
-    log.info("抓取完成：成功 %d，跳过 %d，失败 %d", ok, skipped, failed)
+    if ok == 0 and failed == 0:
+        # 0 成功几乎总是"没有缺页要补"，不是"抓取失败"：本函数的定位是**断点续抓**，
+        # 只抓还没有快照的页。旧文案「成功 0，跳过 771」在 CI 里被读成"今天一页都没抓到"，
+        # 因此这里把因果关系写进同一行。
+        log.info(
+            "抓取完成：0 页需要抓 —— 可抓 %d 页都已有快照（本命令只补缺快照的页）；"
+            "注册表另有 %d 页标记不自动更新，不在统计内",
+            len(entries), not_auto,
+        )
+    else:
+        log.info("抓取完成：成功 %d 页，跳过 %d 页（已有快照），失败 %d 页",
+                 ok, skipped, failed)

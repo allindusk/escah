@@ -72,7 +72,7 @@ jobs:
           pip install -e pipeline
 
       # ---- ① 抓变更页（更新履歴驱动的增量；窗口不够深时内部自动回退全量）----
-      - name: Fetch changed pages
+      - name: Fetch changed pages (update history driven)
         id: fetch
         env:
           WIKIRU_COOKIE: ${{ secrets.WIKIRU_COOKIE }}
@@ -139,7 +139,7 @@ jobs:
           set -e
 
       # ---- ②c 补抓新登记的页（断点续抓：已有快照的自动跳过）----
-      - name: Fetch newly registered pages
+      - name: Fetch newly registered pages (only fills missing snapshots)
         env:
           WIKIRU_COOKIE: ${{ secrets.WIKIRU_COOKIE }}
         run: |
@@ -180,7 +180,7 @@ jobs:
         run: python tools/check_icons.py
 
       # ---- ⑤ 更新履歴存档（新增页 / 已更新页清单，供本地一眼看清要做什么）----
-      - name: Archive upstream update history
+      - name: Archive upstream update history (weekly report, not a fetch)
         env:
           WIKIRU_COOKIE: ${{ secrets.WIKIRU_COOKIE }}
         run: |
@@ -226,11 +226,36 @@ jobs:
         if: always()
         run: |
           {
-            echo "### 本轮抓取"
+            echo "### 本轮结论（先看这里）"
+            echo ""
+            # 三个环节各摘一行，别再让人从上万行日志里自己拼：
+            #   ① 增量抓取 = 真正抓「原站改过的页」那一步（sync-recent 的白话结论，
+            #      旧日志里它混在中间，而且下一步的「抓取完成：成功 0」容易被读成"今天没抓"）
+            #   ② 新页补抓 = 只补「还没有快照的新登记页」，平时 0 成功是正常的
+            #   ③ 周报 = 按日期比对，时间戳冻死页会长期计入，不代表抓取状态
+            inc=$(grep -h '\[sync-recent\] 本轮结论' fetch.txt 2>/dev/null \
+                  | tail -1 | sed 's/.*本轮结论：//')
+            if [ -z "$inc" ]; then
+              inc=$(grep -h '抓取完成：' fetch.txt 2>/dev/null \
+                    | head -1 | sed 's/.*抓取完成：//')
+            fi
+            newp=$(grep -h '抓取完成：' fetch.txt 2>/dev/null \
+                   | tail -1 | sed 's/.*抓取完成：//')
+            weekly=$(grep -h '\[changelog\] [0-9]' fetch.txt 2>/dev/null \
+                     | head -1 | sed 's/.*\[changelog\] //')
+            echo "| 环节 | 结果 |"
+            echo "|---|---|"
+            echo "| ① 增量抓取（原站真正改过的页） | ${inc:-本轮未执行} |"
+            echo "| ② 新页补抓（只补缺快照的新页） | ${newp:-本轮未执行} |"
+            echo "| ③ 周报（按日期比对，不代表抓取） | ${weekly:-本轮未执行} |"
+            echo ""
+            echo "<details><summary>完整日志</summary>"
             echo ""
             echo '```'
             cat fetch.txt 2>/dev/null || echo "（无输出）"
             echo '```'
+            echo ""
+            echo "</details>"
           } >> "$GITHUB_STEP_SUMMARY"
           # 退出码 3 = 原站反爬拦截，本轮没有抓到任何页面。把这次运行标红，
           # 否则每周都是"绿灯空跑"，镜像停更了也没人知道（2026-11-28 教训）。

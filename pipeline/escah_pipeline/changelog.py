@@ -94,6 +94,16 @@ def _bad_file() -> Path:
 # 需要本地"做点什么"的状态
 ACTIONABLE = ("new", "update")
 
+# 人类可读的状态名。**只用于摘要 Markdown 与日志**：JSON / history-<年>.ndjson 里的
+# `status` 键保持英文原值（既有字段，改名会让历史流水与本周新行对不上）。
+_STATUS_ZH = {
+    "new": "新增页",
+    "update": "日期滞后",
+    "unchanged": "已是最新",
+    "excluded": "不在镜像范围",
+    "frozen": "不自动更新",
+}
+
 
 def _iso_week(day: "dt.date | None" = None) -> str:
     d = day or dt.date.today()
@@ -352,10 +362,15 @@ def _to_markdown(snap: dict) -> str:
         f"- 生成时间：{snap['generated_at']}",
         f"- 来源：{snap['source']}",
         f"- 窗口：{snap['window'][0]} ~ {snap['window'][1]}（truncated={snap['truncated']}）",
-        f"- 条目：新增 {c.get('new', 0)} / 需更新 {c.get('update', 0)} / "
-        f"无变化 {c.get('unchanged', 0)} / 排除 {c.get('excluded', 0)} / 冻结 {c.get('frozen', 0)}",
+        f"- 条目：新增页 {c.get('new', 0)} / 日期滞后 {c.get('update', 0)} / "
+        f"已是最新 {c.get('unchanged', 0)} / 不在镜像范围 {c.get('excluded', 0)} / "
+        f"不自动更新 {c.get('frozen', 0)}",
+        "- 名词：**新增页** = 原站有、镜像未登记；**日期滞后** = 原站履歴的改动日期晚于本地"
+        "快照记录的「最終更新日時」，**不代表没抓到** —— 时间戳冻死页（装备页・原画別索引等）"
+        "会长期计入；**已是最新** = 本地快照已覆盖该日期。实际抓取结果见 CI 日志"
+        "`[sync-recent] 本轮结论`。",
         "",
-        "## 需要处理（新增 + 已更新）",
+        "## 需要留意（新增页 + 日期滞后）",
         "",
         "| 页面 | 状态 | 原站日期 | 本地快照 | slug |",
         "|---|---|---|---|---|",
@@ -363,12 +378,13 @@ def _to_markdown(snap: dict) -> str:
     for it in snap["items"]:
         if it["status"] not in ACTIONABLE:
             continue
-        out.append(f"| {it['name']} | {it['status']} | {it['date'] or '-'} | "
-                   f"{it['local_updated'] or '-'} | {it['slug'] or '-'} |")
+        out.append(f"| {it['name']} | {_STATUS_ZH.get(it['status'], it['status'])} | "
+                   f"{it['date'] or '-'} | {it['local_updated'] or '-'} | {it['slug'] or '-'} |")
     out += ["", "<details><summary>全部条目</summary>", "",
             "| 页面 | 状态 | 原站日期 | 本地快照 |", "|---|---|---|---|"]
     for it in snap["items"]:
-        out.append(f"| {it['name']} | {it['status']} | {it['date'] or '-'} | {it['local_updated'] or '-'} |")
+        out.append(f"| {it['name']} | {_STATUS_ZH.get(it['status'], it['status'])} | "
+                   f"{it['date'] or '-'} | {it['local_updated'] or '-'} |")
     out += ["", "</details>", ""]
     return "\n".join(out)
 

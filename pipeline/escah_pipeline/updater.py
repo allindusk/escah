@@ -288,7 +288,13 @@ def _probe_and_save(
                 name, page_url(name), resp.content, status="ok",
                 http_last_modified=resp.headers.get("last-modified"),
                 wiki_last_modified=remote)
-            log.info("[%s] 已更新快照 %s（%s → %s）", tag, name, old, remote)
+            if str(old or "") == str(remote or ""):
+                # 时间戳冻死页（原站 100 多页共享 2022-12-22）内容真变了但日時不动；
+                # 旧文案会打成「（2022-12-22 → 2022-12-22）」，看起来像什么都没发生。
+                log.info("[%s] 已更新快照 %s（内容有变化，但页面「最終更新日時」仍是 %s"
+                         " —— 这类页时间戳冻死，只能靠内容指纹判定）", tag, name, remote)
+            else:
+                log.info("[%s] 已更新快照 %s（%s → %s）", tag, name, old, remote)
 
     changed: "list[str]" = []
     with ThreadPoolExecutor(max_workers=workers) as ex:
@@ -663,8 +669,13 @@ def sync_recent_pages(
         report["skipped"] = True
         report["reason"] = "更新履歴被反爬挑战页拦截"
     if report["skipped"]:
-        log.warning("[sync-recent] %s → 本轮跳过（**不回退全量**；下一轮再试，"
-                    "窗口真覆盖不上时才会升级全量）", report["reason"])
+        # 这条路径会直接收工（不进退化流程），所以「本轮结论」必须写在这里 ——
+        # 函数末尾那行白话结论到不了。
+        log.warning(
+            "[sync-recent] 本轮结论：**一页都没抓** —— %s。"
+            "镜像仍是上次成功的状态，本轮不算漏抓；不回退全量（避免把出口 IP 打死），"
+            "下一轮再试，窗口真覆盖不上时才会升级全量。",
+            report["reason"] or "更新履歴不可用")
         _dump_state()
         return report
 
@@ -851,6 +862,27 @@ def sync_recent_pages(
         len(report["changed"]), report["fell_back"], report["skipped"],
         len(report["frozen"]),
     )
+
+    # ---- ⑤ 一行白话结论 ----
+    # 上面那行是机器口径（窗口条数/候选/去重/回退…），读日志的人想先知道的只有
+    # 「到底抓了什么、有没有漏」。CI Summary 直接摘这一行，不再让人自己拼。
+    # 「一页都没抓」的情况在上面的 skipped 分支就返回了，这里只剩两条正常路径。
+    if report["fell_back"]:
+        log.info(
+            "[sync-recent] 本轮结论：更新履歴窗口不够深（%s）→ 改为全量比对，"
+            "%d 页内容有变化%s。",
+            report["reason"], len(report["changed"]),
+            "（已入库）" if not dry_run else "（仅报告，未落盘）")
+    else:
+        same = max(report["candidates"] - len(report["changed"]) - len(report["failed"]), 0)
+        log.info(
+            "[sync-recent] 本轮结论：比对 %d 页 → %d 页内容有变化%s，%d 页与本地一致；"
+            "%s另有 %d 页因「上次已确认、之后履歴没再动过」没有重复请求。",
+            report["candidates"], len(report["changed"]),
+            "（已入库）" if not dry_run else "（仅报告，未落盘）",
+            same,
+            f"{len(report['failed'])} 页抓取失败；" if report["failed"] else "",
+            len(report["dedup_skipped"]))
     return report
 
 

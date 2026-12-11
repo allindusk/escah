@@ -410,10 +410,20 @@ def main(argv: list[str] | None = None) -> None:
                                  "已放弃写入以保留上次存档")
             paths = changelog.save(snap)
             c = snap["counts"]
-            log.info("[changelog] %s｜窗口 %s→%s｜新增 %d / 需更新 %d / 无变化 %d / 排除 %d / 冻结 %d",
-                     snap["iso_week"], snap["window"][0], snap["window"][1],
-                     c.get("new", 0), c.get("update", 0), c.get("unchanged", 0),
-                     c.get("excluded", 0), c.get("frozen", 0))
+            log.info(
+                "[changelog] %s｜更新履歴窗口 %s→%s｜新增页 %d / 日期滞后 %d / 已是最新 %d / "
+                "不在镜像范围 %d / 不自动更新 %d",
+                snap["iso_week"], snap["window"][0], snap["window"][1],
+                c.get("new", 0), c.get("update", 0), c.get("unchanged", 0),
+                c.get("excluded", 0), c.get("frozen", 0))
+            if c.get("update"):
+                # 旧文案叫「需更新」，被读成"这些页还没抓"，实际它只是日期比对：
+                # 原站 100 多页（装备页、原画別索引…）页面「最終更新日時」冻死在 2022-12-22，
+                # 履歴里一有改动就长期计入。抓没抓要看 [sync-recent] 的「本轮结论」。
+                log.info(
+                    "[changelog] 说明：「日期滞后」= 原站履歴里的改动日期晚于本地快照记录的"
+                    "「最終更新日時」，**不代表没抓到** —— 时间戳冻死页（装备页等）会长期计入。"
+                    "本轮是否已抓、有没有漏，看 [sync-recent] 的「本轮结论」那一行。")
             print(json.dumps(paths, ensure_ascii=False, indent=1))
         elif args.action == "show":
             snap = changelog.latest()
