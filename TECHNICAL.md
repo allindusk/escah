@@ -21,6 +21,7 @@
 | Python | `>=3.11` | `pipeline/pyproject.toml` |
 | Node.js | 20 | `.github/workflows/deploy.yml` |
 | Git LFS | 必需（图片资产） | `.gitignore` / `deploy.yml` |
+| Playwright + chromium | 可选 | 只在 `changelog fetch --browser` / `probe --browser` 的浏览器兜底时需要（`playwright install chromium`），不装不影响其余命令 |
 
 ## 2. 安装
 
@@ -36,6 +37,36 @@ cd site && npm ci
 安装后任意目录可用 `escah-pipeline <命令>`；未安装则在 `pipeline/` 目录下用
 `python -m escah_pipeline.cli <命令>`（见 `update.ps1` 的回退逻辑）。
 
+### 2.1 换机 / 新环境初始化
+
+仓库本身自足：`data/raw`（原站快照）、`data/parsed/i18n`（译文真值）、`data/assets/img`（图片，Git LFS）、
+`glossary/`、`data/registry` 与全部流水线/站点代码都在 git 里，按 §1～§2 装完即可 `sync-site` + 构建。
+**不在仓库里、新机必须重建或自行补齐的只有这些**：
+
+| 不在 git 里 | 新机怎么补 |
+|---|---|
+| `.env`（LLM / 谷歌 key、`ESCAH_SECRET_KEY`） | 复制 `.env.example` 为 `.env` 填 key。没有 key 不影响离线重建与建站，只影响 `gtrans` / `mt` 这类翻译命令 |
+| `site/public`、`site/{ja,zh}/*.md`、`.vitepress/frag`、`generated/sidebar.*` | `sync-site` 重新生成（首次较慢：要从 `data/assets/img` 拷图） |
+| `data/parsed/{ja,characters}`、`site/.vitepress/{dist,cache}` | 可重建（`parse` / `node build.mjs build`） |
+| `tools/_todo_translate/`（待译清单与回填文件） | 已消费的不必带走；`i18n extract` 会按需重新生成 |
+| `tools/_dev/_*`、`tools/sop/_*`、`tools/_*.py` | 本机一次性诊断脚本（`.gitignore` 覆盖）；换机后不存在，见 §13.1 |
+| `recycle_bin/`、`_TRASH/`、`.codebuddy/` | 本机留档 / 临时目录 / 编辑器配置，不入库 |
+
+新机自检顺序：
+
+```bash
+python -m escah_pipeline.cli manifest status     # manifest 条数与最新抓取日
+python tools/check_retain_ja.py                  # 保留日文行完好（退出码 0）
+python tools/check_char_names.py                 # 角色名生成表与 characters.yaml 一致
+python -m escah_pipeline.cli sync-site           # 生成站点内容
+cd site && node build.mjs build                  # 换机后验证一次产物（日常开发用 dev，见 §3）
+```
+
+> 部署不依赖新机：GitHub Actions 用仓库里的 `SITE_VERSION` 与仓库侧 secrets 构建。
+> CI 侧 secrets：`WIKIRU_COOKIE`、`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`；
+> repository variables：`SEO_ORIGIN`、`GOOGLE_SITE_VERIFICATION`、`BAIDU_SITE_VERIFICATION`。
+> 这些都在 GitHub 仓库设置里，换机后不用改，但**新仓库/新账号要重新配**。
+
 ## 3. 本地运行
 
 安装步骤、一键脚本（`start-dev.bat` / `start-site.bat` / `update.ps1` / `local-sync.ps1`）
@@ -49,6 +80,11 @@ cd site && npm ci
 - `start-site.bat` 用 `tools/site-needs-build.py` 判断产物是否过期（不只看 dist 是否存在）。
 - `build.mjs` 是 vitepress 编程式 API 的封装（避免被本机 harness 当成 watch 服务强杀），
   `build` 会额外写入 `.nojekyll`。
+
+**开发期只用 dev 验收，不要「改一行 → build → 看效果」**：完整构建约 1~2.5 分钟，而 dev 有 HMR，
+改组件 / 样式即时生效，改译文由 `dev-watch` 自动 `sync-site` 并热刷新。`start-dev.bat` 起好后让它常驻
+（5173 就是给用户看效果的窗口），验收完不要关；改 UI 至少抽查桌面 1280 与手机 390 两个宽度。
+只有用户明确说「发版 / 构建 / 部署」时才跑一次 `node build.mjs build`。
 
 **构建产物不留档**（2026-10-19 用户要求）：`build` 开始前会把旧的 `dist` / `.temp`
 改名让开（本机 safe-delete 守卫会拦 >500 文件的删除），**构建成功后直接删除**这些快照，
@@ -75,7 +111,9 @@ cd site && npm ci
 │   ├── sitegen.py             # 生成 VitePress 内容（md / frag / public / sidebar / 首页）
 │   ├── updater.py / local_sync.py  # update 子命令、离线重建（local-sync）
 │   ├── recent.py / changelog.py    # 更新履歴候选集、原站履歴周存档
+│   ├── deps.py / probe.py          # 内容页→宿主页绑定索引（sync-recent 候选）、单页探针
 │   ├── mt.py / manifest_merge.py   # 机翻留档（送翻前原文）、manifest 冲突合并
+│   ├── secrets.py / logutil.py     # 密钥读取（env/.env/密文）、统一日志
 │   └── retain.py / pagetitles.py / textutil.py  # 保留原文名单 / 页面中文名 / 文本判定
 ├── site/
 │   ├── .vitepress/
@@ -177,6 +215,8 @@ cd site && npm ci
 | `fill` | 从 `*_translated.txt` 回填译文到 i18n JSON |
 | `char-fill` | 给角色 JSON 补 `zh` 字段 |
 | `glossary-fill` | 把词表已覆盖的词一次性注入各页 i18n（写进真值） |
+| `phrase-fill` | 把 `glossary/phrases.yaml` 的整块 / 整句译文注入各页 i18n。默认 dry-run，`--apply` 写盘；`--revert` 回退误注入 |
+| `retain-scan` | 结构化抽取人名等「保留原文」名单 → `glossary/retain_ja.yaml`。默认 dry-run，`--apply` 写盘 |
 | `repair-glossary` | 把词表**回补**到「已译但残留日文术语」的译文上。默认 dry-run，`--apply` 写盘 |
 | `fix-br` | 规范化块级换行：把「zh 换行数与 ja 不一致」的块对齐（差异 ≤2 自动对齐，>2 清空重翻）。默认 dry-run，`--apply` 写盘 |
 | `verify-links` | 校验 ja / zh 链接数量与位置是否一一对应 |
@@ -227,7 +267,7 @@ escah-pipeline sync-site                   # 5. 重建站点
 | 文件 | 用途 |
 |---|---|
 | `terms.yaml` | 站点 UI 文案（页面标题 / 侧栏 / 角色浮窗分段标题） |
-| `page_titles_missing.yaml` | 补充页名；优先于 `terms.yaml` 的 `page_titles` |
+| `page_titles_missing.yaml` | 补充页名；**只补缺**，`terms.yaml` 的 `page_titles` 优先（见 `pagetitles.py`） |
 | `names.yaml` | 专有名词（角色、声优、画师等）；**人工例外，优先级最高** |
 | `characters.yaml` | **角色名唯一真相源**：`base`（形态基名）/ `prefix` / `suffix` / `alias` |
 | `characters_generated.yaml` | 由 `pipeline/escah_pipeline/char_names.py` 从 `characters.yaml` + 角色页 `name` 生成，**勿手改**；`sync-site` / `parse` 会自动重算（内容不变则不写盘） |
@@ -235,7 +275,7 @@ escah-pipeline sync-site                   # 5. 重建站点
 | `link_terms.yaml` | 正文内链接文字 |
 | `link_aliases.yaml` | 上游表页外链 → 站内小节的手写映射（自动映射算不出时用，见 §8.3） |
 | `phrases.yaml` | 整块 / 整句译文，注入 i18n 真值（`i18n phrase-fill`） |
-| `phrases_manual.yaml` | 手工整句译文；渲染期优先级高于 i18n 已有 `zh`，`build_phrases.py` 不覆盖 |
+| `phrases_manual.yaml` | 手工整句译文；渲染期优先级高于 i18n 已有 `zh`，手工条目以本文件为准 |
 | `retain_ja.yaml` | 保留原文名单（不译、不进待译清单、渲染保留日文） |
 | `r18.yaml` | R18 术语（翻译前预替换） |
 
@@ -347,9 +387,10 @@ raw、各自 parse、各自 i18n build，于是同一张表在库里存在两份
 | 增量同步 | `local_sync` 把「provider 页 raw 变了」并入聚合页的 stale 集合，聚合页才会跟着重建（否则它自己 raw 没动就不会重建，站点仍旧表） |
 
 安全阀：组内表**列数不同**（说明该页自行裁剪过）或权威表**行数少于**目标页时**不覆盖**，只打
-warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收
+warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收用本机脚本
 `python tools/_dev/_verify_tablesync.py`（逐表比对 characters 与子页渲染结果）与
-`python tools/_dev/_kana_in_charlist.py`（中文页假名残留）。
+`python tools/_dev/_kana_in_charlist.py`（中文页假名残留）——两者不入库，换机后需重写，
+也可以直接对 `frag/*.zh.json` 数假名与表行数代替。
 
 > ⚠️ 改 `characters` 页表格里的译文 → 改 `data/parsed/i18n/list-*.json`（**唯一源**），
 > 改 `characters.json` 无效（那里没有表格条目）。同理 `raid` / `raid-buff-debuff` 的
@@ -377,10 +418,20 @@ warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收
 | 降级 | 来源页没有可用宿主/锚点 → **保持原外链**，不生成死锚点 |
 
 实测（2026-11-26）：全站 100 条这类链接，**93 条**改为站内锚点，剩 7 条指向 `広域戦マップ/…`
-（本站未镜像，保持外链）；`_verify_anchor_links.py` 全站 136 条站内锚点链接 **0 死链**。
+（本站未镜像，保持外链）；当时全站 136 条站内锚点链接 **0 死链**（2026-12-11 复数为 156 条）。
 
-验收：`python tools/_verify_anchor_links.py`（全站死锚点）、`python tools/_diag_link_targets.py`
-（覆盖率）、`python tools/_diag_table_links_rewrite.py <slug>`（单页改写明细）。
+> 当时的三支一次性校验脚本（`_verify_anchor_links.py` / `_diag_link_targets.py` /
+> `_diag_table_links_rewrite.py`）是本机脚本，已在清理中删除、未入库。要复核改写结果，
+> 直接在生成物上数（先跑过 `sync-site`；frag 是 JSON，属性引号带反斜杠转义，模式要写成 `\\"`）：
+
+```bash
+# ① 仍未改写的「テーブル/…」表页外链：应为 0（2026-12-11 实测 0 条）
+grep -oh 'wikiru\.jp/?[^\\"]*' site/.vitepress/frag/*.zh.json | grep -c 'E3%83%86%E3%83%BC%E3%83%96%E3%83%AB'
+# ② 原站普通页外链（未镜像的页面，正常保留）：2026-12-11 实测 895 条，正常
+grep -oh 'wikiru\.jp/?[^\\"]*' site/.vitepress/frag/*.zh.json | wc -l
+# ③ 站内锚点链接总量：2026-12-11 实测 156 条，应与「改写过的表链接 + 目录锚点」量级一致
+grep -oh 'href=\\"[^\\"]*\.html#[^\\"]*' site/.vitepress/frag/*.zh.json | wc -l
+```
 
 ## 9. 数据：真值 vs 可重建
 
@@ -390,6 +441,7 @@ warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收
 - `data/parsed/i18n/` — 译文真值（CI 构建 zh 站依赖它）
 - `data/assets/img/` — 图片（Git LFS 跟踪，换机器 `git lfs pull` 即可）
 - `data/registry/`、`data/manifest.json`、`charRefs.json`
+- `data/upstream/` — 原站更新履歴周存档（CI 每轮提交；只有 `build_report.json` / `local_sync.json` 是本机报告、不入库）
 - `glossary/`、`pipeline/`、`site/` 与 `tools/` 源码
 
 **不入库 / 可重建**（见 `.gitignore`）
@@ -444,12 +496,12 @@ warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收
   否则才抓。抓取动作统一走 `fetcher.fetch_and_record()` —— raw 与 manifest **同时**更新；
   以前 discover 自己 `save_snapshot` 不记账，会让 `parse` 误判"已解析"、下一轮又因
   `content_key` 不一致重抓一次。
-- **变更判定用 `content_key` 而不是原始 sha256**：原站每个页面每次请求都会变两处字节 ——
-  pcomment 表单的随机 id（`pcmt_3f2a9c1e`）与页脚 `HTML convert time: 0.117 sec`。
-  直接比 sha256 会**永远判"变了"**（2026-12-01 实测 69/69 全 changed，其中多页
-  「最終更新日時」一字未动），于是每周白抓白提交。`snapshot.content_key()` 把这两类噪音
-  抹平后再哈希，`unchanged` 才真正生效；`sha256` 保留给 parse 的
-  `parsed_sha256 == sha256`（判断"要不要重解析"），两者用途不同。
+- **变更判定用 `content_key`（正文要素指纹）而不是原始 sha256**：原站每页都内嵌在线人数、
+  更新履歴、广告与页脚 `HTML convert time`，直接比 sha256 会**永远判"变了"**（2026-12-08 实测
+  77/77 全 changed，其中 73 页「最終更新日時」一字未动），于是每周白抓白提交。
+  `snapshot.content_key()` 只取 `div#body` 的可见文本 + 全部链接 `href` + 图片 `src` 再哈希：
+  广告挪位 / `<br>` 漂移 / 属性洗牌都不影响，正文改一个字或换一张图就变，`unchanged` 才真正生效。
+  `sha256` 保留给 parse 的 `parsed_sha256 == sha256`（判断"要不要重解析"），两者用途不同，不要合并。
 - **探测请求过全局节流闸**：`PROBE_MIN_GAP = 0.2`（约 5 请求/秒），所有并行 worker 共用
   一把锁 + 一个时间戳；`--workers` 只决定"同时在飞几个"，决定不了"每秒打几个"。
   几十个候选约十几秒；全量按注册表页数线性增长，两三分钟量级。
@@ -461,8 +513,9 @@ warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收
 
 **每周存档原站更新履歴**（原 `sync-cron.yml`，2026-10-20 起并入 `sync-fetch.yml` 第 ⑤ 步）
 
-每周一 UTC 15:30 随抓取一起跑：抓完执行 `changelog fetch --browser`，有变更则由
-escah-bot commit & push `data/upstream/`（与 `data/raw` 同一个 `chore(fetch)` 提交）。
+每周四 UTC 15:30（`cron: 30 15 * * 4`，日本时间周五 00:30）随抓取一起跑：抓完执行
+`changelog fetch --browser`，有变更则由 escah-bot commit & push `data/upstream/`
+（与 `data/raw` 同一个 `chore(fetch)` 提交）。
 
 > ⚠️ 这里原本是一条**独立**工作流（`sync-cron.yml`）：它 15:00 跑、抓**之前**归档，
 > `new/update` 计数最有参考价值；但 `sync-fetch.yml` 15:30 抓完后又归档一次，
@@ -478,10 +531,13 @@ escah-bot commit & push `data/upstream/`（与 `data/raw` 同一个 `chore(fetch
 - **artifact 保留 90 天 ≠ 存档丢失**：artifact 只是「不 clone 也能下载本周结果」的
   临时件；真值是提交进 `data/upstream/` 的文件，跟 git 历史一起长期保存。
 
-- ⚠️ **CI 不再自动同步/建站**：原先的 `discover → fetch → update → sync-recent →
-  sync-stale → parse → assets → i18n build/glossary-fill/char-fill → sync-site →
-  extract` 整条流水线已移除（历史版本见 git），镜像与发布**全部在本地完成后推送**。
-- 它只发 **1 次请求**读原站「更新履歴ページ」（PukiWiki `#recent`，最新 100 条 =
+- **CI 只抓 raw + 图片，不生成译文与站点**（2026-10 定）：`sync-fetch.yml` 的顺序是
+  `sync-recent`（或 `sync-stale` / `fetch --pages`）→ `discover`（登记新角色 / 装备 /
+  B宇宙 BOSS / 主线关卡页）→ `fetch --mode all`（补抓新登记页）→ `parse --no-mark`
+  （只为产出 `pending_assets.json`，**不写 `parsed_sha256`**）→ `assets`（下载即转 WebP）→
+  `check_icons`（头像回归体检）→ `changelog fetch --browser`（履歴存档）。
+  `i18n build / fill`、`sync-site`、`build` 一律不在 CI 跑——译文真值与发布产物只在本地生成后推送。
+- `changelog fetch` 只读 **1 次请求**「更新履歴ページ」（PukiWiki `#recent`，最新 100 条 =
   日期 + 页面名），与仓库里的 `registry`/`manifest` 对照后落存档：
 
   | 产物 | 用途 |
@@ -527,10 +583,14 @@ escah-bot commit & push `data/upstream/`（与 `data/raw` 同一个 `chore(fetch
 | `BASE` | `/escah/` | VitePress 侧 base（CF 部署时设为 `/`） |
 | `FETCH_MIN_INTERVAL` / `FETCH_MAX_INTERVAL` | `2.0` / `4.0` | 抓取间隔（秒） |
 | `FETCH_UA` | `escah-bilingual-mirror/0.1 …` | 抓取 User-Agent |
+| `WIKIRU_COOKIE` | 空 | 原站 Cloudflare `cf_clearance`；本机补抓 / `probe` 用过（CI 侧配同名 secret） |
+| `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` | 空 | LLM 翻译（`mt` 等）；只在 `.env` 里配 |
+| `GOOGLE_API_KEY`（或 `GOOGLE_API_KEY_ENC` + `ESCAH_SECRET_KEY`） | 空 | 谷歌翻译接口，`gtrans` / `update --gtrans` 用；日常机翻已停用 |
 | `SEO_ORIGIN` / `SEO_SITE_PATH` | 按 `BASE` 推导（self-canonical） | 覆盖 canonical / sitemap 的主站地址（见 §8.1） |
 | `GOOGLE_SITE_VERIFICATION` / `BAIDU_SITE_VERIFICATION` | 空 | 站长平台校验 meta，不配则不输出 |
 
-`.env`（被 gitignore）由 `config.py` 通过 `python-dotenv` 自动加载。
+`.env`（被 gitignore）由 `config.py` 通过 `python-dotenv` 自动加载，`gtrans.py` / `secrets.py`
+也会自行加载。模板是 `.env.example`；**换机时它不在仓库里，必须重建**（见 §2.1）。
 
 ## 12. 版本号与更新记录
 
@@ -546,14 +606,14 @@ escah-bot commit & push `data/upstream/`（与 `data/raw` 同一个 `chore(fetch
 > 满 9 即向前一段进位：`1.3.9 → 1.4.0`、`1.9.9 → 2.0.0`。
 > 历史 `1.2.10`~`1.2.19` 是规则发布前上线的，保留原号不回改；
 > `1.2.x` 段已越界、不再使用，`1.3.0` 起按新规则递增。
-> 发版前自查 `tools/_dev/_check_changelog.py` 会校验最新版本是否合规（历史号豁免）。
+> 发版前自查 `tools/_dev/_check_changelog.py`（本机脚本，不入库）会校验最新版本是否合规（历史号豁免）。
 
 > ⚠️ **`changelog.json` 的文案是写给玩家看的，不是变更日志（2026-11-13 用户明确批评）**：
 > 只写**用户能感知到的结果**——译文修正、术语统一、界面/功能变化、数据修正、新增页面。
 > **禁止**写内部实现与仓库事务：清理临时文件/一次性脚本、删除构建快照释放磁盘、
 > 改了哪个 `.py`/`.yaml`、用什么机制（词表、渲染期校验、i18n 回贴、单一真相源）、
 > commit/CI/版本控制。判断标准一句话：**玩家看得见吗？看不见就删**。
-> 发版前自查：`python tools/_dev/_check_changelog.py`（含禁用词表 + 版本号顺序校验）。
+> 发版前自查：`python tools/_dev/_check_changelog.py`（本机脚本；含禁用词表 + 版本号顺序校验）。
 >
 > 另注：版本号与 `changelog.json` **只在用户明确说发版时同步**（避免一天推多次、反复重发布），
 > 平时改动攒在本地即可。
@@ -577,9 +637,11 @@ escah-bot commit & push `data/upstream/`（与 `data/raw` 同一个 `chore(fetch
 - 玩法名统一写作 **Raid**（首个字母大写），不再使用「突袭战 / 突袭 / 讨伐」混称；
   正文、导航、页标题一致。**URL slug 仍为小写**（`raid.html` / `raid-recommended.html`），
   改大小写会断链、丢外链。
-- 改页标题/侧栏文字需同时改两处：`glossary/terms.yaml` 的 `page_titles`，
-  以及 `pipeline/escah_pipeline/i18n.py` 的 `_PAGE_SLUG_ZH_FALLBACK`
-  （后者在 page_titles 之后 `update()`，会覆盖前者）。
+- 改页标题/侧栏文字：主表是 `glossary/terms.yaml` 的 `page_titles`（601 条），由
+  `pipeline/escah_pipeline/pagetitles.py` 统一供给「页面标题 / 侧栏 / 站内链接显示名」；
+  缺条目时用 `glossary/page_titles_missing.yaml` 补，核心导航页再由
+  `pagetitles._SLUG_FALLBACK` 兜底（`page_titles` 优先于它）。
+  改装备名还要同步该装备页 `key2`（权威链见 `glossary/翻译基准.md` §2.6）。
 - 技能文本的两个易混概念（详见 `glossary/` 词表注释）：
   `ダメージを回復` = 恢复**所受的伤害**（治疗/吸血）；`スタミナを回復` = 恢复**体力**，不可互译。
 - 角色名一律不跳转：正文里的角色名（含角色页链接）统一降级为浮窗标签，
@@ -606,8 +668,8 @@ escah-bot commit & push `data/upstream/`（与 `data/raw` 同一个 `chore(fetch
 - `i18n._enforce_block_names()`：块级译文按 `\x01` 段与 ja 对齐，ja 整段命中词表即强制用词表译名；
 - `i18n._disp_name()`：[ ] 显示名的词表判定前置于所有链接（不再只限 `is_char`）。
 
-排错顺序：先跑 `python tools/_dev/_scan_name_mismatch.py`（数据层：节点/块与词表不一致）→
-`_render_one.py <slug> zh <正则>`（渲染层实测）→ 仍不对才改 `characters.yaml` 并重生。
+排错顺序：先跑 `python tools/_dev/_scan_name_mismatch.py`（本机脚本；数据层：节点/块与词表不一致）→
+`_render_one.py <slug> zh <正则>`（本机脚本；渲染层实测）→ 仍不对才改 `characters.yaml` 并重生。
 ⚠️ 已知未修项：`_learn_corrections()` 只 `glob("*.json")`（非递归），`data/parsed/i18n/characters/**`
 不参与「错译形 → 词表译名」学习；改动它有全站重学纠错的风险，需单独评估。
 
@@ -629,7 +691,7 @@ names.yaml（专有名词，子串） → 纠正映射 → high_freq.yaml → te
    frag 层的临时补丁本地看着生效，下一次 `sync-site` 就消失，**CI 更是从头生成、根本不会带上**。
 
 排查手法：`tools/_dev/diag_translation_divergence.py`（同一原文多种译法 + 乱译标记全站统计）、
-`tools/sop/coverage.py <slug>`（单页渲染口径覆盖度）、`tools/_dev/_scan_name_mismatch.py`（专名与词表不一致）。
+`tools/sop/coverage.py <slug>`（单页渲染口径覆盖度）、`tools/_dev/_scan_name_mismatch.py`（本机脚本；专名与词表不一致）。
 要定位某个机翻 token 的分布，直接 grep 生成物：`grep -rl "特殊技能" site/.vitepress/frag/*.zh.json`。
 
 ## 13. 常用操作速查
@@ -658,12 +720,20 @@ escah-pipeline i18n verify-links
 
 > ⚠️ 只跑 `node build.mjs build` 而不先跑 `sync-site`，会用旧的 `frag` 缓存，改动不生效。
 
-### 13.1 译文排查工具（`tools/_dev/`，本地脚本，不入库）
+### 13.1 译文排查工具（`tools/_dev/`：19 个入库 + 若干本机脚本）
 
 > **可复用的流程脚本已入库到 `tools/sop/`**（不再依赖本地 `_dev/`）：
 > `r18_scan.py`（R18 自动分诊 + 安全版通读）、`r18_export.py` / `r18_apply.py`（人工译文导出/并入）、
-> `set_zh.py`（按 id 覆盖译文）、`block_sync.py`（块级按节点重拼）、`coverage.py`（渲染口径覆盖度）。
-> 用法见 [`SOP_增量同步与翻译.md`](SOP_增量同步与翻译.md) 附录 A。
+> `set_zh.py`（按 id 覆盖译文）、`block_sync.py`（块级按节点重拼）、`coverage.py`（渲染口径覆盖度）、
+> `char_segments.py`（角色页分卷）。用法见 [`SOP_增量同步与翻译.md`](SOP_增量同步与翻译.md) 附录 A。
+>
+> `tools/_dev/` 里**入库的是 19 个**（`diag_translation_divergence.py`、`dump_page_for_review.py`、
+> `scan_frag_refs.py`、`mark_img_blocks.py`、`skill_i18n.py`、`mt_tune.py`、`probe_mt_quality.py`、
+> `apply_ja_map*.py` 等，完整名单 `git ls-files tools/_dev`）；以 `_` 开头的
+> `_page_dump / _render_one / _scan_name_mismatch / _scan_wrong_names / _scan_esca_choukou /
+> _check_changelog / _kana_residue / _audit_retain_ja / _verify_tablesync / _kana_in_charlist`
+> 是**本机独有**（`.gitignore` 的 `tools/_dev/_*`），换机后不存在。
+> 下面标「本机」的命令要重写等价脚本，或改用 `tools/sop/` 里已入库的工具，**不要因为脚本没了就跳过验收**。
 
 ```bash
 # 导出某页的「原文 ⇔ 译文」对照，供人工精校（同一原文去重，多译处标 ⚠）
@@ -671,10 +741,10 @@ python -u tools/_dev/dump_page_for_review.py raid-formations --review
 
 # 发版前体检：同原文多译 / 乱译标记 / 专名与词表不一致
 python -u tools/_dev/diag_translation_divergence.py --suspect --dump 40
-python tools/_dev/_scan_name_mismatch.py            # 节点级 + 块级译文与词表不一致
+python tools/_dev/_scan_name_mismatch.py            # 本机：节点级 + 块级译文与词表不一致
 python tools/_dev/_scan_name_mismatch.py --blocks-only
-python tools/_dev/_scan_wrong_names.py              # 指定错译形（春香/超昂蕾雅…）全站定位
-python tools/_dev/_scan_esca_choukou.py             # エスカ→超昂 误用（常规卡 vs 超昂フェス）
+python tools/_dev/_scan_wrong_names.py              # 本机：指定错译形（春香/超昂蕾雅…）全站定位
+python tools/_dev/_scan_esca_choukou.py             # 本机：エスカ→超昂 误用（常规卡 vs 超昂フェス）
 python tools/verify_consistency.py                  # raw ↔ parsed 保真度（评论 / 正文是否镜像完整）
 
 # 单页渲染口径覆盖度（块覆盖 / 渲染残留率 / 剩余空译 id）
@@ -683,7 +753,7 @@ python -u tools/sop/coverage.py <slug> --list 10
 # 定位某个机翻 token 出现在哪些页（直接 grep 生成物，PowerShell 用 Select-String）
 grep -rl "特殊技能" site/.vitepress/frag/*.zh.json
 
-# 单页渲染自证（不走 sync-site，直接跑 i18n.render_locale）
+# 单页渲染自证（不走 sync-site，直接跑 i18n.render_locale；本机脚本）
 python tools/_dev/_render_one.py "characters/閃忍ハルカ" zh "char-ref|ilink"
 ```
 
@@ -704,7 +774,7 @@ python tools/_dev/_render_one.py "characters/閃忍ハルカ" zh "char-ref|ilink
 | 路径 | 性质 | 处理方式 |
 |---|---|---|
 | `site/.vitepress/dist`、`cache` | VitePress 构建产物与缓存，`node build.mjs build` 会重建 | 丢（或 `node build.mjs prune`） |
-| `site/.vitepress/dist_prev_*` | 构建时改名让开的**旧快照**（每份数百 MB、数千文件） | 丢；`cleanupSnapshots()` 本应自动删，异常中断时会残留 |
+| `site/.vitepress/dist_<时间戳>`（旧版 `dist_prev_*`） | 构建时改名让开的**旧快照**（每份数百 MB、数千文件） | 丢；`cleanupSnapshots()` 本应自动删，异常中断时会残留 |
 | `data/logs/` | 流水线运行日志（下次运行会自动重建，删了无副作用） | 丢 |
 | `data/upstream/build_report.json`、`local_sync.json` | local-sync / i18n build 每次重写的本地报告（真值在 `data/parsed/i18n/`） | 丢 |
 | `pipeline/escah_pipeline.egg-info/` | `pip install -e pipeline` 生成的打包元数据（2026-10-21 已从仓库移除并加入 `.gitignore`） | 丢，重装会自动重建 |

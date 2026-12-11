@@ -43,7 +43,7 @@
 | `glossary/*.yaml` | 词表（专名/术语/高频/整句/保留日文/R18 送翻预替换） | ✅ 但要谨慎（见 §9 坑 8） |
 | `data/raw/**` | 原站快照（镜像唯一来源，CI 抓） | ❌ |
 | `data/manifest.json` | 每页 URL/时间戳/sha256/`parsed_sha256` | ❌ 只经 CLI 写 |
-| `data/upstream/**` | 更新履歴存档、构建报告（工具报告，不入库） | ❌ |
+| `data/upstream/**` | 更新履歴存档（`latest.json` / `weekly/*`，**入库**，CI 每轮提交）；`build_report.json` / `local_sync.json` 是本机报告、不入库 | ❌ |
 | `tools/_todo_translate/**` | 待译清单 / 译文回填文件（不入库） | ✅ 清单由工具生成 |
 | `site/**` | VitePress 站点内容（可重建，绝大多数不入库） | ❌ 生成物 |
 
@@ -95,19 +95,22 @@ Remove-Item data/manifest.merge-theirs.json                # 合并成功后再�
    - `window` 与 `truncated`：**`truncated: true` 表示只覆盖「最新 100 条」更新时间线**，窗口外的改动不在本轮
    - `items[]`：`status` 为 `new`/`update` 的条目即候选；`slug: null` = **未登记的新页**
 2. `data/recent_state.json`
-   - `candidates` / `hash_forced`：本轮比对过的页数（按正文 sha256 判定，不信时间戳）
+   - `candidates` / `hash_forced`：本轮比对过的页数（按正文指纹 `content_key` 判定，不信时间戳）
    - `changed[]`：实际内容变化页
    - `unregistered[]`：未登记页（多为新角色页）；`known_nav[]`：有意不镜像的导航页；`frozen[]`：时间戳冻结页
    - `fell_back` / `reason`：是否回退到全量通道、为什么
 3. `data/pending_assets.json`：待下载图清单。全部应已存在于 `data/assets/img/`（CI 下载即转 WebP）。
    抽查方式：统计条目数 vs 磁盘缺失数，缺失 >0 才需要处理。
 
-### A4. 新页登记（只在确认为「角色页/装备页」时才做）
+### A4. 新页登记（大多数已由 `discover` 自动完成）
 
-- 更新履歴里 `status=new` 且 `slug=null` 的页，CI **不会自动抓**（未登记）。
-- **允许**自动登记的类型：角色详情页（`characters/<名>`，`category: character-detail`）、
-  装备子页（`equip-NNN`，`category: subpage`）、B 宇宙 BOSS 页（`buniv-NNN`，`category: subpage` + `subgroup: b-universe`）。
-- **禁止**自动登记：左侧导航类页面（会改变站点骨架），必须人工拍板。
+- CI 每轮都会跑 `discover`（`sync-fetch.yml` 第 ②b 步），**自动登记**下列类型并当场 `fetch --mode all` 补抓：
+  角色详情页（`characters/<名>`，`category: character-detail`）、装备子页（`equip-NNN`，`category: subpage`）、
+  B 宇宙 BOSS 页（`buniv-NNN`，`category: subpage` + `subgroup: b-universe`）、
+  主线关卡页（`mq-NNN`，`category: subpage`）。
+  **因此「更新履歴里有新角色，但本地拉不到 raw」通常不是异常**，等下一轮 CI 即可；真缺才人工补。
+- 仍需人工登记的只有两类：**左侧导航类页面**（会改变站点骨架，必须人工拍板）、
+  `discover` 目录没覆盖到的页（连续两轮 CI 后 `unregistered[]` 仍在）。
 - 登记后**必须推送**：CI 只读 `main` 分支的 `data/registry/pages.yaml`，下一轮 `fetch --mode all` 才会把缺快照的页补齐。
 - 登记条目格式（照抄同组已有条目）：
 
@@ -488,7 +491,7 @@ git push origin main
 ### G4. 让 CI 能抓到新登记的页
 
 - `data/registry/pages.yaml` 必须推到 `main`；下一轮 CI 的 `fetch --mode all` 会补抓缺快照的页。
-- 推送后不要期待「立刻」有新图：CI 是每周一轮（`cron: 30 15 * * 1`，UTC 周一 15:30），也可在 Actions 页手动 Run。
+- 推送后不要期待「立刻」有新图：CI 是每周一轮（`cron: 30 15 * * 4`，UTC 周四 15:30 / 日本周五 00:30），也可在 Actions 页手动 Run。
 
 ---
 
@@ -507,9 +510,9 @@ git push origin main
 | 9 | 全站突然多出上百文件改动 | 跑了 `--fresh` / 全量 `i18n build`，把历史「块级长句塞进节点」的脏值扩散 | 严禁；只跑默认增量。已误跑 → `git checkout -- data/parsed/i18n` 回滚 |
 | 10 | 本地解析「什么都没做」 | `parsed_sha256` 被写过（CI 侧或手动 `parse` 无 `--no-mark`） | 合并 manifest 时 `parsed_sha256` 只信本地；CI 永远不写 |
 | 11 | CI 抓的页和本地对不上/冲突不断 | `data/manifest.json` 两侧都写 | `manifest merge`（§A2） |
-| 12 | Wiki 源码示例块被翻成中文，示例失效 | `#region`/`#includex` 等插件指令块被翻译 | 这类块**必须原样日文**；`_fix_legacy_terms.py` 已内置跳过 |
+| 12 | Wiki 源码示例块被翻成中文，示例失效 | `#region`/`#includex` 等插件指令块被翻译 | 这类块**必须原样日文**；`i18n._plugin_directive_block()` 已内置整块跳过（每一行都是指令才算） |
 | 13 | 某个块怎么改都不生效 | 块内含 `img`/`data-char` → 块级回退被跳过，节点级才是显示源 | 改用 `set_zh.py` 改该块的节点（`keyN`） |
-| 14 | 误判「译文被改写」 | 按 `keyN` 编号比对，编号会平移 | 一律**按 ja 文本配对**（`_diag_zh_delta.py` 口径） |
+| 14 | 误判「译文被改写」 | 按 `keyN` 编号比对，编号会平移 | 一律**按 ja 文本配对**比对（同一 ja 新旧 zh 是否相同），不要按编号 |
 | 15 | 批量改译名污染了别处 | 跨文件纯子串替换（`凪`→`娜姬` 把 `神凪繭` 也改了） | 改译名走 `names.yaml`/`characters.yaml` + 精确 key；先比对 HEAD 基线 |
 | 16 | 中文短译被判「短词冒充整句」，整块回退日文 | 块级安全阀：`len(zh) < len(ja)*0.35` 且 ja≥30 字（已剥评论签名/[ID]） | 正常短评不会命中；若命中说明该块 `zh` 真的残缺 → 补全，别调阈值 |
 | 17 | 页面出现「」与「“”」混用、多余空格 | 不同批次译文风格不一 | 正文统一用项目既有风格（「」、全角括号），校对阶段统一 |
@@ -564,6 +567,10 @@ cd site; node build.mjs build
 git add -A; git commit -m "..."; git push origin main
 ```
 
+> `tools/_dev/_*`、`tools/sop/_*` 是本机脚本（不入库，换机后没有，见附录 A）；
+> `tools/sop/` 下的 `r18_*.py` / `set_zh.py` / `block_sync.py` / `coverage.py` / `check_zh.py` /
+> `char_segments.py` 是入库的，随仓库走。
+
 ---
 
 ## 11. 完成标准（逐项打勾才可交付）
@@ -596,9 +603,13 @@ git add -A; git commit -m "..."; git push origin main
 | `block_sync.py` | 块级 `blk.zh` 按同名节点译文重拼 | 只对目标页跑，**不要全站无脑跑** |
 | `coverage.py` | 覆盖度 + 渲染口径残留度量 | 只输出数字；`--list N` 列空译 id |
 | `check_zh.py` | 译文一致性体检（**只报不改**） | 规则口径见 `glossary/翻译基准.md`；`--page` / `--rule` / `--json`；E 级退出码 1 |
+| `char_segments.py` | 角色页正文段落导出 / 回写（自动排除评论区） | `dump <slug>` / `apply <slug> patch.json`；只改给定位置、段数不变 |
 
-> 诊断类脚本（`_page_dump.py`、`_kana_residue.py`、`_audit_retain_ja.py`、`_diag_zh_delta.py` 等）在
-> `tools/_dev/`，该目录**整体不入库**（本地历史工具）。若新环境缺失，按本文件 §5/§7 的口径自行实现等价脚本，
+> **工具可用性**：`tools/sop/` 全部入库；`tools/_dev/` 里入库的是 19 个可复用脚本
+> （`diag_translation_divergence.py`、`dump_page_for_review.py`、`scan_frag_refs.py` 等，名单见
+> `git ls-files tools/_dev`）。带 `_` 前缀的诊断脚本（`_page_dump.py`、`_kana_residue.py`、
+> `_audit_retain_ja.py`、`_render_one.py`、`_scan_name_mismatch.py` 等）**只在本机、不入库**，
+> 换机后不存在：按本文件 §5/§7 的口径自行实现等价脚本，或改用 `coverage.py` / `check_zh.py`，
 > 不要因为「脚本没了」就跳过验收。
 
 ## 附录 B：词表优先级与文件用途

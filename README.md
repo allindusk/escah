@@ -96,6 +96,11 @@ node build.mjs preview                     # 预览 4173
 `site/ja`、`site/zh`、`.vitepress/frag`、`generated/sidebar.*.json` 都是生成物，改了会在下次
 `sync-site` 被覆盖；要改内容请改 `data/parsed/i18n/` 的译文或生成器。
 
+> **换机 / 新环境**：`.env`（LLM、谷歌翻译的 key）**不在仓库里**，要照 `.env.example` 重建；
+> `site/public`、`frag`、`data/parsed/ja` 等生成物由 `sync-site` 重新产出。
+> `tools/_dev/_*`、`tools/sop/_*` 这类以 `_` 开头的诊断脚本也只在本机、不入库。
+> 完整清单与自检顺序见 [`TECHNICAL.md`](TECHNICAL.md) 的 §2.1。
+
 ### 想同步原站的新内容（维护者）
 
 抓取和建站是分开的：**联网抓取只在 GitHub Actions 里做，站点与译文只在本地产生**。
