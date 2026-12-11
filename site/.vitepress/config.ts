@@ -199,6 +199,20 @@ export default defineConfig({
   // 关闭启动期自动扫描入口，改为请求时按需优化，避免 dev server 起不来。
   vite: {
     optimizeDeps: { entries: [] },
+    // dev 模式：本机 inotify watcher 上限（8192）会被 3600+ 张图瞬间打满，
+    // 触发 ENOSPC 直接杀掉 dev server。dist / cache / 图片目录都不需要热更新监听。
+    server: {
+      // 本机验收时通过隧道域名访问（Host 不是 localhost），Vite 默认会 403 拦掉
+      allowedHosts: true,
+      watch: {
+        ignored: [
+          '**/.vitepress/dist/**',
+          '**/.vitepress/cache/**',
+          '**/public/img/**',
+          '**/node_modules/**',
+        ],
+      },
+    },
   },
   // 关掉 VitePress 的「视口内链接全量预取」。实测（2026-11-24）：
   //   · 侧栏一屏能看见 20+ 条链接，打开任意一页就会预取 24 个页面 chunk；

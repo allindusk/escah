@@ -964,8 +964,29 @@ def _latest_ssr_data(limit: int = 5) -> dict:
     return {"items": items[:limit]}
 
 
+# 首页「最新收录活动」区块里附带的外部情报卡：**不是本站镜像页**，点击跳外站（新窗口）。
+# 只放长期有效、需要反复引用的官方渠道；文案在这里改，改完 sync-site 即生效。
+# kind=external 的卡在前端换成另一种排版（无期间、带「官方」角标、target=_blank）。
+EXTERNAL_CARDS: "list[dict]" = [
+    {
+        "kind": "external",
+        "href": "https://pd.qq.com/s/czzd32n48i",
+        "name": "序列号＆外部活动",
+        "title": "序列号＆外部活动",
+        "zhName": "序列号 ＆ 外部活动",
+        "jaName": "シリアル＆外部イベント",
+        "zhNote": "本站 AI 自动维护 · 每周五检查更新",
+        "jaNote": "当サイトの AI が自動更新・毎週金曜",
+        "zhNote2": "收录：博客 / 广播局 / BugBugNews 的序列号，以及 FANZA 等外部联动",
+        "jaNote2": "ブログ／ラジオ／BugBugNews のシリアル、FANZA などの外部連動",
+        "zhCta": "前往频道 ↗",
+        "jaCta": "チャンネルを開く ↗",
+    },
+]
+
+
 def _latest_events_data(entries: "list[dict] | None" = None) -> dict:
-    """首页「最新收录活动」数据：**只取当期**（開催中イベント 区块），图 + 名 + 期间。
+    """首页「最新收录活动」数据：当期活动（開催中イベント 区块）+ 固定外部情报卡。
 
     与 registry.discover Phase 5 共用 `events.extract_ongoing`：登记与首页展示同一判据，
     结构上不可能出现「登记了但首页没有」。历史活动不会出现在这里（用户 2026-12-11 要求）。
@@ -974,13 +995,13 @@ def _latest_events_data(entries: "list[dict] | None" = None) -> dict:
 
     raw = config.RAW_DIR / page_filename(events_mod.EVENTS_PAGE)
     if not raw.exists():
-        log.warning("[sitegen] 缺 %s 的 raw 快照 → 首页「最新收录活动」本轮为空", events_mod.EVENTS_PAGE)
-        return {"items": []}
+        log.warning("[sitegen] 缺 %s 的 raw 快照 → 首页本轮只给外部情报卡", events_mod.EVENTS_PAGE)
+        return {"items": [dict(c) for c in EXTERNAL_CARDS]}
     try:
         html = raw.read_text(encoding="utf-8", errors="replace")
     except OSError as err:  # noqa: BLE001
         log.warning("[sitegen] 读 %s 失败：%s", raw.name, err)
-        return {"items": []}
+        return {"items": [dict(c) for c in EXTERNAL_CARDS]}
 
     reg = entries if entries is not None else load_registry()
     # 图名映射来自 pending_assets.json（CI 的 assets 步把原站图存成 <hash>.webp）
@@ -1006,6 +1027,8 @@ def _latest_events_data(entries: "list[dict] | None" = None) -> dict:
             "period": it["period"],
             "periodZh": events_mod.period_zh(it["period"]),
         })
+    # 外部情报卡固定排在当期活动之后；即使本轮 events 页没抓到，官方渠道入口也照常给出
+    items.extend({**dict(c), "kind": "external"} for c in EXTERNAL_CARDS)
     return {"items": items}
 
 
@@ -1060,15 +1083,9 @@ layout: doc
   </div>
 </div>
 
+<HomeLatest />
+
 <CategoryCards />
-
-## {latest_ssr}
-
-<LatestSSR />
-
-## {latest_events}
-
-<LatestEvents />
 
 {about}## {recent}
 
