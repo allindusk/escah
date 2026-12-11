@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-08T04:33:10+00:00",
+ "generated_at": "2026-12-11T07:45:30+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2857,
-  "on_disk": 3181,
-  "mapped": 2857,
+  "pending": 2858,
+  "on_disk": 3182,
+  "mapped": 2858,
   "orphan": 324,
-  "total_bytes": 560680,
-  "with_page_refs": 1270
+  "total_bytes": 500833,
+  "with_page_refs": 1271
  },
  "entries": [
   {
@@ -14302,7 +14302,6 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "イベント一覧",
     "キャラクター交換所"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/418abcfe9a3ba3ea.webp"
@@ -14395,7 +14394,6 @@
    "exists": true,
    "pages": [
     "イベント22_レイドイベント『堕威大仏』",
-    "イベント一覧",
     "キャラクター交換所"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/8dfa13fa3b4a4d87.webp"
@@ -15108,6 +15106,17 @@
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/ee5e93e8ecb66869.webp"
+  },
+  {
+   "file": "7406fc9e8e66499c.webp",
+   "name": "イベント96_ＨＯ！ ＨＯ！ リベリオン_banner",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E3838839365FEFBCA8EFBCAFEFBC8120EFBCA8EFBCAFEFBC8120E383AAE38399E383AAE382AAE383B3_62616E6E65722E6A7067.jpg",
+   "bytes": 87730,
+   "exists": true,
+   "pages": [
+    "イベント一覧"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7406fc9e8e66499c.webp"
   },
   {
    "file": "6aa9acc4770220ef.webp",
@@ -19792,7 +19801,7 @@
    "file": "46e09a3748c53202.webp",
    "name": "メイドハータン_Screenshot_20261207_212322",
    "url": "https://escalationheroines.wikiru.jp/attach2/E383A1E382A4E38389E3838FE383BCE382BFE383B3_53637265656E73686F745F32303236313230375F3231323332322E6A7067.jpg",
-   "bytes": 147708,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/46e09a3748c53202.webp"

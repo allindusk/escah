@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-12-08T04:33:10+00:00　|　磁盘 3181 张 / 1 MB　|　对照 2857 条（其中 1270 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-11T07:45:30+00:00　|　磁盘 3182 张 / 0 MB　|　对照 2858 条（其中 1271 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -951,7 +951,7 @@
 | イベント100_超昂×ジブリール！　闇を断つアモーレ_好感度アップボタン | [761a4551a404809a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/761a4551a404809a.webp) | 0 KB | よくある質問 |
 | イベント106_ランスⅥ―学級崩壊―_banner | [ecc6f99aa7605997.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ecc6f99aa7605997.webp) | 0 KB | 限界突破 |
 | イベント107_本当は怖かったはずのグリム童話_banner | [4d9a6b64f320f007.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4d9a6b64f320f007.webp) | 0 KB | - |
-| イベント108_6thアニバーサリー_banner | [418abcfe9a3ba3ea.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/418abcfe9a3ba3ea.webp) | 0 KB | イベント一覧、キャラクター交換所 |
+| イベント108_6thアニバーサリー_banner | [418abcfe9a3ba3ea.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/418abcfe9a3ba3ea.webp) | 0 KB | キャラクター交換所 |
 | イベント108_6thアニバーサリー_banner1 | [4af444b9ba5ac74d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4af444b9ba5ac74d.webp) | 0 KB | - |
 | イベント109_包む夢、抗う鼓動_banner | [b5968e79098fb251.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b5968e79098fb251.webp) | 0 KB | - |
 | イベント12_レイドイベント『ゴールデンハニー』_banner | [e23850071c80ee06.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e23850071c80ee06.webp) | 0 KB | - |
@@ -960,7 +960,7 @@
 | イベント14_レイドイベント『ウールタール』_banner2 | [0b30a124d02d4cb8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0b30a124d02d4cb8.webp) | 0 KB | イベント14_レイドイベント『ウールタール』 |
 | イベント14_レイドイベント『ウールタール』_ウールタール情報 | [002cbf3d35bf2f75.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/002cbf3d35bf2f75.webp) | 0 KB | イベント14_レイドイベント『ウールタール』 |
 | イベント22_レイドイベント『堕威大仏』_banner | [a76de50699937983.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a76de50699937983.webp) | 0 KB | - |
-| イベント22_レイドイベント『堕威大仏』_banner2 | [8dfa13fa3b4a4d87.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8dfa13fa3b4a4d87.webp) | 0 KB | イベント22_レイドイベント『堕威大仏』、イベント一覧 等 3 页 |
+| イベント22_レイドイベント『堕威大仏』_banner2 | [8dfa13fa3b4a4d87.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8dfa13fa3b4a4d87.webp) | 0 KB | イベント22_レイドイベント『堕威大仏』、キャラクター交換所 |
 | イベント22_レイドイベント『堕威大仏』_堕威大仏情報 | [61bd5cc055a10c41.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/61bd5cc055a10c41.webp) | 0 KB | イベント22_レイドイベント『堕威大仏』 |
 | イベント32_レイドイベント『大往嬢』_banner | [9a078e1baf112d31.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9a078e1baf112d31.webp) | 0 KB | - |
 | イベント32_レイドイベント『大往嬢』_banner2 | [04437a822d1d3ae3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/04437a822d1d3ae3.webp) | 0 KB | イベント32_レイドイベント『大往嬢』 |
@@ -1026,6 +1026,7 @@
 | イベント86_殲滅戦_殲滅戦_人数回復リセット | [bd6397e463d810bc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bd6397e463d810bc.webp) | 0 KB | イベント86_殲滅戦 |
 | イベント86_殲滅戦_殲滅戦_討伐報酬確認 | [dceea77a4039b625.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/dceea77a4039b625.webp) | 0 KB | イベント86_殲滅戦 |
 | イベント92_ハロウィンに踊る人形_banner | [ee5e93e8ecb66869.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ee5e93e8ecb66869.webp) | 0 KB | - |
+| イベント96_ＨＯ！ ＨＯ！ リベリオン_banner | [7406fc9e8e66499c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7406fc9e8e66499c.webp) | 86 KB | イベント一覧 |
 | イメージガール・フェリニ_イメージガール・フェリニ | [6aa9acc4770220ef.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6aa9acc4770220ef.webp) | 0 KB | - |
 | イメージガール・フェリニ_イメージガール・フェリニ_sd | [96271d48b7afe33c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/96271d48b7afe33c.webp) | 0 KB | - |
 | イメージガール・フェリニ_イメージガール・フェリニ強化 | [eb62f4b7b49e4027.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/eb62f4b7b49e4027.webp) | 0 KB | - |
@@ -1543,7 +1544,7 @@
 | メイドコイヌ_メイドコイヌ | [4e2c9bc0d1646be8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4e2c9bc0d1646be8.webp) | 0 KB | - |
 | メイドコイヌ_メイドコイヌ02 | [25b75d23dd8c581c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/25b75d23dd8c581c.webp) | 0 KB | - |
 | メイドコイヌ_メイドコイヌ_sd | [2427d0ae7fe48c37.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2427d0ae7fe48c37.webp) | 0 KB | - |
-| メイドハータン_Screenshot_20261207_212322 | [46e09a3748c53202.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/46e09a3748c53202.webp) | 144 KB | - |
+| メイドハータン_Screenshot_20261207_212322 | [46e09a3748c53202.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/46e09a3748c53202.webp) | 0 KB | - |
 | メイドハータン_メイドハータン | [6c79b9bc30161463.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6c79b9bc30161463.webp) | 0 KB | - |
 | メイドハータン_メイドハータン強化 | [1870baeaeae74a98.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1870baeaeae74a98.webp) | 0 KB | - |
 | メイドユリッペ_メイドユリッペ | [be689f8d307ca7f6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/be689f8d307ca7f6.webp) | 0 KB | - |
