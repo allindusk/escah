@@ -104,13 +104,16 @@ node build.mjs preview                     # 预览 4173
 ### 想同步原站的新内容（维护者）
 
 抓取和建站是分开的：**联网抓取只在 GitHub Actions 里做，站点与译文只在本地产生**。
+抓取由你手动触发（Actions 页 Run workflow / `gh workflow run sync-fetch.yml`），
+定时交给自己机器的任务计划程序——GitHub 的 `schedule` 是 UTC 且可能延迟，不如本地定时准。
 
 ```powershell
-# 1. CI 每周自动抓取（时间见 sync-fetch.yml 的 cron，也可在 Actions 页手动触发）：
+gh workflow run sync-fetch.yml --ref main   # 1. 触发 CI 增量抓取
 #    读原站「更新履歴」→ 只抓变更页 / 新页 → 下载新图 → 存档更新履歴 → bot 提交
-git pull                                  # 2. 取回 data/raw、图片与存档
+gh run list --workflow sync-fetch.yml -L 1  # 2. 看这次运行的状态，等它 completed
+git pull                                    # 3. 取回 data/raw、图片与存档
 
-.\local-sync.ps1                          # 3. 全程离线重建：parse → i18n 回贴 → 待译清单 → sync-site
+.\local-sync.ps1                            # 4. 全程离线重建：parse → i18n 回贴 → 待译清单 → sync-site
 ```
 
 **为什么不直接在本地抓？** 原站 2026-10-19 起加了 Cloudflare 无感 JS 挑战，本机 HTTP 直连只会
@@ -154,8 +157,8 @@ escah/
 ```
 
 技术栈：Python 3.11+（httpx / lxml / BeautifulSoup / PyYAML / Pillow）负责抓取解析与译文管理，
-VitePress 1.6（Vue 3）生成中日双语静态站；GitHub Actions 负责每周抓取与版本发布，
-Cloudflare Pages 用同一份产物换 `BASE=/` 重建后直传。
+VitePress 1.6（Vue 3）生成中日双语静态站；GitHub Actions 负责联网抓取与站点部署
+（两者都由手动 / API 触发，不依赖 push 或 cron），Cloudflare Pages 用同一份产物换 `BASE=/` 重建后直传。
 
 ---
 
@@ -163,11 +166,13 @@ Cloudflare Pages 用同一份产物换 `BASE=/` 重建后直传。
 
 - 站点版本号是 `site/.vitepress/theme/components/SiteAccessSwitch.vue` 里的 `SITE_VERSION`
   （页面右下角显示的就是它，以那里为准），玩家可见的更新记录在同目录 `theme/changelog.json`，
-  两者需同步维护。
-- `deploy.yml` 只在 **`SITE_VERSION` 所在文件被改动** 且版本号确实变化时构建并部署；
-  普通提交（译文、文档、原站抓取）不会触发构建，**要上线必须升版本号**，
-  或到 Actions 页手动 Run workflow（无视版本强制部署）。
+  两者需同步维护。**版本号只决定页脚显示，不再触发部署。**
+- `deploy.yml` 只接受**手动 / API 触发**：Actions 页 Run workflow、
+  `gh workflow run deploy.yml --ref main`，或 REST dispatch。普通 `git push` 不会部署，
+  推完要上线就再触发一次；刚抓过原站时先 `git pull --rebase` 再触发，否则部署的是抓取前的旧内容。
 - 版本号每段只允许 0~9，满 9 进位（`1.3.9 → 1.4.0`）。
+- 想定时抓原站：在自己机器的任务计划程序里按本地时间调 `gh workflow run sync-fetch.yml`
+  （详细命令见 `TECHNICAL.md` §10）。
 
 ---
 

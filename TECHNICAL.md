@@ -62,10 +62,12 @@ python -m escah_pipeline.cli sync-site           # 生成站点内容
 cd site && node build.mjs build                  # 换机后验证一次产物（日常开发用 dev，见 §3）
 ```
 
-> 部署不依赖新机：GitHub Actions 用仓库里的 `SITE_VERSION` 与仓库侧 secrets 构建。
+> 部署不依赖新机：GitHub Actions 用仓库侧 secrets 构建，触发方式是手动 / API（见 §10）。
 > CI 侧 secrets：`WIKIRU_COOKIE`、`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`；
 > repository variables：`SEO_ORIGIN`、`GOOGLE_SITE_VERIFICATION`、`BAIDU_SITE_VERIFICATION`。
 > 这些都在 GitHub 仓库设置里，换机后不用改，但**新仓库/新账号要重新配**。
+> 云电脑侧还需要一个能触发工作流的凭据：`gh auth login` 登录，或建一个 fine-grained PAT
+> （Actions: Read and write + Contents: Read）存进环境变量（如 `ESCAH_GH_TOKEN`）。
 
 ## 3. 本地运行
 
@@ -455,13 +457,41 @@ grep -oh 'href=\\"[^\\"]*\.html#[^\\"]*' site/.vitepress/frag/*.zh.json | wc -l
 
 ## 10. 自动化（GitHub Actions）
 
-**`deploy.yml`** — 只在**版本号变化**时构建部署（第一层闸门，零成本）：
+**触发方式（2026-12 起）：两个工作流都只接受手动 / API 触发，不监听 push，也不用 cron。**
 
-- 触发：push 到 `main` 且改动了 `site/.vitepress/theme/components/SiteAccessSwitch.vue`
-  （`SITE_VERSION` 的唯一住所），或手动 Run workflow
-- `check` job 比对推送前后的版本号：变了才 `deploy=true`；**手动触发 / commit message 含 `[deploy]` /
-  读不到版本号 → 一律放行**（宁可多部署一次）
-- ⚠️ 因此普通提交（译文、raw、文档）**不会上线**；要发布必须升版本号，或到 Actions 页手动触发
+| 工作流 | 触发 | 参数 |
+|---|---|---|
+| `deploy.yml` | Actions 页 Run workflow、`gh workflow run deploy.yml --ref main`、REST `…/actions/workflows/deploy.yml/dispatches` | 无 |
+| `sync-fetch.yml` | 同上（文件名换成 `sync-fetch.yml`） | `full`（boolean：逐页比对「最終更新日時」）、`pages`（string：强制重抓指定页名） |
+
+- 为什么不用 push / cron：译文与词表改动大多不升版本号，按版本号触发会把它们挡在门外；
+  提交信息关键词会污染 git 历史（GitHub 没有原生的消息过滤）；GitHub 的 `schedule` 是 UTC
+  且可能延迟几十分钟，跟本地维护节奏对不上。
+- **定时交给云电脑**：Windows 任务计划程序按本地时间调下面的命令（或 REST），比 GitHub cron 准。
+  云电脑到点必须开机，关机则本轮不触发。
+- 触发命令：
+
+```powershell
+gh workflow run deploy.yml --ref main
+gh workflow run sync-fetch.yml --ref main
+gh workflow run sync-fetch.yml --ref main -f pages="キャラクター一覧 装備一覧"
+gh workflow run sync-fetch.yml --ref main -f full=true
+```
+
+```powershell
+# 不装 gh 时用 PAT 调 REST（fine-grained token：Actions: Read and write + Contents: Read）
+$token = $env:ESCAH_GH_TOKEN
+$body = @{ ref = 'main'; inputs = @{ full = $false; pages = '' } } | ConvertTo-Json
+Invoke-RestMethod -Method Post `
+  -Uri 'https://api.github.com/repos/allindusk/escah/actions/workflows/sync-fetch.yml/dispatches' `
+  -Headers @{ Authorization = "Bearer $token"; Accept = 'application/vnd.github+json' } -Body $body
+```
+
+- **发布顺序**：`git push` 之后触发 `deploy.yml`，构建的是 `main` 当前最新提交。刚抓过原站时
+  先等 `sync-fetch` 的 bot 提交、本地 `git pull --rebase`，再触发部署，否则部署的是抓取前的旧内容。
+- 重复触发 `sync-fetch` 无副作用：抓取按 `content_key` 判 unchanged，没变的页不落盘、不提交。
+
+**`deploy.yml`** — 手动触发后构建当前 `main` 的最新提交：
 
 1. checkout + Git LFS 对象缓存与增量 pull
 2. Python 3.11 → `pip install -r requirements.txt` + `pip install -e pipeline`
@@ -474,7 +504,7 @@ grep -oh 'href=\\"[^\\"]*\.html#[^\\"]*' site/.vitepress/frag/*.zh.json | wc -l
    重建前会用 `ESCAH_BASE=/` 重跑一次 `sync-site`：正文片段里的站内绝对链接带生成期 base 前缀，
    不重跑的话根路径部署的镜像站内链接全部 404（成片死链，直接影响收录）
 
-**每周抓取：`sync-recent` 的候选集怎么来（请求预算）**
+**抓取通道：`sync-recent` 的候选集怎么来（请求预算）**
 
 `sync-fetch.yml` 第 ① 步跑 `cli sync-recent`，目标是"用最少请求覆盖所有变更"：
 
@@ -498,7 +528,7 @@ grep -oh 'href=\\"[^\\"]*\.html#[^\\"]*' site/.vitepress/frag/*.zh.json | wc -l
   `content_key` 不一致重抓一次。
 - **变更判定用 `content_key`（正文要素指纹）而不是原始 sha256**：原站每页都内嵌在线人数、
   更新履歴、广告与页脚 `HTML convert time`，直接比 sha256 会**永远判"变了"**（2026-12-08 实测
-  77/77 全 changed，其中 73 页「最終更新日時」一字未动），于是每周白抓白提交。
+  77/77 全 changed，其中 73 页「最終更新日時」一字未动），于是每轮白抓白提交。
   `snapshot.content_key()` 只取 `div#body` 的可见文本 + 全部链接 `href` + 图片 `src` 再哈希：
   广告挪位 / `<br>` 漂移 / 属性洗牌都不影响，正文改一个字或换一张图就变，`unchanged` 才真正生效。
   `sha256` 保留给 parse 的 `parsed_sha256 == sha256`（判断"要不要重解析"），两者用途不同，不要合并。
@@ -511,18 +541,17 @@ grep -oh 'href=\\"[^\\"]*\.html#[^\\"]*' site/.vitepress/frag/*.zh.json | wc -l
 - **探测失败的重试有两道闸**：失败达半数 → 判定为限流/反爬，本轮完全不串行重试；其余最多
   重试 40 页。失败页留在 `recent_state.json` 的 `failed` 里，且**不推进 `last_ok`**。
 
-**每周存档原站更新履歴**（原 `sync-cron.yml`，2026-10-20 起并入 `sync-fetch.yml` 第 ⑤ 步）
+**存档原站更新履歴**（原 `sync-cron.yml`，2026-10-20 起并入 `sync-fetch.yml` 第 ⑤ 步）
 
-每周四 UTC 15:30（`cron: 30 15 * * 4`，日本时间周五 00:30）随抓取一起跑：抓完执行
-`changelog fetch --browser`，有变更则由 escah-bot commit & push `data/upstream/`
-（与 `data/raw` 同一个 `chore(fetch)` 提交）。
+每次触发抓取时，第 ⑤ 步执行 `changelog fetch --browser`，有变更则由 escah-bot commit & push
+`data/upstream/`（与 `data/raw` 同一个 `chore(fetch)` 提交）。
 
-> ⚠️ 这里原本是一条**独立**工作流（`sync-cron.yml`）：它 15:00 跑、抓**之前**归档，
-> `new/update` 计数最有参考价值；但 `sync-fetch.yml` 15:30 抓完后又归档一次，
+> ⚠️ 这里原本是一条**独立**工作流（`sync-cron.yml`）：它在抓取**之前**归档，
+> `new/update` 计数最有参考价值；但 `sync-fetch.yml` 抓完后又归档一次，
 > 写的是同一批文件（`latest.json` / `weekly/<周>.*`）→ 后者把前者的产出覆盖了。
 > 两者做的是同一件事且有先后覆盖关系，故 2026-10-20 删掉前者，存档收敛到这里。
 > 代价是现在的 counts 是**抓取后**的对照结果（多数条目已回落成 `unchanged`）；
-> 想看"这周原站新增/更新了哪些页"，读本轮 `chore(fetch)` 提交与 CI Summary 即可。
+> 想看"这轮原站新增/更新了哪些页"，读本轮 `chore(fetch)` 提交与 CI Summary 即可。
 
 - **抓取分两步**：`changelog fetch --browser` 内部先跑纯 HTTP（含 3 次退避重试），
   被 Cloudflare 拦住才用 playwright chromium 重试。⚠️ 本工作流只在第 ① 步抓取失败时
@@ -599,6 +628,11 @@ grep -oh 'href=\\"[^\\"]*\.html#[^\\"]*' site/.vitepress/frag/*.zh.json | wc -l
 前端版本号常量 `SITE_VERSION` 定义在
 `site/.vitepress/theme/components/SiteAccessSwitch.vue`，更新记录数据位于
 `site/.vitepress/theme/changelog.json`（由 `MirrorChangelog.vue`、`UpdateRecord.vue` 渲染）。
+
+**版本号不再触发部署**（2026-12 起）：`deploy.yml` 只接受手动 / API 触发（见 §10），
+`SITE_VERSION` 只决定页脚显示的数字。玩家可见的改动上线时，仍建议同步递增版本号并补
+`changelog.json`，否则线上内容变了、页脚版本与更新记录还停在旧号；纯文档 / 内部改动可以
+只部署不升号。
 
 源码注释中明确要求：**改动前端后递增 `SITE_VERSION` 并同步维护 `changelog.json`，两者保持一致**。
 

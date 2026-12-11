@@ -10,18 +10,21 @@ name: Fetch Upstream (raw + images)
 #          ③ 解析进度标记 parsed_sha256 **绝不能**由 CI 推进 —— 否则本地 pull 后 parse 会
 #             误判「已解析」而跳过，站点静默用旧内容（见 parse --no-mark 的注释）。
 #
-# ⏸️→▶️ 定时已启用（2026-10-19）：当天手动成功跑通 3 轮（raw / 新页 / 图片全部入库），
-#   证实 Actions 出口能穿过原站 Cloudflare 无感挑战，当初"先手动验证再开定时"的前提已满足。
-#   每周四 UTC 15:30（日本周五 00:30）跑：更新履歴驱动的增量抓取 + 新图入库。
+# ===== 触发方式（2026-12 起）=====
+# 只接受**手动触发**：Actions 页面 Run workflow、`gh workflow run sync-fetch.yml`，
+# 或云电脑的定时任务调 REST `.../actions/workflows/sync-fetch.yml/dispatches`。
+# 不再用 `schedule`：GitHub 定时是 UTC、且可能延迟几十分钟，跟云电脑的本地时间对不上；
+# 定时交给云电脑（Windows 任务计划程序），触发方式就是「带 inputs 的手动触发」。
+#
+#   inputs.full  = true  → 逐页比对「最終更新日時」（全量通道，平时留空走增量）
+#   inputs.pages = "A B" → 强制重抓指定页面名（空格或逗号分隔），用于补漏
 #
 # ---- ⚠️ 2026-10-20：sync-cron.yml 已删除 ----
-#   原先 `Weekly Upstream Changelog` 是单独一条工作流、15:00 跑，只为在**抓之前**
-#   归档「本周原站动了哪些页」（new/update 计数最有参考价值）；本工作流 15:30 跑完
-#   抓取后，第 ⑤ 步又归档一次，写的是同一批文件（latest.json / weekly/<周>.*），
-#   于是前者每周的产出被后者覆盖 —— 实际只保留了"抓之后"的那份。
-#   两条工作流做的是同一件事、且有先后覆盖关系，故删掉前者，周存档收敛到本工作流的第 ⑤ 步。
-#   现在 ⑤ 产出的 counts 是**抓取后**的对照结果（大量条目已回落成 unchanged），
-#   想知道"本周新增/更新了哪些页"看 commit message 与本轮 Summary 里的 `changelog` 输出即可。
+#   原先 `Weekly Upstream Changelog` 是独立工作流、在**抓之前**归档「本周原站动了哪些页」；
+#   本工作流第 ⑤ 步抓完后也归档同一批文件（latest.json / weekly/<周>.*），会把前者覆盖。
+#   两者做同一件事且有先后覆盖关系，故删掉前者，履歴存档收敛到本工作流第 ⑤ 步。
+#   现在 ⑤ 的 counts 是**抓取后**的对照结果（多数条目已回落成 unchanged），
+#   想知道本轮新增/更新了哪些页，看 bot 的 commit message 与本轮 Summary 的 `changelog` 输出。
 #
 # 提交内容（全部入库；data/parsed/ 与图片以外的派生产物一概不入库）：
 #   data/raw/**                页面原始快照（镜像的唯一真值来源）
@@ -30,8 +33,6 @@ name: Fetch Upstream (raw + images)
 #   data/recent_state.json     上次同步窗口（供下次算余量）
 #   data/upstream/**           更新履歴存档 / 构建报告
 on:
-  schedule:
-    - cron: '30 15 * * 4'
   workflow_dispatch:
     inputs:
       full:

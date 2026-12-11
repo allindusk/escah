@@ -1,6 +1,6 @@
 # 增量同步 → 翻译 → 二次精校 → 上线（供大模型执行的作业规程）
 
-> 适用场景：GitHub Actions 定时抓取原站产物后，由**大模型**在本地执行「拉取 → 零网络重建 → 增量翻译 → 二次校对润色 → 验收 → 落地/上线」。
+> 适用场景：GitHub Actions 抓取原站产物后（由用户手动或云电脑定时触发），由**大模型**在本地执行「拉取 → 零网络重建 → 增量翻译 → 二次校对润色 → 验收 → 落地/上线」。
 > 本文件是唯一作业依据；按阶段顺序执行，不要跳步。凡与本文件冲突的临时指令，先停下来问用户。
 
 ---
@@ -108,10 +108,10 @@ Remove-Item data/manifest.merge-theirs.json                # 合并成功后再�
   角色详情页（`characters/<名>`，`category: character-detail`）、装备子页（`equip-NNN`，`category: subpage`）、
   B 宇宙 BOSS 页（`buniv-NNN`，`category: subpage` + `subgroup: b-universe`）、
   主线关卡页（`mq-NNN`，`category: subpage`）。
-  **因此「更新履歴里有新角色，但本地拉不到 raw」通常不是异常**，等下一轮 CI 即可；真缺才人工补。
+  **因此「更新履歴里有新角色，但本地拉不到 raw」通常不是异常**，等下一次触发 CI 即可；真缺才人工补。
 - 仍需人工登记的只有两类：**左侧导航类页面**（会改变站点骨架，必须人工拍板）、
-  `discover` 目录没覆盖到的页（连续两轮 CI 后 `unregistered[]` 仍在）。
-- 登记后**必须推送**：CI 只读 `main` 分支的 `data/registry/pages.yaml`，下一轮 `fetch --mode all` 才会把缺快照的页补齐。
+  `discover` 目录没覆盖到的页（连续两次触发后 `unregistered[]` 仍在）。
+- 登记后**必须推送**：CI 只读 `main` 分支的 `data/registry/pages.yaml`，下一次触发 `fetch --mode all` 才会把缺快照的页补齐。
 - 登记条目格式（照抄同组已有条目）：
 
 ```yaml
@@ -480,18 +480,20 @@ git commit -m "feat(i18n): <一句话说明>" -m "- 具体改动 1" -m "- 自证
 git push origin main
 ```
 
-**部署触发条件（务必知道，避免误以为推了就上线）**：`deploy.yml` 第一道闸门只看
-`site/.vitepress/theme/components/SiteAccessSwitch.vue`（`SITE_VERSION` 所在文件）是否被改动。
+**部署触发条件（务必知道，避免误以为推了就上线）**：`deploy.yml` 只接受**手动 / API 触发**
+（Actions 页 Run workflow、`gh workflow run deploy.yml --ref main`、REST dispatch），
+**普通 `git push` 不会部署**。
 
-- 只提交译文/词表/工具 → **不会部署**（不占 Actions 分钟）。这是常态。
-- 要发版：改 `SITE_VERSION`（该 .vue 文件里）**并同步**在 `site/.vitepress/theme/changelog.json` 加一条记录
-  （项目规矩：两者必须一致）。
-- 应急强制部署：`workflow_dispatch` 或提交信息带 `[deploy]`。
+- 只提交译文/词表/工具 → 不会上线；推完要上线，再触发一次 `deploy.yml`。
+- 触发前确认构建的是最新内容：刚抓过原站要先等 bot 提交并 `git pull --rebase`。
+- 玩家可见的改动上线时，建议同步改 `SITE_VERSION` 并在 `site/.vitepress/theme/changelog.json` 加一条记录
+  （版本号只决定页脚显示，不再触发部署）；纯文档/内部改动可以不升号。
+- 命令与云电脑定时调度的写法见 `TECHNICAL.md` §10。
 
 ### G4. 让 CI 能抓到新登记的页
 
-- `data/registry/pages.yaml` 必须推到 `main`；下一轮 CI 的 `fetch --mode all` 会补抓缺快照的页。
-- 推送后不要期待「立刻」有新图：CI 是每周一轮（`cron: 30 15 * * 4`，UTC 周四 15:30 / 日本周五 00:30），也可在 Actions 页手动 Run。
+- `data/registry/pages.yaml` 必须推到 `main`；下一次触发 `sync-fetch.yml` 时，`fetch --mode all` 会补抓缺快照的页。
+- 推送本身不会自动抓取：要等下一次触发（手动 Run workflow 或云电脑定时任务），也可立刻触发一次。
 
 ---
 
@@ -587,8 +589,8 @@ git add -A; git commit -m "..."; git push origin main
 - [ ] `check_zh.py` 已跑：目标页 E 级（E1/E2/E3）为 0；W2（装备名）未新增；全站 E3 条数未比基线增加（基线见 `glossary/翻译基准.md` §7）
 - [ ] `coverage.py` 显示目标页残留率 ≤0.10%，残留只剩本名/声优/画师/注音
 - [ ] 语义抽样 8～10 条、数值抽查 3 条、结构抽查 1 表 1 链接
-- [ ] `sync-site` 完成；需要上线才动 `SITE_VERSION` + `changelog.json`
-- [ ] 提交信息写明改动与自证数字；已推送（是否需要部署已判断清楚）
+- [ ] `sync-site` 完成；需要上线就触发 `deploy.yml`（`git push` 本身不会部署），玩家可见的改动同步升 `SITE_VERSION` + `changelog.json`
+- [ ] 提交信息写明改动与自证数字；已推送，并按需触发过部署
 
 ---
 
