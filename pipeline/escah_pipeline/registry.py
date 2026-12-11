@@ -659,6 +659,47 @@ def discover(offline: bool = False) -> None:
                 log.info("Phase 4：新登记%s %s → %s", rule["label"], name, slug)
             log.info("Phase 4：%s 新增 %d 个", rule["label"], added)
 
+        # ---- Phase 5: 活动页（**只登记当期**，历史活动不回溯）----
+        # 用户要求（2026-12-11）：从今天起每一期新活动都要镜像，过往活动不用补抓。
+        # 判据来自 イベント一覧 的「開催中イベント」区块本身（见 events.py）：
+        # 该区块只有当期活动，区块一结束就是「開催予定」「過去のイベント」——
+        # 所以"只收这个区块"= "只收当期"，不需要维护任何日期表。
+        # 新页照旧不进左侧栏（category=subpage），入口是活动一览页里的原站链接。
+        from . import events as events_mod
+
+        log.info("Phase 5: 读取「%s」解析当期活动链接…", events_mod.EVENTS_PAGE)
+        text = _page_text(events_mod.EVENTS_PAGE)
+        if text is None:
+            log.warning("Phase 5：拿不到「%s」的正文（raw 缺失或抓取失败）→ 本轮跳过",
+                        events_mod.EVENTS_PAGE)
+        else:
+            nxt = _next_index(pages_by_name, "event")
+            added = 0
+            for it in events_mod.extract_ongoing(text):
+                name = it["name"]
+                if name in pages_by_name or name in nav_names:
+                    continue
+                if added >= MAX_AUTO_REGISTER_PER_RUN:
+                    log.warning("Phase 5：已达单轮上限 %d，其余候选留待下轮：%s",
+                                MAX_AUTO_REGISTER_PER_RUN, name)
+                    break
+                pages_by_name[name] = {
+                    "name": name,
+                    "slug": f"event-{nxt:03d}",
+                    "category": "subpage",
+                    "subgroup": "event",
+                    # watch：活动页在举办期内会持续更新（掉率、追加情报），要跟上增量
+                    "mode": "watch",
+                }
+                # 首页卡片要用展示名/期间；写进注册表便于「历史活动不重抓」时仍能展示旧卡片
+                pages_by_name[name]["event_title"] = it["title"]
+                pages_by_name[name]["event_period"] = it["period"]
+                added += 1
+                nxt += 1
+                log.info("Phase 5：新登记当期活动 %s → event-%03d（%s）",
+                         name, nxt - 1, it["title"])
+            log.info("Phase 5 完成：当期活动新增 %d 个（历史活动不登记）", added)
+
     # 注册表顺序即数据统计/侧栏顺序：保持既有顺序，新条目追加在后（不重排）
     save_registry(list(pages_by_name.values()))
     log.info("注册表已写入 %s（共 %d 页）", config.REGISTRY_FILE, len(pages_by_name))

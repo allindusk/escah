@@ -886,6 +886,86 @@
   }
 }
 
+/* ========== 首页「最新收录活动」：当期活动卡（图 + 名 + 期间） ==========
+   只显示「開催中イベント」区块里的当期活动，数据来自 sitegen 的 latest-events.json */
+.latest-events {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 22px 0 30px;
+}
+.latest-event-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--escah-border);
+  border-radius: var(--escah-radius);
+  text-decoration: none !important;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+.latest-event-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--escah-shadow-hover);
+  border-color: var(--escah-pink-soft);
+}
+.latest-event-card:focus-visible {
+  outline: 2px solid var(--escah-pink);
+  outline-offset: 2px;
+}
+.latest-event-card[aria-disabled='true'] {
+  cursor: default;
+}
+.latest-event-banner {
+  display: block;
+  aspect-ratio: 264 / 148;
+  width: 100%;
+  background: var(--vp-c-bg);
+}
+.latest-event-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.latest-event-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--escah-pink);
+  font-size: 20px;
+  font-weight: 700;
+}
+.latest-event-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px 14px;
+  min-width: 0;
+}
+.latest-event-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--vp-c-text-1);
+  word-break: break-word;
+}
+.latest-event-ja {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--vp-c-text-2);
+  word-break: break-word;
+}
+.latest-event-period {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--vp-c-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
 .recent-updates { display: flex; flex-direction: column; gap: 8px; }
 .recent-updates .item {
   display: flex; align-items: center; gap: 12px;

@@ -90,6 +90,7 @@ def run_local_sync(
     translate: bool = True,
     char_fill: bool = True,
     extract: bool = True,
+    tm_reuse: bool = True,
     site: bool = True,
     fresh: bool = False,
     rebuild_i18n: bool = False,
@@ -104,6 +105,8 @@ def run_local_sync(
       translate    False = 跳过 i18n build/char-fill
       char_fill    False = 跳过角色 JSON 的 zh 回填
       extract      False = 不生成待译清单
+      tm_reuse     True  = build 后先跑翻译记忆（同句复用），再出待译清单
+                           （活动页每期"换皮不换骨"，复用率决定这一期要译多少）
       site         False = 不跑 sync-site
       fresh        True = build 不回贴旧译文（全量重翻，慎用）
       dry_run      只报告将要做什么，不写任何盘
@@ -138,6 +141,7 @@ def run_local_sync(
         "i18n_built": [],
         "todo_files": [],
         "lost_translations": {},
+        "tm_reused": 0,
         "pending_assets_missing": [],
         "sync_site": False,
     }
@@ -225,6 +229,15 @@ def run_local_sync(
         if char_fill and not dry_run:
             char_fill_all()
 
+    # ---- ②b 翻译记忆复用：同句直接搬已审译文（活动页跨期的主要省力点）----
+    if tm_reuse and translate and not dry_run and report["i18n_built"]:
+        from .tm import apply as tm_apply
+
+        tm_stats = tm_apply(slugs=report["i18n_built"], dry_run=False)
+        report["tm_reused"] = tm_stats.get("filled_total", 0)
+        log.info("[local-sync] 翻译记忆复用 %d 条（同一句全站只留一种译法）",
+                 report["tm_reused"])
+
     # ---- ③ 待译清单（只针对本轮 build 过的页）----
     if extract and not dry_run:
         todo_slugs = [s for s in report["i18n_built"] if has_i18n(s)]
@@ -278,6 +291,7 @@ def cmd_local_sync(args) -> int:
         translate=not args.no_translate,
         char_fill=not args.no_char_fill,
         extract=not args.no_extract,
+        tm_reuse=not getattr(args, "no_tm", False),
         site=not args.no_site,
         fresh=args.fresh,
         rebuild_i18n=getattr(args, "rebuild_i18n", False),

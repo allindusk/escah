@@ -147,6 +147,9 @@ def build_parser() -> argparse.ArgumentParser:
     pls.add_argument("--no-translate", action="store_true", help="跳过 i18n build / char-fill")
     pls.add_argument("--no-char-fill", action="store_true", help="跳过角色 JSON 的 zh 回填")
     pls.add_argument("--no-extract", action="store_true", help="不生成待译清单")
+    pls.add_argument("--no-tm", action="store_true",
+                     help="跳过翻译记忆复用（默认复用：同一句日文直接搬已审译文，"
+                          "活动页跨期靠它省时间并保持译法统一）")
     pls.add_argument("--no-site", action="store_true", help="不跑 sync-site")
     pls.add_argument("--dry-run", action="store_true", help="只报告将要做什么，不写盘")
 
@@ -159,7 +162,8 @@ def build_parser() -> argparse.ArgumentParser:
     pi = sub.add_parser("i18n", help="key 化 i18n：模板+双语 JSON（取代 zh_patch 正则替换）")
     pi.add_argument("action", choices=["build", "migrate", "extract", "extract-dedup", "verify-links",
                                         "fill", "char-fill", "glossary-fill", "apply-dedup",
-                                        "repair-glossary", "fix-br", "phrase-fill", "retain-scan"],
+                                        "repair-glossary", "fix-br", "phrase-fill", "retain-scan",
+                                        "tm-apply", "tm-report"],
                     help="build=生成模板+JSON；migrate=旧[N]译文按页迁移；extract=生成按页待译清单；"
                          "extract-dedup=生成跨页去重待译清单(每句只译一次)；fill=从<日期>_translated.txt回填；"
                          "char-fill=角色JSON补zh；glossary-fill=把词汇表已覆盖的词一次性填进各页i18n(真值)；"
@@ -324,6 +328,13 @@ def main(argv: list[str] | None = None) -> None:
             # 把词表回补到「已译但残留日文术语」的译文上，消除这部分条目的反复重译。
             # 默认 dry-run，需 --apply 才写盘。
             i18n.repair_glossary_residue(apply=getattr(args, "apply", False))
+        elif args.action == "tm-apply":
+            # 活动页跨期复用：日文原文完全一致才自动填（数字不同的近似句只进 tm-report）
+            from . import tm
+            tm.apply(slugs=args.pages, dry_run=not getattr(args, "apply", False))
+        elif args.action == "tm-report":
+            from . import tm
+            tm.report(slugs=args.pages)
         elif args.action == "fix-br":
             # 一次性规范化：按 ja 的段落结构重建 zh 的换行，使全站段结构严格对齐。
             # 对齐后 build 回贴即纯文本匹配，不会再出现「越 build 越错位」的连锁问题。

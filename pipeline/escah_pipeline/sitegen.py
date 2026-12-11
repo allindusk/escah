@@ -835,6 +835,9 @@ def sync_site() -> None:
     # 首页「最新收录 SSR」：每次构建按 data/parsed/characters 的实装日重算，
     # 新角色同步进仓库后首页自动跟随，md 里只放组件占位、不写死名单。
     _dump("latest-ssr.json", _latest_ssr_data())
+    # 首页「最新收录活动」：数据只认 イベント一覧 的「開催中イベント」区块（见 events.py），
+    # 与 registry.discover Phase 5 同一判据 —— 登记与展示不会各自跑偏。
+    _dump("latest-events.json", _latest_events_data(entries))
     # site-terms.json：前端浮窗的术语/规则数据源。retain_ja_rows 由 retain.py 生成，
     # 保证「值保留日文」的名单只有一份（后端改名单，前端自动跟随，不再各抄一份）。
     _gloss = _load_glossary()
@@ -961,11 +964,57 @@ def _latest_ssr_data(limit: int = 5) -> dict:
     return {"items": items[:limit]}
 
 
+def _latest_events_data(entries: "list[dict] | None" = None) -> dict:
+    """首页「最新收录活动」数据：**只取当期**（開催中イベント 区块），图 + 名 + 期间。
+
+    与 registry.discover Phase 5 共用 `events.extract_ongoing`：登记与首页展示同一判据，
+    结构上不可能出现「登记了但首页没有」。历史活动不会出现在这里（用户 2026-12-11 要求）。
+    """
+    from . import events as events_mod
+
+    raw = config.RAW_DIR / page_filename(events_mod.EVENTS_PAGE)
+    if not raw.exists():
+        log.warning("[sitegen] 缺 %s 的 raw 快照 → 首页「最新收录活动」本轮为空", events_mod.EVENTS_PAGE)
+        return {"items": []}
+    try:
+        html = raw.read_text(encoding="utf-8", errors="replace")
+    except OSError as err:  # noqa: BLE001
+        log.warning("[sitegen] 读 %s 失败：%s", raw.name, err)
+        return {"items": []}
+
+    reg = entries if entries is not None else load_registry()
+    # 图名映射来自 pending_assets.json（CI 的 assets 步把原站图存成 <hash>.webp）
+    pending: dict = {}
+    pending_path = config.DATA_DIR / "pending_assets.json"
+    if pending_path.exists():
+        try:
+            pending = json.loads(pending_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001 清单坏了不该拖垮构建
+            pending = {}
+
+    items: "list[dict]" = []
+    for it in events_mod.extract_ongoing(html):
+        name = it["name"]
+        banner = it.get("banner") or ""
+        local = pending.get(urljoin(config.SOURCE_BASE, banner), "") if banner else ""
+        items.append({
+            "name": name,
+            "title": it["title"],
+            "zhName": pagetitles.title_for(name) or it["title"],
+            "slug": events_mod.registered_slug(reg, name) or "",
+            "icon": f"img/{local}" if local else "",
+            "period": it["period"],
+            "periodZh": events_mod.period_zh(it["period"]),
+        })
+    return {"items": items}
+
+
 def _home_md(locale: str, stats: dict) -> str:
     if locale == "zh":
         hero_title, hero_tag, recent = "超昂大战 Escalation Heroines", "攻略 Wiki 中日双语镜像站", "镜像站更新记录"
         pages_label, chars_label = "镜像页面", "收录角色"
         latest_ssr = "最新收录 SSR"
+        latest_events = "最新收录活动"
         about = """## 关于本站
 
 本站是日文攻略 Wiki「超昂大戦エスカレーションヒロインズ 攻略 Wiki」（escalationheroines.wikiru.jp）的非官方**中日双语镜像**：把原站的攻略页面同步过来并译成中文，角色数据、必杀技 / 固有特效一览、觉醒与装备、Raid 与活动、用语对照等都能直接在这里查。
@@ -983,6 +1032,7 @@ def _home_md(locale: str, stats: dict) -> str:
         hero_title, hero_tag, recent = "超昂大戦エスカレーションヒロインズ", "攻略 Wiki 日中バイリンガルミラー", "ミラーサイト更新履歴"
         pages_label, chars_label = "ミラーページ", "収録キャラクター"
         latest_ssr = "新着SSR"
+        latest_events = "開催中のイベント"
         about = """## このサイトについて
 
 当サイトは「超昂大戦エスカレーションヒロインズ 攻略 Wiki」（escalationheroines.wikiru.jp）の非公式**日中バイリンガルミラー**です。原作 Wiki の攻略ページを同期し、中国語訳を併記しています。キャラクターデータ、必殺技／固有効果一覧、覚醒・装備、レイド・イベント、用語対照表などをそのまま閲覧できます。
@@ -1015,6 +1065,10 @@ layout: doc
 ## {latest_ssr}
 
 <LatestSSR />
+
+## {latest_events}
+
+<LatestEvents />
 
 {about}## {recent}
 
