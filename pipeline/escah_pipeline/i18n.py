@@ -847,10 +847,17 @@ def _normalize_link_href(href: str) -> "tuple[str, str]":
     # 站内跳转：faq.html / raid.html → /escah/zh/faq.html
     # 角色页（エスカレイヤー.html）→ /escah/zh/characters/エスカレイヤー.html
     # 不加 target：默认同标签（业内）跳转，中键/Ctrl+点击才新标签页打开。
-    base = href.split("#", 1)[0].rstrip("/").split("/")[-1]
+    # ⚠️ 必须保留 #anchor：原站大量交叉引用指向**目标页的某个小节**
+    #    （如 faq.html#j94259ea，锚点由解析期把 anchor_super 落成 <span id>）。
+    #    这里原来按 "#" 切段后只取文件名、把锚点整段丢掉，于是中文页所有
+    #    「跳某页某小节」的链接都退化成跳页首（用户 2026-12-12 报障：全站
+    #    跨页锚点全失效）。锚点原样拼回，交给浏览器/VitePress 定位。
+    path, sep, anchor = href.partition("#")
+    base = path.rstrip("/").split("/")[-1]
     if not base:
         return href, ""
-    return config.SITE_BASE + _insert_char_dir("zh/" + base), ""
+    frag = (sep + anchor) if sep else ""
+    return config.SITE_BASE + _insert_char_dir("zh/" + base + frag), ""
 
 
 # 站内页面链接（跳到镜像站内页）→ 中文页面名映射。
@@ -4848,13 +4855,32 @@ def _set_block_html(el: "_Element", html_str: str, fmt_runs=None, fmt_zh: str = 
     html_str 中的换行占位符 _BR_PH 在此统一还原为 <br>（排版随 blk 字符串携带）。
     fmt_runs：压平前用 _collect_fmt_runs 抽出的行内排版记号，写入后按文本套回；
     fmt_zh：该块的整段译文（按 _BR_PH 分段），供「整段排版」候选定位。
+
+    ⚠️ 块内 id 锚点必须存活：原站把每个小节的跳转目标写成
+    `<a class="anchor_super" id="j94259ea">†</a>`（sitegen 已换成 `<span id>`），
+    整块纯文本化会把这些 id 一起清掉 —— 于是「跳到某页某小节」的链接虽然带
+    `#id`，落地页却找不到目标，只能停在页首（用户 2026-12-12 报障「锚点被删」）。
+    这里把块内原有的 id 以空 <span> 的形式补回块首（视觉零影响），保证任何
+    指向该块的锚点都能定位。
     """
     # 换行占位符 → 真实 <br>：让「排版」成为 blk 字符串自身属性，与句尾链接/
     # 角色名浮窗等后处理彻底正交（链接只在下一个标签 '<' 之前插入，互不干扰）。
     html_str = html_str.replace(_BR_PH, "<br>")
+    # 收集将被清掉的 id 锚点（el 自身的 id 保留在元素上，不重复补）
+    keep_ids = []
+    for node in el.iter():
+        if node is el:
+            continue
+        nid = node.get("id")
+        if nid and f'id="{nid}"' not in html_str and nid not in keep_ids:
+            keep_ids.append(nid)
     for child in list(el):
         el.remove(child)
     el.text = None
+    if keep_ids:
+        html_str = "".join(
+            f'<span id="{_html.escape(i, quote=True)}"></span>' for i in keep_ids
+        ) + html_str
     frags = lxml_html.fragments_fromstring(html_str)
     # fragments_fromstring 在片段以文本开头时会把首个文本节点作为列表首项
     first = True
