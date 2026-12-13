@@ -32,7 +32,7 @@ const HOVER_SECTIONS = ['プロフィール', '基本ステータス', '詳細�
 const HOVER_LEFT = ['プロフィール', '基本ステータス', '詳細ステータス']   // 人物档案 + 基础属性 + 详细属性
 const HOVER_RIGHT = ['必殺技', '固有効果']                                  // 必杀技 + 固有效果
 const { t, isZh } = useI18n()
-const { lang } = useData()
+const { lang, page } = useData()
 
 const data = ref<CharData | null>(null)
 const loading = ref(false)
@@ -113,6 +113,29 @@ function onCharClick(e: MouseEvent): void {
   e.preventDefault()
   e.stopPropagation()
   store.pin(name)
+}
+
+// 角色详情页地址：左键点击只弹浮窗，「打开完整详情页」/ 鼠标中键才走这里
+function detailUrl(name: string): string {
+  const prefix = lang.value.startsWith('zh') ? 'zh' : 'ja'
+  return withBase(`/${prefix}/characters/${encodeURIComponent(name)}.html`)
+}
+
+// 中键点击角色引用：与左键（弹浮窗）区分，直接在新标签页打开角色详情页。
+// · click 事件只对应左键，中键走 auxclick；
+// · 中键按下会让浏览器进入「自动滚动」模式（页面中间出现十字箭头），
+//   所以在 mousedown 阶段拦掉默认行为；auxclick 照常触发。
+function onCharAuxClick(e: MouseEvent): void {
+  if (e.button !== 1) return
+  const name = findChar(e.target)
+  if (!name) return
+  e.preventDefault()
+  e.stopPropagation()
+  window.open(detailUrl(name), '_blank', 'noopener,noreferrer')
+}
+
+function onCharMiddleDown(e: MouseEvent): void {
+  if (e.button === 1 && findChar(e.target)) e.preventDefault()
 }
 
 /* 固定（pinned）窗是「透明遮罩」状态：遮罩 pointer-events:none，页面照常可点。
@@ -360,6 +383,51 @@ function onHoverViewportChange() {
   if (store.visible && store.mode === 'hover') placeHover()
 }
 
+/* 手机端固定窗头部要完整显示「译名 + 稀有度徽标」和「本名」：
+   名字过长时按 0.5px 递减字号直到整串放得下（而不是被省略号截断），最小 10px。
+   桌面端不处理——头部空间足够，保持统一字号（同时清掉手机端残留的内联字号）。 */
+const NAME_MIN_FONT = 10
+
+function fitName(el: HTMLElement | null, min: number): void {
+  if (!el) return
+  el.style.fontSize = '' // 先还原 CSS 基准字号，避免上一次缩过头的值影响本次测量
+  let size = parseFloat(getComputedStyle(el).fontSize) || 14
+  let guard = 40 // 15px → 10px 只需 10 步，留足余量防死循环
+  // nowrap + overflow:hidden 下：scrollWidth = 文本宽度，clientWidth = 可用宽度
+  while (el.scrollWidth > el.clientWidth + 0.5 && size > min && guard-- > 0) {
+    size -= 0.5
+    el.style.fontSize = `${size}px`
+  }
+}
+
+function fitMobileNames(): void {
+  const title = document.querySelector<HTMLElement>('.char-modal-header .title')
+  const zh = document.querySelector<HTMLElement>('.char-modal-header .name-zh')
+  const ja = document.querySelector<HTMLElement>('.char-modal-header .name-ja')
+  const badge = document.querySelector<HTMLElement>('.char-modal-header .rarity-badge')
+  if (!window.matchMedia('(max-width: 767px)').matches) {
+    for (const el of [zh, ja]) if (el) el.style.fontSize = ''
+    return
+  }
+  if (!title) return
+  /* 译名要和同一行的稀有度徽标一起量：徽标宽度固定，译名吃掉剩下的部分。
+     只按「自己盒子宽度」量会让徽标先被折到下一行，再按折行后的整行宽度算，永远量不准。 */
+  if (zh) {
+    zh.style.fontSize = ''
+    const badgeW = badge ? badge.getBoundingClientRect().width : 0
+    const gap = parseFloat(getComputedStyle(title).columnGap) || 6
+    const room = title.clientWidth - badgeW - gap
+    let size = parseFloat(getComputedStyle(zh).fontSize) || 15
+    let guard = 40
+    while (zh.scrollWidth > room + 0.5 && size > NAME_MIN_FONT && guard-- > 0) {
+      size -= 0.5
+      zh.style.fontSize = `${size}px`
+    }
+  }
+  // 本名独占一行，按自身可用宽度量即可
+  fitName(ja, NAME_MIN_FONT)
+}
+
 // 在「人物档案」(プロフィール) 末尾追加「实装日期」一行：
 // 数据取角色 JSON 顶层 release_date（原样，可能为空）；中文站标签显示「实装日期」，日文站显示「実装日」。
 function withReleaseRow(rows: Cell[][]): Cell[][] {
@@ -498,24 +566,65 @@ function charSectionZh(label: string): string {
   return label
 }
 
+/* 角色 JSON 的加载。
+   旧版有三个会「卡在加载中/串数据」的坑（用户 2026-12-13 反馈同一页偶发）：
+     1. 缓存命中的分支直接 return，没把上一次未完成请求留下的 loading 清掉
+        → 悬停一个已缓存的角色也一直显示「加载中…」；
+     2. 并发请求共用 loading/loadError，A 的失败会让正在显示 B 的浮窗报「加载失败」；
+     3. 慢的旧请求回来时会覆盖新请求的状态。
+   现在：同一角色只发一次请求（pending 去重）；只有「最后一次」请求能写状态（loadSeq）；
+   缓存命中立即清掉 loading/error；请求超过 12s 主动 abort，宁可报错也不无限转圈。 */
+const pending = new Map<string, Promise<CharData>>()
+const LOAD_TIMEOUT = 12000
+let loadSeq = 0
+
+function fetchChar(name: string): Promise<CharData> {
+  const hit = pending.get(name)
+  if (hit) return hit
+  const ctrl = new AbortController()
+  const timer = window.setTimeout(() => ctrl.abort(), LOAD_TIMEOUT)
+  const p = (async () => {
+    try {
+      const res = await fetch(withBase(`/data/char/${encodeURIComponent(name)}.json`), {
+        signal: ctrl.signal,
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      const json = (await res.json()) as CharData
+      cache.set(name, json)
+      return json
+    } finally {
+      window.clearTimeout(timer)
+    }
+  })()
+  pending.set(name, p)
+  p.then(
+    () => pending.delete(name),
+    () => pending.delete(name),
+  )
+  return p
+}
+
 async function load(name: string) {
-  if (cache.has(name)) {
-    data.value = cache.get(name)!
+  const seq = ++loadSeq
+  const cached = cache.get(name)
+  if (cached) {
+    data.value = cached
+    loading.value = false
+    loadError.value = false
     return
   }
+  data.value = null
   loading.value = true
   loadError.value = false
-  data.value = null
   try {
-    const res = await fetch(withBase(`/data/char/${encodeURIComponent(name)}.json`))
-    if (!res.ok) throw new Error(String(res.status))
-    const json = (await res.json()) as CharData
-    cache.set(name, json)
-    if (store.name === name) data.value = json
+    const json = await fetchChar(name)
+    if (seq !== loadSeq) return // 期间又切了角色：结果作废，状态归最新那次请求管
+    data.value = json
   } catch {
+    if (seq !== loadSeq) return
     loadError.value = true
   } finally {
-    loading.value = false
+    if (seq === loadSeq) loading.value = false
   }
 }
 
@@ -524,6 +633,26 @@ watch(
   () => [store.name, store.visible] as const,
   ([name, vis]) => {
     if (name && vis) load(name)
+  },
+)
+
+// 固定窗出现 / 换角色 / 数据到达后，按可用宽度重算名字字号（手机端才生效）
+watch(
+  () => [store.visible, store.mode, data.value] as const,
+  async ([vis, mode]) => {
+    if (!vis || mode !== 'pinned') return
+    await nextTick()
+    fitMobileNames()
+  },
+)
+
+// 路由切换到别的页面时收起浮窗：浮窗是 Teleport 到 body 的固定层，不会随页面切换自动消失
+// （用户 2026-12-13 反馈 PC 端按返回翻了页、浮窗还挂在顶部）。用 close(true)：此时不要再
+// back()，否则会把刚发生的导航撤销掉。
+watch(
+  () => page.value.relativePath,
+  () => {
+    if (store.visible) store.close(true)
   },
 )
 
@@ -568,13 +697,18 @@ onMounted(() => {
   document.addEventListener('mouseover', onCharOver)
   document.addEventListener('mousemove', onCharMove)
   document.addEventListener('click', onCharClick)
+  document.addEventListener('auxclick', onCharAuxClick)
+  document.addEventListener('mousedown', onCharMiddleDown)
   document.addEventListener('mousedown', onDocMouseDown)
   document.addEventListener('click', onDocClickOutside)
   window.addEventListener('resize', onHoverViewportChange)
+  window.addEventListener('resize', fitMobileNames)
+  // 返回键拦截在 charModalStore.ts 模块求值时装好（早于 VitePress 路由），这里不用再挂
   window.addEventListener('scroll', onHoverViewportChange, true)
 })
 onUnmounted(() => {
   window.removeEventListener('resize', onHoverViewportChange)
+  window.removeEventListener('resize', fitMobileNames)
   window.removeEventListener('scroll', onHoverViewportChange, true)
 })
 onUnmounted(() => {
@@ -584,15 +718,14 @@ onUnmounted(() => {
   document.removeEventListener('mouseover', onCharOver)
   document.removeEventListener('mousemove', onCharMove)
   document.removeEventListener('click', onCharClick)
+  document.removeEventListener('auxclick', onCharAuxClick)
+  document.removeEventListener('mousedown', onCharMiddleDown)
   document.removeEventListener('mousedown', onDocMouseDown)
   document.removeEventListener('click', onDocClickOutside)
   document.documentElement.classList.remove(SHEET_OPEN_CLASS)
 })
 
-const detailHref = computed(() => {
-  const prefix = lang.value.startsWith('zh') ? '/zh/' : '/ja/'
-  return withBase(`/${prefix.slice(1)}characters/${encodeURIComponent(store.name)}.html`)
-})
+const detailHref = computed(() => detailUrl(store.name))
 
 const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.icon}`) : ''))
 </script>
@@ -606,13 +739,20 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
         <div class="char-modal" :style="modalStyle" @mouseenter="onModalEnter" @mouseleave="onModalLeave">
           <div class="char-modal-header" :style="{ cursor: store.pinned ? 'move' : 'default' }" @mousedown="startDrag">
             <img v-if="avatarSrc" class="char-avatar" :src="avatarSrc" :alt="store.name" loading="lazy" />
-            <span class="title"><span class="name-zh">{{ nameZh }}</span><span v-if="nameJa" class="name-ja">{{ nameJa }}</span></span>
-            <span v-if="data?.rarity" class="rarity-badge" :class="data.rarity">{{ data.rarity }}</span>
+            <!-- 稀有度徽标放在标题内、紧跟译名：手机端「译名 + 徽标」同一行、本名第二行；
+                 桌面端用 flex order 把它排到本名之后（见 custom.css）。 -->
+            <span class="title"
+              ><span class="name-zh">{{ nameZh }}</span
+              ><span v-if="data?.rarity" class="rarity-badge" :class="data.rarity">{{ data.rarity }}</span
+              ><span v-if="nameJa" class="name-ja">{{ nameJa }}</span></span
+            >
             <span class="spacer"></span>
             <span v-if="store.pinned" class="hint">{{ t('modal.dragHint') }}</span>
             <div class="char-modal-actions">
-              <a class="fullpage" :href="detailHref" target="_blank" rel="noopener noreferrer" @click="store.close()">{{ t('modal.fullPage') }}</a>
-              <button @click="store.togglePin()">{{ store.pinned ? t('modal.unpin') : t('modal.pin') }}</button>
+              <!-- 手机端要和其他内容挤在同一行，故另给一个短文案（见 mobile.css） -->
+              <a class="fullpage" :href="detailHref" target="_blank" rel="noopener noreferrer" :title="t('modal.fullPage')" @click="store.close(true)"
+                ><span class="label-long">{{ t('modal.fullPage') }}</span><span class="label-short">{{ t('modal.fullPageShort') }}</span></a
+              >
               <button @click="store.close()">{{ t('modal.close') }}</button>
             </div>
           </div>
@@ -710,7 +850,7 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
 .column { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .section { min-width: 0; }
 .char-modal-header .char-avatar {
-  width: 34px; height: 34px; border-radius: 8px;
+  width: 48px; height: 48px; border-radius: 10px;
   object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.4);
   flex: 0 0 auto; background: rgba(255, 255, 255, 0.15);
 }

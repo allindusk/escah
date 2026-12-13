@@ -24,7 +24,10 @@
     --escah-safe-bottom: 0px;
     /* 顶栏压矮：390×844 的屏上，64px 顶栏太奢侈 */
     --vp-nav-height: 56px;
-    --vp-nav-logo-height: 32px;
+    /* 头像 40px：与桌面端同尺寸。旧值 32px 在 56px 顶栏里上下各空 12px，
+       看着「空荡荡」（用户 2026-12-13 反馈）；40px 后上下各 8px，和左右两侧的
+       24px 开关、44px 汉堡在视觉重量上更均衡。 */
+    --vp-nav-logo-height: 40px;
     /* 本地导航条高度（锚点偏移计算用）。
        2026-11-26：移动端整条 VPLocalNav 已隐藏（「全站页面」改挂左下角悬浮按钮、
        「返回顶部」移到底部上一页/下一页同一行），所以这里归零 —— 锚点偏移只剩顶栏。 */
@@ -48,8 +51,8 @@
   /* logo 尺寸兜底：--vp-nav-logo-height 万一失效，不能让 <img> 退回原图尺寸 */
   .VPNavBarTitle .logo,
   .VPNavBar .logo {
-    width: 32px !important;
-    height: 32px !important;
+    width: 40px !important;
+    height: 40px !important;
   }
 
   /* 锚点跳转留白：顶栏 + 本地导航条，否则标题会被两条 bar 盖住。
@@ -71,7 +74,23 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 46vw;
+    /* 2026-12-13：原来按 46vw / 38vw（≤420）限宽，360px 屏上只剩 ~89px 给文字，
+       「超昂大战 Wiki」被切掉（用户手机实测）。改成按顶栏右侧控件的实际占用来留位：
+       左内距 24 + 右内距 6 + 语言 44 + 间距 6 + 明暗 44 + 间距 6 + 汉堡 48 + 余量 18 ≈ 196。
+       ≥342px 的屏站名可以完整显示，更窄才走到省略号。 */
+    max-width: calc(100vw - 196px);
+    min-width: 0;
+  }
+  /* 站名文本自己是 flex 子项，默认 min-width:auto 不会收缩 → 被外层硬裁且没有省略号 */
+  .VPNavBarTitle .title span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* 汉堡固定 44×44：站名变长时不能把它压扁（320px 上曾被测到 16px） */
+  .VPNavBarHamburger {
+    flex: none;
   }
   /* 2026-11-26：padding-left 归零 —— 原来 14px 让头像/站名比正文左缘（24px）多缩进 14px，
      看着"没对齐"。现在 logo 左缘 = 正文左缘 = .wrapper 的 24px。 */
@@ -912,29 +931,49 @@
     border: none !important;
     animation: none;
   }
-  /* 头部：手机上标题占第一行、三个操作平分第二行。
-     （旧版只说“缩小字号”，三个按钮挤在一行 → 中文按钮被压成一字一竖排，
-       实测头部被撑到 200px 高，头像旁的标题也被挤成两行。） */
+  /* 头部：整行「头像 / 名字＋稀有度 / 两颗按钮」，只占两行文字的高度，
+     省下的纵向空间全给正文（用户 2026-12-13 要求）。
+     旧版 flex + 「标题 flex:1 撑开 + 稀有度贴最右」会把名字和 SSR 拉出一大段空白。 */
   .char-modal-header {
-    flex-wrap: wrap;
-    gap: 8px 10px;
-    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: 'avatar title actions';
+    align-items: center;
+    gap: 2px 10px;
+    padding: 8px 12px;
+  }
+  /* 头像≈两行文字高（scoped 样式写死 34px，须 !important） */
+  .char-modal-header .char-avatar {
+    grid-area: avatar;
+    width: 46px !important;
+    height: 46px !important;
+    border-radius: 10px !important;
   }
   .char-modal-header .spacer {
     display: none;
   }
-  /* 标题：手机端竖排两行（上＝译名、下＝本名），各自单行省略号截断。
-     旧版把「译名（本名）」拼在同一串里，窄屏放不下就整体折行，长名字能占到三行，
-     把头部撑到 3 行高（用户反馈）。现在最多固定两行，头像/稀有度都留在第一行。 */
+  /* 标题：第一行「译名 + 稀有度徽标」，第二行本名（flex-wrap + 本名强制占满整行）。
+     旧版把「译名（本名）」拼成同一串，窄屏放不下就整体折行撑高头部；现在最多两行。 */
   .char-modal-header .title {
-    flex: 1 1 auto;
+    grid-area: title;
     min-width: 0;
     max-width: 100%;
     font-size: 15px;
     line-height: 1.3;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 2px;
+  }
+  .char-modal-header .title .name-zh {
+    order: 1;
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+  .char-modal-header .title .name-ja {
+    order: 3;
+    flex: 1 1 100%;
   }
   .char-modal-header .title .name-zh,
   .char-modal-header .title .name-ja {
@@ -949,32 +988,42 @@
   /* 两行展示时不需要括号（括号只在桌面端同一行时才有意义） */
   .char-modal-header .title .name-ja::before,
   .char-modal-header .title .name-ja::after { content: none !important; }
-  /* 稀有度徽标固定在最右侧、单行显示：不加 nowrap 时它会被压成 15px 宽，
-     「SSR」竖排成一行一个字（实测宽度 15×26）。 */
-  .char-modal-header .rarity-badge {
+  /* 稀有度徽标：紧跟译名同一行，缩到与 15px 名字相称的尺寸。
+     不加 nowrap 时它会被压成 15px 宽、「SSR」竖排成一行一个字（实测宽度 15×26）。 */
+  .char-modal-header .title .rarity-badge {
+    order: 2;
     flex: 0 0 auto;
+    margin: 0;
     white-space: nowrap;
     align-self: center;
-    padding: 2px 7px;
-    font-size: 14px;
-    line-height: 1.5;
-    border-radius: 8px;
+    padding: 1px 5px;
+    font-size: 12px;
+    line-height: 1.4;
+    border-radius: 6px;
   }
   .char-modal-header .hint {
     display: none;
   }
+  /* 「打开完整详情页」换短文案「详情页」：整颗按钮要和头像、名字挤在同一行 */
   .char-modal-actions {
-    width: 100%;
-    gap: 8px;
+    grid-area: actions;
+    align-self: center;
+    gap: 6px;
+  }
+  .char-modal-actions .label-long {
+    display: none;
+  }
+  .char-modal-actions .label-short {
+    display: inline;
   }
   .char-modal-actions > * {
-    flex: 1 1 0;
+    flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
-    padding: 8px 6px;
-    font-size: 14px;
+    min-height: 34px;
+    padding: 4px 9px;
+    font-size: 13px;
     line-height: 1.2;
     white-space: nowrap;
     text-align: center;
@@ -1084,11 +1133,9 @@
     width: 40px !important;
     height: 40px !important;
   }
-  /* ≤420：顶栏塞了站名 + 语言开关 + 明暗开关 + 汉堡，320px 上会溢出，
-     收紧站名宽度与两个开关的间距/尺寸，保证最后一个按钮仍完整可点。 */
-  .VPNavBarTitle .title {
-    max-width: 38vw;
-  }
+  /* ≤420：顶栏塞了站名 + 语言开关 + 明暗开关 + 汉堡。
+     站名不再用 38vw 限宽（360px 屏上会把「超昂大战 Wiki」裁掉一半），
+     改由上面的 flex 收缩 + span 省略号兜底；这里只收紧开关尺寸保证按钮完整可点。 */
   /* 两个开关在手机上保持同样的 44×24，避免长短不一 */
   .escah-lang-toggle {
     width: 44px;
@@ -1175,10 +1222,10 @@ html.escah-qq-nav .VPNavBar .content-body {
 }
 html.escah-qq-nav .VPNavBarTitle .logo,
 html.escah-qq-nav .VPNavBar .logo {
-  width: 32px !important;
-  height: 32px !important;
-  max-width: 32px !important;
-  max-height: 32px !important;
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
 }
 
 /* ========== 常驻半透明预览（2026-12-08 用户要看效果）==========

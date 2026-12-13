@@ -15,12 +15,11 @@
   "modal": {
     "loading": "加载中…",
     "error": "数据加载失败",
-    "pin": "固定浮窗",
-    "unpin": "取消固定",
     "close": "关闭",
     "dragHint": "按住此处拖动",
     "fullPage": "打开完整详情页",
-    "clickToPin": "鼠标点击角色头像/名字可展开浮窗"
+    "fullPageShort": "详情",
+    "clickToPin": "左键点击展开浮窗，中键在新标签页打开详情"
   },
   "meta": {
     "sourceUpdated": "原文更新",

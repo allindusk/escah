@@ -129,7 +129,7 @@
 .dark .escah-lang-toggle {
   height: 24px;
   border-color: var(--escah-ctrl-border);
-  border-radius: 12px;
+  border-radius: 8px;
   background: linear-gradient(90deg, var(--escah-seg-active-bg) 0 50%, var(--escah-seg-track) 50% 100%);
 }
 .dark .escah-lang-toggle.is-ja {
@@ -140,10 +140,6 @@
      之前这里重复写了 min-width/width:25px，特异性高于手机端规则，
      暗色下把两半撑到 53px、溢出 44px 胶囊，日字右移且分隔线偏离 50%。 */
   color: var(--escah-chrome-text);
-}
-.escah-lang-toggle:hover .seg:not(.is-cur) {
-  color: var(--vp-c-text-1);
-  background: #303141;
 }
 .dark .escah-lang-toggle .seg.is-cur {
   color: var(--vp-c-text-1);
@@ -670,12 +666,19 @@
 .char-modal-header .title {
   font-size: 17px; font-weight: 700;
   user-select: text; -webkit-user-select: text; cursor: text;
+  /* 徽标在 DOM 里紧跟译名（手机端要同一行），桌面端用 order 排回「译名（本名） [SSR]」 */
+  display: inline-flex; align-items: baseline;
 }
+.char-modal-header .title .name-zh { order: 1; }
+.char-modal-header .title .name-ja { order: 2; }
+.char-modal-header .title .rarity-badge { order: 3; margin-left: 6px; }
 .char-modal-header .rarity-badge { position: static; }
 .char-modal-header .spacer { flex: 1; }
 .char-modal-header .hint { font-size: 14px; opacity: 0.8; }
 /* 右侧操作组：桌面端横排（间距与 header 一致），手机端在 mobile.css 里变成独立一行 */
 .char-modal-actions { display: flex; align-items: center; gap: 12px; }
+/* 「打开完整详情页」手机端要挤进头部同一行，由 mobile.css 切成短文案「详情页」 */
+.char-modal-actions .label-short { display: none; }
 .char-modal-header button,
 .char-modal-header a.fullpage {
   padding: 4px 12px; font-size: 14px; font-weight: 600;
@@ -1408,7 +1411,9 @@
   height: 24px;
   margin-left: 10px;
   border: 1px solid var(--escah-ctrl-border);
-  border-radius: 12px;
+  /* 2026-12-13：原来 12px（整段半圆胶囊）在这个尺寸上显得过软，
+     与站点其它按钮（.escah-ctrl-btn / GitHub 图标 8px）不协调，统一收到 8px */
+  border-radius: 8px;
   background: linear-gradient(90deg, var(--escah-seg-active-bg) 0 50%, var(--escah-seg-track) 50% 100%);
   overflow: hidden;
   user-select: none;
@@ -1427,7 +1432,9 @@
   height: 22px;
   padding: 0;
   font-size: 12.5px;
-  font-weight: 700;
+  /* 2026-12-13：原 700。CJK 字形笔画密，同尺寸下比旁边明暗开关的细线图标
+     重得多，整块看起来「灰底更黑」；降到 500 让两半的墨量接近。 */
+  font-weight: 500;
   line-height: 1;
   letter-spacing: 0;
   /* 灰度抗锯齿：去掉「中」字上的红蓝子像素彩边，
@@ -1440,9 +1447,14 @@
   border-radius: 0;
   transition: color 0.15s, background-color 0.15s;
 }
-.escah-lang-toggle:hover .seg:not(.is-cur) {
-  color: var(--vp-c-text-1);
-  background: var(--vp-c-default-soft);
+/* 悬停高亮只在「真的能悬停」的设备上给：手机点完一次后浏览器会保留
+   :hover（sticky hover），另一半会一直带着灰底，看起来像「切换后底色变深」
+   （用户 2026-12-13 反馈）。触屏设备靠「当前语言那半亮、另一半暗」区分即可。 */
+@media (hover: hover) {
+  .escah-lang-toggle:hover .seg:not(.is-cur) {
+    color: var(--vp-c-text-1);
+    background: var(--vp-c-default-soft);
+  }
 }
 .escah-lang-toggle:focus-visible {
   outline: 2px solid var(--vp-c-brand-2);
@@ -1490,14 +1502,20 @@
   align-items: stretch;
   flex: none;
   order: 1;
-  width: 52px;
+  /* 与语言开关同宽（24+1+24+2 边框 = 51px），两个并排才像一个组件家族 */
+  width: 51px;
   height: 24px;
   margin-left: 6px;
   padding: 0;
-  color: var(--escah-chrome-text);
+  /* 亮色下「非当前」那一半用 text-2（与语言开关的「另一个字」同色）。
+     原写法用了 --escah-chrome-text，但该变量只在 .dark 里定义，
+     亮色模式下整条声明失效 → 两半都是 text-1，比语言开关那一半更黑，
+     看起来就像「灰底不一样深」。暗色由 .dark .escah-theme-toggle 覆盖。 */
+  color: var(--vp-c-text-2);
   background: linear-gradient(90deg, var(--escah-seg-active-bg) 0 50%, var(--escah-seg-track) 50% 100%);
   border: 1px solid var(--escah-ctrl-border);
-  border-radius: 12px;
+  /* 与语言开关保持一致：8px（原 12px 半圆胶囊） */
+  border-radius: 8px;
   overflow: hidden;
   cursor: pointer;
 }

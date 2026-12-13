@@ -56,7 +56,7 @@ const FALLBACK_DESC: Record<Loc, string> = {
 // 站点图片 2026-10-18 起统一为 WebP（下载即转码，见 pipeline/escah_pipeline/imgx.py）。
 // favicon / apple-touch-icon / og:image 都用同一张 webp：Chrome 32+/FF 65+/Safari 14+
 // 均支持 webp 图标；若将来要照顾老客户端分享卡片，可另存一张 png 换这里。
-const LOGO_PATH = `${BASE}img/63de516dca671d22.webp`
+export const LOGO_PATH = `${BASE}img/63de516dca671d22.webp`
 const OG_IMAGE = `${SITE_ROOT}/img/63de516dca671d22.webp`
 
 // -------------------------------------------------------------- 页面路径解析 ----

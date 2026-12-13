@@ -4,7 +4,7 @@ import sidebarZh from './generated/sidebar.zh.json'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
 import { existsSync, readFileSync } from 'node:fs'
-import { seoHead, seoTransformPageData, seoTransformHead } from './seo'
+import { seoHead, seoTransformPageData, seoTransformHead, LOGO_PATH } from './seo'
 
 // 站点 base：GitHub Pages 为 /escah/，Cloudflare Pages 为 /（CI 用 BASE 环境变量区分）
 const BASE = process.env.BASE || '/escah/'
@@ -189,7 +189,7 @@ const PREF_BOOT = `(function(){try{var s=localStorage.getItem('escah-ui-prefs');
 // 结果 .VPNavBar / .title / .content-body 全部按内容撑高、logo 退回原图尺寸越界。
 // 这里在 CSS 落地前就把顶栏变量写成**纯 px**，彻底绕开 env/calc 解析；
 // 同时挂 class 给 mobile.css 里的 QQ 专属强规则用（不依赖媒体查询，QQ 的“桌面版”视口也生效）。
-const NAV_BOOT = `(function(){try{var el=document.documentElement;var ua=navigator.userAgent||'';if(!/(MQQBrowser|QQBrowser)/i.test(ua))return;el.classList.add('escah-qq-nav');var st=el.style;st.setProperty('--escah-safe-top','0px');st.setProperty('--escah-safe-bottom','0px');st.setProperty('--vp-nav-height','56px');st.setProperty('--vp-nav-logo-height','32px');st.setProperty('--escah-localnav-h','0px')}catch(e){}})()`
+const NAV_BOOT = `(function(){try{var el=document.documentElement;var ua=navigator.userAgent||'';if(!/(MQQBrowser|QQBrowser)/i.test(ua))return;el.classList.add('escah-qq-nav');var st=el.style;st.setProperty('--escah-safe-top','0px');st.setProperty('--escah-safe-bottom','0px');st.setProperty('--vp-nav-height','56px');st.setProperty('--vp-nav-logo-height','40px');st.setProperty('--escah-localnav-h','0px')}catch(e){}})()`
 
 export default defineConfig({
   base: BASE,
@@ -197,6 +197,32 @@ export default defineConfig({
   // 关闭启动期自动扫描入口，改为请求时按需优化，避免 dev server 起不来。
   vite: {
     optimizeDeps: { entries: [] },
+    // dev 下浏览器会先请求站点根的 /favicon.ico，而 VitePress dev 的 HTML 骨架里没有
+    // <link rel=icon>（正式构建产物才有，head 配置在 dev 是由客户端注入的），Chrome 抢在
+    // 注入前就发请求，于是控制台出现一条 404。这里在 dev 直接把图标链接塞进 HTML 骨架，
+    // 从源头上不再请求 /favicon.ico；另外兜底一个重定向，防止旧标签页仍按老路径请求。
+    plugins: [
+      {
+        name: 'escah-dev-favicon',
+        apply: 'serve',
+        transformIndexHtml(html) {
+          const tag = `<link rel="icon" type="image/webp" href="${LOGO_PATH}">`
+          return html.includes('rel="icon"') ? html : html.replace('</head>', `  ${tag}\n  </head>`)
+        },
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            const url = (req.url || '').split('?')[0]
+            if (url === '/favicon.ico' || url === `${BASE}favicon.ico`) {
+              res.statusCode = 302
+              res.setHeader('Location', LOGO_PATH)
+              res.end()
+              return
+            }
+            next()
+          })
+        },
+      },
+    ],
     // dev 模式：本机 inotify watcher 上限（8192）会被 3600+ 张图瞬间打满，
     // 触发 ENOSPC 直接杀掉 dev server。dist / cache / 图片目录都不需要热更新监听。
     server: {

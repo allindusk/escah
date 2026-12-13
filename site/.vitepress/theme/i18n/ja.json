@@ -15,12 +15,11 @@
   "modal": {
     "loading": "読み込み中…",
     "error": "データの読み込みに失敗しました",
-    "pin": "固定する",
-    "unpin": "固定を解除",
     "close": "閉じる",
     "dragHint": "ドラッグで移動",
     "fullPage": "詳細ページを開く",
-    "clickToPin": "クリックで固定表示"
+    "fullPageShort": "詳細",
+    "clickToPin": "左クリックで浮動表示、中クリックで詳細を新しいタブで開く"
   },
   "meta": {
     "sourceUpdated": "原文更新",

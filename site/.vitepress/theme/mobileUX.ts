@@ -269,7 +269,55 @@ export function initMobileUX(): void {
     if (t.closest('.escah-tbl, .escah-tbl-fs, .escah-filter-pop, .charlist-toolbar')) rerun()
   })
   bindDockDim()
+  bindInternalLinksInPlace()
   refreshMobileUX()
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. 站内链接：移动端一律本页跳转（不新开标签页）                       */
+/* ------------------------------------------------------------------ */
+
+/** href 是否指向本站（同源；相对路径按当前页面解析） */
+function isSameSite(href: string): boolean {
+  try {
+    return new URL(href, window.location.href).origin === window.location.origin
+  } catch {
+    return false
+  }
+}
+
+function blankInternalTarget(e: Event): HTMLAnchorElement | null {
+  if (!isMobile()) return null
+  const t = e.target as HTMLElement | null
+  const a = t?.closest?.('a[target="_blank"]') as HTMLAnchorElement | null
+  if (!a) return null
+  const href = a.getAttribute('href') || ''
+  // 「#锚点」与站外链（原站 / FANZA / GitHub）保持原样
+  if (!href || href.startsWith('#') || !isSameSite(href)) return null
+  return a
+}
+
+/** 按下时就把 target 摘掉：随后的 click 会被 VitePress 路由接管，仍是 SPA 跳转。
+    （等 click 阶段再改已经晚了——路由的 window 捕获监听按 target=_blank 早早放弃了处理） */
+function stripBlankTargetOnPress(e: Event): void {
+  const a = blankInternalTarget(e)
+  if (!a) return
+  a.removeAttribute('target')
+  a.removeAttribute('rel')
+}
+
+/** 兜底：没走按下事件（程序触发、老浏览器）时，把同源 _blank 链改成本页跳转 */
+function forceInPlace(e: MouseEvent): void {
+  const a = blankInternalTarget(e)
+  if (!a || a.defaultPrevented) return
+  e.preventDefault()
+  window.location.assign(new URL(a.getAttribute('href') || '', window.location.href).href)
+}
+
+function bindInternalLinksInPlace(): void {
+  document.addEventListener('pointerdown', stripBlankTargetOnPress, true)
+  document.addEventListener('mousedown', stripBlankTargetOnPress, true) // 无 pointer 事件的兜底
+  document.addEventListener('click', forceInPlace, true)
 }
 
 /** 供外部（如表格全屏打开后）主动触发一次 */
