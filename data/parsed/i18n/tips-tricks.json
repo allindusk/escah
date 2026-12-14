@@ -1316,8 +1316,8 @@
   "zh": "在制作人员日记中，AliceSoft的制作人员有时会刊登超昂大战的角色插画等。"
  },
  "key330": {
-  "ja": "～第704回",
-  "zh": "～第704回"
+  "ja": "～第706回",
+  "zh": "～第706回"
  },
  "key331": {
   "ja": "掲載キャラ",
@@ -1992,18 +1992,26 @@
   "zh": "第694回"
  },
  "key499": {
+  "ja": "黒蝋",
+  "zh": "黑蜡"
+ },
+ "key500": {
+  "ja": "第706回",
+  "zh": "第706回"
+ },
+ "key501": {
   "ja": "巫女絵馬",
   "zh": "巫女绘马"
  },
- "key500": {
+ "key502": {
   "ja": "第426回",
   "zh": "第426回"
  },
- "key501": {
+ "key503": {
   "ja": "第608回",
   "zh": "第608回"
  },
- "key502": {
+ "key504": {
   "ja": "第642回",
   "zh": "第642回"
  },
@@ -2441,9 +2449,9 @@
   },
   "blk48": {
    "keys": [
-    "key500",
-    "key501",
-    "key502"
+    "key502",
+    "key503",
+    "key504"
    ],
    "ja": "第426回, 第608回, 第642回",
    "zh": "第426回, 第608回, 第642回"
@@ -3774,25 +3782,32 @@
    "display_key": "key498"
   },
   "L190": {
-   "href": "https://www.alicesoft.com/information/2021/entry002728.html",
+   "href": "https://www.alicesoft.com/information/2026/entry004093.html",
    "kind": "external",
    "target_slug": "",
    "has_img": "",
    "display_key": "key500"
   },
   "L191": {
-   "href": "https://www.alicesoft.com/information/2024/entry003569.html",
-   "kind": "external",
-   "target_slug": "",
-   "has_img": "",
-   "display_key": "key501"
-  },
-  "L192": {
-   "href": "https://www.alicesoft.com/information/2025/entry003745.html",
+   "href": "https://www.alicesoft.com/information/2021/entry002728.html",
    "kind": "external",
    "target_slug": "",
    "has_img": "",
    "display_key": "key502"
+  },
+  "L192": {
+   "href": "https://www.alicesoft.com/information/2024/entry003569.html",
+   "kind": "external",
+   "target_slug": "",
+   "has_img": "",
+   "display_key": "key503"
+  },
+  "L193": {
+   "href": "https://www.alicesoft.com/information/2025/entry003745.html",
+   "kind": "external",
+   "target_slug": "",
+   "has_img": "",
+   "display_key": "key504"
   }
  }
 }
