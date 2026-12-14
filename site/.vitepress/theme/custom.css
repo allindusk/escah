@@ -572,6 +572,20 @@
 
 /* 评论区样式（页底网友留言） */
 .mirror-content .pcomment { margin-top: 1em; font-size: 14px; }
+/* 2026-12-15：评论里有人贴了整条 percent-encoded URL（没有空格、断不开），
+   一个 <li> 被撑到 2000+px，直接把 .mirror-content 顶出横向滚动条。
+   根因不是缺 overflow-wrap，而是链接标签 a.escah-ilink 自带 white-space:nowrap
+   （见上面「句末【中文名】链接标签」那条规则，为的是短链接不折行），
+   父级设 anywhere 管不到它——实测 computed overflow-wrap=anywhere 仍然溢出 1720px。
+   所以在评论区单独放开断行：nowrap → normal + anywhere，长 URL 才会在 li 宽度内折行，
+   短链接没有断行机会，视觉与正文一致，不会被主动切断。
+   只作用于评论区（.pcomment），不动正文与表格（表格走 break-word 保列宽，见下面约定）。 */
+.mirror-content .pcmt { overflow-wrap: anywhere; }
+.mirror-content .pcomment a.escah-ilink {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
 .mirror-content .pcomment dt { font-weight: 600; margin-top: 0.8em; color: var(--vp-c-text-2); }
 .mirror-content .pcomment dd { margin: 0.2em 0 0.6em 1.2em; padding: 8px 12px; background: var(--vp-c-bg-soft); border-radius: 8px; box-shadow: 0 0 0 1px var(--escah-border); }
 
