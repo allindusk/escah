@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-12-14T09:03:42+00:00　|　磁盘 3187 张 / 0 MB　|　对照 2863 条（其中 1276 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-14T09:16:27+00:00　|　磁盘 3187 张 / 0 MB　|　对照 2863 条（其中 1276 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -246,7 +246,7 @@
 | img_エリートコマンダー_NPC | [1824f70bda8b013e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1824f70bda8b013e.webp) | 0 KB | - |
 | img_エリートコマンダー_NPC_icon | [71201ef65d43e82f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/71201ef65d43e82f.webp) | 0 KB | NPC、エリートコマンダー 等 3 页 |
 | img_エロコマンダー_icon | [16b4a61bf930e683.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/16b4a61bf930e683.webp) | 0 KB | - |
-| img_エンジェリック・エスカレイヤー_icon | [74f3fb569adf29e8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/74f3fb569adf29e8.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_エンジェリック・エスカレイヤー_icon | [74f3fb569adf29e8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/74f3fb569adf29e8.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_オルシワトル_icon | [5afe730017c56a62.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5afe730017c56a62.webp) | 0 KB | CV一覧、NPC 等 6 页 |
 | img_オルタナテオトル_icon | [6d793072758940e7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6d793072758940e7.webp) | 0 KB | NPC、オルタナテオトル 等 5 页 |
 | img_オルタナ四天王 | [58617b0c4a60ae92.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/58617b0c4a60ae92.webp) | 0 KB | オルタナ四天王（Bユニバース） |
@@ -269,21 +269,21 @@
 | img_サロン・コバリ_icon | [4ba7389d25a63bae.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4ba7389d25a63bae.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_ザイン_icon | [efa123ba343c7e47.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/efa123ba343c7e47.webp) | 0 KB | - |
 | img_ザトゥーナ_icon | [a3aba7516df09e2e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a3aba7516df09e2e.webp) | 0 KB | CV一覧、サポーター |
-| img_シスター・メイファール_icon | [379125b88ab0a4df.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/379125b88ab0a4df.webp) | 0 KB | CV一覧、SSR 等 10 页 |
-| img_シックな小悪魔キッカ_icon | [6626dc2a791fd07b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6626dc2a791fd07b.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_シスター・メイファール_icon | [379125b88ab0a4df.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/379125b88ab0a4df.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_シックな小悪魔キッカ_icon | [6626dc2a791fd07b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6626dc2a791fd07b.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_シーネル・ブラウン_NPC_icon | [08cb6d3cb10bad57.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/08cb6d3cb10bad57.webp) | 0 KB | CV一覧、NPC 等 5 页 |
 | img_シーフラスト_icon | [00c741de53f3dc31.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/00c741de53f3dc31.webp) | 0 KB | - |
 | img_ジシャフラスト_icon | [9a2958775f3990b2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9a2958775f3990b2.webp) | 0 KB | - |
 | img_ジョイフラスト_icon | [a55827e07d782bcc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a55827e07d782bcc.webp) | 0 KB | - |
 | img_ジロウカード_icon | [ff209c92384e706b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ff209c92384e706b.webp) | 0 KB | - |
-| img_タイガージョナ_icon | [f2f162d4fa6d7c60.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f2f162d4fa6d7c60.webp) | 0 KB | CV一覧、SSR 等 12 页 |
+| img_タイガージョナ_icon | [f2f162d4fa6d7c60.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f2f162d4fa6d7c60.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_ダンスクイーン・ピカ_icon | [f9dd0eed8719a582.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f9dd0eed8719a582.webp) | 0 KB | Bユニバース、CV一覧 等 12 页 |
 | img_チアガールのアヤカ_icon | [fea3e9db3389d479.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fea3e9db3389d479.webp) | 0 KB | Bユニバース、CV一覧 等 10 页 |
 | img_チャイナドレス・レイヴン_icon | [a894e2e0b5425d32.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a894e2e0b5425d32.webp) | 0 KB | CV一覧、SSR 等 13 页 |
 | img_ディストバーン1 | [d58bbdfa77e7ef7a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d58bbdfa77e7ef7a.webp) | 0 KB | ディストバーン（Bユニバース） |
 | img_ディストバーン_icon | [746338d9c69a140d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/746338d9c69a140d.webp) | 0 KB | CV一覧、NPC 等 5 页 |
 | img_トレーニングＢＢ・ミーナ_icon | [0ad4eeae588de4b2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0ad4eeae588de4b2.webp) | 0 KB | CV一覧、SSR 等 11 页 |
-| img_ナイトドレス・レグルス_icon | [bcd7ea9a68a0757a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bcd7ea9a68a0757a.webp) | 0 KB | CV一覧、SSR 等 12 页 |
+| img_ナイトドレス・レグルス_icon | [bcd7ea9a68a0757a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bcd7ea9a68a0757a.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_ナースキリエル_icon | [c001447ae3edbf76.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c001447ae3edbf76.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_ノノノバフ&斗羽デバフ下の必殺技被ダメ | [c2da46d0e5b99baa.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c2da46d0e5b99baa.webp) | 0 KB | ムービーフラスト（Bユニバース） |
 | img_ノロイ_icon | [2fad4f76c3fcbdb7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2fad4f76c3fcbdb7.webp) | 0 KB | CV一覧、NPC 等 4 页 |
@@ -296,34 +296,34 @@
 | img_ハルキ_NPC_icon | [7585667be6d40f2b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7585667be6d40f2b.webp) | 0 KB | CV一覧、NPC 等 5 页 |
 | img_ハロウィンアカネ_icon | [b2464b37f1500e24.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b2464b37f1500e24.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_ハロウィンアキエ_icon | [ac332f1714bec638.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ac332f1714bec638.webp) | 0 KB | CV一覧、SSR 等 10 页 |
-| img_ハロウィンイーイー_icon | [075c3548894c6ce0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/075c3548894c6ce0.webp) | 0 KB | CV一覧、SSR 等 12 页 |
+| img_ハロウィンイーイー_icon | [075c3548894c6ce0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/075c3548894c6ce0.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_ハロウィンエクシール_icon | [1ba1f5f5e568e91b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1ba1f5f5e568e91b.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_ハロウィンキレー_icon | [a1d59ee5abd41c63.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a1d59ee5abd41c63.webp) | 0 KB | CV一覧、R 等 12 页 |
-| img_ハロウィンニコール_icon | [3542945d7640e45f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3542945d7640e45f.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_ハロウィンニコール_icon | [3542945d7640e45f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3542945d7640e45f.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_ハロウィンニャンコ_icon | [1544d4d0b0604b9e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1544d4d0b0604b9e.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_ハロウィンノドカ_icon | [971e6487d572bd1c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/971e6487d572bd1c.webp) | 0 KB | CV一覧、SSR 等 10 页 |
-| img_ハロウィンポピー_icon | [22d8c77d55079aed.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/22d8c77d55079aed.webp) | 0 KB | CV一覧、SSR 等 13 页 |
+| img_ハロウィンポピー_icon | [22d8c77d55079aed.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/22d8c77d55079aed.webp) | 0 KB | CV一覧、SSR 等 12 页 |
 | img_ハロウィンミヤビ_icon | [57f82093354aaebf.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/57f82093354aaebf.webp) | 0 KB | CV一覧、SSR 等 11 页 |
-| img_ハロウィンヴィアール_icon | [42136866d204d3f5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/42136866d204d3f5.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_ハロウィンヴィアール_icon | [42136866d204d3f5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/42136866d204d3f5.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_ハンニバル_icon | [a768bf69afb8f30c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a768bf69afb8f30c.webp) | 0 KB | - |
 | img_バトラー・ヘプタスロン_icon | [acd737c0497a1809.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/acd737c0497a1809.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_バニーガールゲッカ_icon | [4131f7275d8486ba.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4131f7275d8486ba.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_バビロニア・イーイー_icon | [8831ca8addd8b01e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8831ca8addd8b01e.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_バビロニア・ニル_icon | [916992e77a048f2d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/916992e77a048f2d.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_バビロニア・ノノノ_icon | [552e700651da3376.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/552e700651da3376.webp) | 0 KB | Bユニバース、CV一覧 等 11 页 |
-| img_バレンタインアズエル_icon | [152167691ce85eb6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/152167691ce85eb6.webp) | 0 KB | CV一覧、SSR 等 10 页 |
-| img_バレンタインエクシール_icon | [2a08ff9c3eeb0bec.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2a08ff9c3eeb0bec.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_バレンタインアズエル_icon | [152167691ce85eb6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/152167691ce85eb6.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_バレンタインエクシール_icon | [2a08ff9c3eeb0bec.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2a08ff9c3eeb0bec.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_バレンタインエスカ・アメイズ_icon | [6ba740e57dabfce8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6ba740e57dabfce8.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_バレンタインクラリス_icon | [b70d84d6c84e4660.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b70d84d6c84e4660.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_バレンタインサイカ_icon | [53531b75d9d7258a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/53531b75d9d7258a.webp) | 0 KB | Bユニバース、CV一覧 等 14 页 |
 | img_バレンタインショウコ_icon | [6cfd2ff90e483d08.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6cfd2ff90e483d08.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_バレンタインスピカ_icon | [df9dcfea7e2e7a43.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/df9dcfea7e2e7a43.webp) | 0 KB | CV一覧、SSR 等 8 页 |
-| img_バレンタインタイガージョナ_icon | [ed65fc27f85bcf9f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ed65fc27f85bcf9f.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_バレンタインタイガージョナ_icon | [ed65fc27f85bcf9f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ed65fc27f85bcf9f.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_バレンタインツルコ_icon | [9b22e992ad7c4828.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9b22e992ad7c4828.webp) | 0 KB | CV一覧、R 等 13 页 |
 | img_バレンタインナリカ_icon | [a544572690b2595b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a544572690b2595b.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_バレンタインニル_icon | [02d221d14ed4c80b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/02d221d14ed4c80b.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_バレンタインハルカ_icon | [a12b48e6f589fdc3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a12b48e6f589fdc3.webp) | 0 KB | CV一覧、SSR 等 11 页 |
-| img_バレンタインマドカ_icon | [86cbd87ebee56d05.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/86cbd87ebee56d05.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_バレンタインマドカ_icon | [86cbd87ebee56d05.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/86cbd87ebee56d05.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_バレンタインミゴー_icon | [94c4423a0638cd2a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/94c4423a0638cd2a.webp) | 0 KB | CV一覧、R 等 10 页 |
 | img_バレンタインリコリス_icon | [b6a615e074cb3d68.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b6a615e074cb3d68.webp) | 0 KB | CV一覧、SSR 等 12 页 |
 | img_パイレーツハダル_icon | [9764921566c8a8ae.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9764921566c8a8ae.webp) | 0 KB | CV一覧、SSR 等 11 页 |
@@ -347,7 +347,7 @@
 | img_ビートウィザード・リリアム_icon | [a37e8f0aed349ec6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a37e8f0aed349ec6.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_ビートウエディング・チマ_icon | [4f09ce28c110c952.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4f09ce28c110c952.webp) | 0 KB | Bユニバース、CV一覧 等 11 页 |
 | img_ビートエンジェル・エクシレイヤー_icon | [47283f448085dc82.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/47283f448085dc82.webp) | 0 KB | Bユニバース、CV一覧 等 12 页 |
-| img_ビートエンハンス・シルキィ_icon | [1d979922b8bfb756.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1d979922b8bfb756.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_ビートエンハンス・シルキィ_icon | [1d979922b8bfb756.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1d979922b8bfb756.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_ビートカーム・ナギ_icon | [ee821b1977cd34d2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ee821b1977cd34d2.webp) | 0 KB | CV一覧、SR 等 9 页 |
 | img_ビートクイーン・リア_icon | [548be3d52e8cee64.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/548be3d52e8cee64.webp) | 0 KB | CV一覧、SR 等 10 页 |
 | img_ビートクワィエット・シヅカ_icon | [0a9b9d6da28c0884.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0a9b9d6da28c0884.webp) | 0 KB | CV一覧、SSR 等 8 页 |
@@ -385,8 +385,8 @@
 | img_ビートマルス・ケンシン_icon | [debe0d88efee926b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/debe0d88efee926b.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_ビートリバイバル・カナリア_icon | [ccf263a41cd8a228.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ccf263a41cd8a228.webp) | 0 KB | CV一覧、R 等 9 页 |
 | img_ビートリベレイター・ノエル_icon | [5db8821eb394e684.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5db8821eb394e684.webp) | 0 KB | CV一覧、R 等 8 页 |
-| img_ビートロイダー・マッハ_icon | [3dc2503894ad6a50.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3dc2503894ad6a50.webp) | 0 KB | CV一覧、SSR 等 9 页 |
-| img_ビートロイヤル・カノン_icon | [969be8ebed565e9f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/969be8ebed565e9f.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_ビートロイダー・マッハ_icon | [3dc2503894ad6a50.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3dc2503894ad6a50.webp) | 0 KB | CV一覧、SSR 等 8 页 |
+| img_ビートロイヤル・カノン_icon | [969be8ebed565e9f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/969be8ebed565e9f.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_ファントムシーフ・ハイネ_icon | [a7f00a344ca8ac63.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a7f00a344ca8ac63.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_フォルテ・グッズ_icon | [6cfe238e002d840d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6cfe238e002d840d.webp) | 0 KB | NPC、キャラクター一覧 等 3 页 |
 | img_フーマン_icon | [84d18d797c1bda8c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/84d18d797c1bda8c.webp) | 0 KB | - |
@@ -406,7 +406,7 @@
 | img_ブライド・ライカ_icon | [fa3d34e58b011c3d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fa3d34e58b011c3d.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_ブライド・リルカ_icon | [09345106b19d638b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/09345106b19d638b.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_ホーム画面_レイド蛍 | [30b4e34095753387.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/30b4e34095753387.webp) | 0 KB | イベント08_レイドイベント『グナガン』、イベント12_レイドイベント『ゴールデンハニー』 等 7 页 |
-| img_マディオン・カスタム_icon | [979969f1ae6434dd.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/979969f1ae6434dd.webp) | 0 KB | CV一覧、SSR 等 12 页 |
+| img_マディオン・カスタム_icon | [979969f1ae6434dd.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/979969f1ae6434dd.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_マドカ・アサルト_icon | [81bce88423a8c798.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/81bce88423a8c798.webp) | 0 KB | Bユニバース、CV一覧 等 10 页 |
 | img_ムービーフラスト1 | [9ab000ece8e7b65d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9ab000ece8e7b65d.webp) | 0 KB | ムービーフラスト（Bユニバース） |
 | img_ムービーフラスト_icon | [793b9af237ec9206.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/793b9af237ec9206.webp) | 0 KB | - |
@@ -429,7 +429,7 @@
 | img_レガリアの神騎_icon | [b9ed9a21abb41d99.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b9ed9a21abb41d99.webp) | 0 KB | サポーター、レガリアの神騎 |
 | img_レガリアの神騎マヤエル_icon | [a5f05c1293465ecd.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a5f05c1293465ecd.webp) | 0 KB | Bユニバース、CV一覧 等 10 页 |
 | img_レガリアの神騎メガエル_icon | [8e881983e5ec1bab.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8e881983e5ec1bab.webp) | 0 KB | CV一覧、SSR 等 11 页 |
-| img_レガリアの神騎ユリエル_icon | [fa55f86399887973.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fa55f86399887973.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_レガリアの神騎ユリエル_icon | [fa55f86399887973.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fa55f86399887973.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_レガリアの超昂神騎マヤエル_icon | [599613f0d53c9c1a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/599613f0d53c9c1a.webp) | 0 KB | Bユニバース、CV一覧 等 12 页 |
 | img_レガリアの超昂神騎ミカフィール_icon | [4f71086ab4fac3b9.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4f71086ab4fac3b9.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
 | img_レガリアの超昂神騎メガエル_icon | [795bb9f75bdeffe1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/795bb9f75bdeffe1.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
@@ -464,7 +464,7 @@
 | img_光のシリカ_icon | [4e01ddc3ec3fa2db.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4e01ddc3ec3fa2db.webp) | 0 KB | CV一覧、SR 等 8 页 |
 | img_八の闇刃ラブディエル_icon | [5386183766619fc6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5386183766619fc6.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_八爪妖蠱ハツネ_icon | [6191662e900b65e4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6191662e900b65e4.webp) | 0 KB | テーブル/全ストーリー実装順、寝室シーン一覧 |
-| img_八爪妖蠱ハツネ_icon2 | [3f450ede16319364.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3f450ede16319364.webp) | 0 KB | CV一覧、SSR 等 12 页 |
+| img_八爪妖蠱ハツネ_icon2 | [3f450ede16319364.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3f450ede16319364.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_六の法杖セラフィール_icon | [052811c94dd021a6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/052811c94dd021a6.webp) | 0 KB | CV一覧、SSR 等 13 页 |
 | img_再戦画面 | [4c94fea17d437d41.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4c94fea17d437d41.webp) | 0 KB | よくある質問、戦闘 |
 | img_制服ニャンコ_icon | [91d1597b63aac724.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/91d1597b63aac724.webp) | 0 KB | CV一覧、SSR 等 14 页 |
@@ -476,7 +476,7 @@
 | img_十崎羽折_NPC_icon | [b506fa1041e8ec0d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b506fa1041e8ec0d.webp) | 0 KB | CV一覧、NPC 等 4 页 |
 | img_君枝広大_icon | [98a5d23231384b27.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/98a5d23231384b27.webp) | 0 KB | CV一覧、NPC 等 6 页 |
 | img_和装のセラフィール_icon | [f39dbb061464f8be.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f39dbb061464f8be.webp) | 0 KB | CV一覧、SSR 等 13 页 |
-| img_四の狩斧ゼブリエル_icon | [dec49e5320f7e7f1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/dec49e5320f7e7f1.webp) | 0 KB | Bユニバース、CV一覧 等 10 页 |
+| img_四の狩斧ゼブリエル_icon | [dec49e5320f7e7f1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/dec49e5320f7e7f1.webp) | 0 KB | Bユニバース、CV一覧 等 9 页 |
 | img_四方堂三姉妹_icon | [d888af666eeb7536.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d888af666eeb7536.webp) | 0 KB | サポーター、四方堂三姉妹 |
 | img_回復枠2 | [b95eb03ae31dc4cc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b95eb03ae31dc4cc.webp) | 0 KB | Bユニバース、レイド 等 3 页 |
 | img_土のオウカ_icon | [d901ad2ba9412a5c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d901ad2ba9412a5c.webp) | 0 KB | CV一覧、SR 等 9 页 |
@@ -489,7 +489,7 @@
 | img_大往嬢_icon | [5432fedefb69aff4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5432fedefb69aff4.webp) | 0 KB | - |
 | img_天空洞_NPC_icon | [8495ad94d2b37f4f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8495ad94d2b37f4f.webp) | 0 KB | NPC、キャラクター一覧 等 3 页 |
 | img_女郎蜘蛛初音_icon | [7e6ba9a2865d7c28.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7e6ba9a2865d7c28.webp) | 0 KB | Bユニバース、CV一覧 等 15 页 |
-| img_女郎蜘蛛奏子_icon | [374c4516b2f104e7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/374c4516b2f104e7.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_女郎蜘蛛奏子_icon | [374c4516b2f104e7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/374c4516b2f104e7.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_妖門狐司_icon | [7e64ac3a8f82da72.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7e64ac3a8f82da72.webp) | 0 KB | - |
 | img_妹の1024_icon | [687d526235a874c6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/687d526235a874c6.webp) | 0 KB | Bユニバース、CV一覧 等 14 页 |
 | img_嫉妬魔影アタン_NPC_icon | [16fab827e83445ea.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/16fab827e83445ea.webp) | 0 KB | CV一覧、NPC 等 4 页 |
@@ -499,7 +499,7 @@
 | img_小鬼の斗羽大洋_icon | [c5d8687567d128c5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c5d8687567d128c5.webp) | 0 KB | イベント22_レイドイベント『堕威大仏』、テーブル/全ストーリー実装順 等 7 页 |
 | img_山城鷹路_icon | [aeae08abc0171ca8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/aeae08abc0171ca8.webp) | 0 KB | CV一覧、NPC 等 5 页 |
 | img_幻忍キクリ_icon | [420607c555f2a9d5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/420607c555f2a9d5.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
-| img_幻忍コテツ_icon | [67e7efb2400ff342.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/67e7efb2400ff342.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_幻忍コテツ_icon | [67e7efb2400ff342.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/67e7efb2400ff342.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_幻魔リシュリー_NPC | [76156d9eddec912b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/76156d9eddec912b.webp) | 0 KB | - |
 | img_幻魔リシュリー_NPC_icon | [27e68c310c0535ee.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/27e68c310c0535ee.webp) | 0 KB | - |
 | img_幻魔リシュリー_icon | [5eb599e677282f4c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5eb599e677282f4c.webp) | 0 KB | CV一覧、SSR 等 10 页 |
@@ -526,7 +526,7 @@
 | img_月下擾乱_icon | [1ee978b9b7d2eeb1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1ee978b9b7d2eeb1.webp) | 0 KB | サポーター、月下擾乱 |
 | img_月間ブログ_ロゴ | [a96db1d754b0bf09.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a96db1d754b0bf09.webp) | 0 KB | よくある質問 |
 | img_林のアヤカ_icon | [b20da61e3e2de717.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b20da61e3e2de717.webp) | 0 KB | CV一覧、SR 等 9 页 |
-| img_正月の切裂余命_icon | [04eec62fa2e5fd9e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/04eec62fa2e5fd9e.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_正月の切裂余命_icon | [04eec62fa2e5fd9e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/04eec62fa2e5fd9e.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_正月エスカレイヤー_icon | [f8707380725d61ee.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f8707380725d61ee.webp) | 0 KB | Bユニバース、CV一覧 等 11 页 |
 | img_正月エスカレイヤー・リバース_icon | [e4cc29286480b34f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e4cc29286480b34f.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_正月エスカ・アメイズ_icon | [a479a0dc65de32fb.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a479a0dc65de32fb.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
@@ -538,7 +538,7 @@
 | img_正月タイガージョナ_icon | [9a52905547c5779a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9a52905547c5779a.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_正月ナリカ_icon | [eced46ddbb9443ac.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/eced46ddbb9443ac.webp) | 0 KB | Bユニバース、CV一覧 等 12 页 |
 | img_正月ノノノ_icon | [e6568b3db391b281.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e6568b3db391b281.webp) | 0 KB | CV一覧、SSR 等 14 页 |
-| img_正月ポラリス_icon | [255a87d12dc5d5e3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/255a87d12dc5d5e3.webp) | 0 KB | CV一覧、SSR 等 11 页 |
+| img_正月ポラリス_icon | [255a87d12dc5d5e3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/255a87d12dc5d5e3.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_正月ユーノ_icon2 | [c36e3146ca0837e8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c36e3146ca0837e8.webp) | 0 KB | サポーター |
 | img_正義のヒトミ_icon | [46fe23e4cb421ce4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/46fe23e4cb421ce4.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_死神のストナ_icon | [dbef260178e8c097.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/dbef260178e8c097.webp) | 0 KB | CV一覧、SSR 等 8 页 |
@@ -551,11 +551,11 @@
 | img_水着ユーノ_icon | [ed29a037066ae991.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ed29a037066ae991.webp) | 0 KB | サポーター |
 | img_氷のシズカ_icon | [6297aaa696d11889.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6297aaa696d11889.webp) | 0 KB | CV一覧、SR 等 9 页 |
 | img_氷村教授_icon | [246aa35d138703be.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/246aa35d138703be.webp) | 0 KB | CV一覧、NPC 等 5 页 |
-| img_浴衣のシリカ_icon | [f845f2754f94ca3d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f845f2754f94ca3d.webp) | 0 KB | Bユニバース、CV一覧 等 11 页 |
+| img_浴衣のシリカ_icon | [f845f2754f94ca3d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f845f2754f94ca3d.webp) | 0 KB | Bユニバース、CV一覧 等 10 页 |
 | img_深窓の令嬢ステアール_icon | [81bf5e0ddf4695d2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/81bf5e0ddf4695d2.webp) | 0 KB | CV一覧、SSR 等 12 页 |
 | img_滅忍1_icon | [75c427e88fd8e7c6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/75c427e88fd8e7c6.webp) | 0 KB | - |
 | img_滅忍2_icon | [01085a408e0c1d50.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/01085a408e0c1d50.webp) | 0 KB | - |
-| img_火のゴウカ_icon | [b1b08bcecc948d06.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b1b08bcecc948d06.webp) | 0 KB | CV一覧、SSR 等 7 页 |
+| img_火のゴウカ_icon | [b1b08bcecc948d06.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b1b08bcecc948d06.webp) | 0 KB | CV一覧、SSR 等 6 页 |
 | img_炎斎_NPC | [703af98d349e0931.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/703af98d349e0931.webp) | 0 KB | - |
 | img_烏丸羅喉_NPC | [46ea12c61194981a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/46ea12c61194981a.webp) | 0 KB | - |
 | img_烏丸羅喉_NPC_icon | [0fa763b1c30776af.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0fa763b1c30776af.webp) | 0 KB | NPC、キャラクター一覧 等 5 页 |
@@ -577,7 +577,7 @@
 | img_真夏のイノリ_icon | [4784a3c94625b523.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4784a3c94625b523.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_真夏のイーイー_icon | [fdb4c46302525c51.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fdb4c46302525c51.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_真夏のエクシール_icon | [49d8ca46812cbb82.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/49d8ca46812cbb82.webp) | 0 KB | CV一覧、SSR 等 8 页 |
-| img_真夏のエスカレイヤー_icon | [8ae2b66a223e1283.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8ae2b66a223e1283.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_真夏のエスカレイヤー_icon | [8ae2b66a223e1283.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8ae2b66a223e1283.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_真夏のエスカ・オニキス_icon | [a65e86bf43427e17.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a65e86bf43427e17.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_真夏のエスカ・ルビー_icon | [ef4a50e580172734.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ef4a50e580172734.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_真夏のカペラ_icon | [3b68f04c8df6646c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3b68f04c8df6646c.webp) | 0 KB | CV一覧、SSR 等 12 页 |
@@ -588,7 +588,7 @@
 | img_真夏のセラフィール_icon | [d8dd3ffa738672d6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d8dd3ffa738672d6.webp) | 0 KB | Bユニバース、CV一覧 等 12 页 |
 | img_真夏のチルカ_icon | [669a9f70046eb95d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/669a9f70046eb95d.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_真夏のナリカ_icon | [f927246ccbbd42ed.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f927246ccbbd42ed.webp) | 0 KB | CV一覧、SSR 等 8 页 |
-| img_真夏のニコール_icon | [5a14215e505b03b3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5a14215e505b03b3.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_真夏のニコール_icon | [5a14215e505b03b3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5a14215e505b03b3.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_真夏のニャンコ_icon | [6c42a6403d8e0629.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6c42a6403d8e0629.webp) | 0 KB | CV一覧、R 等 12 页 |
 | img_真夏のノドカ_icon | [8039da7efab93223.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8039da7efab93223.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_真夏のハルカ_icon | [dba0f1b97216deb7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/dba0f1b97216deb7.webp) | 0 KB | CV一覧、SSR 等 11 页 |
@@ -643,15 +643,15 @@
 | img_第3部閑話1 | [14146d7e1cac5873.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/14146d7e1cac5873.webp) | 0 KB | - |
 | img_節制のクラリス_icon | [71bb8d2e5b7c3bc5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/71bb8d2e5b7c3bc5.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_翼竜剣聖アカネ_icon | [56dfc85dc09b246d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/56dfc85dc09b246d.webp) | 0 KB | Bユニバース、テーブル/全ストーリー実装順 |
-| img_翼竜剣聖アカネ_icon2 | [43dfd493d18a1162.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/43dfd493d18a1162.webp) | 0 KB | CV一覧、SSR 等 10 页 |
-| img_聖夜こもり_icon | [229edfc653dd2057.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/229edfc653dd2057.webp) | 0 KB | CV一覧、SSR 等 13 页 |
+| img_翼竜剣聖アカネ_icon2 | [43dfd493d18a1162.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/43dfd493d18a1162.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_聖夜こもり_icon | [229edfc653dd2057.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/229edfc653dd2057.webp) | 0 KB | CV一覧、SSR 等 12 页 |
 | img_聖夜イノリ_icon | [2bf2a81b635bbfaa.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2bf2a81b635bbfaa.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_聖夜エクシール_icon | [28db770301d3873c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/28db770301d3873c.webp) | 0 KB | CV一覧、SSR 等 10 页 |
-| img_聖夜エスカレイヤー_icon | [95f37fc4545db4e2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/95f37fc4545db4e2.webp) | 0 KB | CV一覧、SSR 等 11 页 |
+| img_聖夜エスカレイヤー_icon | [95f37fc4545db4e2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/95f37fc4545db4e2.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_聖夜エスカ・トパーズ_icon | [8b95a3b256e3567f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8b95a3b256e3567f.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_聖夜エスカ・ルビー_icon | [dcb67a1865c585e1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/dcb67a1865c585e1.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_聖夜シズク_icon | [2b006a886ca8dce6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2b006a886ca8dce6.webp) | 0 KB | CV一覧、SSR 等 10 页 |
-| img_聖夜ニル_icon | [f6e8ac68eb5a286c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f6e8ac68eb5a286c.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_聖夜ニル_icon | [f6e8ac68eb5a286c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f6e8ac68eb5a286c.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_聖夜ハルカ_icon | [222fef2efc735aa5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/222fef2efc735aa5.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_聖夜ブロクミエル_icon | [c6f50381cead61d7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c6f50381cead61d7.webp) | 0 KB | CV一覧、SSR 等 13 页 |
 | img_聖夜メイファール_icon | [68e57a757ef75474.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/68e57a757ef75474.webp) | 0 KB | CV一覧、SSR 等 13 页 |
@@ -667,22 +667,22 @@
 | img_視えずの黒子サナギ_icon | [bc31b26bc144d4dc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bc31b26bc144d4dc.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_超昂唱姫ノドカ_icon | [5627cc82f366e705.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5627cc82f366e705.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_超昂大戦初心者講座_banner | [618fd757ff59b5f8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/618fd757ff59b5f8.webp) | 0 KB | よくある質問 |
-| img_超昂神騎エクシール_icon | [2a1807094186e38b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2a1807094186e38b.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_超昂神騎エクシール_icon | [2a1807094186e38b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2a1807094186e38b.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_超昂神騎キリエル_icon | [6c3af55c537e190a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6c3af55c537e190a.webp) | 0 KB | CV一覧、SSR 等 11 页 |
-| img_超昂閃忍イノリ_icon | [55e1df7b41ecc90f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/55e1df7b41ecc90f.webp) | 0 KB | Bユニバース、CV一覧 等 14 页 |
-| img_超昂閃忍スバル_icon | [b790f139f38852ab.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b790f139f38852ab.webp) | 0 KB | CV一覧、SSR 等 12 页 |
+| img_超昂閃忍イノリ_icon | [55e1df7b41ecc90f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/55e1df7b41ecc90f.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
+| img_超昂閃忍スバル_icon | [b790f139f38852ab.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b790f139f38852ab.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_超昂閃忍チルカ_icon | [e02698f028c78c78.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e02698f028c78c78.webp) | 0 KB | CV一覧、SSR 等 14 页 |
 | img_超昂閃忍ナリカ_icon | [f36cd13b2d1cb401.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f36cd13b2d1cb401.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
-| img_超昂閃忍ハルカ_icon | [73c7d059847e2b6c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/73c7d059847e2b6c.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_超昂閃忍ハルカ_icon | [73c7d059847e2b6c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/73c7d059847e2b6c.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_運命のイーイー_icon | [8a36b8f27c22df79.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8a36b8f27c22df79.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_邪閃忍ライカ_icon | [bae1125571359fbb.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bae1125571359fbb.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
 | img_酒のちいちゃん_icon | [fecc58fd35679206.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fecc58fd35679206.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_鈴森歳之_icon | [579d717ddcf3e9a3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/579d717ddcf3e9a3.webp) | 0 KB | CV一覧、NPC 等 6 页 |
 | img_鈴森歳之_npc | [c53906ee28e84e6b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c53906ee28e84e6b.webp) | 0 KB | - |
 | img_鋼のジェレミー・ベンダー_icon | [c55eac280dcae50c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c55eac280dcae50c.webp) | 0 KB | CV一覧、SR 等 6 页 |
-| img_閃忍アキラ_icon | [4947bc72e4e11472.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4947bc72e4e11472.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_閃忍アキラ_icon | [4947bc72e4e11472.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4947bc72e4e11472.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_閃忍アマネ_icon | [51a9fa935cae15a4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/51a9fa935cae15a4.webp) | 0 KB | CV一覧、SSR 等 10 页 |
-| img_閃忍イズミ_icon | [e2a528a290d3af0f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e2a528a290d3af0f.webp) | 0 KB | CV一覧、SSR 等 11 页 |
+| img_閃忍イズミ_icon | [e2a528a290d3af0f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e2a528a290d3af0f.webp) | 0 KB | CV一覧、SSR 等 10 页 |
 | img_閃忍イノリ_icon | [88410dc6b123b2f1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/88410dc6b123b2f1.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_閃忍イノリ_制服 | [44d3798dec8817a2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/44d3798dec8817a2.webp) | 0 KB | - |
 | img_閃忍ウミ_icon | [7646cdce18b9991c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7646cdce18b9991c.webp) | 0 KB | CV一覧、R 等 12 页 |
@@ -690,10 +690,10 @@
 | img_閃忍キッカ_icon | [38869f336fb1ee99.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/38869f336fb1ee99.webp) | 0 KB | CV一覧、SR 等 9 页 |
 | img_閃忍クサリ_icon | [8a354d26aa09066d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8a354d26aa09066d.webp) | 0 KB | CV一覧、R 等 13 页 |
 | img_閃忍ゲッカ_0 | [724e03dcab652bb4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/724e03dcab652bb4.webp) | 0 KB | - |
-| img_閃忍ゲッカ_icon | [4e2c5ed08908feee.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4e2c5ed08908feee.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_閃忍ゲッカ_icon | [4e2c5ed08908feee.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4e2c5ed08908feee.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_閃忍コイヌ_icon | [843a0a5f5925f6c4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/843a0a5f5925f6c4.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_閃忍サイカ_icon | [9f7bb4151d8a904f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9f7bb4151d8a904f.webp) | 0 KB | CV一覧、R 等 11 页 |
-| img_閃忍ササミ_icon | [11fa8859efd5a6f0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/11fa8859efd5a6f0.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_閃忍ササミ_icon | [11fa8859efd5a6f0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/11fa8859efd5a6f0.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_閃忍サナギ_icon | [7b5ce094cf9caf88.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7b5ce094cf9caf88.webp) | 0 KB | CV一覧、R 等 11 页 |
 | img_閃忍スバル_icon | [632087ca779da8de.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/632087ca779da8de.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_閃忍セツニャ_icon | [741107820cc32c2e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/741107820cc32c2e.webp) | 0 KB | CV一覧、R 等 14 页 |
@@ -701,7 +701,7 @@
 | img_閃忍ツルコ_icon | [cde0295614a2eee2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/cde0295614a2eee2.webp) | 0 KB | CV一覧、R 等 7 页 |
 | img_閃忍ナリカ_icon | [4ec79efc800e7225.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4ec79efc800e7225.webp) | 0 KB | CV一覧、SSR 等 7 页 |
 | img_閃忍ニャンコ_icon | [96b6770c32a61e2d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/96b6770c32a61e2d.webp) | 0 KB | CV一覧、SSR 等 12 页 |
-| img_閃忍ハクメイ_icon | [32662c3930b56c5f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/32662c3930b56c5f.webp) | 0 KB | CV一覧、SSR 等 13 页 |
+| img_閃忍ハクメイ_icon | [32662c3930b56c5f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/32662c3930b56c5f.webp) | 0 KB | CV一覧、SSR 等 12 页 |
 | img_閃忍ハナコ_icon | [62a2529a5d468582.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/62a2529a5d468582.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_閃忍ハルカ_icon | [d011d47324e54ac5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d011d47324e54ac5.webp) | 0 KB | CV一覧、SSR 等 7 页 |
 | img_閃忍ハータン_icon | [c2e55b015e6cc4e2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c2e55b015e6cc4e2.webp) | 0 KB | CV一覧、SSR 等 9 页 |
@@ -742,7 +742,7 @@
 | img_魔女カオリ_icon | [10a680651ea14d18.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/10a680651ea14d18.webp) | 0 KB | CV一覧、R 等 12 页 |
 | img_魔女カミナ_icon | [16909cf1bcc87956.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/16909cf1bcc87956.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_魔女カミーユ_icon | [223d33eb0a4d1c8d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/223d33eb0a4d1c8d.webp) | 0 KB | CV一覧、SSR 等 8 页 |
-| img_魔女キョウカ_icon | [099c3aed323d141c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/099c3aed323d141c.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_魔女キョウカ_icon | [099c3aed323d141c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/099c3aed323d141c.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_魔女キレー_icon | [fe7386db94535eb7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fe7386db94535eb7.webp) | 0 KB | CV一覧、SR 等 8 页 |
 | img_魔女クルル_icon | [1ee610608c9e4c2f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1ee610608c9e4c2f.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_魔女クレナイ_icon | [8d9cf25f977329bf.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8d9cf25f977329bf.webp) | 0 KB | CV一覧、SR 等 11 页 |
@@ -758,7 +758,7 @@
 | img_魔女ピカ_icon | [1fb511fc64d1e3d8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1fb511fc64d1e3d8.webp) | 0 KB | CV一覧、R 等 10 页 |
 | img_魔女フタバ_icon | [886cc9faa1a91c28.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/886cc9faa1a91c28.webp) | 0 KB | CV一覧、R 等 12 页 |
 | img_魔女フナノ_icon | [61b14b54dfa7cfeb.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/61b14b54dfa7cfeb.webp) | 0 KB | CV一覧、R 等 12 页 |
-| img_魔女プカルル_icon | [7329e22bccd468e6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7329e22bccd468e6.webp) | 0 KB | CV一覧、SSR 等 10 页 |
+| img_魔女プカルル_icon | [7329e22bccd468e6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7329e22bccd468e6.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_魔女ミゴー_icon | [fce8e3529bba8bc1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fce8e3529bba8bc1.webp) | 0 KB | CV一覧、R 等 10 页 |
 | img_魔女ミヤビ_icon | [d375bfbbe03ce7e9.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d375bfbbe03ce7e9.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_魔女メリー_icon | [87c4487873af8d3c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/87c4487873af8d3c.webp) | 0 KB | Bユニバース、CV一覧 等 9 页 |
@@ -780,9 +780,9 @@
 | img_魔玩将ミギーク_NPC_icon | [5f4db5ae482fc1c0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5f4db5ae482fc1c0.webp) | 0 KB | CV一覧、NPC 等 4 页 |
 | img_魔術師のルカ_icon | [ef6c11819874f88c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ef6c11819874f88c.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_黒い少女_NPC_icon | [74c3118e4854c6a4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/74c3118e4854c6a4.webp) | 0 KB | 寝室シーン一覧 |
-| img_黒の幻身ミニテクトル_icon | [7212e573c26de6c7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7212e573c26de6c7.webp) | 0 KB | CV一覧、SSR 等 12 页 |
+| img_黒の幻身ミニテクトル_icon | [7212e573c26de6c7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7212e573c26de6c7.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_黒門天・屍寺炎斎_icon | [9523b173fef62902.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9523b173fef62902.webp) | 0 KB | CV一覧、SSR 等 9 页 |
-| paraedit | [3729729053f1526b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3729729053f1526b.webp) | 0 KB | Bユニバース、CV一覧 等 76 页 |
+| paraedit | [3729729053f1526b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3729729053f1526b.webp) | 0 KB | Bユニバース、CV一覧 等 77 页 |
 | どうぶつきぐるみ・カペラ_どうぶつきぐるみ・カペラ | [08f8501e0c25c103.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/08f8501e0c25c103.webp) | 0 KB | - |
 | どうぶつきぐるみ・カペラ_どうぶつきぐるみ・カペラ_sd | [f39bb60356583637.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f39bb60356583637.webp) | 0 KB | - |
 | どうぶつきぐるみ・カペラ_どうぶつきぐるみ・カペラ強化 | [7475fa1bd3cd8e64.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7475fa1bd3cd8e64.webp) | 0 KB | - |
