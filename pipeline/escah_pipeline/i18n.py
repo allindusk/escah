@@ -2894,6 +2894,15 @@ def _untranslated_items(slug: str, allow_ui_fragments: bool = False) -> list[dic
             if not blk.get("img"):
                 covered.update(members)
             continue
+        # 块 zh 为空、但每个成员 key 都已译好：渲染会走节点级回退，页面并不缺中文，
+        # 再把整块送译只是白烧 token（实测 bedroom blk418 成员 6/6、blk539 成员 14/14
+        # 全已译，块 zh 空 → 每轮都被当成「整块未译」重新导出）。
+        if members and not blk.get("img") and all(
+                _is_translated((keys.get(m) or {}).get("zh", ""),
+                               (keys.get(m) or {}).get("ja", ""))
+                for m in members):
+            covered.update(members)
+            continue
         if not _is_japanese_needs_translate(ja):
             covered.update(members)
             continue
