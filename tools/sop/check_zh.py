@@ -251,8 +251,19 @@ def iter_segments(path: Path):
         data = json.loads(path.read_text(encoding="utf-8"))
     except Exception:
         return
+    # 已整块译好的块（zh 非空且段数对齐）里的成员 key 不再单独报空译：
+    # 渲染走的是块级 zh（块内子键只是行内标签切出来的碎片，本来就不该逐条译），
+    # 否则每译一个新块就会凭空多出几条 E2 假阳性（2026-12-15 实测 7 块 +15 条）。
+    blocks = data.get("_blocks") or {}
+    covered: set = set()
+    for bv in blocks.values():
+        # 含 img 的块渲染期不走块级回退（成员必须各自有译文），这类块不能被「覆盖」豁免
+        if (bv.get("zh") or "").strip() and not bv.get("img"):
+            covered.update(bv.get("keys") or [])
     for k, v in data.items():
         if k == "_blocks" or not isinstance(v, dict):
+            continue
+        if k in covered:
             continue
         ja, zh = v.get("ja") or "", v.get("zh") or ""
         if ja.strip() or zh.strip():
