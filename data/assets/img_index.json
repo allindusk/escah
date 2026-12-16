@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-16T10:50:52+00:00",
+ "generated_at": "2026-12-16T12:23:15+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2865,
-  "on_disk": 3189,
-  "mapped": 2865,
+  "pending": 2867,
+  "on_disk": 3191,
+  "mapped": 2867,
   "orphan": 324,
-  "total_bytes": 496551,
-  "with_page_refs": 1278
+  "total_bytes": 743993,
+  "with_page_refs": 1280
  },
  "entries": [
   {
@@ -7401,7 +7401,7 @@
    "file": "d95be74031ea4f23.webp",
    "name": "img_戦闘終了画面_報酬ハニーチップ",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E688A6E99798E7B582E4BA86E794BBE99DA25FE5A0B1E985ACE3838FE3838BE383BCE38381E38383E383972E6A7067.jpg",
-   "bytes": 43428,
+   "bytes": 130,
    "exists": true,
    "pages": [
     "イベント110_扇情のハッピークリスマス"
@@ -14309,16 +14309,38 @@
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/b5968e79098fb251.webp"
   },
   {
+   "file": "892bfd47c93b30d6.webp",
+   "name": "イベント110_扇情のハッピークリスマス_SSR_聖夜クミコ",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_5353525FE88196E5A49CE382AFE3839FE382B32E6A7067.jpg",
+   "bytes": 106284,
+   "exists": true,
+   "pages": [
+    "イベント110_扇情のハッピークリスマス"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/892bfd47c93b30d6.webp"
+  },
+  {
    "file": "0d3072a6f5841f49.webp",
    "name": "イベント110_扇情のハッピークリスマス_banner",
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_62616E6E65722E706E67.png",
-   "bytes": 39238,
+   "bytes": 130,
    "exists": true,
    "pages": [
     "イベント110_扇情のハッピークリスマス",
     "イベント一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/0d3072a6f5841f49.webp"
+  },
+  {
+   "file": "1e709a608b796d69.webp",
+   "name": "イベント110_扇情のハッピークリスマス_ログボ20261216",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_E383ADE382B0E3839C32303236313231362E77656270.webp",
+   "bytes": 223564,
+   "exists": true,
+   "pages": [
+    "イベント110_扇情のハッピークリスマス"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/1e709a608b796d69.webp"
   },
   {
    "file": "e23850071c80ee06.webp",

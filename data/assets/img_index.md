@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-12-16T10:50:52+00:00　|　磁盘 3189 张 / 0 MB　|　对照 2865 条（其中 1278 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-16T12:23:15+00:00　|　磁盘 3191 张 / 1 MB　|　对照 2867 条（其中 1280 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -518,7 +518,7 @@
 | img_戦部ハルナ_icon | [d75ad3a87de73222.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d75ad3a87de73222.webp) | 0 KB | CV一覧、NPC 等 6 页 |
 | img_戦部ユキタカ | [911f530ebf3134d8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/911f530ebf3134d8.webp) | 0 KB | - |
 | img_戦部ユキタカ_icon | [e98e0be7b1828fa4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e98e0be7b1828fa4.webp) | 0 KB | NPC、キャラクター一覧 等 5 页 |
-| img_戦闘終了画面_報酬ハニーチップ | [d95be74031ea4f23.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d95be74031ea4f23.webp) | 42 KB | イベント110_扇情のハッピークリスマス |
+| img_戦闘終了画面_報酬ハニーチップ | [d95be74031ea4f23.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d95be74031ea4f23.webp) | 0 KB | イベント110_扇情のハッピークリスマス |
 | img_攻撃枠2 | [d9fdaf018b305cdf.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d9fdaf018b305cdf.webp) | 0 KB | レイド、レイド用編成例 |
 | img_敵画像_タレット系 | [d88ed6423b3b67fd.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d88ed6423b3b67fd.webp) | 0 KB | ハミング・ジャミング |
 | img_敵画像_昆虫系 | [f217596e5432441f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f217596e5432441f.webp) | 0 KB | ムシトリラケット |
@@ -955,7 +955,9 @@
 | イベント108_6thアニバーサリー_banner | [418abcfe9a3ba3ea.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/418abcfe9a3ba3ea.webp) | 0 KB | キャラクター交換所 |
 | イベント108_6thアニバーサリー_banner1 | [4af444b9ba5ac74d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4af444b9ba5ac74d.webp) | 0 KB | - |
 | イベント109_包む夢、抗う鼓動_banner | [b5968e79098fb251.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b5968e79098fb251.webp) | 0 KB | - |
-| イベント110_扇情のハッピークリスマス_banner | [0d3072a6f5841f49.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0d3072a6f5841f49.webp) | 38 KB | イベント110_扇情のハッピークリスマス、イベント一覧 |
+| イベント110_扇情のハッピークリスマス_SSR_聖夜クミコ | [892bfd47c93b30d6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/892bfd47c93b30d6.webp) | 104 KB | イベント110_扇情のハッピークリスマス |
+| イベント110_扇情のハッピークリスマス_banner | [0d3072a6f5841f49.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0d3072a6f5841f49.webp) | 0 KB | イベント110_扇情のハッピークリスマス、イベント一覧 |
+| イベント110_扇情のハッピークリスマス_ログボ20261216 | [1e709a608b796d69.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1e709a608b796d69.webp) | 218 KB | イベント110_扇情のハッピークリスマス |
 | イベント12_レイドイベント『ゴールデンハニー』_banner | [e23850071c80ee06.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e23850071c80ee06.webp) | 0 KB | - |
 | イベント12_レイドイベント『ゴールデンハニー』_banner2 | [a42488363e2993fc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a42488363e2993fc.webp) | 0 KB | イベント12_レイドイベント『ゴールデンハニー』 |
 | イベント12_レイドイベント『ゴールデンハニー』_ゴールデンハニー情報 | [b9f0875eadb45072.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b9f0875eadb45072.webp) | 0 KB | イベント12_レイドイベント『ゴールデンハニー』 |

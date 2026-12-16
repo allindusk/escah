@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T10:50:53+00:00",
+ "generated_at": "2026-12-16T12:23:18+00:00",
  "iso_week": "2026-W51",
  "source": "https://escalationheroines.wikiru.jp/?%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4%E3%83%9A%E3%83%BC%E3%82%B8",
  "window": [
@@ -9,11 +9,21 @@
  "truncated": true,
  "counts": {
   "excluded": 37,
-  "new": 1,
-  "unchanged": 52,
+  "unchanged": 53,
   "update": 10
  },
  "items": [
+  {
+   "name": "コメント/雑談掲示板",
+   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF",
+   "date": null,
+   "within_days": 0,
+   "section": "最新の100件",
+   "slug": null,
+   "status": "excluded",
+   "local_updated": null,
+   "needs_update": false
+  },
   {
    "name": "コメント/寝室シーン一覧",
    "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7",
@@ -26,14 +36,58 @@
    "needs_update": false
   },
   {
-   "name": "コメント/雑談掲示板",
-   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF",
+   "name": "コメント/レイドおすすめキャラ",
+   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9",
    "date": null,
    "within_days": 0,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
    "local_updated": null,
+   "needs_update": false
+  },
+  {
+   "name": "聖夜ヴィアール",
+   "url": "https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%83%B4%E3%82%A3%E3%82%A2%E3%83%BC%E3%83%AB",
+   "date": null,
+   "within_days": 0,
+   "section": "最新の100件",
+   "slug": "characters/聖夜ヴィアール",
+   "status": "unchanged",
+   "local_updated": "2026-12-16",
+   "needs_update": false
+  },
+  {
+   "name": "イベント110_扇情のハッピークリスマス",
+   "url": "https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9",
+   "date": null,
+   "within_days": 0,
+   "section": "最新の100件",
+   "slug": "event-002",
+   "status": "unchanged",
+   "local_updated": "2026-12-16",
+   "needs_update": false
+  },
+  {
+   "name": "テーブル/寝室SSR（限定）",
+   "url": "https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB/%E5%AF%9D%E5%AE%A4SSR%EF%BC%88%E9%99%90%E5%AE%9A%EF%BC%89",
+   "date": null,
+   "within_days": 0,
+   "section": "最新の100件",
+   "slug": null,
+   "status": "excluded",
+   "local_updated": null,
+   "needs_update": false
+  },
+  {
+   "name": "装備リスト",
+   "url": "https://escalationheroines.wikiru.jp/?%E8%A3%85%E5%82%99%E3%83%AA%E3%82%B9%E3%83%88",
+   "date": null,
+   "within_days": 0,
+   "section": "最新の100件",
+   "slug": "equipment-list",
+   "status": "unchanged",
+   "local_updated": "2026-12-16",
    "needs_update": false
   },
   {
@@ -51,20 +105,9 @@
    "name": "聖夜クミコ",
    "url": "https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%82%AF%E3%83%9F%E3%82%B3",
    "date": null,
-   "within_days": 0,
+   "within_days": 1,
    "section": "最新の100件",
-   "slug": null,
-   "status": "new",
-   "local_updated": null,
-   "needs_update": true
-  },
-  {
-   "name": "イベント110_扇情のハッピークリスマス",
-   "url": "https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9",
-   "date": null,
-   "within_days": 0,
-   "section": "最新の100件",
-   "slug": "event-002",
+   "slug": "characters/聖夜クミコ",
    "status": "unchanged",
    "local_updated": "2026-12-16",
    "needs_update": false
@@ -73,7 +116,7 @@
    "name": "SandBox/人気ランキング等の記念報酬一覧",
    "url": "https://escalationheroines.wikiru.jp/?SandBox/%E4%BA%BA%E6%B0%97%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0%E7%AD%89%E3%81%AE%E8%A8%98%E5%BF%B5%E5%A0%B1%E9%85%AC%E4%B8%80%E8%A6%A7",
    "date": null,
-   "within_days": 0,
+   "within_days": 1,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -84,7 +127,7 @@
    "name": "交換所",
    "url": "https://escalationheroines.wikiru.jp/?%E4%BA%A4%E6%8F%9B%E6%89%80",
    "date": null,
-   "within_days": 0,
+   "within_days": 1,
    "section": "最新の100件",
    "slug": "exchange",
    "status": "unchanged",
@@ -95,7 +138,7 @@
    "name": "テーブル/特殊属性/聖夜キャラ",
    "url": "https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB/%E7%89%B9%E6%AE%8A%E5%B1%9E%E6%80%A7/%E8%81%96%E5%A4%9C%E3%82%AD%E3%83%A3%E3%83%A9",
    "date": null,
-   "within_days": 0,
+   "within_days": 1,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -106,7 +149,7 @@
    "name": "イベント一覧/開催イベント",
    "url": "https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7/%E9%96%8B%E5%82%AC%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88",
    "date": null,
-   "within_days": 0,
+   "within_days": 1,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -117,7 +160,7 @@
    "name": "MenuBar",
    "url": "https://escalationheroines.wikiru.jp/?MenuBar",
    "date": null,
-   "within_days": 0,
+   "within_days": 1,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -237,17 +280,6 @@
   {
    "name": "テーブル/キャラ/別衣装_ビートアイドル・クミコ",
    "url": "https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB/%E3%82%AD%E3%83%A3%E3%83%A9/%E5%88%A5%E8%A1%A3%E8%A3%85_%E3%83%93%E3%83%BC%E3%83%88%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%9F%E3%82%B3",
-   "date": null,
-   "within_days": 1,
-   "section": "最新の100件",
-   "slug": null,
-   "status": "excluded",
-   "local_updated": null,
-   "needs_update": false
-  },
-  {
-   "name": "コメント/レイドおすすめキャラ",
-   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9",
    "date": null,
    "within_days": 1,
    "section": "最新の100件",
@@ -391,17 +423,6 @@
   {
    "name": "テーブル/寝室SR（イベント）",
    "url": "https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB/%E5%AF%9D%E5%AE%A4SR%EF%BC%88%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%EF%BC%89",
-   "date": "2026-12-12",
-   "within_days": 5,
-   "section": "最新の100件",
-   "slug": null,
-   "status": "excluded",
-   "local_updated": null,
-   "needs_update": false
-  },
-  {
-   "name": "テーブル/寝室SSR（限定）",
-   "url": "https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB/%E5%AF%9D%E5%AE%A4SSR%EF%BC%88%E9%99%90%E5%AE%9A%EF%BC%89",
    "date": "2026-12-12",
    "within_days": 5,
    "section": "最新の100件",
@@ -917,17 +938,6 @@
    "needs_update": true
   },
   {
-   "name": "装備リスト",
-   "url": "https://escalationheroines.wikiru.jp/?%E8%A3%85%E5%82%99%E3%83%AA%E3%82%B9%E3%83%88",
-   "date": "2026-12-03",
-   "within_days": 5,
-   "section": "最新の100件",
-   "slug": "equipment-list",
-   "status": "unchanged",
-   "local_updated": "2026-12-03",
-   "needs_update": false
-  },
-  {
    "name": "縛り仁王",
    "url": "https://escalationheroines.wikiru.jp/?%E7%B8%9B%E3%82%8A%E4%BB%81%E7%8E%8B",
    "date": "2026-12-03",
@@ -956,17 +966,6 @@
    "within_days": 5,
    "section": "最新の100件",
    "slug": "b-universe",
-   "status": "unchanged",
-   "local_updated": "2026-12-03",
-   "needs_update": false
-  },
-  {
-   "name": "聖夜ヴィアール",
-   "url": "https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%83%B4%E3%82%A3%E3%82%A2%E3%83%BC%E3%83%AB",
-   "date": "2026-12-03",
-   "within_days": 5,
-   "section": "最新の100件",
-   "slug": "characters/聖夜ヴィアール",
    "status": "unchanged",
    "local_updated": "2026-12-03",
    "needs_update": false
