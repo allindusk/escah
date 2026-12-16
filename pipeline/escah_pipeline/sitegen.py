@@ -966,14 +966,14 @@ def _latest_ssr_data(limit: int = 3) -> dict:
 
 # 首页「最新收录活动」区块里附带的外部情报卡：**不是本站镜像页**，点击跳外站（新窗口）。
 # 只放长期有效、需要反复引用的官方渠道；文案在这里改，改完 sync-site 即生效。
-# kind=external 的卡在前端换成另一种排版（无期间、带「官方」角标、target=_blank）。
+# kind=external 的卡在前端换成另一种排版（无期间、target=_blank；卡面不写「官方」字样）。
 EXTERNAL_CARDS: "list[dict]" = [
     {
         "kind": "external",
         "href": "https://pd.qq.com/s/czzd32n48i",
         "name": "序列号＆外部活动",
         "title": "序列号＆外部活动",
-        "zhName": "游戏官方序列号 ＆ 外部活动",
+        "zhName": "游戏序列号 ＆ 外部活动",
         "jaName": "ゲーム公式シリアル＆外部イベント",
         "zhNote": "由AI机器人定期维护",
         "jaNote": "AI ボットが定期更新",

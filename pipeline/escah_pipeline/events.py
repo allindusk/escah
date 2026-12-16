@@ -139,6 +139,11 @@ def period_zh(period: str) -> str:
     """
     s = _clean(period)
     s = re.sub(r"\[([月火水木金土日祝])曜?\]", lambda m: f"（{_WEEKDAY_ZH.get(m.group(1), m.group(1))}）", s)
+    # 原站偶有括号写错（如「（12/30]水曜]」），补一条兜底
+    s = re.sub(r"（(\d{1,2}/\d{1,2})\]\s*([月火水木金土日祝])曜?\]",
+               lambda m: f"（{m.group(1)}（{_WEEKDAY_ZH.get(m.group(2), m.group(2))}）", s)
+    s = (s.replace("メンテナンス無し", "无维护").replace("メンテナンス有り", "有维护")
+          .replace("メンテナンスなし", "无维护").replace("メンテナンスあり", "有维护"))
     s = s.replace("：", ":")
     # 括号两侧不留空格（中文排版），数字与时刻不动
     s = re.sub(r"\s*（", "（", s)
