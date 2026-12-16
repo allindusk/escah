@@ -332,12 +332,19 @@ def extract_char_rows(html: str,
             rarity = text if text in sections else None
         elif tag == "tr" and (collect_all or rarity):
             img_link = el.find("a", href=True, attrs={"title": True})
-            if img_link is None or img_link.find("img") is None:
+            if img_link is None:
+                continue
+            img = img_link.find("img")
+            # 2026-12-16 用户明确：新角色「没有图标也应该登记」。
+            # 原站刚加新角色行时，头像可能还没上传，原站会把头像位渲染成
+            # 「File not found: "X_icon.png" at page "img"」的文字链接（无 <img>）。
+            # 此时该行仍是有效角色行，照常登记、图标留空；但其它无图链接不认，
+            # 避免把表格里的说明性链接当角色收进来。
+            if img is None and "File not found" not in img_link.get_text(" ", strip=True):
                 continue
             name = href_to_page_name(img_link["href"])
             if name is None or name in seen or _is_excluded(name):
                 continue
-            img = img_link.find("img")
             seen.add(name)
             # 懒加载（2026-11-13 实测 223/761 页）：原站 img 是
             # `<img class="lazyload" data-src="attach2/…png" src="data:image/gif;base64,…">`，
@@ -349,7 +356,8 @@ def extract_char_rows(html: str,
             # 空串会 urljoin 成站点根，占位符是同一段 data: URI —— 两者都会算出
             # 「所有这类角色共用的假文件名」，写进注册表后永久 404
             # （2026-11-13 实测 ハロウィンミヤビ / メイドハータン = img/560a481d94b94be2.webp）。
-            src = (img.get("data-src") or img.get("src") or "").strip()
+            src = ((img.get("data-src") or img.get("src") or "").strip()
+                   if img is not None else "")
             if not src or src.startswith("data:"):
                 src = ""
             characters.append({
