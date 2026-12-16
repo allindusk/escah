@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-16T10:36:02+00:00",
+ "generated_at": "2026-12-16T10:50:52+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2863,
-  "on_disk": 3187,
-  "mapped": 2863,
+  "pending": 2865,
+  "on_disk": 3189,
+  "mapped": 2865,
   "orphan": 324,
-  "total_bytes": 413885,
-  "with_page_refs": 1276
+  "total_bytes": 496551,
+  "with_page_refs": 1278
  },
  "entries": [
   {
@@ -6388,6 +6388,7 @@
    "exists": true,
    "pages": [
     "アイテム一覧",
+    "テーブル/全ストーリー実装順",
     "レイド用編成例",
     "仁王ドリル",
     "装備リスト",
@@ -7395,6 +7396,17 @@
     "戦部ユキタカ"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e98e0be7b1828fa4.webp"
+  },
+  {
+   "file": "d95be74031ea4f23.webp",
+   "name": "img_戦闘終了画面_報酬ハニーチップ",
+   "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E688A6E99798E7B582E4BA86E794BBE99DA25FE5A0B1E985ACE3838FE3838BE383BCE38381E38383E383972E6A7067.jpg",
+   "bytes": 43428,
+   "exists": true,
+   "pages": [
+    "イベント110_扇情のハッピークリスマス"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d95be74031ea4f23.webp"
   },
   {
    "file": "d9fdaf018b305cdf.webp",
@@ -9770,6 +9782,7 @@
    "pages": [
     "CV一覧",
     "SSR",
+    "イベント110_扇情のハッピークリスマス",
     "キャラクター一覧",
     "テーブル/全ストーリー実装順",
     "バフ・デバフ能力キャラ　一覧まとめ",
@@ -9790,6 +9803,7 @@
    "pages": [
     "CV一覧",
     "SSR",
+    "イベント110_扇情のハッピークリスマス",
     "キャラクター一覧",
     "テーブル/全ストーリー実装順",
     "バフ・デバフ能力キャラ　一覧まとめ",
@@ -11789,6 +11803,7 @@
    "pages": [
     "CV一覧",
     "SSR",
+    "イベント110_扇情のハッピークリスマス",
     "イベント60_レイドイベント『ヴリトラ』",
     "キャラクター一覧",
     "テーブル/全ストーリー実装順",
@@ -12191,6 +12206,7 @@
     "よくある質問",
     "アイテム一覧",
     "イベント08_レイドイベント『グナガン』",
+    "イベント110_扇情のハッピークリスマス",
     "イベント12_レイドイベント『ゴールデンハニー』",
     "イベント14_レイドイベント『ウールタール』",
     "イベント22_レイドイベント『堕威大仏』",
@@ -12213,6 +12229,7 @@
     "コレクション",
     "サイエンフラスト（Bユニバース）",
     "サポーター",
+    "ショップ",
     "スタン帽子",
     "チョコットGPT",
     "テーブル/全ストーリー実装順",
@@ -14225,6 +14242,7 @@
    "exists": true,
    "pages": [
     "よくある質問",
+    "イベント110_扇情のハッピークリスマス",
     "イベント96_ＨＯ！ ＨＯ！ リベリオン",
     "戦闘"
    ],
@@ -14289,6 +14307,18 @@
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/b5968e79098fb251.webp"
+  },
+  {
+   "file": "0d3072a6f5841f49.webp",
+   "name": "イベント110_扇情のハッピークリスマス_banner",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_62616E6E65722E706E67.png",
+   "bytes": 39238,
+   "exists": true,
+   "pages": [
+    "イベント110_扇情のハッピークリスマス",
+    "イベント一覧"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/0d3072a6f5841f49.webp"
   },
   {
    "file": "e23850071c80ee06.webp",
@@ -15080,8 +15110,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "イベント96_ＨＯ！ ＨＯ！ リベリオン",
-    "イベント一覧"
+    "イベント96_ＨＯ！ ＨＯ！ リベリオン"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7406fc9e8e66499c.webp"
   },

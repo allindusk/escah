@@ -2,36 +2,83 @@
 <html lang="ja">
 <head>
 <script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)wkr_theme=(dark|light)/);document.documentElement.setAttribute('data-theme',m?m[1]:'light');}catch(e){}})();</script>
-<link rel="canonical" href="https://escalationheroines.wikiru.jp/?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" /><!-- OGP -->
+<link rel="canonical" href="https://escalationheroines.wikiru.jp?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" />
+<!-- OGP -->
 <meta property="og:site_name" content="超昂大戦エスカレーションヒロインズ攻略 Wiki">
 <meta property="og:title" content="ショップ">
-<meta property="og:description" content="超昂大戦エスカレーションヒロインズ攻略 Wiki">
+<meta property="og:description" content="ショップ - 概要 メイン画面右上のカートのボタンからショップ画面に入ることが出来る。 セット名の背景色は 期間限定 恒常販売 で着色しています。 ※ 赤字 =一定期間配布される商品の購入時に入手できるアイテム ↑ 個数限定商品 ↑ ...">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://escalationheroines.wikiru.jp/?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97">
+<meta property="og:url" content="https://escalationheroines.wikiru.jp?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97">
 <meta property="og:image" content="https://escalationheroines.wikiru.jp/image/ogp.jpg">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ショップ">
-<meta name="twitter:description" content="超昂大戦エスカレーションヒロインズ攻略 Wiki">
+<meta name="twitter:description" content="ショップ - 概要 メイン画面右上のカートのボタンからショップ画面に入ることが出来る。 セット名の背景色は 期間限定 恒常販売 で着色しています。 ※ 赤字 =一定期間配布される商品の購入時に入手できるアイテム ↑ 個数限定商品 ↑ ...">
 <meta name="twitter:image" content="https://escalationheroines.wikiru.jp/image/ogp.jpg">
 
  <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
  <meta http-equiv="content-style-type" content="text/css" />
 
- <title>ショップ - 超昂大戦エスカレーションヒロインズ攻略 Wiki</title>
+ <title>【エスカレ】ショップ - 超昂大戦エスカレーションヒロインズ攻略 Wiki</title>
 
  <link rel="SHORTCUT ICON" href="image/favicon.ico" />
- <link rel="stylesheet" type="text/css" media="screen,print" href="skin/pukiwiki.css?222202020230911" />
- <link rel="stylesheet" type="text/css" href="skin/wkr-dark.css?v1" /> <link rel="stylesheet" type="text/css" media="print" href="skin/pukiwiki.print.css" />
- <link rel="alternate" type="application/rss+xml" title="RSS" href="./?cmd=rss" /> <script type="text/javascript" src="skin/default.js?1"></script>
- <script type="text/javascript" src="skin/wkr-theme.js?v1" defer></script>
+ <link rel="stylesheet" type="text/css" media="screen,print" href="skin/pukiwiki.css?20230825" />
+ <link rel="stylesheet" type="text/css" href="skin/wkr-dark.css?v2" /> <link rel="stylesheet" type="text/css" media="print" href="skin/pukiwiki.print.css" />
+ <link rel="alternate" type="application/rss+xml" title="RSS" href="./?cmd=rss" /> <script type="text/javascript" src="skin/default.js?2"></script>
+ <script type="text/javascript" src="skin/wkr-theme.js?v2" defer></script>
  <meta name="viewport" content="width=1024">
 
 
-<link rel="stylesheet" href="skin/sortabletable.css?20260914c" />
-<script defer charset="utf-8" src="skin/sortabletable.js?20260914c"></script>
+<script>
+(function(){
+	let nkHandleLazyLoad = (images) => {
+	  images.forEach(img => {
+	    if (img.dataset.src) {
+	      img.src = img.dataset.src;
+	    }
+	  });
+	}
+	document.addEventListener('DOMContentLoaded', function(){
+	  if ('loading' in HTMLImageElement.prototype) {
+	    var images = document.querySelectorAll('img[loading="lazy"]');
+	    nkHandleLazyLoad(images);
+
+		// MutationObserverを初期化
+		const observer = new MutationObserver(function (mutations) {
+		mutations.forEach(function (mutation) {
+		  if (mutation.type === 'childList') {
+		    var nodes = mutation.addedNodes;
+		    for (var i = 0; i < nodes.length; i++) {
+		      var node = nodes[i];
+		      if (node.nodeType === Node.ELEMENT_NODE) {
+		        const images = node.querySelectorAll('img[loading="lazy"]');
+		        if (images.length > 0) {
+		          nkHandleLazyLoad(images);
+		        }
+		      }
+		    }
+		  }
+		});
+		});
+
+		// どの要素に対して変更を監視するかを指定
+		observer.observe(document.body, { childList: true, subtree: true });
+
+	  } else {
+	    var script = document.createElement('script');
+	    script.src =
+	      'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.0/lazysizes.min.js';
+	    document.body.appendChild(script);
+	  }
+	});
+})(window,document);
+</script>
+<link rel="stylesheet" href="skin/sortabletable.css?20261021a" />
+<script defer charset="utf-8" src="skin/sortabletable.js?20261021a"></script>
 <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
+    <script type="text/javascript" src="script/ddaccordion.js"></script>
+    <script type="text/javascript" src="script/ddaccordion.ini.js"></script>
 <script type="text/javascript">
 $(function() {
 	var topBtn = $('#page-top');	
@@ -141,6 +188,7 @@ var PCommentPlugin = {
 document.addEventListener('DOMContentLoaded', function() {
     PCommentPlugin.init();
 });
+
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S8SSE7XDQV"></script>
@@ -152,8 +200,6 @@ document.addEventListener('DOMContentLoaded', function() {
   gtag('config', 'G-S8SSE7XDQV');
 </script>
 
-
-<meta name="description" content=" 概要  個数限定商品  スタートダッシュセット  タイムセール  イベント期間限定商品  PUセット、ステップアップ、参戦記念セット  メイン追加・イベント(コラボ)開催記念セット " />
 <!-- 外部リンクを別ウインドウで開く -->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js" type="text/javascript"></script>
 <script type="text/javascript">  
@@ -166,8 +212,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 </script> 
 
-<script async src="https://fundingchoicesmessages.google.com/i/pub-6756084042400545?ers=1" nonce="15dEpUr9AJY8eX0-XD7UvQ"></script><script nonce="15dEpUr9AJY8eX0-XD7UvQ">(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
+<meta name="description" content="ショップ - 概要 メイン画面右上のカートのボタンからショップ画面に入ることが出来る。 セット名の背景色は 期間限定 恒常販売 で着色しています。 ※ 赤字 =一定期間配布される商品の購入時に入手できるアイテム ↑ 個数限定商品 ↑ ..." />
 
+<script async src="https://fundingchoicesmessages.google.com/i/pub-6756084042400545?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
 <script>
 function getResolution() {
   return screen.width + ' x ' + screen.height + 'px';
@@ -186,6 +233,86 @@ document.cookie = "resolution=" + getResolution() + "; path=/";
 document.cookie = "cookie_id=" + getCookieId() + "; path=/";
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+<!-- mbacremember plugin script -->
+<script>
+// 状態の保存
+function saveMbacrState(id, state) {
+    try {
+        var states = JSON.parse(localStorage.getItem('mbacr_states') || '{}');
+        states[id] = state;
+        localStorage.setItem('mbacr_states', JSON.stringify(states));
+    } catch(e) {
+        console.warn('Save state failed:', e);
+    }
+}
+
+// クリックハンドラ
+function handleMbacrClick(contentId, buttonId) {
+    var content = document.getElementById(contentId);
+    var button = document.getElementById(buttonId);
+    if (content && button) {
+        var computedStyle = window.getComputedStyle(content);
+        var isVisible = computedStyle.display !== 'none';
+        
+        // 表示状態を反転
+        content.style.display = isVisible ? 'none' : 'block';
+        button.innerHTML = isVisible ? '+' : '-';
+        
+        // 状態を保存
+        saveMbacrState(contentId, !isVisible);
+    }
+    return false;
+}
+
+// 状態の復元
+function restoreMbacrStates() {
+    try {
+        var states = JSON.parse(localStorage.getItem('mbacr_states') || '{}');
+        document.querySelectorAll('.mbacr_btn').forEach(function(btn) {
+            var contentId = btn.getAttribute('data-content-id');
+            var buttonId = btn.getAttribute('data-button-id');
+            if (contentId && states.hasOwnProperty(contentId)) {
+                var content = document.getElementById(contentId);
+                var button = document.getElementById(buttonId);
+                if (content && button) {
+                    content.style.display = states[contentId] ? 'block' : 'none';
+                    button.innerHTML = states[contentId] ? '-' : '+';
+                }
+            }
+        });
+    } catch(e) {
+        console.warn('Restore states failed:', e);
+    }
+}
+
+// DOMContentLoadedイベントで初期化
+document.addEventListener('DOMContentLoaded', restoreMbacrStates);
+
+// モーダルウィンドウ監視
+var observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+        if (mutation.target.classList.contains('modal_window') && 
+            mutation.target.classList.contains('active')) {
+            // モーダルウィンドウが表示された時に状態を復元
+            setTimeout(restoreMbacrStates, 100);
+        }
+    });
+});
+
+// モーダルウィンドウの監視を開始
+document.addEventListener('DOMContentLoaded', function() {
+    var modalWindow = document.querySelector('.modal_window');
+    if (modalWindow) {
+        observer.observe(modalWindow, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    }
+});
+</script>
+
 <!-- Geniee Wrapper Head Tag -->
 <script>
   window.gnshbrequest = window.gnshbrequest || {cmd:[]};
@@ -196,6 +323,9 @@ document.cookie = "cookie_id=" + getCookieId() + "; path=/";
     window.gnshbrequest.registerPassback("1551138");
     window.gnshbrequest.registerPassback("1558324");
     window.gnshbrequest.registerPassback("1558325");
+    window.gnshbrequest.registerPassback("1593804");
+    window.gnshbrequest.registerPassback("1611807");
+    window.gnshbrequest.registerPassback("1689222");
     window.gnshbrequest.forceInternalRequest();
   });
 </script>
@@ -205,13 +335,14 @@ document.cookie = "cookie_id=" + getCookieId() + "; path=/";
 </head>
 <body>
 
+
 <div id="header">
  <a href="./"><img id="logo" src="image/pukiwiki.png" width="80" height="80" alt="[PukiWiki]" title="[PukiWiki]" /></a>
 
  <h1 class="title"><a href="./?plugin=related&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97">ショップ</a> </h1>
 
     <span class="small">
-   <span class="topicpath-top"><a href="./?%E8%B6%85%E6%98%82%E5%A4%A7%E6%88%A6%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E3%83%92%E3%83%AD%E3%82%A4%E3%83%B3%E3%82%BA%E6%94%BB%E7%95%A5+Wiki" title="超昂大戦エスカレーションヒロインズ攻略 Wiki" class="" data-mtime="">Top</a><span class="topicpath-slash"> / </span></span>ショップ   </span>
+   <span class="topicpath-top"><a href="./" title="超昂大戦エスカレーションヒロインズ攻略 Wiki" class="" data-mtime="">Top</a><span class="topicpath-slash"> / </span></span>ショップ   </span>
  
 </div>
 
@@ -222,7 +353,7 @@ document.cookie = "cookie_id=" + getCookieId() + "; path=/";
  	<a href="./?cmd=edit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >編集</a> |
 <a href="./?cmd=guiedit&page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97">編集（GUI）</a> |
 			<a href="./?cmd=freeze&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >凍結</a> |
-	  <a href="./?cmd=diff&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >差分</a> 	| <a href="./?cmd=backup&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >バックアップ</a>  	| <a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >添付</a>  | <a href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >リロード</a> ] &nbsp;
+	  <a href="./?cmd=diff&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >差分</a> 	| <a href="./?cmd=backup&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >履歴</a>  	| <a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >添付</a>  | <a href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >リロード</a> ] &nbsp;
 
  [
  	<a href="./?plugin=newpage&amp;refer=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" >新規</a> |
@@ -247,9 +378,9 @@ function googleTranslateElementInit() {
 <br>
 <br>
 <br>
+<!-- PC_300x250_menu_wikiru汎用 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
      crossorigin="anonymous"></script>
-<!-- PC_300x250_menu_wikiru汎用 -->
 <ins class="adsbygoogle"
      style="display:inline-block;width:300px;height:250px"
      data-ad-client="ca-pub-6756084042400545"
@@ -258,8 +389,9 @@ function googleTranslateElementInit() {
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 <br>
-   <div id="menubar"><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/escalationheroines.wikiru.jp\/?E382B7E383A7E38383E38397"},"url":"https:\/\/escalationheroines.wikiru.jp\/?E382B7E383A7E38383E38397","headline":"\u30b7\u30e7\u30c3\u30d7 | \u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki","author":{"@type":"Person","name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki\u7ba1\u7406\u4eba"},"publisher":{"@type":"Organization","name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki"},"datePublished":"2026-10-01T05:43:12+00:00","dateModified":"2026-10-01T05:43:12+00:00"}</script><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki","item":"https:\/\/escalationheroines.wikiru.jp\/"},{"@type":"ListItem","position":2,"name":"\u30b7\u30e7\u30c3\u30d7","item":"https:\/\/escalationheroines.wikiru.jp\/?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"}]}</script>
-<p>現在、<strong>119人</strong>が閲覧中です</p>
+
+   <div id="menubar"><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/escalationheroines.wikiru.jp\/?E382B7E383A7E38383E38397"},"url":"https:\/\/escalationheroines.wikiru.jp\/?E382B7E383A7E38383E38397","headline":"\u30b7\u30e7\u30c3\u30d7 | \u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki","author":{"@type":"Person","name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki\u7ba1\u7406\u4eba"},"publisher":{"@type":"Organization","name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki"},"datePublished":"2026-12-16T01:06:08+00:00","dateModified":"2026-12-16T01:06:08+00:00"}</script><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki","item":"https:\/\/escalationheroines.wikiru.jp\/"},{"@type":"ListItem","position":2,"name":"\u30b7\u30e7\u30c3\u30d7","item":"https:\/\/escalationheroines.wikiru.jp\/?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"}]}</script>
+<p>現在、<strong>460人</strong>が閲覧中です</p>
 <h2 id="content_6_0">サイト内検索</h2>
 <form action="./?cmd=search" method="post"> 
 <div><input type="hidden" name="encode_hint" value="ぷ" /></div> 
@@ -276,107 +408,103 @@ function googleTranslateElementInit() {
 <p><span style="color:red"><strong>メンテナンス情報</strong></span><br />
 毎週水曜日 10:00 ～ 16:00</p>
 <hr class="full_hr" />
-<p><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><span style="color:red"><strong><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7" title="イベント一覧" class="" data-mtime="">イベント</a></strong></span></span></p>
-<p><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8892_%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%81%AB%E8%B8%8A%E3%82%8B%E4%BA%BA%E5%BD%A2" title="イベント92_ハロウィンに踊る人形" class="" data-mtime=""><img src="attach2/E382A4E38399E383B3E3838839325FE3838FE383ADE382A6E382A3E383B3E381ABE8B88AE3828BE4BABAE5BDA2_62616E6E65722E6A7067.jpg" alt="banner.jpg" title="banner.jpg" width="265" height="149" /></a><br />
-<a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8892_%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%81%AB%E8%B8%8A%E3%82%8B%E4%BA%BA%E5%BD%A2" title="イベント92_ハロウィンに踊る人形" class="" data-mtime="">＜復刻＞ハロウィンに踊る人形</a><br />
-10/14 [水曜] 16:00 ～ 10/21 09:59</p>
+<p><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><span style="color:red"><strong><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7" title="イベント一覧" class="" data-mtime="">イベント</a></strong></span></span></p>
+<p><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9" title="イベント110_扇情のハッピークリスマス" class="" data-mtime=""><img src="attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_62616E6E65722E706E67.png" alt="banner.png" title="banner.png" width="264" height="148" /></a><br />
+<a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9" title="イベント110_扇情のハッピークリスマス" class="" data-mtime="">扇情のハッピークリスマス</a><br />
+12/16 [水曜] 16:00 ～ 12/31 23:59<br />
+（12/23[水曜]メンテナンス有り）<br />
+（12/30]水曜]メンテナンス無し）</p>
 
 <div style="text-align:right"><a href="./?cmd=edit&amp;page=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7%2F%E9%96%8B%E5%82%AC%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88" title="Edit イベント一覧/開催イベント"><img src="image/edit.png" width="20" height="20" alt="Edit" title="Edit イベント一覧/開催イベント" />EDIT</a></div>
 <hr class="full_hr" />
-<p><strong><span style="color:red">10/7新キャラ</span></strong><br />
-SSR「<a href="./?%E3%83%91%E3%82%A4%E3%83%AC%E3%83%BC%E3%83%84%E3%83%8F%E3%83%80%E3%83%AB" class="" data-mtime="">パイレーツハダル</a>」<br />
-<strong><span style="color:red">9/30新キャラ</span></strong><br />
-SSR「<a href="./?%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%81%AE%E8%97%A4%E5%AE%AE%E7%81%AB%E5%92%B2" class="" data-mtime="">アイドルの藤宮火咲</a>」<br />
-<strong><span style="color:red">9/23新キャラ</span></strong><br />
-SSR「<a href="./?%E9%96%83%E5%BF%8D%E3%83%9B%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88" class="" data-mtime="">閃忍ホーネット</a>」</p>
+<p><strong><span style="color:red">12/16新キャラ</span></strong><br />
+SSR「<a href="./?%E8%81%96%E5%A4%9C%E3%82%AF%E3%83%9F%E3%82%B3" class="" data-mtime="">聖夜クミコ</a>」<br />
+<strong><span style="color:red">12/2新キャラ</span></strong><br />
+SSR「<a href="./?%E8%81%96%E5%A4%9C%E3%83%B4%E3%82%A3%E3%82%A2%E3%83%BC%E3%83%AB" class="" data-mtime="">聖夜ヴィアール</a>」<br />
+<strong><span style="color:red">11/25新キャラ</span></strong><br />
+SSR「<a href="./?%E5%B9%BB%E9%AD%94%E3%83%AA%E3%82%B7%E3%83%A5%E3%83%AA%E3%83%BC" class="" data-mtime="">幻魔リシュリー</a>」</p>
 <hr class="full_hr" />
-<p><span style="color:red"><strong>キャンペーン</strong></span><br />
-◆<strong><a href="https://x.com/EscaH_PR/status/2110188914430578766" rel="nofollow">えちシーン人気投票2026開催中</a></strong><br />
-10月14日 ～ 10月25日 23:59まで</p>
+<p><span style="color:red"><strong>外部キャンペーン</strong></span><br />
+◆<strong><a href="https://games.dmm.co.jp/campaign/15thanniversary" rel="nofollow">FANZA 15th Anniversary Festival</a></strong><br />
+12月10日 12:00 ～ 1月12日 17:59<br />
+<span style="color:blue">10連ガチャチケット×１</span></p>
 <hr class="full_hr" />
 <p><span style="color:red"><strong>シリアルコード配布</strong></span><br />
 ◆<strong>超昂月間ブログ</strong><br />
 <span style="color:blue">プレミアムガチャチケット×1 (最下段記載）</span><br />
-<a href="https://www.alicesoft.com/information/2026/entry004043.html" rel="nofollow">11月号</a> 11月16日 23:59まで</p>
+<a href="https://www.alicesoft.com/information/2026/entry004069.html" rel="nofollow">6周年ブログ</a> 12月18日 23:59まで</p>
 <p>◆<strong>アリスソフト放送局</strong><br />
 <span style="color:blue">単発ガチャチケット×1</span><br />
 <span style="color:blue">※歯抜け有(動画内で英数字の発表)</span><br />
-<a href="https://www.alicesoft.com/information/2026/entry004040.html" rel="nofollow">第56回</a> 10月22日 17:59まで</p>
+<a href="https://www.alicesoft.com/information/2026/entry004100.html" rel="nofollow">第60回</a> 12月24日 17:59まで</p>
 <p>◆<strong>1分でわかる！超昂大戦</strong><br />
 <span style="color:blue">単発ガチャチケット×1（コメント欄にコード有）</span><br />
 <a href="https://www.youtube.com/shorts/EMgbaMAEUXo" rel="nofollow">第21回</a></p>
 <p>◆<strong>BugBug.NEWS</strong><br />
 <span style="color:blue">単発ガチャチケット×1</span><br />
-<a href="https://www.bugbug.news/b_game/279356/" rel="nofollow">10月16日付記事</a> 10月28日 23:59まで</p>
+<a href="https://www.bugbug.news/b_game/286584/" rel="nofollow">12月11日付記事</a> 12月23日 23:59まで</p>
 <hr class="full_hr" />
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_6_1">お知らせ</h2>
 <p><span style="color:red"><strong>アップデート情報</strong></span><br />
-10月14日(水)<br />
-・期間限定復刻イベント実装<br />
-　「ハロウィンに踊る人形」<br />
-・ショップに無料セレクトPUガチャチケット<br />
-・ショップに商品追加<br />
-・えちシーン人気投票2026開催中<br />
-<strong><span style="color:blue">10月14日 11:00 ～ 10月25日 23:59まで</span></strong></p>
-<p>・特定の装備およびキャラクターの固有効果において<br />
-　「確定連撃効果」が発生しなかった不具合の修正</p>
-<hr class="full_hr" />
-<p><span style="color:red"><strong>不具合情報</strong></span><br />
-10月8日(木)<br />
-・9/2　メンテナンス後から特定の装備およびキャラクターの固有効果において<br />
-　「確定連撃効果」が発生しない不具合<br />
-　対象装備：<br />
-　　謙信の兜<br />
-　対象キャラ：<br />
-　　血の切裂余命<br />
-　　九の護銃メイファール<br />
-　　閃忍リコリス<br />
-　　超昂閃忍スバル<br />
-　　閃忍ハータン<br />
-　　バレンタインリコリス<br />
-　　ビートストーム・ハヅキ</p>
-<p>→10月14日(木)　<br />
-　全ユーザーに<br />
-　・D2P × 500<br />
-　・銀の巫女絵馬 × 2<br />
-　・カクセイの木・中 × 1<br />
-　を補填</p>
+12月9日(水)<br />
+・期間限定イベント実装<br />
+　「扇情のハッピークリスマス」<br />
+・ショップに無料プレミアムガチャチケット<br />
+・ショップに商品追加</p>
+<p>・プレイヤースタミナ回復アイテムの使用可能上限を<br />
+　999まで引き上げました<br />
+　※現スタミナが999以下の状態で使用した回復アイテム分は余剰分も回復します<br />
+・ヘルプ＞ホーム＞スタミナ(ST)を更新</p>
+<p>・サポーター「魔女マウラ」において<br />
+　同一対象に対する効果の重複上限を最大2回に調整<br />
+　※重複や対象範囲について誤解を招く表現となっていたため説明文を調整するとともに、<br />
+　　実際の挙動も最大2回まで重複するよう変更しております</p>
 <hr class="full_hr" />
 <p><span style="color:red"><strong>期間限定ガチャ</strong></span><br />
-<strong>10月14日 16:00 ～ 10月21日 9:59</strong><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%8B%E3%82%B3%E3%83%BC%E3%83%AB" class="" data-mtime="">ハロウィンニコール</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%9D%E3%83%94%E3%83%BC" class="" data-mtime="">ハロウィンポピー</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%A2%E3%82%AB%E3%83%8D" class="" data-mtime="">ハロウィンアカネ</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%A2%E3%82%AD%E3%82%A8" class="" data-mtime="">ハロウィンアキエ</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%A4%E3%83%BC%E3%82%A4%E3%83%BC" class="" data-mtime="">ハロウィンイーイー</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%8E%E3%83%89%E3%82%AB" class="" data-mtime="">ハロウィンノドカ</a></p>
-<p><span style="color:red"><strong>セレクトガチャ</strong></span><br />
-<strong>10月14日 16:00 ～ 10月26日 23:59</strong><br />
-<strong>対象（以下から1体選択）</strong><br />
-要：'26復刻ハロウィンセレクトPUガチャチケット(別売)<br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%8B%E3%82%B3%E3%83%BC%E3%83%AB" class="" data-mtime="">ハロウィンニコール</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%9D%E3%83%94%E3%83%BC" class="" data-mtime="">ハロウィンポピー</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%A2%E3%82%AB%E3%83%8D" class="" data-mtime="">ハロウィンアカネ</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%A2%E3%82%AD%E3%82%A8" class="" data-mtime="">ハロウィンアキエ</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%82%A4%E3%83%BC%E3%82%A4%E3%83%BC" class="" data-mtime="">ハロウィンイーイー</a><br />
-◆<a href="./?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%8E%E3%83%89%E3%82%AB" class="" data-mtime="">ハロウィンノドカ</a></p>
+<strong>12月16日 16:00 ～ 12月23日 9:59</strong><br />
+◆<a href="./?%E8%81%96%E5%A4%9C%E3%82%AF%E3%83%9F%E3%82%B3" class="" data-mtime="">聖夜クミコ</a><br />
+◆<a href="./?%E8%81%96%E5%A4%9C%E3%83%8B%E3%83%AB" class="" data-mtime="">聖夜ニル</a><br />
+◆<a href="./?%E9%AD%94%E5%A5%B3%E3%83%9F%E3%83%A4%E3%83%93" class="" data-mtime="">魔女ミヤビ</a><br />
+◆<a href="./?%E8%81%96%E5%A4%9C%E3%82%B7%E3%82%BA%E3%82%AF" class="" data-mtime="">聖夜シズク</a></p>
+<hr class="full_hr" />
+<p><span style="color:red"><strong>限定スキン</strong></span><br />
+<strong>12月16日 16:00 ～ 12月31日 23:59</strong><br />
+◆<a href="./?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%83%AB%E3%83%93%E3%83%BC" class="" data-mtime="">エスカ・ルビー</a>　クリスマススキン<br />
+◆<a href="./?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%83%88%E3%83%91%E3%83%BC%E3%82%BA" class="" data-mtime="">エスカ・トパーズ</a>　クリスマススキン<br />
+◆<a href="./?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%82%A2%E3%83%A1%E3%82%A4%E3%82%BA" class="" data-mtime="">エスカ・アメイズ</a>　クリスマススキン<br />
+◆<a href="./?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%82%B5%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2" class="" data-mtime="">エスカ・サファイア</a>　クリスマススキン</p>
 <hr class="full_hr" />
 <p><span style="color:red"><strong>商品追加</strong></span><br />
-<strong>10月14日 16:00 ～ 10月21日 09:59</strong><br />
-◆'26超・復刻ハロウィンＳＵセット　ステップ1～5<br />
-◆'26復刻ハロウィンセレクトPUガチャチケットセット　3種</p>
+<strong>12月16日 16:00 ～ 12月31日 23:59</strong><br />
+◆'26クリスマスイベント記念巫女絵馬ガチャチケットセット<br />
+◆'26クリスマスカクセイツリーセット<br />
+◆'26クリスマスイベント記念ログインパス<br />
+◆'26クリスマスイベント記念元気の原液セット<br />
+◆初心者応援10連ガチャチケットセット<br />
+◆スキンチケットバリューセット</p>
+<p><strong>12月16日 16:00 ～ 12月23日 9:59</strong><br />
+◆聖夜クミコＰＵガチャチケットセット　4種<br />
+◆聖夜ニルＰＵガチャチケットセット　3種<br />
+◆魔女ミヤビＰＵガチャチケットセット　3種<br />
+◆聖夜シズクＰＵガチャチケットセット　3種<br />
+◆'26クリスマスイベント記念(前半)セット　4種</p>
+<p><strong>12月10日 12:00 ～ 1月12日 17:59</strong><br />
+◆FANZA GAMES15周年記念セット<br />
+◆壁に開限・金5個セット</p>
+<p><strong>12月2日 17:30 ～ 12月21日 3:59</strong><br />
+◆未入手逸品確定チケットセット（2026年12月）</p>
 <hr class="full_hr" />
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_6_2">掲示板</h2>
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_6_3">交流用掲示板</h3>
-<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><a href="./?%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">雑談掲示板</a></span></li></ul>
+<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">雑談掲示板</a></span></li></ul>
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_6_4">攻略掲示板</h3>
-<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><a href="./?%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">質問掲示板</a></span></li>
-<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><a href="./?%E6%83%85%E5%A0%B1%E6%8F%90%E4%BE%9B%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">情報提供掲示板</a></span></li>
-<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0px"><a href="./?%E3%83%90%E3%82%B0%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">バグ報告掲示板</a></span></li></ul>
+<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">質問掲示板</a></span></li>
+<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E6%83%85%E5%A0%B1%E6%8F%90%E4%BE%9B%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">情報提供掲示板</a></span></li>
+<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E3%83%90%E3%82%B0%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">バグ報告掲示板</a></span></li></ul>
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_6_5">管理掲示板</h3>
 <ul class="list1 list-indent1"><li><a href="./?CO%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">CO報告掲示板</a></li>
@@ -475,64 +603,64 @@ SSR「<a href="./?%E9%96%83%E5%BF%8D%E3%83%9B%E3%83%BC%E3%83%8D%E3%83%83%E3%83%8
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_6_15">更新履歴</h2>
 <h5>最新の30件</h5>
-<div><h5>1日以内に更新</h5>
+<div><h5>5分以内に更新</h5>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7" title="コメント/寝室シーン一覧 ">コメント/寝室シーン一覧</a> </li>
+</ul><h5>30分以内に更新</h5>
 <ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/雑談掲示板 ">コメント/雑談掲示板</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BF%85%E6%AE%BA%E3%82%B2%E3%83%BC%E3%82%B8%E9%85%8D%E5%B8%83%E3%82%AD%E3%83%A3%E3%83%A9" title="テーブル/必殺ゲージ配布キャラ ">テーブル/必殺ゲージ配布キャラ</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%91%E3%82%A4%E3%83%AC%E3%83%BC%E3%83%84%E3%83%8F%E3%83%80%E3%83%AB" title="パイレーツハダル ">パイレーツハダル</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%83%91%E3%82%A4%E3%83%AC%E3%83%BC%E3%83%84%E3%83%8F%E3%83%80%E3%83%AB" title="コメント/パイレーツハダル ">コメント/パイレーツハダル</a> </li>
-</ul><h5>1週間以内に更新</h5>
-<ul class="recent_list"></ul><strong>2026-10-18</strong>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/質問掲示板 ">コメント/質問掲示板</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8886_%E6%AE%B2%E6%BB%85%E6%88%A6" title="イベント86_殲滅戦 ">イベント86_殲滅戦</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8886_%E6%AE%B2%E6%BB%85%E6%88%A6" title="コメント/イベント86_殲滅戦 ">コメント/イベント86_殲滅戦</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2FCO%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/CO報告掲示板 ">コメント/CO報告掲示板</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7" title="コメント/寝室シーン一覧 ">コメント/寝室シーン一覧</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E6%AE%B2%E5%BF%8D%E3%83%8F%E3%82%AC%E3%83%8D%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="殲忍ハガネ（Bユニバース） ">殲忍ハガネ（Bユニバース）</a> </li>
-</ul><strong>2026-10-17</strong>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9" title="Bユニバース ">Bユニバース</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E9%9D%92%E7%AB%9C%E5%A4%A9%E3%82%AF%E3%83%81%E3%83%8A%E3%83%AF%EF%BC%88B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9%EF%BC%89" title="青竜天クチナワ（Bユニバース） ">青竜天クチナワ（Bユニバース）</a> </li>
-</ul><strong>2026-10-16</strong>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?MenuBar" title="MenuBar ">MenuBar</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%AF%9D%E5%AE%A4SSR" title="テーブル/寝室SSR ">テーブル/寝室SSR</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%AF%9D%E5%AE%A4SSR%EF%BC%88%E9%99%90%E5%AE%9A%EF%BC%89" title="テーブル/寝室SSR（限定） ">テーブル/寝室SSR（限定）</a> </li>
-</ul><strong>2026-10-15</strong>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%A2%E3%82%BF%E3%83%83%E3%82%AB%E3%83%BC%E6%89%80%E5%B1%9E%E5%88%A5" title="テーブル/レイドおすすめアタッカー所属別 ">テーブル/レイドおすすめアタッカー所属別</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%93%E3%83%BC%E3%83%88%E3%83%95%E3%82%A1%E3%82%A4%E3%83%B3%E3%83%80%E3%83%BC%E3%83%BB%E3%83%95%E3%82%A7%E3%83%AA%E3%83%8B" title="ビートファインダー・フェリニ ">ビートファインダー・フェリニ</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B2%E3%83%BC%E3%83%A0%E5%A4%96%E4%BC%81%E7%94%BB" title="ゲーム外企画 ">ゲーム外企画</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9" title="コメント/レイドおすすめキャラ ">コメント/レイドおすすめキャラ</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%B5%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%BC" title="テーブル/レイドおすすめサポーター ">テーブル/レイドおすすめサポーター</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%83%92%E3%83%BC%E3%83%A9%E3%83%BC" title="テーブル/レイドおすすめヒーラー ">テーブル/レイドおすすめヒーラー</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8892_%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%81%AB%E8%B8%8A%E3%82%8B%E4%BA%BA%E5%BD%A2" title="イベント92_ハロウィンに踊る人形 ">イベント92_ハロウィンに踊る人形</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%9D%E3%83%94%E3%83%BC" title="ハロウィンポピー ">ハロウィンポピー</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%8E%E3%83%89%E3%82%AB" title="ハロウィンノドカ ">ハロウィンノドカ</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%83%A1%E3%82%A4%E3%83%89%E3%83%A6%E3%83%AA%E3%83%83%E3%83%9A" title="コメント/メイドユリッペ ">コメント/メイドユリッペ</a> </li>
-</ul><strong>2026-10-14</strong>
-<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?SandBox%2F%E4%BA%BA%E6%B0%97%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0%E7%AD%89%E3%81%AE%E8%A8%98%E5%BF%B5%E5%A0%B1%E9%85%AC%E4%B8%80%E8%A6%A7" title="SandBox/人気ランキング等の記念報酬一覧 ">SandBox/人気ランキング等の記念報酬一覧</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%8B%E3%82%B3%E3%83%BC%E3%83%AB" title="ハロウィンニコール ">ハロウィンニコール</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E5%8E%9F%E7%94%BB%E5%88%A5%E7%B4%A2%E5%BC%95" title="原画別索引 ">原画別索引</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2FSSR" title="テーブル/SSR ">テーブル/SSR</a> </li>
+</ul><h5>3時間以内に更新</h5>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%82%AF%E3%83%9F%E3%82%B3" title="聖夜クミコ ">聖夜クミコ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9" title="イベント110_扇情のハッピークリスマス ">イベント110_扇情のハッピークリスマス</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?SandBox%2F%E4%BA%BA%E6%B0%97%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0%E7%AD%89%E3%81%AE%E8%A8%98%E5%BF%B5%E5%A0%B1%E9%85%AC%E4%B8%80%E8%A6%A7" title="SandBox/人気ランキング等の記念報酬一覧 ">SandBox/人気ランキング等の記念報酬一覧</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E4%BA%A4%E6%8F%9B%E6%89%80" title="交換所 ">交換所</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E7%89%B9%E6%AE%8A%E5%B1%9E%E6%80%A7%2F%E8%81%96%E5%A4%9C%E3%82%AD%E3%83%A3%E3%83%A9" title="テーブル/特殊属性/聖夜キャラ ">テーブル/特殊属性/聖夜キャラ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7%2F%E9%96%8B%E5%82%AC%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88" title="イベント一覧/開催イベント ">イベント一覧/開催イベント</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?MenuBar" title="MenuBar ">MenuBar</a> </li>
+</ul><h5>1日以内に更新</h5>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?SandBox%2F%E5%88%A5%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E5%AE%9F%E8%A3%85%E4%B8%80%E8%A6%A7" title="SandBox/別バージョン実装一覧 ">SandBox/別バージョン実装一覧</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%85%A8%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E5%AE%9F%E8%A3%85%E9%A0%86" title="テーブル/全ストーリー実装順 ">テーブル/全ストーリー実装順</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7" title="イベント一覧 ">イベント一覧</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E5%AE%9F%E8%A3%85%E5%B1%A5%E6%AD%B4" title="実装履歴 ">実装履歴</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/質問掲示板 ">コメント/質問掲示板</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" title="ショップ ">ショップ</a> </li>
  <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%AC%E3%83%81%E3%83%A3" title="ガチャ ">ガチャ</a> </li>
- <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF%2F154" title="コメント/雑談掲示板/154 ">コメント/雑談掲示板/154</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E5%8E%9F%E7%94%BB%E5%88%A5%E7%B4%A2%E5%BC%95" title="原画別索引 ">原画別索引</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?CV%E4%B8%80%E8%A6%A7" title="CV一覧 ">CV一覧</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%93%E3%83%BC%E3%83%88%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%9F%E3%82%B3" title="ビートアイドル・クミコ ">ビートアイドル・クミコ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E3%82%AD%E3%83%A3%E3%83%A9%2F%E5%88%A5%E8%A1%A3%E8%A3%85_%E3%83%93%E3%83%BC%E3%83%88%E3%82%A2%E3%82%A4%E3%83%89%E3%83%AB%E3%83%BB%E3%82%AF%E3%83%9F%E3%82%B3" title="テーブル/キャラ/別衣装_ビートアイドル・クミコ ">テーブル/キャラ/別衣装_ビートアイドル・クミコ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9" title="コメント/レイドおすすめキャラ ">コメント/レイドおすすめキャラ</a> </li>
+</ul><h5>1週間以内に更新</h5>
+<ul class="recent_list"></ul><strong>2026-12-15</strong>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8886_%E6%AE%B2%E6%BB%85%E6%88%A6" title="イベント86_殲滅戦 ">イベント86_殲滅戦</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?SandBox%2F%E8%89%B2%E3%80%85%E3%83%A9%E3%83%B3%E3%82%AD%E3%83%B3%E3%82%B0" title="SandBox/色々ランキング ">SandBox/色々ランキング</a> </li>
+</ul><strong>2026-12-14</strong>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E5%B0%8F%E3%83%8D%E3%82%BF%E3%83%BB%E5%B0%8F%E3%83%AF%E3%82%B6%E9%9B%86" title="小ネタ・小ワザ集 ">小ネタ・小ワザ集</a> </li>
+</ul><strong>2026-12-13</strong>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%B4%E3%82%A3%E3%82%A2%E3%83%BC%E3%83%AB" title="ハロウィンヴィアール ">ハロウィンヴィアール</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%93%E3%83%BC%E3%83%88%E3%82%B9%E3%83%88%E3%83%BC%E3%83%A0%E3%83%BB%E3%83%8F%E3%83%85%E3%82%AD" title="ビートストーム・ハヅキ ">ビートストーム・ハヅキ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%80%E3%83%B3%E3%82%B9%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3%E3%83%BB%E3%83%94%E3%82%AB" title="ダンスクイーン・ピカ ">ダンスクイーン・ピカ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9" title="レイドおすすめキャラ ">レイドおすすめキャラ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%AC%E3%83%83%E3%83%84%E3%82%BF%E3%82%A4%E3%82%AC%E3%83%BC" title="ガッツタイガー ">ガッツタイガー</a> </li>
 </ul></div>
 <hr class="full_hr" />
 <p><a href="./?%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4%E3%83%9A%E3%83%BC%E3%82%B8" title="更新履歴ページ" class="" data-mtime="">更新履歴をもっとみる</a></p>
 <hr class="full_hr" />
 
 <div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_6_16">カウンター</h2>
-<ul class="list1 list-indent1"><li>合計：22614</li>
-<li>今日：4</li>
-<li>昨日：14</li></ul>
+<ul class="list1 list-indent1"><li>合計：23701</li>
+<li>今日：31</li>
+<li>昨日：13</li></ul>
 <hr class="full_hr" />
-<p><span style="font-size:11px;display:inline-block;line-height:130%;text-indent:0px">〔<a href="./?cmd=edit&amp;page=MenuBar" title="Edit MenuBar">MENU編集</a></span>〕</p>
+<p><span style="font-size:11px;display:inline-block;line-height:130%;text-indent:0">〔<a href="./?cmd=edit&amp;page=MenuBar" title="Edit MenuBar">MENU編集</a></span>〕</p>
 </div>
 <!-- 300x600_1枠目_wikiru汎用 -->
 <script src="//i2ad.jp/customer/ads/ad.php?id=AYAMQFxEEER31b4v8YZnKA"></script>
 <br>
 <h2>
-<span style="font-size:12px;display:inline-block;line-height:130%;text-indent:0px">Official Tweet</span>
+<span style="font-size:12px;display:inline-block;line-height:130%;text-indent:0px">Official Post</span>
 </h2>
-<a class="twitter-timeline" data-lang="ja" data-height="500" width="300" href="https://twitter.com/EscaH_PR" width="200">Tweets by EscaH_PR</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+<a class="twitter-timeline" data-lang="ja" data-height="500" width="300" href="https://twitter.com/EscaH_PR">Tweets by EscaH_PR</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
 <div class="sticky-ads">
-
 <!-- 300x600_2枠目_wikiru汎用 -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
      crossorigin="anonymous"></script>
@@ -558,20 +686,16 @@ SSR「<a href="./?%E9%96%83%E5%BF%8D%E3%83%9B%E3%83%BC%E3%83%8D%E3%83%83%E3%83%8
          data-ad-slot="8665749617"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
-  <div style="flex:0 0 auto;">
-    <!-- インストリーム -->
-    <div data-cptid="1554669" style="display:block;">
-    <script>
-      window.gnshbrequest = window.gnshbrequest || { cmd: [] };
-      window.gnshbrequest.cmd.push(function() {
-        window.gnshbrequest.applyThirdPartyTag("1554669", "[data-cptid='1554669']");
-      });
-    </script>
-    </div>
-  </div>
+<!-- Geniee Wrapper Body Tag 1689222 -->
+<div data-cptid="1689222" style="display: block;">
+<script>
+  window.gnshbrequest.cmd.push(function() {
+    window.gnshbrequest.applyPassback("1689222", "[data-cptid='1689222']");
+  });
+</script>
 </div>
-<br>
-<div id="boxArea" style="display:table;padding:0 0 0 2px;"><div style="width:74px;height:22px;float:left;"><a href="https://twitter.com/share" class="twitter-share-button"{count} data-lang="ja" data-hashtags="エスカレーションヒロインズ"data-dnt="true">ツイート</a><script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0],p=/^http:/.test(d.location)?'http':'https';if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src=p+'://platform.twitter.com/widgets.js';fjs.parentNode.insertBefore(js,fjs);}}(document, 'script', 'twitter-wjs');</script></div></div>
+<!-- /Geniee Wrapper Body Tag 1689222 -->
+</div>
 <br>
       <div id="body"><div class="contents">
 <a id="contents_1"></a>
@@ -609,7 +733,7 @@ SSR「<a href="./?%E9%96%83%E5%BF%8D%E3%83%9B%E3%83%BC%E3%83%8D%E3%83%83%E3%83%8
 <li><a href="#x267a7f2"> コメントフォーム </a></li></ul>
 </div>
 <br /><table><tr><td><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"     crossorigin="anonymous"></script><ins class="adsbygoogle"     style="display:inline-block;width:336px;height:280px"     data-ad-client="ca-pub-6756084042400545"     data-ad-slot="1068224613"></ins><script>     (adsbygoogle = window.adsbygoogle || []).push({});</script></td><td><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"     crossorigin="anonymous"></script><ins class="adsbygoogle"     style="display:inline-block;width:336px;height:280px"     data-ad-client="ca-pub-6756084042400545"     data-ad-slot="8035210137"></ins><script>     (adsbygoogle = window.adsbygoogle || []).push({});</script></td></tr></table><br />
-<h2 id="content_1_0">概要  <a class="anchor_super" id="kcf7ae2b" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#kcf7ae2b" title="kcf7ae2b">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=kcf7ae2b" title="Edit #kcf7ae2b"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #kcf7ae2b" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=1" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<h2 id="content_1_0">概要  <a class="anchor_super" id="kcf7ae2b" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#kcf7ae2b" title="kcf7ae2b">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=kcf7ae2b" title="Edit #kcf7ae2b"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #kcf7ae2b" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=1" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p>メイン画面右上のカートのボタンからショップ画面に入ることが出来る。<br />
 セット名の背景色は</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">期間限定</td></tr>
@@ -618,16 +742,17 @@ SSR「<a href="./?%E9%96%83%E5%BF%8D%E3%83%9B%E3%83%BC%E3%83%8D%E3%83%83%E3%83%8
 <p>で着色しています。<br />
 ※<span style="color:red">赤字</span>=一定期間配布される商品の購入時に入手できるアイテム</p>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_1">個数限定商品  <a class="anchor_super" id="xb482a66" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#xb482a66" title="xb482a66">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=xb482a66" title="Edit #xb482a66"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #xb482a66" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=2" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_1">個数限定商品  <a class="anchor_super" id="xb482a66" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#xb482a66" title="xb482a66">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=xb482a66" title="Edit #xb482a66"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #xb482a66" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=2" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_2">スタートダッシュセット  <a class="anchor_super" id="a7ce20be" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#a7ce20be" title="a7ce20be">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=a7ce20be" title="Edit #a7ce20be"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #a7ce20be" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=3" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
-<p>期限なし、1回に限り購入可能なセット。<br />
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_2">スタートダッシュセット  <a class="anchor_super" id="a7ce20be" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#a7ce20be" title="a7ce20be">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=a7ce20be" title="Edit #a7ce20be"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #a7ce20be" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=3" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<p><del>期限なし、1回に限り購入可能なセット。</del><br />
 ゲーム開始時にこのセットを買って入手した有償蝶鉱石100個を使って<a href="./?%E5%BA%8F%E7%9B%A4%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D#b5aba069" title="序盤の手引き" class="" data-mtime="">スタートダッシュ10連ガチャ</a>(ただしこちらは21日間の期限あり)を引くのがおすすめ。</p>
+<ul class="list1 list-indent1"><li>2026/11/18に内容がリニューアルされ、期限が<span style="color:#ff0000">ゲーム開始(初ログイン時)から1カ月間</span>に、10連ガチャチケットが1枚から<span style="color:#ff0000">5枚</span>に変更された。</li></ul>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">10連<br class="spacer" />ガチャ<br class="spacer" />チケット</th><th class="style_th">SSR<br class="spacer" />確定<br class="spacer" />チケット</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入<br class="spacer" />制限</strong></span></th><th class="style_th">備考</th></tr>
-</thead><tbody><tr><td class="style_td" style="text-align:right;">スタートダッシュ<br class="spacer" />SSR確定チケットセット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回</td><td class="style_td" style="text-align:left;"></td></tr>
+</thead><tbody><tr><td class="style_td" style="text-align:right;">スタートダッシュ<br class="spacer" />SSR確定チケットセット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">5</td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回</td><td class="style_td" style="text-align:left;"></td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_3">タイムセール  <a class="anchor_super" id="o713e3e0" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#o713e3e0" title="o713e3e0">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=o713e3e0" title="Edit #o713e3e0"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #o713e3e0" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=4" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_3">タイムセール  <a class="anchor_super" id="o713e3e0" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#o713e3e0" title="o713e3e0">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=o713e3e0" title="Edit #o713e3e0"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #o713e3e0" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=4" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p>2024.10から実装。<br />
 メインクエストや調査イベントでの敵撃破時にポップアップ発生→ショップの限定商品欄に陳列される。<br />
 どの商品が出るかはイベント毎で異なる模様。</p>
@@ -736,9 +861,9 @@ window.addEventListener('load', handleHashChange);
     position:absolute;
     top:0;
     width:26px;
-"><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p>ポップアップ</p>
+"><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p>ポップアップ例</p>
 </div><div class="rgn-content" style="display: none">
-<p><a href="./?plugin=attach&amp;refer=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;openfile=%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BB%E3%83%BC%E3%83%AB.png" title="タイムセール.png"><img src="attach2/E382B7E383A7E38383E38397_E382BFE382A4E383A0E382BBE383BCE383AB2E706E67.png" alt="タイムセール.png" title="タイムセール.png" width="477" height="473" /></a></p>
+<p><a href="./?plugin=attach&amp;refer=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;openfile=%E3%82%BF%E3%82%A4%E3%83%A0%E3%82%BB%E3%83%BC%E3%83%AB.png" title="タイムセール.png"><img class="lazyload" data-src="attach2/E382B7E383A7E38383E38397_E382BFE382A4E383A0E382BBE383BCE383AB2E706E67.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="タイムセール.png" title="タイムセール.png" width="477" height="473" /></a></p>
 </div></div>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">蝶鉱石<br class="spacer" />(無償)</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入<br class="spacer" />制限</strong></span></th><th class="style_th">内容</th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td">レイド<br class="spacer" />タイムセールA</td><td class="style_td" style="text-align:right;">900</td><td class="style_td" style="text-align:right;">30</td><td class="style_td" style="text-align:right;">15</td><td class="style_td" style="text-align:right;">900</td><td class="style_td" style="text-align:right;">1回</td><td class="style_td" style="text-align:left;">全知全能の白鯨*3</td><td class="style_td" style="text-align:left;">レイド期間中</td></tr>
@@ -748,22 +873,11 @@ window.addEventListener('load', handleHashChange);
 <tr><td class="style_td">8時間限定<br class="spacer" />タイムセール！</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回</td><td class="style_td" style="text-align:left;">プレミアムガチャチケット*17</td><td class="style_td" style="text-align:left;">　</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
-     crossorigin="anonymous"></script>
-<!-- wikiru_PC_h2_responsive -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-6756084042400545"
-     data-ad-slot="9804070536"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
-</script><br><h2 id="content_1_4">イベント期間限定商品  <a class="anchor_super" id="j186dee9" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#j186dee9" title="j186dee9">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=j186dee9" title="Edit #j186dee9"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #j186dee9" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=5" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_4">イベント期間限定商品  <a class="anchor_super" id="j186dee9" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#j186dee9" title="j186dee9">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=j186dee9" title="Edit #j186dee9"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #j186dee9" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=5" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p>各イベントの開催や新機能追加、新キャラの参戦を記念するなどの理由で期間限定でお得な商品が販売される。<br />
 多種多様な商品があるので、ショップで内容をよくチェックしよう。</p>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_5">PUセット、ステップアップ、参戦記念セット  <a class="anchor_super" id="c39edf8d" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#c39edf8d" title="c39edf8d">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=c39edf8d" title="Edit #c39edf8d"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #c39edf8d" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=6" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_5">PUセット、ステップアップ、参戦記念セット  <a class="anchor_super" id="c39edf8d" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#c39edf8d" title="c39edf8d">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=c39edf8d" title="Edit #c39edf8d"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #c39edf8d" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=6" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>PUに合わせて販売されるセット。販売期間はガチャ開催期間と同一。新規恒常キャラ追加の週に販売され、限定キャラではセット内容と種類の違うものが販売される。<br />
 PUセットは最高効率で考える場合ガチャ一回当たりが100ポイントを切るが、PUセットで手に入るPUチケットでは一人目の覚醒ポイントボーナスは手に入らないことに注意。<br />
 ステップアップ(SU)は購入する度に数字が増え、3週目まで購入可能。</p>
@@ -784,7 +898,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">○○参戦<br class="spacer" />記念セット3</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回</td><td class="style_td" style="text-align:left;"></td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_6">メイン追加・イベント(コラボ)開催記念セット  <a class="anchor_super" id="b91b7acf" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#b91b7acf" title="b91b7acf">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=b91b7acf" title="Edit #b91b7acf"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #b91b7acf" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=7" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_6">メイン追加・イベント(コラボ)開催記念セット  <a class="anchor_super" id="b91b7acf" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#b91b7acf" title="b91b7acf">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=b91b7acf" title="Edit #b91b7acf"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #b91b7acf" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=7" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">プレミアム<br class="spacer" />ガチャ<br class="spacer" />チケット</th><th class="style_th">プレミアム<br class="spacer" />ガチャ<br class="spacer" />チケット<br class="spacer" />10連</th><th class="style_th">その他アイテム</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入<br class="spacer" />制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">メイン追加記念<br class="spacer" />ログインパス</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">100</span></td><td class="style_td" style="text-align:right;">5<br class="spacer" />(<span style="color:#ff0000">0</span>+5)</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">1</span></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">3000</span></td><td class="style_td" style="text-align:right;">1回</td><td class="style_td" style="text-align:left;">プレミアムガチャチケット：0+1x5日</td></tr>
 <tr><td class="style_td" style="background-color:#ffe0ef;">△△イベント(コラボ)<br class="spacer" />記念ログインパス</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">100</span></td><td class="style_td" style="text-align:right;">10<br class="spacer" />(<span style="color:#ff0000">1</span>+9)</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">1</span></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">3000</span></td><td class="style_td" style="text-align:right;">1回</td><td class="style_td" style="text-align:left;">プレミアムガチャチケット：1+1x9日</td></tr>
@@ -801,7 +915,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">１個限定！<br class="spacer" />投票券セット</td><td class="style_td" style="text-align:right;">300</td><td class="style_td" style="text-align:right;">10</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">ヒロイン投票券*10<br class="spacer" />好感エンジェル*1</td><td class="style_td" style="text-align:right;">300</td><td class="style_td" style="text-align:right;">1回</td><td class="style_td" style="text-align:left;">人気投票開催時販売</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_7">レイド・殲滅戦限定商品  <a class="anchor_super" id="h575c472" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#h575c472" title="h575c472">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=h575c472" title="Edit #h575c472"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #h575c472" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=8" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_7">レイド・殲滅戦限定商品  <a class="anchor_super" id="h575c472" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#h575c472" title="h575c472">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=h575c472" title="Edit #h575c472"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #h575c472" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=8" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>レイドor殲滅戦イベントの開催に合わせて販売される商品で、販売期間はイベントの開催期間と同一。<br />
 購入した蛍が使えるのは販売期間中のイベント中のみとなっており、次回に持ち越すことはできない。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">蝶鉱石<br class="spacer" />(無償)</th><th class="style_th">元気の<br class="spacer" />原液</th><th class="style_th">時短<br class="spacer" />チケット</th><th class="style_th">蛍</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
@@ -809,7 +923,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">殲滅戦支援セット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">30</td><td class="style_td" style="text-align:right;">10</td><td class="style_td" style="text-align:right;">20</td><td class="style_td" style="text-align:right;">15</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">3回/期間中</td><td class="style_td" style="text-align:left;"></td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_8">アニバーサリー（〇〇周年）限定商品  <a class="anchor_super" id="p5a9aec2" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#p5a9aec2" title="p5a9aec2">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=p5a9aec2" title="Edit #p5a9aec2"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #p5a9aec2" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=9" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_8">アニバーサリー（〇〇周年）限定商品  <a class="anchor_super" id="p5a9aec2" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#p5a9aec2" title="p5a9aec2">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=p5a9aec2" title="Edit #p5a9aec2"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #p5a9aec2" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=9" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>〇周年(11月)、〇.５周年(5月)に合わせて販売されるセットやログインパス。<br />
 石やプレミアムチケット、もらえるアイテムなどが普段の課金セットよりも豪華になっている。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">蝶鉱石<br class="spacer" />(無償)</th><th class="style_th">プレミアム<br class="spacer" />ガチャ<br class="spacer" />チケット</th><th class="style_th">プレミアム<br class="spacer" />ガチャ<br class="spacer" />チケット<br class="spacer" />10連</th><th class="style_th">その他アイテム</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入<br class="spacer" />制限</strong></span></th><th class="style_th">備考</th></tr>
@@ -836,7 +950,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">○th<br class="spacer" />アニバーサリー<br class="spacer" />装備ガチャ<br class="spacer" />チケットセット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">○th<br class="spacer" />装備ガチャチケット*50</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回</td><td class="style_td" style="text-align:left;">ガチャ内訳(以下よりランダム)<br class="spacer" />逸品装備(6%)/高ランク装備(10%)/<br class="spacer" />ノーマル装備(80%)/ドラ猫の鈴(4%)</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_9">ハニーの日限定  <a class="anchor_super" id="o62ac01c" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#o62ac01c" title="o62ac01c">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=o62ac01c" title="Edit #o62ac01c"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #o62ac01c" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=10" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_9">ハニーの日限定  <a class="anchor_super" id="o62ac01c" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#o62ac01c" title="o62ac01c">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=o62ac01c" title="Edit #o62ac01c"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #o62ac01c" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=10" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>ハニーの日(8/2の00:00:00～)より販売される期間限定商品。<br />
 ログインパスは非常にお得。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">プレミアム<br class="spacer" />ガチャ<br class="spacer" />チケット</th><th class="style_th">その他アイテム</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
@@ -844,7 +958,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">ハニーの日<br class="spacer" />ログインパス</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">100</span></td><td class="style_td" style="text-align:right;">82<br class="spacer" />(<span style="color:#ff0000">1</span>+81)</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">3000</span></td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">プレミアムガチャチケット：1+1x81日</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_10">ブラックフライデー  <a class="anchor_super" id="ked69ca7" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#ked69ca7" title="ked69ca7">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=ked69ca7" title="Edit #ked69ca7"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #ked69ca7" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=11" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_10">ブラックフライデー  <a class="anchor_super" id="ked69ca7" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#ked69ca7" title="ked69ca7">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=ked69ca7" title="Edit #ked69ca7"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #ked69ca7" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=11" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>11月末から1週間の間で販売。<br />
 ブラック巫女絵馬30連で金絵馬が1回以上出る確率は約97％(2回:約89％、3回:約71％、4回:約49％)。<br />
 ほかの金絵馬商品と比較すると3回以上引ければお得ではあるがあくまで確率な点に注意して購入するかどうかの判断を。</p>
@@ -853,14 +967,14 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">'○○ブラック巫女絵馬<br class="spacer" />ガチャチケットセット</td><td class="style_td" style="text-align:right;">9000</td><td class="style_td" style="text-align:right;">300</td><td class="style_td" style="text-align:right;">'○○ブラック巫女絵馬<br class="spacer" />ガチャチケット*30</td><td class="style_td" style="text-align:right;">9000</td><td class="style_td" style="text-align:right;">2回/期間中</td><td class="style_td" style="text-align:left;">ブラック巫女絵馬ガチャ提供割合：<br class="spacer" />えま絵馬*1(58%)/巫女絵馬*1(30%)/<br class="spacer" />金の巫女絵馬*1(10%)/金の巫女絵馬*4(2%)</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_11">クリスマス  <a class="anchor_super" id="jff30ec5" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#jff30ec5" title="jff30ec5">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=jff30ec5" title="Edit #jff30ec5"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #jff30ec5" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=12" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_11">クリスマス  <a class="anchor_super" id="jff30ec5" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#jff30ec5" title="jff30ec5">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=jff30ec5" title="Edit #jff30ec5"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #jff30ec5" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=12" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>ログインパスの10連ガチャチケットはプレミアムではないことに注意。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">10連<br class="spacer" />ガチャ<br class="spacer" />チケット</th><th class="style_th">カクセイの木<br class="spacer" />Ｒ・大</th><th class="style_th">カクセイの木<br class="spacer" />ＳＲ・大</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">'○○クリスマス<br class="spacer" />プレゼント<br class="spacer" />ログインパス</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">100</span></td><td class="style_td" style="text-align:right;">5<br class="spacer" />(<span style="color:#ff0000">1</span>+4)</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">3000</span></td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">10連ガチャチケット：1+1x4日</td></tr>
 <tr><td class="style_td" style="background-color:#ffe0ef;">'○○クリスマス<br class="spacer" />ツリーセット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;"></td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_12">年末年始  <a class="anchor_super" id="ef16154f" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#ef16154f" title="ef16154f">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=ef16154f" title="Edit #ef16154f"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #ef16154f" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=13" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_12">年末年始  <a class="anchor_super" id="ef16154f" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#ef16154f" title="ef16154f">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=ef16154f" title="Edit #ef16154f"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #ef16154f" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=13" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">銀の<br class="spacer" />巫女絵馬</th><th class="style_th">その他アイテム</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">'○○年越し<br class="spacer" />巫女絵馬<br class="spacer" />ログインパス</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">100</span></td><td class="style_td" style="text-align:right;">10<br class="spacer" />(<span style="color:#ff0000">1</span>+9)</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">3000</span></td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">銀の巫女絵馬：1+1x9日</td></tr>
 <tr><td class="style_td" style="background-color:#ffe0ef;">'○○年末<br class="spacer" />アイテム福袋<br class="spacer" />ガチャセット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">'○○年末アイテム福袋<br class="spacer" />ガチャチケット*5</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">福袋内訳(以下よりランダムで1個・提供割合各11.1％)<br class="spacer" />好感エンジェル*1/銀の巫女絵馬*1/巫女絵馬*1/<br class="spacer" />カクセイの木・中*1/カクセイの木・小*1/<br class="spacer" />単発ガチャチケット*1/10連ガチャチケット*1/<br class="spacer" />SSR確定チケット*1/プレミアムガチャチケット*1</td></tr>
@@ -870,16 +984,16 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">元気の原液<br class="spacer" />○○○個セット</td><td class="style_td" style="text-align:right;">6000</td><td class="style_td" style="text-align:right;">200</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">元気の原液*○○○</td><td class="style_td" style="text-align:right;">6000</td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">○○○は西暦<br class="spacer" />(2025年の場合225個)</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_13">強化育成  <a class="anchor_super" id="od20c844" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#od20c844" title="od20c844">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=od20c844" title="Edit #od20c844"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #od20c844" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=14" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_13">強化育成  <a class="anchor_super" id="od20c844" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#od20c844" title="od20c844">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=od20c844" title="Edit #od20c844"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #od20c844" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=14" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_14">壁に開限セット  <a class="anchor_super" id="cabe7dee" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#cabe7dee" title="cabe7dee">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=cabe7dee" title="Edit #cabe7dee"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #cabe7dee" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=15" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_14">壁に開限セット  <a class="anchor_super" id="cabe7dee" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#cabe7dee" title="cabe7dee">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=cabe7dee" title="Edit #cabe7dee"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #cabe7dee" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=15" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p><a href="./?%E3%83%AC%E3%83%99%E3%83%AB%E4%B8%8A%E9%99%90UP" class="" data-mtime="">レベル上限UP</a>に必要なアイテムが手に入る。<br />
 <a href="./?%E4%BA%A4%E6%8F%9B%E6%89%80#gd5b4f5d" class="" data-mtime="">交換所</a>ではトークンで壁に開限と交換可能。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">壁に開限</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">壁に開限セット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">200</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">2回/期間中</td><td class="style_td" style="text-align:left;"></td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_15">四円玉セット  <a class="anchor_super" id="h81b79e4" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#h81b79e4" title="h81b79e4">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=h81b79e4" title="Edit #h81b79e4"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #h81b79e4" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=16" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_15">四円玉セット  <a class="anchor_super" id="h81b79e4" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#h81b79e4" title="h81b79e4">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=h81b79e4" title="Edit #h81b79e4"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #h81b79e4" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=16" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p><a href="./?%E3%82%B5%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%BC" class="" data-mtime="">サポーター</a>の実装と共に販売されるようになった商品。<br />
 <a href="./?%E4%BA%A4%E6%8F%9B%E6%89%80#i4ea48f3" class="" data-mtime="">交換所</a>ではトークンで四円玉と交換可能。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th" rowspan="2">セット名</th><th class="style_th" rowspan="2">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th" rowspan="2">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th" colspan="3">四円玉</th><th class="style_th" rowspan="2">VIP<br class="spacer" />ポイント</th><th class="style_th" rowspan="2"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th" rowspan="2">備考</th></tr>
@@ -888,7 +1002,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">３色四円玉セット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;">4</td><td class="style_td" style="text-align:right;">10</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">銅に換算すると150枚分</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_16">初心者○○セット  <a class="anchor_super" id="c7a709b8" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#c7a709b8" title="c7a709b8">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=c7a709b8" title="Edit #c7a709b8"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #c7a709b8" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=17" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_16">初心者○○セット  <a class="anchor_super" id="c7a709b8" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#c7a709b8" title="c7a709b8">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=c7a709b8" title="Edit #c7a709b8"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #c7a709b8" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=17" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>アニバーサリーやフェス期間中などに販売される期間限定商品。<br />
 ゲーム開始時には役立つものが揃っているが、<strong>買う前にまず<a href="./?%E5%BA%8F%E7%9B%A4%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D" class="" data-mtime="">序盤の手引き</a>を読んで、何が手に入るのか理解しよう</strong>。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">全知<br class="spacer" />全能<br class="spacer" />の白鯨</th><th class="style_th">ＥＸＰ<br class="spacer" />ハート</th><th class="style_th">宝箱</th><th class="style_th">資金</th><th class="style_th">昂る種</th><th class="style_th">元気の<br class="spacer" />原液</th><th class="style_th">プレミアム<br class="spacer" />ガチャ<br class="spacer" />チケット<br class="spacer" />10連</th><th class="style_th">強化P<br class="spacer" />詰合わせ</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
@@ -897,7 +1011,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">初心者歓迎<br class="spacer" />ログインパス</td><td class="style_td" style="text-align:right;">900</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">30</span></td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">1</span></td><td class="style_td" style="text-align:right;">3300<br class="spacer" />(<span style="color:#ff0000">1500<br class="spacer" /></span>+1800)</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">140,000<br class="spacer" />(<span style="color:#ff0000">50,000<br class="spacer" /></span>+90,000)</td><td class="style_td" style="text-align:right;">1200<br class="spacer" />(<span style="color:#ff0000">300<br class="spacer" /></span>+900)</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:center;"></td><td class="style_td" style="text-align:right;">180<br class="spacer" />(<span style="color:#ff0000">0<br class="spacer" /></span>+180)</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">900</span></td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">ＥＸＰハート：1500+200x9日<br class="spacer" />資金：50000+10000x9日<br class="spacer" />昂る種：300+100x9日<br class="spacer" />強化P詰合わせ：0+20x9日</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_17">カクセイの木セット  <a class="anchor_super" id="mf9bb29b" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#mf9bb29b" title="mf9bb29b">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=mf9bb29b" title="Edit #mf9bb29b"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #mf9bb29b" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=18" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_17">カクセイの木セット  <a class="anchor_super" id="mf9bb29b" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#mf9bb29b" title="mf9bb29b">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=mf9bb29b" title="Edit #mf9bb29b"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #mf9bb29b" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=18" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>販売期間が1日～末日では無いが、ほぼ毎月販売される期間限定商品。<br />
 販売期間も1週間～2週間と流動的だが、主にレイドイベントの開催時や月の最後の水曜日に1週間販売される事が多い。<br />
 まれに2週連続で販売されることがあり、その場合販売期間が被っていると同時に2セット購入出来る。</p>
@@ -908,34 +1022,34 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td" style="background-color:#ffe0ef;">カクセイの木・<br class="spacer" />大セット</td><td class="style_td" style="text-align:right;">4500</td><td class="style_td" style="text-align:right;">150</td><td class="style_td" style="text-align:right;">45</td><td class="style_td" style="text-align:right;">6</td><td class="style_td" style="text-align:right;">20</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">4500</td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">覚醒ポイント+500相当</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_18">巫女絵馬ガチャチケットセット  <a class="anchor_super" id="t73eeb93" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#t73eeb93" title="t73eeb93">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=t73eeb93" title="Edit #t73eeb93"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #t73eeb93" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=19" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_18">巫女絵馬ガチャチケットセット  <a class="anchor_super" id="t73eeb93" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#t73eeb93" title="t73eeb93">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=t73eeb93" title="Edit #t73eeb93"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #t73eeb93" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=19" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p><a href="./?%E9%99%90%E7%95%8C%E7%AA%81%E7%A0%B4" class="" data-mtime="">限界突破</a>に使う絵馬系アイテムを販売する限定商品。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">巫女絵馬<br class="spacer" />ガチャ<br class="spacer" />チケット</th><th class="style_th">金の<br class="spacer" />巫女絵馬</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">□□記念<br class="spacer" />巫女絵馬ガチャ<br class="spacer" />チケットセット</td><td class="style_td" style="text-align:right;">4500</td><td class="style_td" style="text-align:right;">150</td><td class="style_td" style="text-align:right;">10</td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;">4500</td><td class="style_td" style="text-align:right;">3回/期間中</td><td class="style_td" style="text-align:left;">提供割合<br class="spacer" />えま絵馬(58%)/巫女絵馬(30%)/<br class="spacer" />銀の巫女絵馬(9%)/金の巫女絵馬(3%)</td></tr>
 <tr><td class="style_td" style="background-color:#ffe0ef;">ビッグチャンス<br class="spacer" />巫女絵馬ガチャ<br class="spacer" />チケットセット</td><td class="style_td" style="text-align:right;">300</td><td class="style_td" style="text-align:right;">10</td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">300</td><td class="style_td" style="text-align:right;">10回/期間中</td><td class="style_td" style="text-align:left;">提供割合<br class="spacer" />巫女絵馬*2(99%)/<br class="spacer" />金の巫女絵馬*5(1%)</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_19">元気の原液セット  <a class="anchor_super" id="fbee7682" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#fbee7682" title="fbee7682">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=fbee7682" title="Edit #fbee7682"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #fbee7682" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=20" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_19">元気の原液セット  <a class="anchor_super" id="fbee7682" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#fbee7682" title="fbee7682">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=fbee7682" title="Edit #fbee7682"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #fbee7682" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=20" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>ST回復アイテムのセット。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">元気の原液</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">□□記念<br class="spacer" />元気の<br class="spacer" />原液セット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">　</td></tr>
 <tr><td class="style_td" style="background-color:#ffe0ef;">メイン追加記念<br class="spacer" />元気の<br class="spacer" />原液セット</td><td class="style_td" style="text-align:right;">1500</td><td class="style_td" style="text-align:right;">50</td><td class="style_td" style="text-align:right;">40</td><td class="style_td" style="text-align:right;">1500</td><td class="style_td" style="text-align:right;">2回/期間中</td><td class="style_td" style="text-align:left;">　</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_20">全裸立ち絵解放促進セット  <a class="anchor_super" id="u59213cc" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#u59213cc" title="u59213cc">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=u59213cc" title="Edit #u59213cc"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #u59213cc" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=21" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_20">全裸立ち絵解放促進セット  <a class="anchor_super" id="u59213cc" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#u59213cc" title="u59213cc">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=u59213cc" title="Edit #u59213cc"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #u59213cc" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=21" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>各キャラクターの好感度を100にするとホーム画面で裸立ち絵の設定が可能となる。<br />
 覚醒Pも加算されるがコスパは悪い。キャラ取得後速攻で裸を設定したい人向け。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">G・愛・情</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">□□記念<br class="spacer" />全裸立ち絵<br class="spacer" />解放促進セット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">20</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">3回/期間中</td><td class="style_td" style="text-align:left;">　</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_21">超昂装備強化セット  <a class="anchor_super" id="m8e37df7" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#m8e37df7" title="m8e37df7">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=m8e37df7" title="Edit #m8e37df7"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #m8e37df7" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=22" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_21">超昂装備強化セット  <a class="anchor_super" id="m8e37df7" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#m8e37df7" title="m8e37df7">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=m8e37df7" title="Edit #m8e37df7"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #m8e37df7" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=22" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p><a href="./?%E8%B6%85%E6%98%82%E8%A3%85%E5%82%99" class="" data-mtime="">超昂装備</a>の取得・強化に使用するアイテムを販売する限定商品。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">栄石</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">超昂装備<br class="spacer" />強化セット(栄)</td><td class="style_td" style="text-align:right;">1500</td><td class="style_td" style="text-align:right;">50</td><td class="style_td" style="text-align:right;">5</td><td class="style_td" style="text-align:right;">1500</td><td class="style_td" style="text-align:right;">2回/期間中</td><td class="style_td" style="text-align:left;">　</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_22">強化週間ログインパス  <a class="anchor_super" id="zb0c8a3d" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#zb0c8a3d" title="zb0c8a3d">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=zb0c8a3d" title="Edit #zb0c8a3d"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #zb0c8a3d" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=23" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_22">強化週間ログインパス  <a class="anchor_super" id="zb0c8a3d" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#zb0c8a3d" title="zb0c8a3d">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=zb0c8a3d" title="Edit #zb0c8a3d"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #zb0c8a3d" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=23" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
 <p>季節ごとに販売されるパス。<br />
 <a href="./?%E4%BA%A4%E6%8F%9B%E6%89%80#i4ea48f3" class="" data-mtime="">交換所</a>で使うトークンを一定数獲得できる。<br />
 ※ガチャチケはプレミアムではないのに注意<br />
@@ -944,14 +1058,14 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">'〇◆◆強化週間<br class="spacer" />ログインパス</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">100</span></td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">1</span></td><td class="style_td" style="text-align:right;">18<br class="spacer" />(<span style="color:#ff0000">0<br class="spacer" /></span>+18)</td><td class="style_td" style="text-align:right;">900<br class="spacer" />(<span style="color:#ff0000">0<br class="spacer" /></span>+900)</td><td class="style_td" style="text-align:right;">90<br class="spacer" />(<span style="color:#ff0000">0<br class="spacer" /></span>+90)</td><td class="style_td" style="text-align:right;">45<br class="spacer" />(<span style="color:#ff0000">0<br class="spacer" /></span>+45)</td><td class="style_td" style="text-align:right;"><span style="color:#ff0000">3000</span></td><td class="style_td" style="text-align:right;">1回/期間中</td><td class="style_td" style="text-align:left;">単発ガチャチケット：0+2x9日<br class="spacer" />D2P：0+100x9日<br class="spacer" />トークン：0+10x9日<br class="spacer" />リセットストラップ：0+5x9日</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_23">未入手逸品確定チケットセット  <a class="anchor_super" id="taba3397" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#taba3397" title="taba3397">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=taba3397" title="Edit #taba3397"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #taba3397" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=24" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_23">未入手逸品確定チケットセット  <a class="anchor_super" id="taba3397" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#taba3397" title="taba3397">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=taba3397" title="Edit #taba3397"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #taba3397" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=24" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p>逸品を入手可能な限定商品。<br />
 現在所持していない逸品を<strong>ランダムで排出</strong>な点に注意。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">未入手<br class="spacer" />逸品<br class="spacer" />チケット</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td" style="background-color:#ffe0ef;">未入手逸品確定<br class="spacer" />チケットセット</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:left;"></td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_24">スキンチケット  <a class="anchor_super" id="e55c8b14" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#e55c8b14" title="e55c8b14">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=e55c8b14" title="Edit #e55c8b14"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #e55c8b14" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=25" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_24">スキンチケット  <a class="anchor_super" id="e55c8b14" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#e55c8b14" title="e55c8b14">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=e55c8b14" title="Edit #e55c8b14"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #e55c8b14" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=25" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p><a href="./?%E4%BA%A4%E6%8F%9B%E6%89%80#i6d20aa7" title="交換所" class="" data-mtime="">スキン交換所</a>でスキンチケット15枚をスキン1着と交換できる。<br />
 新スキン実装の際に販売される期間限定のセット商品があるが、ただスキンが欲しいだけなら恒常販売の方が安く済む。<br />
 恒常販売には購入制限は無い。</p>
@@ -961,7 +1075,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td">スキンチケット（15枚）</td><td class="style_td" style="text-align:right;">1500</td><td class="style_td" style="text-align:right;">50</td><td class="style_td" style="text-align:right;">15</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">1500</td><td class="style_td" style="text-align:right;">なし</td><td class="style_td" style="text-align:left;"></td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_25">ログインパス＆サブスクリプション  <a class="anchor_super" id="ke326329" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#ke326329" title="ke326329">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=ke326329" title="Edit #ke326329"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #ke326329" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=26" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_25">ログインパス＆サブスクリプション  <a class="anchor_super" id="ke326329" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#ke326329" title="ke326329">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=ke326329" title="Edit #ke326329"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #ke326329" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=26" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p>購入後の翌日から一定期間、1日1回ログイン時にアイテムがプレゼントボックスに配布される。<br />
 <span style="color:blue"><strong>複数購入はできない</strong></span>。購入後、パスの期限が切れたタイミングで購入可能になる。</p>
 <ul class="list1 list-indent1"><li>2024年2月14日よりサブスクリプションサービス(解約手続きしない限り自動更新される商品)が開始。<br />
@@ -978,7 +1092,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td">超30日間<br class="spacer" />ログインパスS</td><td class="style_td" style="text-align:right;">自動更新</td><td class="style_td" style="text-align:center;">プレミアムガチャチケット10連x1<br class="spacer" />金の巫女絵馬x1</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_26">各月販売商品  <a class="anchor_super" id="z4b9e37f" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#z4b9e37f" title="z4b9e37f">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=z4b9e37f" title="Edit #z4b9e37f"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #z4b9e37f" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=27" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_26">各月販売商品  <a class="anchor_super" id="z4b9e37f" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#z4b9e37f" title="z4b9e37f">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=z4b9e37f" title="Edit #z4b9e37f"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #z4b9e37f" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=27" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p>各月の1日 0:00:00 ～ 末日 23:59:59 に販売される<span style="color:blue"><strong>個数限定商品</strong></span>。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">蝶鉱石<br class="spacer" />(無償)</th><th class="style_th">資金</th><th class="style_th">元気の<br class="spacer" />原液</th><th class="style_th">時短<br class="spacer" />チケット</th><th class="style_th">巫女<br class="spacer" />絵馬</th><th class="style_th">銀の<br class="spacer" />巫女<br class="spacer" />絵馬</th><th class="style_th">金の<br class="spacer" />巫女<br class="spacer" />絵馬</th><th class="style_th">元気の<br class="spacer" />原液・<br class="spacer" />高濃度</th><th class="style_th">好感<br class="spacer" />エン<br class="spacer" />ジェル</th><th class="style_th">D2P</th><th class="style_th">ドラ猫<br class="spacer" />の鈴</th><th class="style_th">壁に<br class="spacer" />開眼</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td">マンスリーセット１</td><td class="style_td" style="text-align:right;">1500</td><td class="style_td" style="text-align:right;">50</td><td class="style_td" style="text-align:right;">10</td><td class="style_td" style="text-align:right;">500</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">1</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">1500</td><td class="style_td" style="text-align:right;">3回/月</td><td class="style_td" style="text-align:left;">突破ポイント+5相当</td></tr>
@@ -990,7 +1104,18 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td">マンスリー「壁に開眼」</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">100</td><td class="style_td" style="text-align:right;">50</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">150</td><td class="style_td" style="text-align:right;">3000</td><td class="style_td" style="text-align:right;">1回/月</td><td class="style_td" style="text-align:left;">Lv上限100→105　15体分</td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_27">各日販売商品  <a class="anchor_super" id="p84c9bf7" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#p84c9bf7" title="p84c9bf7">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=p84c9bf7" title="Edit #p84c9bf7"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #p84c9bf7" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=28" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
+     crossorigin="anonymous"></script>
+<!-- wikiru_PC_h2_responsive -->
+<ins class="adsbygoogle"
+     style="display:block"
+     data-ad-client="ca-pub-6756084042400545"
+     data-ad-slot="9804070536"
+     data-ad-format="auto"
+     data-full-width-responsive="true"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script><br><h2 id="content_1_27">各日販売商品  <a class="anchor_super" id="p84c9bf7" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#p84c9bf7" title="p84c9bf7">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=p84c9bf7" title="Edit #p84c9bf7"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #p84c9bf7" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=28" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p>毎日 0:00 から 23:59まで販売している<span style="color:blue"><strong>個数限定商品</strong></span>。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">蝶鉱石<br class="spacer" />(無償)</th><th class="style_th">元気の<br class="spacer" />原液</th><th class="style_th">宝箱</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th"><span style="color:blue"><strong>購入制限</strong></span></th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td">デイリー<br class="spacer" />スタミナセット</td><td class="style_td" style="text-align:right;">150</td><td class="style_td" style="text-align:right;">5</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">2</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">200</td><td class="style_td" style="text-align:right;">3回/日</td><td class="style_td" style="text-align:left;"></td></tr>
@@ -998,7 +1123,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td">デイリー<br class="spacer" />宝箱セット</td><td class="style_td" style="text-align:right;">150</td><td class="style_td" style="text-align:right;">5</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">20</td><td class="style_td" style="text-align:right;">200</td><td class="style_td" style="text-align:right;">10回/日</td><td class="style_td" style="text-align:left;"></td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_28">蝶鉱石  <a class="anchor_super" id="wccbea44" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#wccbea44" title="wccbea44">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=wccbea44" title="Edit #wccbea44"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #wccbea44" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=29" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_28">蝶鉱石  <a class="anchor_super" id="wccbea44" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#wccbea44" title="wccbea44">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=wccbea44" title="Edit #wccbea44"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #wccbea44" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=29" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p>販売期間と個数の制限が無い恒常販売商品。</p>
 <div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">セット名</th><th class="style_th">&lt;購入&gt;<br class="spacer" />DMM<br class="spacer" />ポイント</th><th class="style_th">蝶鉱石<br class="spacer" />(有償)</th><th class="style_th">蝶鉱石<br class="spacer" />(無償)</th><th class="style_th">資金</th><th class="style_th">元気の<br class="spacer" />原液</th><th class="style_th">時短<br class="spacer" />チケット</th><th class="style_th">VIP<br class="spacer" />ポイント</th><th class="style_th">備考</th></tr>
 </thead><tbody><tr><td class="style_td">蝶鉱石x20</td><td class="style_td" style="text-align:right;">600</td><td class="style_td" style="text-align:right;">20</td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;"></td><td class="style_td" style="text-align:right;">600</td><td class="style_td" style="text-align:left;"></td></tr>
@@ -1008,7 +1133,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 <tr><td class="style_td">蝶鉱石x300<br class="spacer" />+おまけセット</td><td class="style_td" style="text-align:right;">9000</td><td class="style_td" style="text-align:right;">300</td><td class="style_td" style="text-align:right;">75</td><td class="style_td" style="text-align:right;">5000</td><td class="style_td" style="text-align:right;">10</td><td class="style_td" style="text-align:right;">10</td><td class="style_td" style="text-align:right;">10000</td><td class="style_td" style="text-align:left;"></td></tr>
 </tbody></table></div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_29">恒常商品比較一覧  <a class="anchor_super" id="ff1f330d" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#ff1f330d" title="ff1f330d">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=ff1f330d" title="Edit #ff1f330d"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #ff1f330d" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=30" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_29">恒常商品比較一覧  <a class="anchor_super" id="ff1f330d" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#ff1f330d" title="ff1f330d">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=ff1f330d" title="Edit #ff1f330d"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #ff1f330d" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=30" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <ul class="list1 list-indent1"><li>ショップの期間限定を除く恒常商品の比較一覧です。</li>
 <li>ソート機能やフィルタ機能を利用して商品の比較検討に使ってください</li></ul>
 <div class="st-wrap" data-st="1" data-st-id="sortabletable1" data-st-types="String,Number,Number,Number,Number,Number,Number,Number,Number,Number,Number,Number,Number,Number,Number,Number,Number,String,String" data-st-filter="1">
@@ -1037,7 +1162,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 
 </div>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_30">VIPランク  <a class="anchor_super" id="pd72b286" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#pd72b286" title="pd72b286">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=pd72b286" title="Edit #pd72b286"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #pd72b286" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=31" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_30">VIPランク  <a class="anchor_super" id="pd72b286" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#pd72b286" title="pd72b286">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=pd72b286" title="Edit #pd72b286"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #pd72b286" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=31" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <p>課金額に応じて付与されるVIPポイントでランク付けされるシステム。<br />
 ランクに応じて各種特典がある。</p>
 <ul class="list1 list-indent1"><li>比較一覧（ --- は特典対象外）
@@ -1060,7 +1185,7 @@ PUセットは最高効率で考える場合ガチャ一回当たりが100ポイ
 </tbody></table></div></li></ul>
 <p>・2023/3/22 ランク『8+4』～『8+6』追加、ランク『4』～『8+3』に特典追加（ボックス系出現率初期値）</p>
 
-<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_31">コメントフォーム  <a class="anchor_super" id="x267a7f2" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#x267a7f2" title="x267a7f2">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=x267a7f2" title="Edit #x267a7f2"><img src="image/guiedit.png" width="20" height="20" alt="Edit" title="Edit #x267a7f2" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=32" title="Edit"> <img src="image/paraedit.png" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_31">コメントフォーム  <a class="anchor_super" id="x267a7f2" href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97#x267a7f2" title="x267a7f2">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=x267a7f2" title="Edit #x267a7f2"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #x267a7f2" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97&amp;id=32" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
 <div class="rgn-container" style="
     position:relative;
     padding-left:35px;
@@ -1120,6 +1245,7 @@ padding:9px 14px 9px 11px;font-size:13.5px;font-weight:bold}
 background:#215dc6;color:#fff;border-left:0;border-radius:6px;padding:13px;font-size:15px}
 .pcmt-jump a:hover{background:#1b4fa8}
 .pcmt-jump-ico{width:17px;height:17px}}
+
 /* 基本入力スタイル */
 .pcmt-name,.pcmt-msg{padding:5px 8px;border:1px solid #ccc;border-radius:4px;font-size:13px;outline:none;box-sizing:border-box}
 .pcmt-name:focus,.pcmt-msg:focus{border-color:#4a90d9}
@@ -1227,13 +1353,13 @@ background:#215dc6;color:#fff;border-left:0;border-radius:6px;padding:13px;font-
   <input type="hidden" name="nodate" value="" />
   <input type="hidden" name="dir"    value="1" />
   <input type="hidden" name="count"  value="20" />
-  <input type="radio" name="reply" value="0" tabindex="0" checked="checked" /> お名前:  <input type="text" name="name" size="15" class="pcmt-name" /> <div class="pcmt-input-area"><span class="pcmt-msg-wrap pcmt-msg-wrap-ta"><textarea name="msg" id="pcmt_bb9a938c_msg" rows="2" cols="45" class="pcomment-textarea pcmt-msg" placeholder=""></textarea><button type="button" class="pcmt-emoji-btn" id="pcmt_bb9a938c_emoji_btn" title="絵文字">😀</button><div class="pcmt-emoji-picker" id="pcmt_bb9a938c_picker"><div class="pcmt-ep-head"><input type="text" class="pcmt-ep-search" id="pcmt_bb9a938c_search" placeholder="検索"><button type="button" class="pcmt-ep-close" id="pcmt_bb9a938c_close">×</button></div><div class="pcmt-ep-cats" id="pcmt_bb9a938c_cats"></div><div class="pcmt-ep-list" id="pcmt_bb9a938c_list"></div><div class="pcmt-ep-recent-wrap" id="pcmt_bb9a938c_recent_wrap"><div class="pcmt-ep-recent-title">最近使った</div><div class="pcmt-ep-recent" id="pcmt_bb9a938c_recent"></div></div></div></span><div class="pcmt-toolbar" id="pcmt_bb9a938c_toolbar"><button type="button" class="pcmt-tb-btn" id="pcmt_bb9a938c_color_btn" title="文字色"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3L12 14L15 3"/><path d="M5 21h14" stroke-width="3" stroke="#e53935"/></svg></button><div class="pcmt-color-picker" id="pcmt_bb9a938c_color_picker"><div class="pcmt-cp-head"><span class="pcmt-cp-title">文字色</span><button type="button" class="pcmt-cp-close" id="pcmt_bb9a938c_color_close">×</button></div><div class="pcmt-cp-colors" id="pcmt_bb9a938c_colors"></div><div class="pcmt-cp-custom"><input type="text" class="pcmt-cp-hex" id="pcmt_bb9a938c_hex" placeholder="#000000" maxlength="7"><div class="pcmt-cp-preview" id="pcmt_bb9a938c_preview"></div></div><div class="pcmt-cp-actions"><button type="button" class="pcmt-cp-apply" id="pcmt_bb9a938c_color_apply">適用</button></div></div><button type="button" class="pcmt-tb-btn" id="pcmt_bb9a938c_size_btn" title="文字サイズ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><text x="3" y="17" font-size="14" font-weight="bold" fill="currentColor" stroke="none">T</text><text x="14" y="20" font-size="10" fill="currentColor" stroke="none">T</text></svg></button><div class="pcmt-size-picker" id="pcmt_bb9a938c_size_picker"><div class="pcmt-sp-head"><span class="pcmt-sp-title">文字サイズ</span><button type="button" class="pcmt-sp-close" id="pcmt_bb9a938c_size_close">×</button></div><div class="pcmt-sp-sizes" id="pcmt_bb9a938c_sizes"></div><div class="pcmt-sp-custom"><input type="number" class="pcmt-sp-input" id="pcmt_bb9a938c_size_input" placeholder="px" min="8" max="48" value="16"><span class="pcmt-sp-unit">px</span></div><div class="pcmt-sp-preview" id="pcmt_bb9a938c_size_preview">サンプル</div><div class="pcmt-sp-actions"><button type="button" class="pcmt-sp-apply" id="pcmt_bb9a938c_size_apply">適用</button></div></div><button type="button" class="pcmt-tb-btn" id="pcmt_bb9a938c_bold_btn" title="太字"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h6c2.2 0 4 1.8 4 4 0 1.5-.8 2.7-2 3.4 1.5.7 2.5 2.2 2.5 4.1 0 2.5-2 4.5-4.5 4.5H6V4zm3 3v4h3c1.1 0 2-.9 2-2s-.9-2-2-2H9zm0 7v4h3.5c1.4 0 2.5-1.1 2.5-2.5S13.9 14 12.5 14H9z"/></svg></button><button type="button" class="pcmt-tb-btn pcmt-img-btn" id="pcmt_bb9a938c_img_btn" title="画像・動画を添付"><svg width="18" height="18" viewBox="0 0 24 24"><defs><clipPath id="pcmt_bb9a938c_imgclip"><rect x="2" y="2" width="20" height="20" rx="3"/></clipPath></defs><rect x="2" y="2" width="20" height="20" rx="3" fill="#dbeafe"/><g clip-path="url(#pcmt_bb9a938c_imgclip)"><circle cx="15.5" cy="8" r="2.6" fill="#f59e0b"/><path d="M2 22L9.5 11l4.5 6 3-3.5L22 22z" fill="#22a06b"/><path d="M9.5 11l4.5 6-2.2 2.6L6 22H2z" fill="#1a8a55" opacity=".55"/></g><rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="#93c5fd" stroke-width="1.5"/></svg></button><input type="file" id="pcmt_bb9a938c_img_file" accept="image/jpeg,image/png,image/gif,image/webp,video/webm,video/mp4" style="display:none"></div></div>
+  <input type="radio" name="reply" value="0" tabindex="0" checked="checked" /> お名前:  <input type="text" name="name" size="15" class="pcmt-name" /> <div class="pcmt-input-area"><span class="pcmt-msg-wrap pcmt-msg-wrap-ta"><textarea name="msg" id="pcmt_1d25b0d8_msg" rows="2" cols="45" class="pcomment-textarea pcmt-msg" placeholder=""></textarea><button type="button" class="pcmt-emoji-btn" id="pcmt_1d25b0d8_emoji_btn" title="絵文字">😀</button><div class="pcmt-emoji-picker" id="pcmt_1d25b0d8_picker"><div class="pcmt-ep-head"><input type="text" class="pcmt-ep-search" id="pcmt_1d25b0d8_search" placeholder="検索"><button type="button" class="pcmt-ep-close" id="pcmt_1d25b0d8_close">×</button></div><div class="pcmt-ep-cats" id="pcmt_1d25b0d8_cats"></div><div class="pcmt-ep-list" id="pcmt_1d25b0d8_list"></div><div class="pcmt-ep-recent-wrap" id="pcmt_1d25b0d8_recent_wrap"><div class="pcmt-ep-recent-title">最近使った</div><div class="pcmt-ep-recent" id="pcmt_1d25b0d8_recent"></div></div></div></span><div class="pcmt-toolbar" id="pcmt_1d25b0d8_toolbar"><button type="button" class="pcmt-tb-btn" id="pcmt_1d25b0d8_color_btn" title="文字色"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3L12 14L15 3"/><path d="M5 21h14" stroke-width="3" stroke="#e53935"/></svg></button><div class="pcmt-color-picker" id="pcmt_1d25b0d8_color_picker"><div class="pcmt-cp-head"><span class="pcmt-cp-title">文字色</span><button type="button" class="pcmt-cp-close" id="pcmt_1d25b0d8_color_close">×</button></div><div class="pcmt-cp-colors" id="pcmt_1d25b0d8_colors"></div><div class="pcmt-cp-custom"><input type="text" class="pcmt-cp-hex" id="pcmt_1d25b0d8_hex" placeholder="#000000" maxlength="7"><div class="pcmt-cp-preview" id="pcmt_1d25b0d8_preview"></div></div><div class="pcmt-cp-actions"><button type="button" class="pcmt-cp-apply" id="pcmt_1d25b0d8_color_apply">適用</button></div></div><button type="button" class="pcmt-tb-btn" id="pcmt_1d25b0d8_size_btn" title="文字サイズ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><text x="3" y="17" font-size="14" font-weight="bold" fill="currentColor" stroke="none">T</text><text x="14" y="20" font-size="10" fill="currentColor" stroke="none">T</text></svg></button><div class="pcmt-size-picker" id="pcmt_1d25b0d8_size_picker"><div class="pcmt-sp-head"><span class="pcmt-sp-title">文字サイズ</span><button type="button" class="pcmt-sp-close" id="pcmt_1d25b0d8_size_close">×</button></div><div class="pcmt-sp-sizes" id="pcmt_1d25b0d8_sizes"></div><div class="pcmt-sp-custom"><input type="number" class="pcmt-sp-input" id="pcmt_1d25b0d8_size_input" placeholder="px" min="8" max="48" value="16"><span class="pcmt-sp-unit">px</span></div><div class="pcmt-sp-preview" id="pcmt_1d25b0d8_size_preview">サンプル</div><div class="pcmt-sp-actions"><button type="button" class="pcmt-sp-apply" id="pcmt_1d25b0d8_size_apply">適用</button></div></div><button type="button" class="pcmt-tb-btn" id="pcmt_1d25b0d8_bold_btn" title="太字"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h6c2.2 0 4 1.8 4 4 0 1.5-.8 2.7-2 3.4 1.5.7 2.5 2.2 2.5 4.1 0 2.5-2 4.5-4.5 4.5H6V4zm3 3v4h3c1.1 0 2-.9 2-2s-.9-2-2-2H9zm0 7v4h3.5c1.4 0 2.5-1.1 2.5-2.5S13.9 14 12.5 14H9z"/></svg></button><button type="button" class="pcmt-tb-btn pcmt-img-btn" id="pcmt_1d25b0d8_img_btn" title="画像・動画を添付"><svg width="18" height="18" viewBox="0 0 24 24"><defs><clipPath id="pcmt_1d25b0d8_imgclip"><rect x="2" y="2" width="20" height="20" rx="3"/></clipPath></defs><rect x="2" y="2" width="20" height="20" rx="3" fill="#dbeafe"/><g clip-path="url(#pcmt_1d25b0d8_imgclip)"><circle cx="15.5" cy="8" r="2.6" fill="#f59e0b"/><path d="M2 22L9.5 11l4.5 6 3-3.5L22 22z" fill="#22a06b"/><path d="M9.5 11l4.5 6-2.2 2.6L6 22H2z" fill="#1a8a55" opacity=".55"/></g><rect x="2" y="2" width="20" height="20" rx="3" fill="none" stroke="#93c5fd" stroke-width="1.5"/></svg></button><input type="file" id="pcmt_1d25b0d8_img_file" accept="image/jpeg,image/png,image/gif,image/webp,video/webm,video/mp4" style="display:none"></div></div>
   <input type="submit" value="コメントの挿入" />
 
 <script type="text/javascript" src="skin/assistant.js"></script>
 <script>
 (function(){
-var fid="pcmt_bb9a938c";
+var fid="pcmt_1d25b0d8";
 var emojis={
 "😀":["😀","😃","😄","😁","😆","😅","🤣","😂","🙂","😊","😇","🥰","😍","🤩","😘","😗","😚","😙","🥲","😋","😛","😜","🤪","😝","🤑","🤗","🤭","🤫","🤔"],
 "😢":["😢","😭","😤","😠","😡","🤬","😈","👿","💀","☠️","😱","😨","😰","😥","😓","🤥","😶","😐","😑","😬","🙄","😯","😦","😧","😮","😲","🥱","😴","🤤"],
@@ -1431,7 +1557,7 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
 
 </div>
 </div>
-   <br>
+<br>
 <div class="sticky-ads">
 <table>
 <tr>
@@ -1459,9 +1585,22 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
 </td>
 </tr>
 </table>
+</div>
   </td>
  </tr>
 </table>
+
+<!-- Geniee Body Tag 1554669 -->
+<div data-cptid="1554669" style="display: block;">
+<script>
+  window.gnshbrequest.cmd.push(function() {
+    window.gnshbrequest.applyThirdPartyTag("1554669", "[data-cptid='1554669']");
+  });
+</script>
+</div>
+<!-- /Geniee Body Tag 1554669 -->
+
+
 <p id="page-top"><a href="#wrap"><b><font size="7">↑</font></b></a></p>
 
 
@@ -1471,30 +1610,31 @@ if(ta)setTimeout(function(){try{ta.focus({preventScroll:true});}catch(e){}},redu
 <div id="toolbar">
  <a href="./"><img src="image/top.png" width="20" height="20" alt="トップ" title="トップ" /></a>
  &nbsp;
- 	<a href="./?cmd=edit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/edit.png" width="20" height="20" alt="編集" title="編集" /></a>			<a href="./?cmd=freeze&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/freeze.png" width="20" height="20" alt="凍結" title="凍結" /></a>	  <a href="./?cmd=diff&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/diff.png" width="20" height="20" alt="差分" title="差分" /></a>	<a href="./?cmd=backup&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/backup.png" width="20" height="20" alt="バックアップ" title="バックアップ" /></a>			<a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/file.png" width="20" height="20" alt="添付" title="添付" /></a>		<a href="./?plugin=template&amp;refer=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/copy.png" width="20" height="20" alt="複製" title="複製" /></a>	<a href="./?plugin=rename&amp;refer=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/rename.png" width="20" height="20" alt="名前変更" title="名前変更" /></a> <a href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/reload.png" width="20" height="20" alt="リロード" title="リロード" /></a> &nbsp;
+ 	<a href="./?cmd=edit&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/edit.png" width="20" height="20" alt="編集" title="編集" /></a>			<a href="./?cmd=freeze&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/freeze.png" width="20" height="20" alt="凍結" title="凍結" /></a>	  <a href="./?cmd=diff&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/diff.png" width="20" height="20" alt="差分" title="差分" /></a>	<a href="./?cmd=backup&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/backup.png" width="20" height="20" alt="履歴" title="履歴" /></a>			<a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/file.png" width="20" height="20" alt="添付" title="添付" /></a>		<a href="./?plugin=template&amp;refer=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/copy.png" width="20" height="20" alt="複製" title="複製" /></a>	<a href="./?plugin=rename&amp;refer=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/rename.png" width="20" height="20" alt="名前変更" title="名前変更" /></a> <a href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/reload.png" width="20" height="20" alt="リロード" title="リロード" /></a> &nbsp;
 	<a href="./?plugin=newpage&amp;refer=%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97"><img src="image/new.png" width="20" height="20" alt="新規" title="新規" /></a> <a href="./?cmd=list"><img src="image/list.png" width="20" height="20" alt="一覧" title="一覧" /></a> <a href="./?cmd=search"><img src="image/search.png" width="20" height="20" alt="検索" title="検索" /></a> <a href="./?RecentChanges"><img src="image/recentchanges.png" width="20" height="20" alt="最終更新" title="最終更新" /></a> &nbsp; <a href="./?Help"><img src="image/help.png" width="20" height="20" alt="ヘルプ" title="ヘルプ" /></a> &nbsp; <a href="./?cmd=rss&amp;ver=1.0"><img src="image/rss.png" width="36" height="14" alt="最終更新のRSS" title="最終更新のRSS" /></a></div>
 
-<div id="lastmodified">Last-modified: 2026-10-01 (木) 14:43:12<span class="page_passage" data-mtime="2026-10-01T14:43:12+09:00"></span></div>
+<div id="lastmodified">Last-modified: 2026-12-16 (水) 10:08:34<span class="page_passage" data-mtime="2026-12-16T10:08:34+09:00"></span></div>
 
 
 <script>
 /* double post */
 $(function () { $("div.pcomment form").submit(function () { $(this).find(':submit').attr('disabled', 'disabled'); }); }); 
 </script>
+
 <div id="footer">
 
-運営中のwiki一覧: <a href="https://bungo.wikiru.jp/" class="exclude-icon">文豪とアルケミスト(文アル)攻略 Wiki</a> | <a href="https://otogi.wikiru.jp/" class="exclude-icon">オトギフロンティア(オトフロ)攻略 Wiki</a> | <a href="https://azurlane.wikiru.jp/" class="exclude-icon">アズールレーン(アズレン)攻略 Wiki</a> | <a href="https://taimanin-rpg.wikiru.jp/" class="exclude-icon">対魔忍RPG攻略 Wiki</a> | <a href="https://arknights.wikiru.jp/" class="exclude-icon">アークナイツ攻略 Wiki</a> | <a href="https://langrisser.wikiru.jp/" class="exclude-icon">ラングリッサーモバイル攻略 Wiki</a> | <a href="https://artwhirl.wikiru.jp/" class="exclude-icon">アートワール攻略 Wiki</a> | <a href="https://ayarabu.wikiru.jp/" class="exclude-icon">あやかしランブル！(あやらぶ)攻略 Wiki</a> | <a href="https://twst.wikiru.jp/" class="exclude-icon">ツイステッドワンダーランド(ツイステ)攻略 Wiki</a> | <a href="https://detarikiz.wikiru.jp/" class="exclude-icon">デタリキZ攻略 Wiki</a> | <a href="https://tonofura.wikiru.jp/" class="exclude-icon">Deep One 虚無と夢幻のフラグメント攻略Wiki</a> | <a href="https://bluearchive.wikiru.jp/" class="exclude-icon">ブルーアーカイブ（ブルアカ）攻略 Wiki</a> | <a href="https://misttraingirls.wikiru.jp/" class="exclude-icon">ミストトレインガールズ攻略 Wiki</a> | <a href="https://minashigo.wikiru.jp/" class="exclude-icon">ミナシゴノシゴト攻略 Wiki</a> | <a href="https://edensgrenze.wikiru.jp/" class="exclude-icon">エデンズリッターグレンツェ攻略 Wiki</a> | <a href="https://senkoi.wikiru.jp/" class="exclude-icon">戦国†恋姫オンライン～奥宴新史～攻略 Wiki</a> | <a href="https://umamusume.wikiru.jp/" class="exclude-icon">ウマ娘 プリティダービー 攻略 Wiki</a> | <a href="https://angelic.wikiru.jp/" class="exclude-icon">エンジェリックリンク（エンクリ）攻略 Wiki</a> | <a href="https://neural-cloud.wikiru.jp/" class="exclude-icon">ニューラルクラウド攻略 Wiki</a> | <a href="https://legeclo.wikiru.jp/" class="exclude-icon">れじぇくろ！ ～レジェンド・クローバー～攻略 Wiki</a> | <a href="https://tenkafuma.wikiru.jp/" class="exclude-icon">天下布魔攻略 Wiki</a> | <a href="https://monmusu-td.wikiru.jp/" class="exclude-icon">モンスター娘TD攻略 Wiki</a> | <a href="https://crimson-youmataisen.wikiru.jp/" class="exclude-icon">クリムゾン妖魔大戦攻略 Wiki</a> | <a href="https://arknights-endfield.wikiru.jp/" class="exclude-icon">アークナイツ エンドフィールド攻略 Wiki</a> | <a href="https://dollsfrontline2.wikiru.jp/" class="exclude-icon">ドールズフロントライン2：エクシリウム攻略 Wiki</a> | <a href="https://v-rising.wikiru.jp/" class="exclude-icon">V Rising日本語攻略 Wiki</a> | <a href="https://nikke.wikiru.jp/" class="exclude-icon">勝利の女神：NIKKE攻略 Wiki</a> | <a href="https://dolphin-wave.wikiru.jp/" class="exclude-icon">ドルフィンウェーブ（ドルウェブ）攻略Wiki</a> | <a href="https://jewel-reincarnation.wikiru.jp/" class="exclude-icon">宝石姫 Reincarnation攻略Wiki</a> | <a href="https://alliancesages.wikiru.jp/" class="exclude-icon">アライアンスセージ攻略Wiki</a> | <a href="https://cravesaga.wikiru.jp/" class="exclude-icon">クレイヴ・サーガ（クレサガ）攻略Wiki</a> | <a href="https://aethergazer.wikiru.jp/" class="exclude-icon">エーテルゲイザー攻略Wiki</a> | <a href="https://twinklestarknights.wikiru.jp/" class="exclude-icon">ティンクルスターナイツ（クルスタ）攻略Wiki</a> | <a href="https://reverse1999.wikiru.jp/" class="exclude-icon">リバース：1999攻略Wiki</a> | <a href="https://kfk.wikiru.jp/" class="exclude-icon">Kemono Friends：Kingdom Wiki</a> | <a href="https://snowbreak.wikiru.jp/" class="exclude-icon">スノウブレイク 攻略 Wiki</a> | <a href="https://honeycome.wikiru.jp/" class="exclude-icon">ハニカム 攻略wiki</a> | <a href="https://girlscreation.wikiru.jp/" class="exclude-icon">ガールズクリエイション（ガークリ）攻略 Wiki</a> | <a href="https://sweethomemaid.wikiru.jp/" class="exclude-icon">スイートホームメイド攻略 Wiki</a> | <a href="https://modernwarships.wikiru.jp/" class="exclude-icon">Modern Warships 攻略 Wiki</a> | <a href="https://ashechoes.wikiru.jp/" class="exclude-icon">アッシュエコーズ-白荊回廊-攻略 Wiki</a> | <a href="https://lilyange.wikiru.jp/" class="exclude-icon">りりぃあんじぇ（りりあん） 攻略Wiki</a> | <a href="https://unlightrevive.wikiru.jp/" class="exclude-icon">UNLIGHT：Revive 攻略Wiki</a> | <a href="https://azurpromilia.wikiru.jp/" class="exclude-icon">アズールプロミリア 有志Wiki</a> | <a href="https://sakurazimarpfer.wikiru.jp/" class="exclude-icon">桜島RPサーバーWiki</a> | <a href="https://madisland.wikiru.jp/" class="exclude-icon">Mad Island 攻略Wiki</a> | <a href="https://tenshoku-maou.wikiru.jp/" class="exclude-icon">転職魔王～リストラ勇者のお仕置きセレナーデ～ 攻略Wiki</a> | <a href="https://svs.wikiru.jp/" class="exclude-icon">サマバケ！すくらんぶる 攻略wiki</a> | <a href="https://orisries.wikiru.jp/" class="exclude-icon">オリスライズ 攻略wiki</a> | <a href="https://noctilucent.wikiru.jp/" class="exclude-icon">ノクティルセント：暁の前に 攻略Wiki</a> | <a href="https://suzuran.wikiru.jp/" class="exclude-icon">鈴蘭の剣攻略Wiki</a> | <a href="https://donguri.wikiru.jp/" class="exclude-icon">5chどんぐり非公式まとめwiki</a> | <a href="https://mugenrou.wikiru.jp/" class="exclude-icon">夢幻楼と眠れぬ蝶 攻略Wiki</a> | <a href="https://resonance.wikiru.jp/" class="exclude-icon">レゾナンス：無限号列車 攻略 Wiki</a> | <a href="https://vtuber-database.wikiru.jp/" class="exclude-icon">Vtuber総合データベースwiki</a> | <a href="https://aigiscenario.wikiru.jp/" class="exclude-icon">千年戦争アイギスシナリオwiki</a> | <a href="https://angelica-aster.wikiru.jp/" class="exclude-icon">ANGELICA ASTER 攻略Wiki</a> | <a href="https://elins-inn.wikiru.jp/" class="exclude-icon">Elin 攻略有志wiki</a> | <a href="https://karin-lk.wikiru.jp/" class="exclude-icon">魔王カリンちゃんRPG ～恋姫建国奔走記～攻略 Wiki</a> | <a href="https://etechrore.wikiru.jp/" class="exclude-icon">エタクロニクル：Re攻略考察wiki</a> | <a href="https://touhou-dm.wikiru.jp/" class="exclude-icon">東方ダンジョンメーカー攻略wiki</a> | <a href="https://dnabyss.wikiru.jp/" class="exclude-icon">デュエットナイトアビス(二重螺旋)攻略 Wiki</a> | <a href="https://madodra.wikiru.jp/" class="exclude-icon">魔法少女まどか☆マギカ Magia Exedra（まどドラ）攻略有志Wiki</a> | <a href="https://touhounomeikyuu-tri.wikiru.jp/" class="exclude-icon">東方の迷宮Tri 夢見る乙女と神秘の宝珠 攻略有志Wiki</a> | <a href="https://siprj.wikiru.jp/" class="exclude-icon">STELLAR IDOL PROJECT（ステラP）攻略Wiki</a> | <a href="https://adult-seiyu.wikiru.jp/" class="exclude-icon">エロゲー・エロアニメ声優総合Wiki</a> | <a href="https://stellasora.wikiru.jp/" class="exclude-icon">ステラソラ攻略有志 Wiki</a> | <a href="https://muvluv-girls-garden.wikiru.jp/" class="exclude-icon">マブラヴ ガールズガーデン攻略 Wiki</a> | <a href="https://horizon-walker.wikiru.jp/" class="exclude-icon">ホライゾンウォーカー攻略 Wiki</a> | <a href="https://reet.wikiru.jp/" class="exclude-icon">エターナルツリー新生(REエタツリ)攻略 Wiki</a> | <a href="https://aicomi.wikiru.jp/" class="exclude-icon">アイコミ 攻略wiki</a> | <a href="https://kaiitoumetsutan-trpg.wikiru.jp/" class="exclude-icon">TRPG怪異討滅譚5版対応Wiki</a> | <a href="https://koihime-taisen.wikiru.jp/" class="exclude-icon">恋姫大戦 攻略Wiki</a> | <a href="https://techcronoss.wikiru.jp/" class="exclude-icon">テクロノス攻略 Wiki</a> | <a href="https://taimaninsquad.wikiru.jp/" class="exclude-icon">対魔忍スクワッド攻略 Wiki</a> | <a href="https://bloxd.wikiru.jp/" class="exclude-icon">bloxd攻略 Wiki</a> | <a href="https://rlyehshoujotai.wikiru.jp/" class="exclude-icon">邪神戦記ルルイエ少女隊攻略 Wiki</a> | <a href="https://killer-inn.wikiru.jp/" class="exclude-icon">キラーイン攻略 Wiki</a> | <a href="https://acacia.wikiru.jp/" class="exclude-icon">Acacia総合有志wiki</a> | <a href="https://drapline.wikiru.jp/" class="exclude-icon">DRAPLINE攻略 Wiki</a> | <a href="https://rezoriri.wikiru.jp/" class="exclude-icon">レゾナンスリリウム（レゾリリ）攻略 Wiki</a> | <a href="https://dotabyss.wikiru.jp/" class="exclude-icon">ドットアビスX攻略 Wiki</a> | <a href="https://astraeoratio.wikiru.jp/" class="exclude-icon">アストラエ・オラティオ（アスオラ）攻略 Wiki</a> | <a href="https://amaloke.wikiru.jp/" class="exclude-icon">甘夏ろけーしょん 攻略wiki</a> | <a href="https://starward.wikiru.jp/" class="exclude-icon">星の翼（Starward）日本語wiki</a> | <a href="https://iv-n-tight.wikiru.jp/" class="exclude-icon">イヴンタイト攻略 Wiki</a> | <a href="https://fareidolia.wikiru.jp/" class="exclude-icon">ファレイドリア攻略 Wiki</a> | <a href="https://aroplapunch.wikiru.jp/" class="exclude-icon">アロプラパンチ Wiki</a> | <a href="https://shintousenki.wikiru.jp/" class="exclude-icon">神刀戦姫攻略 Wiki</a> | <a href="https://project-rusher.wikiru.jp/" class="exclude-icon">Project：RUSHER 非公式日本語 Wiki</a> | <a href="https://kurisute.wikiru.jp/" class="exclude-icon">クリステの遺宝攻略 Wiki</a> | <a href="https://osawari-re.wikiru.jp/" class="exclude-icon">おさわり勇者さま Re：Quest攻略 Wiki</a> | <a href="https://omngtkwn.wikiru.jp/" class="exclude-icon">大物が来たわね♥wiki</a> | <a href="https://ideal.wikiru.jp/" class="exclude-icon">ideal eve＇s room攻略 Wiki</a><br><br>
+運営中のwiki一覧: <a href="https://bungo.wikiru.jp/" class="exclude-icon">文豪とアルケミスト(文アル)攻略 Wiki</a> | <a href="https://otogi.wikiru.jp/" class="exclude-icon">オトギフロンティア(オトフロ)攻略 Wiki</a> | <a href="https://azurlane.wikiru.jp/" class="exclude-icon">アズールレーン(アズレン)攻略 Wiki</a> | <a href="https://taimanin-rpg.wikiru.jp/" class="exclude-icon">対魔忍RPG攻略 Wiki</a> | <a href="https://arknights.wikiru.jp/" class="exclude-icon">アークナイツ攻略 Wiki</a> | <a href="https://langrisser.wikiru.jp/" class="exclude-icon">ラングリッサーモバイル攻略 Wiki</a> | <a href="https://artwhirl.wikiru.jp/" class="exclude-icon">アートワール攻略 Wiki</a> | <a href="https://ayarabu.wikiru.jp/" class="exclude-icon">あやかしランブル！(あやらぶ)攻略 Wiki</a> | <a href="https://twst.wikiru.jp/" class="exclude-icon">ツイステッドワンダーランド(ツイステ)攻略 Wiki</a> | <a href="https://detarikiz.wikiru.jp/" class="exclude-icon">デタリキZ攻略 Wiki</a> | <a href="https://tonofura.wikiru.jp/" class="exclude-icon">Deep One 虚無と夢幻のフラグメント攻略Wiki</a> | <a href="https://bluearchive.wikiru.jp/" class="exclude-icon">ブルーアーカイブ（ブルアカ）攻略 Wiki</a> | <a href="https://misttraingirls.wikiru.jp/" class="exclude-icon">ミストトレインガールズ攻略 Wiki</a> | <a href="https://minashigo.wikiru.jp/" class="exclude-icon">ミナシゴノシゴト攻略 Wiki</a> | <a href="https://edensgrenze.wikiru.jp/" class="exclude-icon">エデンズリッターグレンツェ攻略 Wiki</a> | <a href="https://senkoi.wikiru.jp/" class="exclude-icon">戦国†恋姫オンライン～奥宴新史～攻略 Wiki</a> | <a href="https://umamusume.wikiru.jp/" class="exclude-icon">ウマ娘 プリティダービー 攻略 Wiki</a> | <a href="https://angelic.wikiru.jp/" class="exclude-icon">エンジェリックリンク（エンクリ）攻略 Wiki</a> | <a href="https://neural-cloud.wikiru.jp/" class="exclude-icon">ニューラルクラウド攻略 Wiki</a> | <a href="https://legeclo.wikiru.jp/" class="exclude-icon">れじぇくろ！ ～レジェンド・クローバー～攻略 Wiki</a> | <a href="https://tenkafuma.wikiru.jp/" class="exclude-icon">天下布魔攻略 Wiki</a> | <a href="https://monmusu-td.wikiru.jp/" class="exclude-icon">モンスター娘TD攻略 Wiki</a> | <a href="https://crimson-youmataisen.wikiru.jp/" class="exclude-icon">クリムゾン妖魔大戦攻略 Wiki</a> | <a href="https://arknights-endfield.wikiru.jp/" class="exclude-icon">アークナイツ エンドフィールド攻略 Wiki</a> | <a href="https://dollsfrontline2.wikiru.jp/" class="exclude-icon">ドールズフロントライン2：エクシリウム攻略 Wiki</a> | <a href="https://v-rising.wikiru.jp/" class="exclude-icon">V Rising日本語攻略 Wiki</a> | <a href="https://nikke.wikiru.jp/" class="exclude-icon">勝利の女神：NIKKE攻略 Wiki</a> | <a href="https://dolphin-wave.wikiru.jp/" class="exclude-icon">ドルフィンウェーブ（ドルウェブ）攻略Wiki</a> | <a href="https://jewel-reincarnation.wikiru.jp/" class="exclude-icon">宝石姫 Reincarnation攻略Wiki</a> | <a href="https://alliancesages.wikiru.jp/" class="exclude-icon">アライアンスセージ攻略Wiki</a> | <a href="https://cravesaga.wikiru.jp/" class="exclude-icon">クレイヴ・サーガ（クレサガ）攻略Wiki</a> | <a href="https://aethergazer.wikiru.jp/" class="exclude-icon">エーテルゲイザー攻略Wiki</a> | <a href="https://twinklestarknights.wikiru.jp/" class="exclude-icon">ティンクルスターナイツ（クルスタ）攻略Wiki</a> | <a href="https://reverse1999.wikiru.jp/" class="exclude-icon">リバース：1999攻略Wiki</a> | <a href="https://kfk.wikiru.jp/" class="exclude-icon">Kemono Friends：Kingdom Wiki</a> | <a href="https://snowbreak.wikiru.jp/" class="exclude-icon">スノウブレイク 攻略 Wiki</a> | <a href="https://honeycome.wikiru.jp/" class="exclude-icon">ハニカム 攻略wiki</a> | <a href="https://girlscreation.wikiru.jp/" class="exclude-icon">ガールズクリエイション（ガークリ）攻略 Wiki</a> | <a href="https://sweethomemaid.wikiru.jp/" class="exclude-icon">スイートホームメイド攻略 Wiki</a> | <a href="https://modernwarships.wikiru.jp/" class="exclude-icon">Modern Warships 攻略 Wiki</a> | <a href="https://ashechoes.wikiru.jp/" class="exclude-icon">アッシュエコーズ-白荊回廊-攻略 Wiki</a> | <a href="https://lilyange.wikiru.jp/" class="exclude-icon">りりぃあんじぇ（りりあん） 攻略Wiki</a> | <a href="https://unlightrevive.wikiru.jp/" class="exclude-icon">UNLIGHT：Revive 攻略Wiki</a> | <a href="https://azurpromilia.wikiru.jp/" class="exclude-icon">アズールプロミリア 有志Wiki</a> | <a href="https://sakurazimarpfer.wikiru.jp/" class="exclude-icon">桜島RPサーバーWiki</a> | <a href="https://madisland.wikiru.jp/" class="exclude-icon">Mad Island 攻略Wiki</a> | <a href="https://tenshoku-maou.wikiru.jp/" class="exclude-icon">転職魔王～リストラ勇者のお仕置きセレナーデ～ 攻略Wiki</a> | <a href="https://svs.wikiru.jp/" class="exclude-icon">サマバケ！すくらんぶる 攻略wiki</a> | <a href="https://orisries.wikiru.jp/" class="exclude-icon">オリスライズ 攻略wiki</a> | <a href="https://noctilucent.wikiru.jp/" class="exclude-icon">ノクティルセント：暁の前に 攻略Wiki</a> | <a href="https://suzuran.wikiru.jp/" class="exclude-icon">鈴蘭の剣攻略Wiki</a> | <a href="https://donguri.wikiru.jp/" class="exclude-icon">5chどんぐり非公式まとめwiki</a> | <a href="https://mugenrou.wikiru.jp/" class="exclude-icon">夢幻楼と眠れぬ蝶 攻略Wiki</a> | <a href="https://resonance.wikiru.jp/" class="exclude-icon">レゾナンス：無限号列車 攻略 Wiki</a> | <a href="https://vtuber-database.wikiru.jp/" class="exclude-icon">Vtuber総合データベースwiki</a> | <a href="https://aigiscenario.wikiru.jp/" class="exclude-icon">千年戦争アイギスシナリオwiki</a> | <a href="https://angelica-aster.wikiru.jp/" class="exclude-icon">ANGELICA ASTER 攻略Wiki</a> | <a href="https://elins-inn.wikiru.jp/" class="exclude-icon">Elin 攻略有志wiki</a> | <a href="https://karin-lk.wikiru.jp/" class="exclude-icon">魔王カリンちゃんRPG ～恋姫建国奔走記～攻略 Wiki</a> | <a href="https://etechrore.wikiru.jp/" class="exclude-icon">エタクロニクル：Re攻略考察wiki</a> | <a href="https://touhou-dm.wikiru.jp/" class="exclude-icon">東方ダンジョンメーカー攻略wiki</a> | <a href="https://dnabyss.wikiru.jp/" class="exclude-icon">デュエットナイトアビス(二重螺旋)攻略 Wiki</a> | <a href="https://madodra.wikiru.jp/" class="exclude-icon">魔法少女まどか☆マギカ Magia Exedra（まどドラ）攻略有志Wiki</a> | <a href="https://touhounomeikyuu-tri.wikiru.jp/" class="exclude-icon">東方の迷宮Tri 夢見る乙女と神秘の宝珠 攻略有志Wiki</a> | <a href="https://siprj.wikiru.jp/" class="exclude-icon">STELLAR IDOL PROJECT（ステラP）攻略Wiki</a> | <a href="https://adult-seiyu.wikiru.jp/" class="exclude-icon">エロゲー・エロアニメ声優総合Wiki</a> | <a href="https://stellasora.wikiru.jp/" class="exclude-icon">ステラソラ攻略有志 Wiki</a> | <a href="https://muvluv-girls-garden.wikiru.jp/" class="exclude-icon">マブラヴ ガールズガーデン攻略 Wiki</a> | <a href="https://horizon-walker.wikiru.jp/" class="exclude-icon">ホライゾンウォーカー攻略 Wiki</a> | <a href="https://reet.wikiru.jp/" class="exclude-icon">エターナルツリー新生(REエタツリ)攻略 Wiki</a> | <a href="https://aicomi.wikiru.jp/" class="exclude-icon">アイコミ 攻略wiki</a> | <a href="https://kaiitoumetsutan-trpg.wikiru.jp/" class="exclude-icon">TRPG怪異討滅譚5版対応Wiki</a> | <a href="https://koihime-taisen.wikiru.jp/" class="exclude-icon">恋姫大戦 攻略Wiki</a> | <a href="https://techcronoss.wikiru.jp/" class="exclude-icon">テクロノス攻略 Wiki</a> | <a href="https://taimaninsquad.wikiru.jp/" class="exclude-icon">対魔忍スクワッド攻略 Wiki</a> | <a href="https://bloxd.wikiru.jp/" class="exclude-icon">bloxd攻略 Wiki</a> | <a href="https://rlyehshoujotai.wikiru.jp/" class="exclude-icon">邪神戦記ルルイエ少女隊攻略 Wiki</a> | <a href="https://killer-inn.wikiru.jp/" class="exclude-icon">キラーイン攻略 Wiki</a> | <a href="https://acacia.wikiru.jp/" class="exclude-icon">Acacia総合有志wiki</a> | <a href="https://drapline.wikiru.jp/" class="exclude-icon">DRAPLINE攻略 Wiki</a> | <a href="https://rezoriri.wikiru.jp/" class="exclude-icon">レゾナンスリリウム（レゾリリ）攻略 Wiki</a> | <a href="https://dotabyss.wikiru.jp/" class="exclude-icon">ドットアビスX攻略 Wiki</a> | <a href="https://astraeoratio.wikiru.jp/" class="exclude-icon">アストラエ・オラティオ（アスオラ）攻略 Wiki</a> | <a href="https://amaloke.wikiru.jp/" class="exclude-icon">甘夏ろけーしょん 攻略wiki</a> | <a href="https://starward.wikiru.jp/" class="exclude-icon">星の翼（Starward）日本語wiki</a> | <a href="https://iv-n-tight.wikiru.jp/" class="exclude-icon">イヴンタイト攻略 Wiki</a> | <a href="https://fareidolia.wikiru.jp/" class="exclude-icon">ファレイドリア攻略 Wiki</a> | <a href="https://aroplapunch.wikiru.jp/" class="exclude-icon">アロプラパンチ Wiki</a> | <a href="https://shintousenki.wikiru.jp/" class="exclude-icon">神刀戦姫攻略 Wiki</a> | <a href="https://project-rusher.wikiru.jp/" class="exclude-icon">Project：RUSHER 非公式日本語 Wiki</a> | <a href="https://kurisute.wikiru.jp/" class="exclude-icon">クリステの遺宝攻略 Wiki</a> | <a href="https://osawari-re.wikiru.jp/" class="exclude-icon">おさわり勇者さま Re：Quest攻略 Wiki</a> | <a href="https://omngtkwn.wikiru.jp/" class="exclude-icon">大物が来たわね♥wiki</a> | <a href="https://ideal.wikiru.jp/" class="exclude-icon">ideal eve＇s room攻略 Wiki</a> | <a href="https://cinderia.wikiru.jp/" class="exclude-icon">Cinderia（灰燼之国）日本語攻略Wiki</a> | <a href="https://haiiro.wikiru.jp/" class="exclude-icon">【改造FE】ファイアーエムブレム 灰色の城砦攻略Wiki</a> | <a href="https://lapsus-anima.wikiru.jp/" class="exclude-icon">ラプサスアニマ攻略Wiki</a> | <a href="https://fushidaralife.wikiru.jp/" class="exclude-icon">ふしだら幻想郷生活 攻略Wiki</a> | <a href="https://crc3d3.wikiru.jp/" class="exclude-icon">カスタムロマンスシティ3D3 攻略wiki</a> | <a href="https://felilium.wikiru.jp/" class="exclude-icon">ファイアーエムブレム LILIUM攻略Wiki</a> | <a href="https://axelcity2fs.wikiru.jp/" class="exclude-icon">AXEL CITY2 THE FINAL STORM Wiki</a> | <a href="https://tokyo-md.wikiru.jp/" class="exclude-icon">東京マリオネットドールズX攻略Wiki</a><br><br>
  Site admin: <a href="https://escalationheroines.wikiru.jp/script/mailform/escalationheroines/">超昂大戦エスカレーションヒロインズ攻略 Wiki管理人</a><br>
  <a href="https://wikiru.jp/">無料レンタルwiki by wikiru.jp</a><br>
  <p>
- <strong>PukiWiki 1.5.2</strong> &copy; 2001-2024 .
- Powered by PHP 7.4.33. HTML convert time: 0.147 sec.
+ <strong>PukiWiki 1.5.4</strong> &copy; 2001-2024 .
+ Powered by PHP 8.3.37. HTML convert time: 0.177 sec.
  </p>
 <a href="https://greasyfork.org/ja/scripts/393034" class="exclude-icon">wikiru.jp コメントあぼーん</a> Copyright © 2017 Shikikan. License is <a href="https://www.apache.org/licenses/LICENSE-2.0" class="exclude-icon">Apache License 2.0</a><br>
 <a href="https://wikiru.jp/privacypolicy.html">wikiru.jpのプライバシーポリシー</a> | <a href="https://wikiru.jp/emergency_support.html">wikiru.jp運営の緊急サポートについて</a>
 </div>
 </div>
-<script type="text/javascript" src="skin/modalAnimation.js?111"></script>
-<script type="text/javascript" src="skin/modal.js?111"></script>
+<div style="margin:8px 0;padding:6px 10px;border:1px solid #ccc;border-radius:4px;background:#f7f7f7;color:#555;font-size:11px;line-height:1.6;"><strong>bodycache</strong><br />このページはキャッシュ対象外です（変換 0.0ms）</div><script type="text/javascript" src="skin/modalAnimation.js"></script>
+<script type="text/javascript" src="skin/modal.js"></script>
 </body>
 </html>
