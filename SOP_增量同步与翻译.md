@@ -91,7 +91,8 @@ Remove-Item data/manifest.merge-theirs.json                # 合并成功后再�
 按顺序读三个文件（都在仓库里，不需要联网）：
 
 1. `data/upstream/latest.json`
-   - `counts`：`new` / `update` / `unchanged` / `excluded`
+   - `counts`：`new` / `update` / `unchanged` / `excluded` / `frozen`（Markdown 摘要/日志显示为「新增页 / 日期滞后 / 已是最新 / 不在镜像范围 / 不自动更新」，JSON 的 `status` 仍为英文）。
+     `update / 日期滞后` 只表示原站履歴日期晚于本地快照记录的「最終更新日時」，**不代表没抓到**（原站 100+ 页时间戳冻死在 2022-12-22）；本轮实际抓了什么看 `data/recent_state.json` 与日志里的 `[sync-recent] 本轮结论`。
    - `window` 与 `truncated`：**`truncated: true` 表示只覆盖「最新 100 条」更新时间线**，窗口外的改动不在本轮
    - `items[]`：`status` 为 `new`/`update` 的条目即候选；`slug: null` = **未登记的新页**
 2. `data/recent_state.json`
@@ -107,8 +108,10 @@ Remove-Item data/manifest.merge-theirs.json                # 合并成功后再�
 - CI 每轮都会跑 `discover`（`sync-fetch.yml` 第 ②b 步），**自动登记**下列类型并当场 `fetch --mode all` 补抓：
   角色详情页（`characters/<名>`，`category: character-detail`）、装备子页（`equip-NNN`，`category: subpage`）、
   B 宇宙 BOSS 页（`buniv-NNN`，`category: subpage` + `subgroup: b-universe`）、
-  主线关卡页（`mq-NNN`，`category: subpage`）。
-  **因此「更新履歴里有新角色，但本地拉不到 raw」通常不是异常**，等下一次触发 CI 即可；真缺才人工补。
+  主线关卡页（`mq-NNN`，`category: subpage`）、
+  **当期活动页**（`event-NNN`，`category: subpage` + `subgroup: event` + `mode: watch`；只登记 `イベント一覧` 的「開催中イベント」区块，历史活动不回溯，注册表同时记 `event_title` / `event_period`）。
+  **因此「更新履歴里有新角色 / 新活动，但本地拉不到 raw」通常不是异常**，等下一次触发 CI 即可；真缺才人工补。
+  角色目录行即使头像位是原站 `File not found` 占位（无 `<img>`）也会登记，`icon` 留空，属正常情况。
 - 仍需人工登记的只有两类：**左侧导航类页面**（会改变站点骨架，必须人工拍板）、
   `discover` 目录没覆盖到的页（连续两次触发后 `unregistered[]` 仍在）。
 - 登记后**必须推送**：CI 只读 `main` 分支的 `data/registry/pages.yaml`，下一次触发 `fetch --mode all` 才会把缺快照的页补齐。
@@ -135,16 +138,19 @@ python -u -m escah_pipeline.cli local-sync --pages "characters/X" shop
 python -u -m escah_pipeline.cli local-sync --no-extract --no-site
 ```
 
-它做的事（全程**不联网**）：`parse`（按 sha256 增量）→ `i18n build`（只 build ja 内容变过的页）→
-`char-fill`（角色 JSON 补 zh）→ 待译清单 `extract` → `sync-site`。
+它做的事（全程**不联网**）：`parse`（按 sha256 增量；角色数据仅在 raw 页变更时重解析正文，仅共享依赖变化时只刷新元信息）→
+`i18n build`（只 build ja 内容变过的页）→ `char-fill`（角色 JSON 补 zh）→
+**翻译记忆复用**（`tm.apply`，精确同句 + 数字槽位模板填进空译；`--no-tm` 可跳过）→
+待译清单 `extract` → `sync-site`。
 
-### B2. 读输出，重点四行
+### B2. 读输出，重点几行
 
 ```
 解析完成：成功 N，跳过 M，失败 0；待下载图片 K
 i18n build N/N
+[local-sync] 翻译记忆复用 N 条（同一句全站只留一种译法）
 ⚠️ 本轮共 W 条旧译文失效，明细见 data/upstream/build_report.json
-local-sync 完成：解析 N 页｜i18n build N 页｜待译清单 X 个｜旧译文失效 W 条｜缺图 0 张｜站点已生成
+[local-sync] 完成：解析 N 页｜i18n build N 页｜待译清单 X 个｜旧译文失效 W 条｜缺图 0 张｜站点已生成
 ```
 
 **「旧译文失效 W 条」不是译文被冲掉**：它是「原站改文/删段 → 旧译文对应的原文不存在了」。
@@ -181,6 +187,28 @@ git -c core.quotepath=false diff --name-only HEAD -- data/parsed/i18n
 - 正文每行 `[keyN] 日文` 或 `[blkN#i] 日文`（`blkN` 是整句块，`#i` 是段号，段之间原本是 `<br>`）。
 - **跨页/跨块去重**：同一文本只在首次出现的页列一次；`fill` 时按内容广播回填到所有位置。所以**同一条只译一次就够**。
 - **清单会自己消失**：某页已无待译（或已被词表覆盖）时，`extract` 会删掉旧清单。清单没了 = 没活儿，不是丢数据。
+- **已整块译好的块**：块 `zh` 非空且段数对齐时，块内节点子键不再单独报空译 / 进待译（`check_zh.py` 同步豁免这类 E2/W1 结构性假阳性）。
+
+### C1.5 翻译记忆余量与同形词（译前先看）
+
+`local-sync` 默认已经在 `i18n build` 之后、`extract` 之前自动跑过翻译记忆（`tm.py`）：同一句日文（压空白后）精确命中 → 直接复用已审译文；骨架相同且数字逐位一致 → 走数字槽位模板填进空译；**只填空译，已有 `zh` 不动**。活动页跨期主要靠这条省事。
+
+单独补跑或查看剩余候选：
+
+```powershell
+python -u -m escah_pipeline.cli i18n tm-apply --pages <slug...> --apply   # 默认 dry-run，--apply 才写盘
+python -u -m escah_pipeline.cli i18n tm-report --pages <slug...>          # 只读：精确 / 模板 / 近似 / 待译
+```
+
+- `tm-report` 中标「精确 / 模板」的条目可安全复用（`tm-apply --apply`）；标「近似」的只是数字占位后的候选，**数字必须人工核对**，不可直接写回。
+- **中日同形词**（`zh == ja` 且不含假名）如果反复留在待译清单：先 `--dry-run` 看会写什么，确认后写入 `high_freq.yaml`（`k == v` → `_HF_SAMESHAPE`，从此既不进待译清单，渲染直接用原文），再重跑 `i18n extract --per-page`：
+
+```powershell
+python -u tools/sop/same_form.py --date <date> --dry-run
+python -u tools/sop/same_form.py --date <date>
+```
+
+> `same_form.py` 只处理 `keyN`；块（`blkN`）不归位。确认非「真同形」的词不要写入（拿不准就保持待译）。
 
 ### C2. 分诊：先按页分「普通」与「R18」
 
@@ -524,6 +552,7 @@ git push origin main
 | 21 | 读角色页评论区时把露骨内容带进上下文、触发审查 | 直接 `_page_dump.py` 读整页，评论区里的 R18 条目一起进来了 | 先 `r18_scan.py --split`，再用 `r18_scan.py --dump <slug>` 通读（内置剔除） |
 | 22 | `r18_scan` 误判一堆正常条目 | `glossary/r18.yaml` 是送翻预替换词表，含日常词 | 脚本已内置排除表；仍误判就把该行从 `.manual.txt` 移回清单，并把词加进 `_r18_extra.txt` 的反面（或用 `--page-ratio/--page-hits` 调页级阈值） |
 | 23 | 角色一览页表格改了译文不生效（或只生效一半） | 一览页表格已「同源」到子页（`table_sync`）：`characters.json` 里**不再有**表格条目 | 改 `data/parsed/i18n/list-ssr.json` / `list-sr` / `list-r` / `list-npc`（唯一源）；`characters` 页会自动跟随。诊断 `cli tablesync --dry-run`，验收 `tools/_dev/_verify_tablesync.py` |
+| 24 | 活动页 / 新页里同一句日文每轮重复送译、同形词反复出现在待译清单 | 没走翻译记忆；`zh == ja` 的纯同形词不在 `high_freq` 的 `k == v` 名单里 | 先看 `i18n tm-report`，再 `tm-apply --apply`（`local-sync` 已自动跑）；同形词用 `tools/sop/same_form.py` 归位后重跑 `extract`。近似候选要人工核对数字，别直接套 |
 
 ---
 
@@ -550,6 +579,11 @@ python -u tools/sop/r18_scan.py --date <date> --split         # 拆出 R18 条�
 python -u tools/sop/r18_scan.py --date <date> --dump "<slug>" # 安全版整页通读
 python -u tools/sop/r18_export.py --date <date>               # 整页 R18 清单导出（模型不读）
 python -u tools/sop/r18_apply.py --date <date> [--apply]      # 人工译文并入（与已有译文合并）
+
+# 翻译记忆与同形词（local-sync 默认已自动跑 tm-apply；单独补跑 / 查看剩余用下面两条）
+python -u -m escah_pipeline.cli i18n tm-report --pages <slug...>
+python -u -m escah_pipeline.cli i18n tm-apply --pages <slug...> --apply
+python -u tools/sop/same_form.py --date <date> [--dry-run]   # 同形词归位进 high_freq.yaml
 
 # 翻译回填
 python -u -m escah_pipeline.cli i18n fill --date <date> --pages <slug...>
@@ -580,6 +614,7 @@ git add -A; git commit -m "..."; git push origin main
 - [ ] `git pull` 完成；若 manifest 冲突已按 §A2 合并并 `manifest status` 自检
 - [ ] `local-sync` 退出码 0，`失败 0`，`缺图 0`
 - [ ] 「旧译文失效」已核实为评论区/删段，不是译文被冲；已按 ja 配对给出空译净增（≤0 或逐页解释）
+- [ ] 翻译记忆已检查：`local-sync` 自动复用已跑，`i18n tm-report` 剩余条目确认过（近似候选已人工核对数字）；同形词已按需用 `same_form.py` 归位
 - [ ] 已跑 `r18_scan.py --date <date>` 分诊；普通页里夹带的 R18 条目已 `--split` 转人工
 - [ ] 通读用的是 `r18_scan.py --dump`（或拆分后的清单），全程未把 R18 正文带进上下文
 - [ ] 普通页待译清单全部译完 → `fill` 成功；`*_translated.txt` 已归档
@@ -604,7 +639,8 @@ git add -A; git commit -m "..."; git push origin main
 | `set_zh.py` | 按 id 覆盖 `zh`（单页 / MULTI） | `fill` 做不到的「改已有译文」走这里 |
 | `block_sync.py` | 块级 `blk.zh` 按同名节点译文重拼 | 只对目标页跑，**不要全站无脑跑** |
 | `coverage.py` | 覆盖度 + 渲染口径残留度量 | 只输出数字；`--list N` 列空译 id |
-| `check_zh.py` | 译文一致性体检（**只报不改**） | 规则口径见 `glossary/翻译基准.md`；`--page` / `--rule` / `--json`；E 级退出码 1 |
+| `check_zh.py` | 译文一致性体检（**只报不改**） | 规则口径见 `glossary/翻译基准.md`；`--page` / `--rule` / `--json`；E 级退出码 1；已整块译好的块内子键不报空译（免 E2/W1 假阳性） |
+| `same_form.py` | 把 `zh == ja` 且无假名的纯同形词登记进 `glossary/high_freq.yaml`（`k == v` → `_HF_SAMESHAPE`） | 只处理 `keyN`、不处理块；`--date` / `--slugs` / `--dry-run`；写完重跑 `i18n extract --per-page` |
 | `char_segments.py` | 角色页正文段落导出 / 回写（自动排除评论区） | `dump <slug>` / `apply <slug> patch.json`；只改给定位置、段数不变 |
 
 > **工具可用性**：`tools/sop/` 全部入库；`tools/_dev/` 里入库的是 19 个可复用脚本

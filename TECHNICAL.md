@@ -82,6 +82,7 @@ cd site && node build.mjs build                  # 换机后验证一次产物�
 - `start-site.bat` 用 `tools/site-needs-build.py` 判断产物是否过期（不只看 dist 是否存在）。
 - `build.mjs` 是 vitepress 编程式 API 的封装（避免被本机 harness 当成 watch 服务强杀），
   `build` 会额外写入 `.nojekyll`。
+- dev 模式由 `config.ts` 的本地插件补两处：注入 favicon link 并兜底 `/favicon.ico` 302（避免控制台 404）；对 `public/img/` 按磁盘实时读盘（dev 运行期间 `sync-site` 新增的图片无需重启）。`server.watch.ignored` 排除 `dist` / `cache` / `public/img` / `node_modules`，避免数千张图打满本机 inotify 上限（`ENOSPC`）。
 
 **开发期只用 dev 验收，不要「改一行 → build → 看效果」**：完整构建约 1~2.5 分钟，而 dev 有 HMR，
 改组件 / 样式即时生效，改译文由 `dev-watch` 自动 `sync-site` 并热刷新。`start-dev.bat` 起好后让它常驻
@@ -107,9 +108,11 @@ cd site && node build.mjs build                  # 换机后验证一次产物�
 │   ├── assets.py / imgx.py    # 图片下载（哈希命名去重）、下载即转 WebP
 │   ├── imgindex.py            # 生成图片「可读名 ↔ 磁盘名」对照表（data/assets/img_index.*）
 │   ├── i18n.py                # key 化 i18n 引擎（模板 + 双语 JSON）
+│   ├── tm.py                  # 翻译记忆：精确命中 + 数字槽位模板（索引不落盘）
 │   ├── table_sync.py          # 同源表格收口（テーブル/xxx 只留一份数据与译文，见 §8.2）
 │   ├── gtrans.py              # 谷歌免费翻译（translate-pa 内部接口）
 │   ├── glossary_scan.py       # 词表扫描（high_freq 构建）
+│   ├── events.py              # 当期活动抽取（イベント一覧「開催中イベント」区块）
 │   ├── sitegen.py             # 生成 VitePress 内容（md / frag / public / sidebar / 首页）
 │   ├── updater.py / local_sync.py  # update 子命令、离线重建（local-sync）
 │   ├── recent.py / changelog.py    # 更新履歴候选集、原站履歴周存档
@@ -159,9 +162,9 @@ cd site && node build.mjs build                  # 换机后验证一次产物�
 
 | 命令 | 作用 | 常用参数 |
 |---|---|---|
-| `discover` | 四段发现（MenuBar → 观察页；角色目录 → 角色详情；装备目录 → 装备子页；B宇宙BOSS / 主线关卡目录 → 子页），随后自动 `sync-plan` | `--offline`（只读已入库 raw） |
-| `fetch` | 按注册表抓取页面（断点续抓） | `--force`、`--mode all\|watch\|static`、`--pages` |
-| `parse` | 解析快照 → 日文片段 / 角色 JSON | `--pages`、`--force`、`--no-mark`（CI 专用，不写解析进度） |
+| `discover` | 五段发现（MenuBar → 观察页；角色目录 → 角色详情；装备目录 → 装备子页；B宇宙BOSS / 主线关卡目录 → 子页；イベント一覧 → 当期活动），随后自动 `sync-plan` | `--offline`（只读已入库 raw） |
+| `fetch` | 按注册表抓取页面（断点续抓，只补还没有快照的页） | `--force`、`--mode all\|watch\|static`、`--pages` |
+| `parse` | 解析快照 → 日文片段 / 角色 JSON；角色增量区分「重解析正文」与「只刷新元信息」 | `--pages`、`--force`、`--no-mark`（CI 专用，不写解析进度） |
 | `assets` | 下载页面引用的图片（哈希命名去重） | `--force`、`--index-only`（只重建对照表） |
 | `translate` | 应用翻译（`i18n build → migrate → fill → char-fill`） | `--pages` |
 | `update` | 自动更新：处理 planned + 检测变更 → 重抓 / 重解析 / 重翻译 | `--full`、`--gtrans`（默认关闭）、`--no-translate` |
@@ -171,20 +174,24 @@ cd site && node build.mjs build                  # 换机后验证一次产物�
 | `probe` | 单页探针，只判定能否拿到正文（不写盘，CI go/no-go） | `--page`、`--cookie`（或 `WIKIRU_COOKIE`）、`--browser` |
 | `sync-plan` | 重建 `mirror_plan.yaml` 的 mirrored（planned 保留） | — |
 | `sync-site` | 生成 VitePress 站点内容（ja/zh），末尾自动重生成 `charRefs.json` | — |
-| `local-sync` | 离线重建（parse → i18n 回贴 → char-fill → 待译清单 → sync-site），**全程不联网** | `--pages`、`--force`、`--rebuild-i18n` |
+| `local-sync` | 离线重建（parse → i18n 回贴 → char-fill → 翻译记忆复用 → 待译清单 → sync-site），**全程不联网** | `--pages`、`--force`、`--rebuild-i18n`、`--no-tm`（跳过翻译记忆复用） |
 | `manifest` | 合并 CI 侧与本地侧的 `manifest.json` / `pending_assets.json` | `merge\|status`、`--dry-run` |
 | `i18n` | key 化 i18n 全套子命令，见下节 | 见下 |
 | `gtrans` | 谷歌免费翻译待译清单 → `*_translated.txt` | `--src`、`--tgt`、`--force` |
 | `tablesync` | 同源表格收口（同一 `テーブル/xxx` 只留权威一份） | `--dry-run` |
 | `mt` | 机翻留档与后续精翻 | `record\|export\|apply\|status` |
 
+- `discover` Phase 5 只登记**当期**活动：从 `イベント一覧` 的「開催中イベント」区块解析（`events.extract_ongoing`），历史活动不回溯；slug 为 `event-NNN`、`category=subpage`、`subgroup=event`、`mode=watch`，并把展示名/期间写入注册表的 `event_title` / `event_period`。角色目录扫描时，头像位是原站 `File not found` 占位（无 `<img>`）的行也会登记，`icon` 留空。
+- `parse` 的解析清理：删除 PukiWiki `#table_edit` 附加在表格末尾的「追加 / 編集」编辑列（表内编辑链接都指向同一个 `テーブル/xxx` 时，删除前把该身份写到 `data-tbl-id`，见 §8.2）；修复 `#region` 在列表项里错序闭合导致后续正文继承缩进的层级问题（`parser_puki._repair_stray_list_content`）。
+- 角色增量（`chara._stale_kind`）：角色自己的 raw 页更新 / 输出缺失 / 缺关键字段 → 重解析正文（full）；仅共享依赖（`キャラクター一覧` 快照、`names.yaml`、`characters_generated.yaml`）更新 → 只刷新 `icon` / `release_date` / `name_zh` / `rarity`（meta），不重解析 HTML。meta 路径中 `icon` / `name_zh` / `release_date` 取不到新值时保留旧值（共享依赖解析失败不会清空已有实装日），`rarity` 按注册表条目同步。
+
 抓取为「礼貌抓取」：间隔 2–4 秒、429/5xx 指数退避（10/20/40 秒）、最多重试 3 次
-（`config.py` 的 `FETCH_*` 常量，可用环境变量覆盖）。
+（`config.py` 的 `FETCH_*` 常量，可用环境变量覆盖）。`fetch --mode all` 只补缺快照的页，日志「0 页需要抓」表示可抓页都已有快照，不是抓取失败。
 
 ## 6. 翻译工作流（key 化 i18n）
 
 > **要做「拉取 CI 产物 → 增量翻译 → 二次精校 → 上线」这一整条链，请直接照
-> [`SOP_增量同步与翻译.md`](SOP_增量同步与翻译.md) 执行**（含分阶段命令、R18 导出流程、20 条踩坑清单与完成标准）。
+> [`SOP_增量同步与翻译.md`](SOP_增量同步与翻译.md) 执行**（含分阶段命令、R18 导出流程、24 条踩坑清单与完成标准）。
 > 本节只讲引擎机制。
 
 翻译引擎为 `i18n.py`：**查表替换，零正则扫描**。产物在 `data/parsed/i18n/`：
@@ -222,6 +229,8 @@ cd site && node build.mjs build                  # 换机后验证一次产物�
 | `repair-glossary` | 把词表**回补**到「已译但残留日文术语」的译文上。默认 dry-run，`--apply` 写盘 |
 | `fix-br` | 规范化块级换行：把「zh 换行数与 ja 不一致」的块对齐（差异 ≤2 自动对齐，>2 清空重翻）。默认 dry-run，`--apply` 写盘 |
 | `verify-links` | 校验 ja / zh 链接数量与位置是否一一对应 |
+| `tm-apply` | 按全站 i18n 真值复用译文填进空条目（精确命中 + 数字槽位模板，见下节）。默认 dry-run，`--apply` 写盘；`--pages` 限定 slug |
+| `tm-report` | 只读列出目标页仍待译条目，并标记可「精确 / 模板 / 近似」复用的候选（近似候选必须人工核对数字） |
 
 常用开关：`--pages`（限定 slug）、`--per-page`（按页日期命名，条目为 `[keyN]`/`[blkN]`，
 直接对应 i18n id，**无错位**）、`--date`、`--todo`、`--pages-file`。
@@ -230,15 +239,27 @@ cd site && node build.mjs build                  # 换机后验证一次产物�
 
 ```bash
 escah-pipeline i18n build                  # 1. 重建模板与 JSON（回贴未变句子的译文）
-escah-pipeline i18n extract --per-page     # 2. 导出待译清单
-escah-pipeline gtrans                      # 3. 机翻 → *_translated.txt
-escah-pipeline i18n fill --per-page        # 4. 按 key 回填真值
-escah-pipeline sync-site                   # 5. 重建站点
+escah-pipeline i18n tm-apply --apply       # 2. 复用全站已审译文（local-sync 已自动跑，可单独补跑）
+escah-pipeline i18n extract --per-page     # 3. 导出待译清单
+escah-pipeline gtrans                      # 4. 机翻 → *_translated.txt
+escah-pipeline i18n fill --per-page        # 5. 按 key 回填真值
+escah-pipeline sync-site                   # 6. 重建站点
 ```
 
 > ⚠️ **不要加 `i18n build --fresh`**。默认模式会按 ja 文本回贴已有译文，
 > 原站增删段落时只会让"变了的句子"进待译；`--fresh` 则清空全站译文（所有页、所有条目），
 > 等同于全量重翻，人工精校成果会全部丢失。仅更换翻译引擎时才应使用它。
+
+### 翻译记忆（TM）与数字槽位模板
+
+`tm.py` 负责「同一句日文 → 同一句中文」的跨页 / 跨期复用（活动页每期换皮不换骨，是主要省力点）：
+
+- **索引不落盘**：每次现从 `data/parsed/i18n/*.json`（节点 + 块）建内存索引，不维护额外索引文件，真值只有 i18n JSON。
+- **只填空译**：已有 `zh` 一律不动，人工精修译文优先级最高。
+- **精确命中**：压掉空白后 `ja` 完全一致才复用译文（同一句全站只留一种译法）。
+- **数字槽位模板**（`fc931fb0` 起）：`ja` 把半角数字串换成占位后的骨架相同，且模板原文里 `ja` / `zh` 的阿拉伯数字序列逐位一致（顺序、个数、写法都相同）时，按位置替换新数字自动填。全角数字、原文数字被改写成汉字、合并/改格式、槽位数对不上的条目**一律不自动套**，只作为近似候选留在 `tm-report`。
+- **接入点**：`local-sync` 在 i18n build 之后、待译清单之前自动执行（`--no-tm` 跳过），日志输出 `[local-sync] 翻译记忆复用 N 条`，报告记 `tm_reused`；也可单独跑 `i18n tm-apply --pages event-001 --apply`，`i18n tm-report --pages event-001` 只读查看剩余待译与近似候选（近似候选数字必须人工核对，不可直接写回）。
+- **同形词归位**：`zh == ja` 且不含假名的纯同形词（如 `天界` / `巫女`）由 `tools/sop/same_form.py` 登记进 `glossary/high_freq.yaml`（`k == v` → `_HF_SAMESHAPE`），此后不再反复进待译清单；只处理 `keyN`，不处理 `blkN`。
 
 **待译清单格式**（与 `extract`/`fill` 严格对称，勿另创格式）：
 
@@ -260,7 +281,9 @@ escah-pipeline sync-site                   # 5. 重建站点
 1. **是否需译**：空串 / 纯拉丁 ASCII 数字（如 HP、Lv）/ 中日同形词白名单 → 不进待译；
    含假名或日式扩展汉字，或其余纯汉字（含繁体汉字句、日式专名）→ 需译。
 2. **是否已译**：`zh` 非空 **且** `zh != ja` **且** `zh` 不含日文残留 → 跳过；否则进待译。
-3. **词表整串覆盖 / 元数据戳 / 数字模板** → 跳过。
+3. **词表整串覆盖 / 元数据戳 / 数字同形模板** → 跳过。
+
+补充：块 `zh` 为空但块内成员 `keyN` **全部已译**（且非 `img` 块）时，渲染会走节点级回退，不再把整块送译；`tools/sop/check_zh.py` 同样跳过「已整块译好的块」内的子键，避免 E2/W1 结构性假阳性。
 
 设计原则：**兜底 = 译**。拿不准的一律进待译，绝不靠正则推断「不译」去填 `zh = ja`。
 
@@ -344,6 +367,7 @@ python tools/check_retain_ja.py
   两处必须一致，否则站内绝对链接（`/zh/xxx.html`）会 404
 - 侧边栏：`generated/sidebar.ja.json` / `sidebar.zh.json`，由 `sync-site` 生成，勿手改
 - 正文：镜像页 `.md` 只 `import frag` 后交给 `MirrorContent.vue` 用 `v-html` 渲染
+- 站内链接必须保留 `#锚点`：`i18n._normalize_link_href` 不再丢弃 `#anchor`；块级回填（`i18n._set_block_html`）会把被清掉的块内 `id` 以空 `<span id>` 补回块首，原站 `anchor_super` 的跨页小节跳转靠它定位
 - 搜索功能已禁用（`config.ts` 中相关代码注释保留）
 - 自定义目录树 `DocOutline.vue` 取代默认 outline
 
@@ -387,6 +411,8 @@ raw、各自 parse、各自 i18n build，于是同一张表在库里存在两份
 | i18n build | 同源组里**非权威 provider 的成员页**（`table_sync.embed_targets()`）里带 `data-tbl-id` 的表被整块挖成 `<div class="escah-embed-tbl" data-embed="テーブル/xxx">`，**不进 key、不进 JSON**（`characters.json` 因此瘦身一个数量级） |
 | i18n render | `table_sync.inject_embeds()` 把 provider 页（`characters` ← `list-ssr/sr/r/npc`；`raid` / `raid-buff-debuff` ← `raid-004/005/007`）渲染出的同一张表塞回占位 ⇒ 数据与译文**只有 provider 那一份** |
 | 增量同步 | `local_sync` 把「provider 页 raw 变了」并入聚合页的 stale 集合，聚合页才会跟着重建（否则它自己 raw 没动就不会重建，站点仍旧表） |
+
+解析期清理：`parser_puki._remove_table_edit_columns` 会整列删除 PukiWiki `#table_edit` 的「追加 / 編集」列（表内须有 `cmd=table_edit` 链接，且逐行校验末格特征、无合并单元格才删）；当这些编辑链接都指向同一个 `テーブル/xxx` 时，删除前把该身份写到 `data-tbl-id="テーブル/xxx"`；`table_sync._table_id` 优先读该属性，不再依赖编辑链接。`_repair_stray_list_content` 则修复 `#region` 错序闭合导致 `h2`/表格被包进 `<li>` 的缩进错位。
 
 安全阀：组内表**列数不同**（说明该页自行裁剪过）或权威表**行数少于**目标页时**不覆盖**，只打
 warning。诊断 `python -m escah_pipeline.cli tablesync --dry-run`；验收用本机脚本
@@ -434,6 +460,15 @@ grep -oh 'wikiru\.jp/?[^\\"]*' site/.vitepress/frag/*.zh.json | wc -l
 # ③ 站内锚点链接总量：2026-12-11 实测 156 条，应与「改写过的表链接 + 目录锚点」量级一致
 grep -oh 'href=\\"[^\\"]*\.html#[^\\"]*' site/.vitepress/frag/*.zh.json | wc -l
 ```
+
+### 8.4 首页、导航与前端交互（2026-12 改版）
+
+- **首页门户**：`sitegen._home_md` 用 `<HomeLatest />` 上下两个区块：上「最新收录 SSR」（`<LatestSSR />`，`latest-ssr.json` 按实装日倒序取前 3 个 SSR，前端固定 3 列网格），下「最新收录活动」（`<LatestEvents />`，`latest-events.json` 由 `sitegen._latest_events_data` 生成，与 `registry.discover` Phase 5 共用 `events.extract_ongoing`（只取「開催中イベント」区块，活动一换首页自动跟随））。活动区 `latest-events` 桌面端两列网格、手机单列，卡片内部纵向排；`sitegen.EXTERNAL_CARDS` 定义固定外部情报卡（序列号＆外部活动频道，`kind=external`，新窗口打开；中文卡面不加「官方」字样，维护说明中文化）。`events.period_zh` 会把星期写法、全角冒号以及 `メンテナンス無し/有り` 等维护说明中文化，数字/时刻保持原样。
+- **顶栏 / 页脚**：桌面端顶栏左侧为导航链接（首页 / 官方帮助中心 / 角色一览 / 原WiKi站点），右侧只保留语言与明暗开关（窄屏收进汉堡菜单）。站名按语言显示「超昂大戦 Wiki」/「超昂大战 Wiki」（`themeConfig.siteTitle` + `Layout.vue pinTitleLang`）。站点切换（GitHub Pages / Cloudflare Pages）、GitHub 仓库图标与 `SITE_VERSION` 统一放在页脚 `SiteAccessSwitch.vue`。
+- **阅读布局与滚动条**：`≥1700px` 宽屏下正文固定 1200px 居中、左右侧栏为 232px 悬浮卡片（收起时向上折成 132×54 的标题条；960–1699px 桌面端收起时左栏滑出，`≥1280px` 右栏隐藏）。桌面端点击左侧「全站页面 / ページ一覧」或右侧「目录」面板标题切换收起 / 展开，偏好记在 `localStorage` 的 `escah-ui-prefs`（`navCollapsed` / `tocCollapsed`；旧 `ultraWide` 已移除）。侧栏 / 目录隐藏原生滚动条，改由 `overlayScrollbar.ts` 绘制 fixed 滑块，悬停 0.5s 淡入淡出、可拖动。
+- **正文与表格增强**：`MirrorContent.wrapIntoPanels` 按 `h2` 分节包成 `.escah-panel` 白卡；`imgNatural.ts` 把超过原图像素尺寸的 `width` / `height` 属性收回原图尺寸，避免拉糊。表格排序 / 筛选只在数据行 ≥20 的表上启用；`名称 / 名前` 列强制用搜索框筛选（不枚举多选），行数徽标仅在数据行 ≥15 时显示；6 个角色列表页（`characters` 与 `list-*`）桌面端列宽受 `20vw` 上限，`raid-recommended` 也套 20vw；表头高度按精确值写 `--escah-thead-h` 防高 DPR 细缝。评论区超长链接允许断行（`.pcmt` 与 `.pcomment a.escah-ilink`），不再撑出横向滚动条。
+- **角色浮窗**（`CharHoverModal.vue` / `charModalStore.ts`）：固定窗打开时 push 一条历史占位记录，返回键 / 侧滑只收起浮窗（在 VitePress 路由前消费 `popstate`，不重渲染、不丢滚动位置），关闭 / 遮罩 / Esc 主动 `back()` 消费；中键点击角色名在新标签打开详情页；路由切换自动收起；固定窗滚轮不穿透背后页面；手机端头部名字自动缩字号（译名+稀有度同行、本名第二行），加载请求带 12s abort、并发去重与序号保护。
+- **手机端**：`≤767px` 时同源 `target="_blank"` 链接改为页内跳转（站外链保持新窗口）；`≤959px` 左下悬浮「全站页面」按钮，右下只保留「目录」按钮（`ScrollButtons` 的返回顶部 / 翻页组在移动端隐藏）；页内目录最大高度与页面抽屉同基准 `min(72vh, 620px)`；其余触摸适配仍在 `mobile.css` / `mobileUX.ts` 的媒体查询内。
 
 ## 9. 数据：真值 vs 可重建
 
@@ -562,7 +597,7 @@ Invoke-RestMethod -Method Post `
 
 - **CI 只抓 raw + 图片，不生成译文与站点**（2026-10 定）：`sync-fetch.yml` 的顺序是
   `sync-recent`（或 `sync-stale` / `fetch --pages`）→ `discover`（登记新角色 / 装备 /
-  B宇宙 BOSS / 主线关卡页）→ `fetch --mode all`（补抓新登记页）→ `parse --no-mark`
+  B宇宙 BOSS / 主线关卡页 / 当期活动）→ `fetch --mode all`（补抓新登记页）→ `parse --no-mark`
   （只为产出 `pending_assets.json`，**不写 `parsed_sha256`**）→ `assets`（下载即转 WebP）→
   `check_icons`（头像回归体检）→ `changelog fetch --browser`（履歴存档）。
   `i18n build / fill`、`sync-site`、`build` 一律不在 CI 跑——译文真值与发布产物只在本地生成后推送。
@@ -581,10 +616,14 @@ Invoke-RestMethod -Method Post `
   `latest.json`），体积上限约 1.9 MB/年。
 
 - 条目 `status`：`new`（原站有、本地未登记 → 需 `discover` + 抓取）／`update`
-  （原站比本地快照新）／`unchanged`（本地已覆盖）／`frozen`（`no_auto_update`，
+  （原站履歴的日期晚于本地快照记录的「最終更新日時」）／`unchanged`（本地已覆盖）／`frozen`（`no_auto_update`，
   站点照常渲染但不自动更新）／`excluded`（命中 `registry.EXCLUDE_PATTERNS`，
   **不单独建页**：MenuBar/SideBar/ヘッダ/フッタ 等 wiki 系统·导航页、練習/雛形
   模板页、`コメント/`·掲示板 等独立页）。
+  Markdown 摘要与日志用中文名展示（`新增页 / 日期滞后 / 已是最新 / 不在镜像范围 / 不自动更新`），
+  JSON 与 `history-<年>.ndjson` 的 `status` 键保持英文原值以免历史流水对不上。
+  ⚠️ `update / 日期滞后` **不代表没抓到**：原站 100+ 页的「最終更新日時」冻死在 2022-12-22（装备页、原画別索引等），
+  履歴一有改动就长期计入。本轮到底抓了什么看 `[sync-recent] 本轮结论` 这一行（CI Summary 顶部按「① 增量抓取 / ② 新页补抓 / ③ 周报」三行摘要，周报行明确不代表抓取）；`fetch --mode all` 的「0 页需要抓」表示可抓页都已有快照。
   ⚠️ 注意：**评论区是页面正文的一部分**（每个页面底部都有），随所属页面一起镜像；
   这里排除的是 PukiWiki 的**独立评论页**，不是页面里的评论区。
 - 本地用法：`git pull` → `python -m escah_pipeline.cli changelog show`（看摘要）→
@@ -623,7 +662,7 @@ Invoke-RestMethod -Method Post `
 
 ## 12. 版本号与更新记录
 
-当前线上版本以 `SITE_VERSION` 为准（页面右下角显示），本文不另记具体版本号。
+当前线上版本以 `SITE_VERSION` 为准（页面底部页脚显示），本文不另记具体版本号。
 
 前端版本号常量 `SITE_VERSION` 定义在
 `site/.vitepress/theme/components/SiteAccessSwitch.vue`，更新记录数据位于
@@ -684,6 +723,8 @@ Invoke-RestMethod -Method Post `
   早期机翻的「招募 / 抽卡 / 抽卡券 / 单抽券」已于 2026-10-19 全站清零（326 处）。
 - Raid 小节术语：`必殺ゲージ` = **必杀槽**（`必殺充填量` = 必杀充能量）、
   `フィーバー` = **FEVER**、`軽減率` = **减伤率**、`必殺技` = **必杀技**（不可译成「特殊技能 / 终极攻击」）。
+- `チップ` = **芯片**（`金チップ` = 金芯片、`チップ交換所` = 芯片交换所、`チップ数` = 芯片数，量词用「枚」）；
+  `サービスのお礼に渡すチップ` / `カジノチップ` 是「小费／赌场筹码」的双关句，`ポテチ` 是薯片，不按芯片处理（完整裁决见 `glossary/翻译基准.md` §2）。
 - **`エスカ` 前缀分两类，不可混用**（2026-10-20 定）：
   常规卡（`エスカ・ルビー` / `ブライドエスカ・` / `聖夜エスカ・` / `正月エスカ・` / `真夏のエスカ・` /
   `バレンタインエスカ・`）一律译 **艾斯卡**（艾斯卡·露比、花嫁艾斯卡·阿梅兹…）；
@@ -759,7 +800,8 @@ escah-pipeline i18n verify-links
 > **可复用的流程脚本已入库到 `tools/sop/`**（不再依赖本地 `_dev/`）：
 > `r18_scan.py`（R18 自动分诊 + 安全版通读）、`r18_export.py` / `r18_apply.py`（人工译文导出/并入）、
 > `set_zh.py`（按 id 覆盖译文）、`block_sync.py`（块级按节点重拼）、`coverage.py`（渲染口径覆盖度）、
-> `char_segments.py`（角色页分卷）。用法见 [`SOP_增量同步与翻译.md`](SOP_增量同步与翻译.md) 附录 A。
+> `check_zh.py`（全站一致性体检，已过滤「已整块译好」的块内子键假阳性）、`char_segments.py`（角色页分卷）、
+> `same_form.py`（把 `zh == ja` 的纯同形词归位进 `high_freq.yaml` 的 `k == v`）。用法见 [`SOP_增量同步与翻译.md`](SOP_增量同步与翻译.md) 附录 A。
 >
 > `tools/_dev/` 里**入库的是 19 个**（`diag_translation_divergence.py`、`dump_page_for_review.py`、
 > `scan_frag_refs.py`、`mark_img_blocks.py`、`skill_i18n.py`、`mt_tune.py`、`probe_mt_quality.py`、
@@ -955,6 +997,8 @@ python tools/_dev/_render_one.py "characters/閃忍ハルカ" zh "char-ref|ilink
 | 锚点解析 | DocOutline / MobileToc / MirrorContent 各自 `getElementById`，wiki 的 `.oh-toc` 链接是百分号编码 → 点目录没反应 | `anchorNav.resolveAnchorEl()`（先原文再 decode）+ `scrollToAnchor()` 唯一滚动实现 |
 | 表格全屏容器 | `updateRowCount` 已绕开"`<table>` 自带 `.escah-tbl`"，`openFullscreen` 没绕 → 统计页全屏丢工具栏/包裹 | 两处统一用 `table.parentElement.closest('.escah-tbl')` |
 | 表格清理 | `destroyTables()` 导出了但没人调用 → 切页后全屏遮罩/筛选下拉残留 | `MirrorContent` 卸载时调用 |
+| 当期活动判据 | 登记（`registry.discover` Phase 5）与首页展示若各写一份解析会「登记了首页没有」 | `events.extract_ongoing`（イベント一覧「開催中イベント」区块）唯一来源 |
+| 翻译记忆复用 | 此前无跨页 / 跨期复用，同一句日文多次翻译、活动页每期从零译 | `tm.py`（精确命中 + 数字槽位模板，索引不落盘） |
 
 ### 15.3 待统一（按风险排序，动之前先量影响面）
 

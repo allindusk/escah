@@ -2646,6 +2646,9 @@ select.escah-col-filter:focus {
     --escah-doc-width: 1200px;
     --escah-float-width: 232px;
     --escah-float-gap: 32px;
+    /* 悬浮侧栏的纵向定位与高度上限：顶部与顶栏/正文对齐，最高占视口 80% */
+    --escah-float-top: 82px;
+    --escah-float-max-h: 80vh;
   }
 
   /* VPContent 不再为固定侧栏预留左侧空间；正文由 .container 自己居中 */
@@ -2674,10 +2677,10 @@ select.escah-col-filter:focus {
     left: calc(50% - var(--escah-doc-width) / 2 - var(--escah-float-gap) - var(--escah-float-width)) !important;
     width: var(--escah-float-width) !important;
     padding: 0 10px !important;
-    top: 82px !important;
+    top: var(--escah-float-top) !important;
     bottom: auto !important;
     height: auto !important;
-    max-height: calc(100vh - 104px) !important;
+    max-height: var(--escah-float-max-h) !important;
     display: flex !important;
     flex-direction: column !important;
     /* 让 .VPSidebar 自身滚动：overlayScrollbar.ts 绑定的 host 就是它，
@@ -2778,7 +2781,7 @@ select.escah-col-filter:focus {
   /* 右侧目录：与左侧 .toc 完全同款（GF2 .toc 方案） */
   .VPDoc .aside {
     position: fixed !important;
-    top: 82px !important;
+    top: var(--escah-float-top) !important;
     bottom: auto !important;
     left: calc(50% + var(--escah-doc-width) / 2 + var(--escah-float-gap)) !important;
     width: var(--escah-float-width) !important;
@@ -2794,7 +2797,7 @@ select.escah-col-filter:focus {
     position: static !important;
     width: 100% !important;
     height: auto !important;
-    max-height: calc(100vh - 104px) !important;
+    max-height: var(--escah-float-max-h) !important;
     padding: 0 10px !important;
     overflow: hidden !important;
     border: 1px solid #dfe5f0 !important;
@@ -2812,7 +2815,10 @@ select.escah-col-filter:focus {
   .escah-doc-outline {
     position: static !important;
     top: auto !important;
-    max-height: calc(100vh - 104px - 52px) !important;
+    /* 与左栏同高：外卡 .aside-container 已是同一套纵向高度上限（60vh），
+       标题本就在滚动区 .escah-doc-outline 内部，这里不再减标题高，
+       只扣掉外卡上下 2px 边框，再减就会让右卡比左卡矮。 */
+    max-height: calc(var(--escah-float-max-h) - 2px) !important;
     padding: 6px 0 8px !important;
     overflow-y: auto !important;
   }

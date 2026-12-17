@@ -54,7 +54,7 @@ _SB_OVERRIDE_ZH = {
     "shop": "商店（VIP等级）",
 }
 SIDEBAR_TREE = [
-    {"cat": "character", "items": [
+    {"cat": "character", "collapsed": True, "items": [
         {"slug": "characters", "items": [
             {"slug": "rarity-links", "combined": ["list-ssr", "list-sr", "list-r"], "sep": " | "},
         ]},
@@ -1034,7 +1034,7 @@ def _latest_events_data(entries: "list[dict] | None" = None) -> dict:
 
 def _home_md(locale: str, stats: dict) -> str:
     if locale == "zh":
-        hero_title, hero_tag, recent = "超昂大战 Escalation Heroines", "攻略 Wiki 中日双语镜像站", "镜像站更新记录"
+        hero_title, hero_tag = "超昂大战 Escalation Heroines", "攻略 Wiki 中日双语镜像站"
         pages_label, chars_label = "镜像页面", "收录角色"
         latest_ssr = "最新收录 SSR"
         latest_events = "最新收录活动"
@@ -1052,7 +1052,7 @@ def _home_md(locale: str, stats: dict) -> str:
 
 """
     else:
-        hero_title, hero_tag, recent = "超昂大戦エスカレーションヒロインズ", "攻略 Wiki 日中バイリンガルミラー", "ミラーサイト更新履歴"
+        hero_title, hero_tag = "超昂大戦エスカレーションヒロインズ", "攻略 Wiki 日中バイリンガルミラー"
         pages_label, chars_label = "ミラーページ", "収録キャラクター"
         latest_ssr = "新着SSR"
         latest_events = "開催中のイベント"
@@ -1095,10 +1095,7 @@ layout: doc
 
 <HomeLatest />
 
-{about}## {recent}
-
-<MirrorChangelog />
-"""
+{about}"""
 
 
 def _updates_data(entries: list[dict], manifest: Manifest) -> dict:

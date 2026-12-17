@@ -141,6 +141,7 @@ const FRAG_DIR = existsSync(_fragCandidate)
 //   return tokens
 // }
 
+// 侧栏各顶层分类默认折叠（由生成器 SIDEBAR_TREE 的 collapsed:true 输出，角色组同样折叠）
 // combined 节点（如 "SSR | SR | R"）的 text 内含裸 <a href="/zh/...">，
 // VitePress 只给 "link" 字段补 base、不会处理 text 内的 HTML 链接，
 // 在 /escah/ base 下会变成 /zh/...（缺前缀）→ 404。这里统一用 withBase 补全。
