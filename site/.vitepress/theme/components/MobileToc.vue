@@ -153,7 +153,7 @@ watch(
     background: var(--escah-grad);
     border: none;
     border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(233, 30, 99, 0.32);
+    box-shadow: 0 4px 14px rgba(90, 75, 214, 0.32);
     cursor: pointer;
     flex-direction: column;
     opacity: 0.92;
@@ -191,7 +191,10 @@ watch(
   z-index: 301;
   display: flex;
   flex-direction: column;
-  max-height: 72dvh;
+  /* 与「页面」抽屉(.VPSidebar height:min(72vh,620px))用同一基准 vh：
+     真机地址栏展开时 dvh<vh，若用 dvh 这里会比页面抽屉矮一截（PC 移动端模式 dvh==vh 测不出）。
+     按内容取高度、封顶与页面抽屉严格一致。 */
+  max-height: min(72vh, 620px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: var(--vp-c-bg-soft);
   border-top: 1px solid var(--escah-border);
@@ -247,7 +250,7 @@ watch(
 }
 .escah-mtoc-body :deep(.escah-ol-item > a) {
   display: block;
-  padding: 9px 10px;
+  padding: 6px 10px;
   margin: 1px 0;
   font-size: 14px;
   color: var(--vp-c-text-2);

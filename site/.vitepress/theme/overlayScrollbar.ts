@@ -107,8 +107,16 @@ function sync(c: Ctl) {
   const maxScroll = Math.max(1, sh - ch)
   const top = rect.top + travel * Math.min(1, host.scrollTop / maxScroll)
 
-  // 贴在容器「右侧外面」的留白里，而不是压在内容上（原来放容器内右侧会盖住目录文字）
-  let left = rect.right + 3
+  // 滑块要按「卡片外缘」定位，不是按滚动内容 host 的外缘：
+  // 右栏 host 是 .escah-doc-outline，它比卡片 .aside-container 窄 11px（左右各 10px padding），
+  // 用 host.right+3 会让滑块落进卡片内部、看着像「内侧滚动条」。
+  // 右栏取 .aside-container 的右缘，左栏 host(.VPSidebar) 本身就是卡片外缘。
+  const edgeEl =
+    host.classList.contains('escah-doc-outline')
+      ? (host.closest('.VPDoc .aside-container') as HTMLElement | null)
+      : null
+  const edgeRight = edgeEl ? edgeEl.getBoundingClientRect().right : rect.right
+  let left = edgeRight + 3
   if (left + THUMB_W > window.innerWidth - 2) left = window.innerWidth - THUMB_W - 2
   if (left < 2) left = 2
 

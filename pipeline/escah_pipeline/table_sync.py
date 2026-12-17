@@ -44,6 +44,7 @@ _TR_RE = re.compile(r"<tr\b", re.I)
 _CELL_RE = re.compile(r"<t[hd]\b", re.I)
 _ID_RE = re.compile(r'\sid="([^"]*)"')
 _TBL_ID_ATTR = "data-tbl-id"
+_TBL_ID_ATTR_RE = re.compile(r'data-tbl-id="([^"]+)"')
 
 _groups_cache: "dict[str, list[str]] | None" = None
 _slug_cache: "dict[str, str] | None" = None
@@ -205,6 +206,9 @@ class _Table:
 
 
 def _table_id(text: str) -> "str | None":
+    m = _TBL_ID_ATTR_RE.search(text)
+    if m:
+        return m.group(1)
     for m in _PAGE_PARAM_RE.finditer(text):
         name = urllib.parse.unquote(m.group(1))
         if name.startswith("テーブル/"):

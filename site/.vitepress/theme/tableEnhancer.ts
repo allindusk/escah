@@ -195,23 +195,10 @@ type TblCache = HTMLTableElement & {
   _escahRowText?: string[][]
   _escahSortCol?: number
   _escahSortDir?: number
-  _escahAlwaysCount?: boolean
 }
 
-// 这些页面（角色一览与各类列表页）表格**始终**显示行数；其余页面只有超过 10 行才显示，
-// 免得正文里每张两三条的小表都顶一个「共 3 行」（2026-11-13 用户要求）。
-const COUNT_ALWAYS_PREFIXES = [
-  'characters', 'list-ssr', 'list-sr', 'list-r', 'list-supporter', 'list-npc',
-]
-const COUNT_MIN_ROWS = 10
-
-function alwaysShowCount(pageSlug?: string): boolean {
-  if (!pageSlug) return false
-  const slug = pageSlug.toLowerCase()
-  return COUNT_ALWAYS_PREFIXES.some(
-    (p) => slug === p || slug.startsWith(p + '/') || slug.startsWith(p + '-')
-  )
-}
+// 行数徽标仅在数据行 ≥15 时显示，避免小表（如 13 行）也挂着「共 N 行」。
+const COUNT_MIN_ROWS = 15
 
 /**
  * 行数显示：在「表格全屏 / 表格重置」之后紧跟「共 N 行」，筛选后变成「共 N / M 行」。
@@ -229,8 +216,8 @@ function updateRowCount(table: HTMLTableElement): void {
   const cache = table as TblCache
   const rows = cache._escahRows || (dataRows(table) as HTMLTableRowElement[])
   const total = rows.length
-  // 非列表页：≤10 行的表不显示行数（按总行数判断，不随筛选变化，避免徽标忽隐忽现）
-  if (!cache._escahAlwaysCount && total <= COUNT_MIN_ROWS) {
+  // 数据行不足 15 不显示行数（按总行数判断，不随筛选变化，避免徽标忽隐忽现）
+  if (total < COUNT_MIN_ROWS) {
     el.style.display = 'none'
     el.textContent = ''
     return
@@ -483,7 +470,19 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
   if (bodyHasSpans(table)) return
   const headerRows = headerRowsOf(table)
   if (!headerRows.length) return
-  const { totalCols } = headerGrid(headerRows)
+  const { colOf, totalCols } = headerGrid(headerRows)
+  // 每列的表头文字（用于判定「名称」列强制走搜索框筛选）
+  const colHeaderTexts: string[] = Array.from({ length: totalCols }, () => '')
+  for (const hr of headerRows) {
+    for (const cell of Array.from(hr.children) as HTMLTableCellElement[]) {
+      const c = colOf.get(cell)
+      if (c !== undefined && !colHeaderTexts[c]) {
+        colHeaderTexts[c] = (cell.textContent || '').trim()
+      }
+    }
+  }
+  // 角色「名称」列：不枚举几百个角色名做多选，改为搜索框实时筛选（涉及角色一览/各稀有度表等）
+  const isNameColumn = (c: number) => /^(名称|名前|名前・レアリティ|名前\(本名\)|キャラ名|角色名)$/.test(colHeaderTexts[c] || '')
   const rows = dataRows(table)
   if (!rows.length || !totalCols) return
   // 预存每行每列的小写 trim 文本 + 数据行数组，供 applyColumnFilters 纯内存判定，
@@ -541,8 +540,9 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
       )
       continue
     }
-    if (vals.size <= 50) {
+    if (vals.size <= 50 && !isNameColumn(c)) {
       // 枚举适中的列 → 多选下拉（checkbox popover，OR 逻辑）
+      // 「名称」列除外：角色名再多枚举也用搜索框，见下方 else 分支
       const wrap = document.createElement('div')
       wrap.className = 'escah-filter-multi'
       const btn = document.createElement('button')
@@ -769,6 +769,10 @@ function openFullscreen(table: HTMLTableElement): void {
   document.body.appendChild(overlay)
   fsState = { container, parent, next, table }
   document.addEventListener('keydown', onFsKey)
+  // 全屏后字号/列宽与正文不同，表头高度会变；重新测一次，保证筛选行吸顶偏移与表头严丝合缝
+  requestAnimationFrame(() => {
+    if (fsState && fsState.table === table) measureHeadHeight(table)
+  })
 }
 
 function closeFullscreen(): void {
@@ -798,6 +802,10 @@ function closeFullscreen(): void {
     if (next) parent.insertBefore(container, next)
     else parent.appendChild(container)
     fsState = null
+    // 回到正文后表头高度可能又变，重新测一次
+    requestAnimationFrame(() => {
+      if (table.isConnected) measureHeadHeight(table)
+    })
   }
   const ov = document.querySelector('.escah-tbl-fs')
   if (ov) ov.remove()
@@ -858,6 +866,11 @@ function mkBtn(label: string, title: string, onClick: (e: MouseEvent) => void): 
 // 不 shrink 时手机端头像仍按 80px 原尺寸渲染（用户反馈「支援者页头像很大、NPC 页正常」，
 // 因为 mobile.css 的 56px 缩略图规则只作用于 table.escah-tbl-shrink）。
 const SHRINK_PREFIXES = ['characters', 'list-ssr', 'list-sr', 'list-r', 'list-npc', 'list-supporter']
+// 这 6 个列表页（不含 characters/<角色名> 详情页）的 shrink 列宽额外受 20vw 上限约束（仅桌面）
+const COL20_SHRINK_PAGES = new Set(SHRINK_PREFIXES)
+function isCol20ShrinkPage(pageSlug?: string): boolean {
+  return !!pageSlug && COL20_SHRINK_PAGES.has(pageSlug.toLowerCase())
+}
 function shouldShrink(pageSlug?: string): boolean {
   if (!pageSlug) return false
   const slug = pageSlug.toLowerCase()
@@ -896,7 +909,7 @@ function normHeaderLabel(raw: string): string {
   return out.replace(/\*+/g, '').replace(/[\s\u3000]+/g, ' ').trim()
 }
 
-function shrinkColumnsToData(table: HTMLTableElement): void {
+function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
   if (bodyHasSpans(table)) return
   const rows = dataRows(table)
   if (!rows.length) return
@@ -1079,10 +1092,11 @@ function shrinkColumnsToData(table: HTMLTableElement): void {
   }
 
   const colgroup = document.createElement('colgroup')
+  const capPx = colCapPx && colCapPx > 0 ? colCapPx : Infinity
   for (let c = 0; c < ncols; c++) {
     const col = document.createElement('col')
-    if (isImgCol[c]) col.style.width = imgWidth + 'px'
-    else col.style.width = Math.max(FILTER_BTN_MIN, Math.round(maxPx[c]) + 2) + 'px'
+    if (isImgCol[c]) col.style.width = Math.min(imgWidth, capPx) + 'px'
+    else col.style.width = Math.max(FILTER_BTN_MIN, Math.min(Math.round(maxPx[c]) + 2, capPx)) + 'px'
     colgroup.appendChild(col)
   }
   const old = table.querySelector('colgroup')
@@ -1102,7 +1116,9 @@ function shrinkColumnsToData(table: HTMLTableElement): void {
   table.style.width = '0'
 }
 
-/** 测量表头高度（不含筛选行），供筛选行吸顶时偏移，避免与表头重叠 */
+/** 测量表头高度（不含筛选行），供筛选行吸顶时偏移，避免与表头重叠。
+ *  用精确值（不向上取整）：ceil 会让筛选行 top 比表头实际高度多出最多 1px，
+ *  高 DPR 手机上那 1px 是可见的透底细缝（2026-12-18 手机实测）。 */
 function measureHeadHeight(table: HTMLTableElement): void {
   const headerRows = headerRowsOf(table)
   let h = 0
@@ -1110,7 +1126,7 @@ function measureHeadHeight(table: HTMLTableElement): void {
     if (r.classList.contains('escah-tbl-filter-row')) continue
     h += r.getBoundingClientRect().height
   }
-  if (h > 0) table.style.setProperty('--escah-thead-h', Math.ceil(h) + 'px')
+  if (h > 0) table.style.setProperty('--escah-thead-h', h.toFixed(2) + 'px')
 }
 
 // 表头高度必须读 getBoundingClientRect（强制布局）。若每增强一张表就读一次，前一张表
@@ -1273,7 +1289,13 @@ function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
   applyImageStack(table)
   const doShrink = shouldShrink(pageSlug)
   if (import.meta.env.DEV) console.log('[escah-tbl] slug=', pageSlug, 'shrink=', doShrink)
-  if (doShrink) shrinkColumnsToData(table)
+  if (doShrink) {
+    const capPx =
+      isCol20ShrinkPage(pageSlug) && window.matchMedia('(min-width: 768px)').matches
+        ? window.innerWidth * 0.2
+        : undefined
+    shrinkColumnsToData(table, capPx)
+  }
 
   let wrapper = table.parentElement
   if (!wrapper || !wrapper.classList.contains('table-scroll')) {
@@ -1284,13 +1306,14 @@ function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
   }
   const container = document.createElement('div')
   container.className = 'escah-tbl'
+  // 页面级列宽上限覆盖：raid-recommended 的长文本列（必杀技/固有效果/简评）试调为 20vw
+  if ((pageSlug || '').toLowerCase() === 'raid-recommended') container.classList.add('escah-tbl-col20')
   wrapper.parentNode?.insertBefore(container, wrapper)
   container.appendChild(wrapper)
 
   const toolbar = document.createElement('div')
   toolbar.className = 'escah-tbl-toolbar'
   // 行数紧跟按钮之后（不要右对齐：表格需横向滚动时，行数在行尾会被挤出可视区）
-  ;(table as TblCache)._escahAlwaysCount = alwaysShowCount(pageSlug)
   const btnFull = mkBtn('表格全屏', '页面内全屏查看（仅在表格超出可视宽度时出现）', () => toggleFullscreen(table))
   btnFull.classList.add('escah-tbl-full-btn')
   toolbar.appendChild(btnFull)

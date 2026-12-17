@@ -668,6 +668,27 @@ function onModalEnter() {
 function onModalLeave() {
   if (store.mode === 'pinned') store.scheduleHide()
 }
+/** 固定浮窗内的滚轮只作用于浮窗正文，不能让滚轮穿透去滚动背后的页面。
+ *  浮窗正文不可滚动（内容不满一屏）或已到顶/到底时，阻止浏览器链式滚动页面；
+ *  滚轮落在标题栏等非滚动区时，手动转给正文滚动。 */
+function onModalWheel(e: WheelEvent) {
+  if (store.mode !== 'pinned') return
+  const body = (e.currentTarget as HTMLElement).querySelector<HTMLElement>('.char-modal-body')
+  if (!body) return
+  const canScroll = body.scrollHeight > body.clientHeight + 1
+  if (!body.contains(e.target as Node)) {
+    e.preventDefault()
+    if (canScroll) body.scrollTop += e.deltaY * (e.deltaMode === 1 ? 16 : 1)
+    return
+  }
+  if (!canScroll) {
+    e.preventDefault()
+    return
+  }
+  const atTop = body.scrollTop <= 0 && e.deltaY < 0
+  const atBottom = body.scrollTop + body.clientHeight >= body.scrollHeight - 1 && e.deltaY > 0
+  if (atTop || atBottom) e.preventDefault()
+}
 function startDrag(e: MouseEvent) {
   const target = e.target as HTMLElement
   if (!store.pinned || target.closest('button, a')) return
@@ -736,7 +757,7 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
       <!-- ===== 固定大窗（点击角色名/头像触发）：全部信息、居中、可拖动、带遮罩 ===== -->
       <template v-if="store.mode === 'pinned'">
         <div class="char-modal-mask" :class="{ transparent: store.pinned }" @click="onMaskClick"></div>
-        <div class="char-modal" :style="modalStyle" @mouseenter="onModalEnter" @mouseleave="onModalLeave">
+        <div class="char-modal" :style="modalStyle" @mouseenter="onModalEnter" @mouseleave="onModalLeave" @wheel="onModalWheel">
           <div class="char-modal-header" :style="{ cursor: store.pinned ? 'move' : 'default' }" @mousedown="startDrag">
             <img v-if="avatarSrc" class="char-avatar" :src="avatarSrc" :alt="store.name" loading="lazy" />
             <!-- 稀有度徽标放在标题内、紧跟译名：手机端「译名 + 徽标」同一行、本名第二行；
@@ -753,7 +774,7 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
               <a class="fullpage" :href="detailHref" target="_blank" rel="noopener noreferrer" :title="t('modal.fullPage')" @click="store.close(true)"
                 ><span class="label-long">{{ t('modal.fullPage') }}</span><span class="label-short">{{ t('modal.fullPageShort') }}</span></a
               >
-              <button @click="store.close()">{{ t('modal.close') }}</button>
+              <button class="close" @click="store.close()">{{ t('modal.close') }}</button>
             </div>
           </div>
           <div class="char-modal-body">
@@ -850,9 +871,9 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
 .column { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .section { min-width: 0; }
 .char-modal-header .char-avatar {
-  width: 48px; height: 48px; border-radius: 10px;
-  object-fit: cover; border: 1px solid rgba(255, 255, 255, 0.4);
-  flex: 0 0 auto; background: rgba(255, 255, 255, 0.15);
+  width: 48px; height: 48px; border-radius: 6px;
+  object-fit: cover; border: 1px solid var(--vp-c-divider, #e2e2e3);
+  flex: 0 0 auto;
 }
 /* hover 预览小窗 */
 .char-hover {
@@ -873,9 +894,13 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
   max-height: 84vh;           /* 首帧兜底，真实上限由 placeHover() 写内联 max-height */
   overflow: hidden;           /* 小浮窗一页展示完，不出现滚轮 */
 }
-.char-hover-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.char-hover-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--vp-c-divider, #e2e2e3);
+}
 .char-hover-header .char-avatar {
-  width: 28px; height: 28px; border-radius: 6px; object-fit: cover; flex: 0 0 auto;
+  width: 48px; height: 48px; border-radius: 6px; object-fit: cover; flex: 0 0 auto;
   border: 1px solid var(--vp-c-divider, #e2e2e3);
 }
 .char-hover-header .title { font-weight: 600; font-size: 14px; }
@@ -896,8 +921,12 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
 .hover-col { min-width: 0; }
 .char-hover-body .section { margin-bottom: 10px; }
 .char-hover-body .section h5 {
-  margin: 0 0 4px; font-size: 14px; color: var(--vp-c-text-2, #57606a);
-  border-left: 3px solid var(--vp-c-brand-1, #3451b2); padding-left: 6px;
+  margin: 0 0 4px; padding: 4px 10px; font-size: 14px; font-weight: 700;
+  color: var(--vp-c-text-1);
+  /* 与正文 h3 小节标题（以及固定窗）同款：淡紫底块 + 左竖条 + 右侧圆角 */
+  background: var(--escah-grad-soft);
+  border-left: 3px solid var(--escah-purple);
+  border-radius: 0 6px 6px 0;
 }
 .char-hover-body table {
   width: 100%;

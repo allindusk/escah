@@ -139,7 +139,7 @@
     font-size: 14px;
     font-weight: 600;
     line-height: 1;
-    box-shadow: 0 4px 14px rgba(233, 30, 99, 0.32);
+    box-shadow: 0 4px 14px rgba(90, 75, 214, 0.32);
     opacity: 0.9;
     cursor: pointer;
     transition: opacity 0.15s ease;
@@ -187,7 +187,7 @@
     border-right: none;
     box-shadow: 0 -8px 28px rgba(10, 10, 18, 0.22);
     /* 底部补上安全区，最后一条目录不会被 Home 横条压住 */
-    padding: 16px 16px calc(28px + var(--escah-safe-bottom)) !important;
+    padding: 10px 10px calc(18px + var(--escah-safe-bottom)) !important;
     transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1) !important;
   }
   /* 只在**关闭态**下沉。不能写成 `.VPSidebar { transform: translateY(100%) !important }` ——
@@ -208,6 +208,9 @@
     flex-direction: column !important;
     overflow: hidden !important;
   }
+  /* 移动端抽屉已有 escah-sheet-head（标题「全站页面」+ 关闭✕），
+     桌面侧栏的 escah-panel-title 同时显示会造成两个「全站页面」上下堆叠，隐藏之。 */
+  .VPSidebar .nav > .escah-panel-title { display: none !important; }
   .escah-sheet-head {
     flex-shrink: 0;
     display: flex;
@@ -248,25 +251,34 @@
   .VPSidebar .nav {
     padding-bottom: 32px;
   }
+  /* 与移动端目录抽屉完全一致的间距：每条 padding 6px 10px、margin 1px 0（约 32px）。
+     .item 是包裹层，里面套 .link 时把间距交给 .link，.item 自身清零避免叠加撑高。 */
   .VPSidebarItem > .item {
-    min-height: 40px;
-    padding: 8px 8px !important;
+    min-height: 0;
+    padding: 0 !important;
+  }
+  .VPSidebarItem .link {
+    padding: 6px 10px !important;
+    margin: 1px 0 !important;
+  }
+  /* 分组头/纯文本项（没有 .link）自己承担目录同款间距 */
+  .VPSidebarItem.collapsible > .item,
+  .VPSidebarItem:not(.collapsible) > .item:not(:has(.link)) {
+    min-height: 0;
+    padding: 6px 10px !important;
+    margin: 1px 0;
   }
   .VPSidebarItem .text {
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.4 !important;
   }
   .VPSidebarItem .items {
     padding-left: 10px;
   }
-  .VPSidebarItem.collapsible > .item {
-    min-height: 44px;
-    padding: 10px 10px !important;
-  }
-  /* 折叠箭头触摸区加大 */
+  /* 折叠箭头：与目录抽屉同紧凑，不再用 32px 触摸区撑高分组头 */
   .VPSidebarItem .caret {
-    width: 32px;
-    height: 32px;
+    width: 20px;
+    height: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -275,6 +287,15 @@
 
 /* ========== 2. 正文排版 ========== */
 @media (max-width: 767px) {
+  /* 手机屏幕窄，收窄正文两侧留白以充分显示内容：
+     VitePress 默认 .VPDoc 左右各 24px + 面板各 22px = 浪费 92px；
+     压到 .VPDoc 12px + 面板 14px，内容区从 296px 增到约 338px。 */
+  .VPDoc { padding-left: 12px !important; padding-right: 12px !important; }
+  .vp-doc .mirror-content > .escah-panel,
+  .vp-doc .mirror-content > .escah-panel-head {
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
   .mirror-content {
     font-size: 15px;
     line-height: 1.72;
@@ -513,7 +534,9 @@
     font-size: 16px; /* ≥16px：iOS Safari 聚焦时才不会自动放大整页 */
     padding: 8px 10px;
   }
-  .escah-col-filter {
+  /* 与桌面同步：只作用于筛选控件，筛选行 td 也带 escah-col-filter，别把 padding/字号套到 td 上 */
+  input.escah-col-filter,
+  select.escah-col-filter {
     min-width: 52px;
     font-size: 16px;
     padding: 5px 4px;
@@ -564,6 +587,13 @@
     top: auto !important;
     z-index: 1 !important;
     box-shadow: none !important;
+  }
+  /* 吸顶表头向上多探 1px：真机触摸滚动的 scrollTop 通常是分数，高 DPR 下 sticky top:0
+     容易在表头上沿留一条透出底层内容的亚像素细线（PC 整数滚动/模拟复现不了）。
+     多探的部分被滚动容器裁掉不显示，表头顶边紧贴不露缝。 */
+  .escah-tbl .table-scroll > table.escah-sticky-head thead th,
+  .escah-tbl-fs-scroll table.escah-sticky-head thead th {
+    top: -1px !important;
   }
 
   /* 横向可滚动提示：由 mobileUX.ts 按实际溢出情况打 class，
@@ -680,6 +710,9 @@
   .VPDocFooter .prev-next {
     display: none !important;
   }
+  /* 隐藏 pager 后 .VPDocFooter 只剩空壳，但 VitePress 仍留 margin-top:64px，
+     会把底部 meta-bar 远远推开；整块隐藏。 */
+  .VPDocFooter { display: none !important; }
   /* 顶栏控制条（宽度模式/收起栏）在手机上无意义，已由 custom.css 隐藏 */
 }
 
@@ -776,6 +809,12 @@
   .char-modal-body .sections {
     grid-template-columns: 1fr !important;
     gap: 12px;
+  }
+  /* 必须压过 custom.css 里 2 列布局的 :nth-child() 显式 grid-column/grid-row 定位，
+     否则单列网格仍会生成 0px 的隐式第 2 列，浮窗内容整体塌成细条。 */
+  .char-modal-body .sections > .column:nth-child(n) {
+    grid-column: auto !important;
+    grid-row: auto !important;
   }
 }
 
@@ -927,6 +966,7 @@
     width: 100vw !important;
     height: 100dvh !important;
     max-height: none !important;
+    padding: 0;
     border-radius: 0 !important;
     border: none !important;
     animation: none;
@@ -947,7 +987,7 @@
     grid-area: avatar;
     width: 46px !important;
     height: 46px !important;
-    border-radius: 10px !important;
+    border-radius: 6px !important;
   }
   .char-modal-header .spacer {
     display: none;
@@ -1029,17 +1069,24 @@
     text-align: center;
   }
   .char-modal-body {
-    padding: 12px;
+    padding: 0 12px 12px;
   }
   .char-modal-body th,
   .char-modal-body td {
     padding: 4px 7px;
   }
 
-  /* 表格全屏：铺满整屏（原 94vw×92vh 在手机上四周留白太浪费） */
-  .escah-tbl-fs-panel {
-    width: 100vw;
+  /* 表格全屏：铺满整屏（原 94vw×92vh 在手机上四周留白太浪费）。
+     真机地址栏可见时 dvh < fixed 容器(inset:0)高度，panel 原本用 height:100dvh
+     又在 .escah-tbl-fs 里 align-items:center 垂直居中 → 顶部被顶出间隙。
+     改为 overlay 自身高 100dvh 且从顶部排布、panel 填满，保证贴顶。 */
+  .escah-tbl-fs {
     height: 100dvh;
+    align-items: flex-start;
+  }
+  .escah-tbl-fs-panel {
+    width: 100%;
+    height: 100%;
     border-radius: 0;
     border: none;
   }
@@ -1056,7 +1103,9 @@
     margin-left: auto;
   }
   .escah-tbl-fs-scroll {
-    padding: 8px 10px 24px;
+    /* 与桌面一致：上/左不能有 padding，否则 sticky 表头/首列停在 padding 内边缘，
+       滚动时下层内容从缝隙透出。只保留底部留白避免最后一行被 Home 条压住。 */
+    padding: 0 0 24px;
   }
 
   /* 灯箱：大图贴边显示，手指可双指缩放 */
@@ -1070,7 +1119,7 @@
 /* ========== 8. 元信息条 / 更新记录 / 杂项 ========== */
 @media (max-width: 767px) {
   .meta-bar {
-    margin-top: 22px;
+    margin-top: 16px;
     padding: 9px 12px;
     gap: 6px 12px;
     font-size: 14px;
@@ -1161,7 +1210,7 @@
 @media (max-width: 959px) {
   /* 点击高亮：浏览器默认是刺眼的蓝灰矩形，换成品牌淡粉（该属性会向下继承） */
   :root {
-    -webkit-tap-highlight-color: rgba(233, 30, 99, 0.16);
+    -webkit-tap-highlight-color: rgba(90, 75, 214, 0.16);
   }
   /* 暗色（CodeBuddy）：点按高亮改成 textLink 蓝 */
   .dark {
@@ -1242,11 +1291,11 @@ html.escah-qq-nav .VPNavBar .logo {
 .escah-sitemenu-btn,
 .escah-dock .escah-mtoc-btn {
   opacity: 1 !important;
-  background: linear-gradient(135deg, rgba(233, 30, 99, 0.55), rgba(156, 39, 176, 0.55)) !important;
+  background: linear-gradient(135deg, rgba(90, 75, 214, 0.55), rgba(127, 106, 232, 0.55)) !important;
 }
 .dark .escah-sitemenu-btn,
 .dark .escah-dock .escah-mtoc-btn {
-  background: linear-gradient(135deg, rgba(125, 36, 72, 0.55), rgba(90, 42, 110, 0.55)) !important;
+  background: linear-gradient(135deg, rgba(90, 75, 214, 0.55), rgba(110, 90, 220, 0.55)) !important;
 }
 .escah-sitemenu-btn:active,
 .escah-sitemenu-btn:hover,

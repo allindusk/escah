@@ -509,6 +509,38 @@ function stripPresetCharTags(el: HTMLElement) {
   })
 }
 
+/** 仿 GF2 的 .panel：把扁平的 PukiWiki 正文按 h2 分节，每节包成一张白卡。
+ *  · 只包顶层 h2 与其后续兄弟节点，直到下一个 h2；
+ *  · h2 之前的前导节点（Index / .contents 目录 / hr）包成一张 head 卡；
+ *  · 幂等：已包过则跳过（props.html 变化时 v-html 换成新 DOM，标记自然消失）；
+ *  · 在 enhanceTables 之后调用：表格全屏保存的 parent 就是这里的 section，
+ *    关闭时插回同一 parent，行为不变。 */
+function wrapIntoPanels(el: HTMLElement) {
+  if (el.dataset.panelized === '1') return
+  const nodes = Array.from(el.childNodes)
+  const firstH2 = nodes.findIndex((n) => n.nodeType === 1 && (n as HTMLElement).tagName === 'H2')
+  if (firstH2 < 0) return
+
+  const sections: HTMLElement[] = []
+  const head = document.createElement('section')
+  head.className = 'escah-panel escah-panel-head'
+  for (let i = 0; i < firstH2; i++) head.appendChild(nodes[i])
+  if (head.childNodes.length) sections.push(head)
+
+  let cur: HTMLElement | null = null
+  for (let i = firstH2; i < nodes.length; i++) {
+    const n = nodes[i]
+    if (n.nodeType === 1 && (n as HTMLElement).tagName === 'H2') {
+      cur = document.createElement('section')
+      cur.className = 'escah-panel'
+      sections.push(cur)
+    }
+    if (cur) cur.appendChild(n)
+  }
+  sections.forEach((s) => el.appendChild(s))
+  el.dataset.panelized = '1'
+}
+
 function processEl(el: HTMLElement) {
   fixInternalLinks(el)
   stripPresetCharTags(el)
@@ -530,6 +562,8 @@ function processEl(el: HTMLElement) {
     _initRgnBase(cc)
     _syncRgn(cc)
   })
+  // 最后按 h2 分节包成 GF2 风格白卡（.panel）
+  wrapIntoPanels(el)
 }
 
 onMounted(() => {
@@ -563,7 +597,10 @@ watch(
   () => {
     nextTick(() => {
       const el = root.value
-      if (el) processEl(el)
+      if (!el) return
+      // v-html 只替换子节点，不会清掉根元素上的 data-panelized；新 DOM 需要重新包卡片
+      delete el.dataset.panelized
+      processEl(el)
     })
   },
 )

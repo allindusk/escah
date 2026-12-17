@@ -14,7 +14,7 @@ import json
 import os
 import re
 from concurrent.futures import ProcessPoolExecutor
-from urllib.parse import quote, urljoin
+from urllib.parse import quote, unquote, urljoin
 
 from bs4 import BeautifulSoup, Comment, Tag
 
@@ -177,6 +177,75 @@ def _keep_pcomments_body(body: BeautifulSoup) -> None:
                 inp.decompose()
             for ns in li.find_all("span", class_="__plugin_new"):
                 ns.decompose()
+
+
+_TABLE_EDIT_LINK_RE = re.compile(r"[?&]cmd=table_edit(?:&|$)")
+
+
+def _remove_table_edit_columns(body: Tag) -> int:
+    """删除 PukiWiki #table_edit 附加在每张表末尾的「追加/編集」列。
+
+    该列只有表头「追加/編集」与每行末格指向 ?cmd=table_edit 的编辑链接，
+    镜像站没有编辑功能，留在解析产物里只会多出一列无用文字。
+    判定以表格内存在 table_edit 链接为准（不靠译文/外显文字猜测），并逐行严格校验：
+    所有行的末格都必须是带 table_edit 链接、文字为 追加/編集、且无 colspan/rowspan 的
+    单个单元格，才整列删除；任一行不符合就跳过整张表，避免删错列。返回删除的表格数。
+    """
+    removed = 0
+    for table in list(body.find_all("table")):
+        rows = [tr for tr in table.find_all("tr") if tr.find_parent("table") is table]
+        if not rows:
+            continue
+        has_edit_link = any(
+            _TABLE_EDIT_LINK_RE.search(a.get("href") or "")
+            for a in table.find_all("a", href=True)
+            if a.find_parent("table") is table
+        )
+        if not has_edit_link:
+            continue
+        ok = True
+        tids: set[str] = set()
+        last_cells: list[Tag] = []
+        for tr in rows:
+            cells = tr.find_all(["th", "td"], recursive=False)
+            if not cells:
+                ok = False
+                break
+            cell = cells[-1]
+            label = cell.get_text(" ", strip=True)
+            edit_links = [
+                a for a in cell.find_all("a", href=True)
+                if _TABLE_EDIT_LINK_RE.search(a.get("href") or "")
+            ]
+            if not edit_links or label not in ("追加", "編集"):
+                ok = False
+                break
+            for a in edit_links:
+                m = re.search(r"[?&]page=([^&#\s]+)", a.get("href") or "")
+                if m:
+                    tids.add(unquote(m.group(1)))
+            if int(cell.get("colspan", 1)) != 1 or int(cell.get("rowspan", 1)) != 1:
+                ok = False
+                break
+            last_cells.append(cell)
+        if not ok:
+            log.warning("跳过表格编辑列删除：存在不符合 table_edit 末格特征的行")
+            continue
+        # 删除编辑链接前保留同源表格身份（table_sync 原先靠 ?cmd=table_edit 的 page= 参数识别）
+        if len(tids) == 1:
+            tid = next(iter(tids))
+            if tid.startswith("テーブル/"):
+                table["data-tbl-id"] = tid
+        for cell in last_cells:
+            cell.decompose()
+        for colgroup in table.find_all("colgroup", recursive=False):
+            cols = colgroup.find_all("col", recursive=False)
+            if cols:
+                cols[-1].decompose()
+        removed += 1
+    if removed:
+        log.debug("已移除 %d 张表的 PukiWiki 编辑列", removed)
+    return removed
 
 
 def _remove_chrome(body: BeautifulSoup) -> None:
@@ -408,6 +477,48 @@ def _extract_chunks(body: BeautifulSoup) -> list[dict]:
     return chunks
 
 
+def _repair_stray_list_content(body: Tag) -> None:
+    """修复 PukiWiki #region 插件在列表项里输出的错序闭合。
+
+    上游 HTML 偶见 `...<div class="rgn-content">...</div></li></ul></div></div><h2>`
+    —— `</li></ul>` 出现在 region 的两个闭合 `</div>` 之前。浏览器会按容错规则视为
+    列表先结束；但 lxml 会把后续所有正文（h2 / 表格 / 段落…）都当成该 <li> 的子节点，
+    整段正文因此继承列表项缩进（实测 equipment/equipment-list 两页）。
+    这里把该 <li> 内 rgn-container 之后的兄弟节点按原顺序挪回列表之后，恢复正确层级。
+
+    仅当 trailing 里含 h1/h2/h3 等章节标题时才处理（正常列表项不会包含正文级标题），
+    若列表本身嵌在更外层列表项内，则一路提升到最外层列表之后，避免仍继承外层 li 缩进。
+    """
+    for rgn in list(body.find_all("div", class_="rgn-container")):
+        li = rgn.find_parent("li")
+        if li is None:
+            continue
+        lst = li.find_parent(["ul", "ol"])
+        if lst is None:
+            continue
+        node: Tag = rgn
+        while node.parent is not None and node.parent is not li:
+            node = node.parent
+        if node.parent is not li:
+            continue
+        trailing = list(node.next_siblings)
+        if not any(isinstance(n, Tag) and n.name in ("h1", "h2", "h3") for n in trailing):
+            continue
+        anchor: Tag = lst
+        while True:
+            outer_li = anchor.find_parent("li")
+            if outer_li is None:
+                break
+            outer = outer_li.find_parent(["ul", "ol"])
+            if outer is None:
+                break
+            anchor = outer
+        for n in trailing:
+            n.extract()
+            anchor.insert_after(n)
+            anchor = n
+
+
 def parse_page_html(name: str, raw_html: str, slug_by_name: dict[str, str], pending_assets: dict[str, str]) -> tuple[str, list[dict]]:
     """解析单页：返回 (净化片段 HTML, 翻译块清单)。"""
     soup = BeautifulSoup(raw_html, "lxml")
@@ -415,9 +526,11 @@ def parse_page_html(name: str, raw_html: str, slug_by_name: dict[str, str], pend
     if body is None:
         log.warning("%s：未找到 #body，整页作为正文", name)
         body = soup.body or soup
+    _repair_stray_list_content(body)
     # 评论救援必须在整文档层面做：部分页面的 pcomment 被原站渲染在 #body 之外
     # （如嵌于错位表格后，lxml 把评论推出 #body），仅处理 #body 会漏掉它们。
     _keep_pcomments(soup)
+    _remove_table_edit_columns(body)
     _remove_chrome(body)
     _remove_rules_region(body)
     # 把 #body 之外的评论区移入 #body，确保进入片段（救援已在上面完成）。

@@ -5,10 +5,12 @@
 import { ref, onMounted, onBeforeUnmount, watch, nextTick } from 'vue'
 import { useRoute } from 'vitepress'
 import { resolveAnchorEl, scrollToAnchor } from '../anchorNav'
+import { uiPrefs } from '../uiPrefs'
 
 interface HNode {
   id: string
-  text: string
+  text: string       // 目录里显示的文字（长标题会截断）
+  fullText: string   // 完整标题，鼠标悬停时气泡展示
   level: number
   children: HNode[]
   _el?: HTMLElement // 内部用：DOM 锚点元素，用于按正文位置排序
@@ -76,7 +78,7 @@ function build() {
       const txt = (a.textContent || '').trim()
       if (!id || !txt) continue
       const isL2 = li.classList.contains('toc-l2')
-      const node: HNode = { id, text: txt, level: isL2 ? 2 : 1, children: [] }
+      const node: HNode = { id, text: txt, fullText: txt, level: isL2 ? 2 : 1, children: [] }
       if (isL2 && items.length) {
         // 挂到最近的 L1 下
         for (let i = items.length - 1; i >= 0; i--) {
@@ -124,15 +126,18 @@ function build() {
       }
     })
     .filter((h) => h.text)
-    .map((h) =>
-      h.text.length > 40 ? { ...h, text: h.text.slice(0, 40) + '…' } : h,
-    )
+    // 截断前先存 fullText：目录里短显，鼠标悬停用浏览器原生 title 气泡展示完整标题
+    .map((h) => ({
+      ...h,
+      fullText: h.text,
+      text: h.text.length > 40 ? h.text.slice(0, 40) + '…' : h.text,
+    }))
 
   // 按层级构建嵌套树
   let result: HNode[] = []
   const stack: HNode[] = []
   for (const h of heads) {
-    const node: HNode = { id: h.id, text: h.text, level: h.level, children: [] }
+    const node: HNode = { id: h.id, text: h.text, fullText: h.fullText, level: h.level, children: [] }
     while (stack.length && stack[stack.length - 1].level >= h.level) stack.pop()
     if (stack.length === 0) result.push(node)
     else stack[stack.length - 1].children.push(node)
@@ -159,7 +164,7 @@ function build() {
       // 若该项标题已在 h2/h3 大纲中（如「寝室列表」既是 h2 也是 toc 首项），则跳过避免重复
       if (existing.has(text)) continue
       const target = document.getElementById(id)
-      const node: HNode = { id, text, level: 3, children: [], _el: target || undefined }
+      const node: HNode = { id, text, fullText: text, level: 3, children: [], _el: target || undefined }
       if (parent) parent.children.push(node)
       else result.push(node)
     }
@@ -222,7 +227,18 @@ onBeforeUnmount(() => {
 
 <template>
   <nav class="escah-doc-outline" ref="navEl" v-if="tree.length">
-    <p class="escah-doc-outline-title">目录</p>
+    <div
+      class="escah-doc-outline-title"
+      role="button"
+      tabindex="0"
+      :title="uiPrefs.tocCollapsed ? '展开右侧目录栏' : '收起右侧目录栏'"
+      @click="uiPrefs.tocCollapsed = !uiPrefs.tocCollapsed"
+      @keydown.enter="uiPrefs.tocCollapsed = !uiPrefs.tocCollapsed"
+      @keydown.space.prevent="uiPrefs.tocCollapsed = !uiPrefs.tocCollapsed"
+    >
+      <span class="escah-panel-title-text">目录</span>
+      <span class="escah-panel-collapse-ico is-left" :class="{ 'is-collapsed': uiPrefs.tocCollapsed }" aria-hidden="true"></span>
+    </div>
     <ul class="escah-outline-list">
       <li
         v-for="n in tree"
@@ -230,7 +246,7 @@ onBeforeUnmount(() => {
         class="escah-ol-item"
         :class="'escah-ol-l' + n.level"
       >
-        <a :href="'#' + n.id" @click="onClick" :class="{ active: activeId === n.id }">{{ n.text }}</a>
+        <a :href="'#' + n.id" @click="onClick" :class="{ active: activeId === n.id }" :title="n.fullText">{{ n.text }}</a>
         <ul v-if="n.children.length" class="escah-outline-list">
           <li
             v-for="c in n.children"
@@ -238,7 +254,7 @@ onBeforeUnmount(() => {
             class="escah-ol-item"
             :class="'escah-ol-l' + c.level"
           >
-            <a :href="'#' + c.id" @click="onClick" :class="{ active: activeId === c.id }">{{ c.text }}</a>
+            <a :href="'#' + c.id" @click="onClick" :class="{ active: activeId === c.id }" :title="c.fullText">{{ c.text }}</a>
             <ul v-if="c.children.length" class="escah-outline-list">
               <li
                 v-for="g in c.children"
@@ -246,7 +262,7 @@ onBeforeUnmount(() => {
                 class="escah-ol-item"
                 :class="'escah-ol-l' + g.level"
               >
-                <a :href="'#' + g.id" @click="onClick" :class="{ active: activeId === g.id }">{{ g.text }}</a>
+                <a :href="'#' + g.id" @click="onClick" :class="{ active: activeId === g.id }" :title="g.fullText">{{ g.text }}</a>
               </li>
             </ul>
           </li>

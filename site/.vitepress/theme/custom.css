@@ -1,24 +1,32 @@
-/* ========== 设计令牌：日系游戏图鉴 · 品红紫渐变 · 明亮/暗黑双主题 ========== */
+/* ========== 设计令牌：GF2 风格 · 靛紫主色 · 浅灰底白卡 · 明亮/暗黑双主题 ==========
+   2026-12-17 换色：由原品红/紫红改为 GF2 本地 Wiki 的靛紫（#5a4bd6）体系，
+   页面底色改浅灰 #f4f5f8、面板保持白；变量名沿用 --escah-pink/purple 避免全站引用大改。 */
 :root {
-  --escah-pink: #e91e63;
-  --escah-purple: #9c27b0;
-  --escah-pink-soft: #f06292;
-  --escah-grad: linear-gradient(135deg, #e91e63, #9c27b0);
-  --escah-grad-soft: linear-gradient(135deg, rgba(233, 30, 99, 0.12), rgba(156, 39, 176, 0.12));
+  --escah-pink: #5a4bd6;           /* 主强调色：靛紫（GF2 --accent） */
+  --escah-purple: #7c6ee6;         /* 次级紫：文字/链接强调 */
+  --escah-link: #5a4bd6;           /* 正文角色名/超链接专用：站点主色靛紫，比旧的 #4a3fa0 亮一档、比 #7c6ee6 沉稳 */
+  --escah-pink-soft: #8b7ee8;
+  --escah-grad: linear-gradient(135deg, #5a4bd6, #7f6ae8);
+  --escah-grad-soft: linear-gradient(135deg, rgba(90, 75, 214, 0.12), rgba(127, 106, 232, 0.12));
   --escah-seg-active-bg: #ffffff;
   --escah-seg-track: rgba(142, 150, 170, 0.22);
   --escah-seg-line: rgba(142, 150, 170, 0.35);
 
-  --vp-c-brand-1: #e91e63;
-  --vp-c-brand-2: #9c27b0;
-  --vp-c-brand-3: #f06292;
-  --vp-c-brand-soft: rgba(233, 30, 99, 0.14);
+  --vp-c-brand-1: #5a4bd6;
+  --vp-c-brand-2: #7c6ee6;
+  --vp-c-brand-3: #8b7ee8;
+  --vp-c-brand-soft: rgba(90, 75, 214, 0.14);
 
-  --vp-c-bg: #f5f7fb;
-  --vp-c-bg-soft: #ffffff;
-  --vp-c-bg-el: #ffffff;
-  --vp-c-text-1: #1f2329;
-  --vp-c-text-2: #5a5f6a;
+  /* 柔和护眼配色：页面底略降亮、卡片由纯白改为暖灰白，减少刺眼对比。
+     文字保持深色以保证阅读对比度。 */
+  --vp-c-bg: #eceef2;
+  --vp-c-bg-soft: #f8f9fb;
+  --vp-c-bg-el: #f8f9fb;
+  /* 顶栏 + 左右悬浮栏共用的 chrome 底色（与正文卡片色区分开） */
+  --escah-chrome-bg: #f8f8fa;
+  --vp-nav-bg-color: var(--escah-chrome-bg);
+  --vp-c-text-1: #1c2030;
+  --vp-c-text-2: #5b6178;
   --vp-font-family-base: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Hiragino Kaku Gothic ProN",
     "Yu Gothic", Meiryo, sans-serif;
@@ -32,18 +40,18 @@
 
   --escah-radius: 12px;
   --escah-shadow: 0 2px 10px rgba(31, 35, 41, 0.08);
-  --escah-shadow-hover: 0 10px 28px rgba(233, 30, 99, 0.18);
-  --escah-border: #e3e6ee;
+  --escah-shadow-hover: 0 10px 28px rgba(90, 75, 214, 0.18);
+  --escah-border: #e4e7ef;
   --escah-ctrl-border: var(--escah-border); /* 顶栏控件 / 两个开关 / 中间竖线共用 */
   /* 中/日两字与站名固定用中文字体栈，不随 html lang 切换 */
   --escah-fixed-zh-font: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
 
   /* 表格冻结区（表头 / 首列）底色：必须不透明，否则滚动时下层数据文字透出来糊成一片。
      见「表格冻结（重构）」段。 */
-  --escah-freeze-bg: #fbf6fd;      /* 首列数据格 */
-  --escah-freeze-head: #ecdbf4;    /* 表头 */
-  --escah-freeze-filter: #ecdbf4;  /* 筛选行（浅色主题与表头同色） */
-  --escah-freeze-line: rgba(156, 39, 176, 0.28); /* 冻结贴边细线 */
+  --escah-freeze-bg: #f7f6fd;      /* 首列数据格 */
+  --escah-freeze-head: #eae7fb;    /* 表头 */
+  --escah-freeze-filter: #eae7fb;  /* 筛选行（浅色主题与表头同色） */
+  --escah-freeze-line: rgba(90, 75, 214, 0.28); /* 冻结贴边细线 */
 }
 /* ========== 暗色主题：照抄 CodeBuddy IDE「IDE Dark Plus」的令牌 ==========
    来源：resources/app/extensions/theme-genie/themes/dark_genie_modern.json
@@ -53,14 +61,16 @@
    正文 #CDD6F4 · 次级 #9D9D9D（descriptionForeground）· 弱化 #6E7681
    链接 #46A8F0（hover #5EA9F2）· 高亮/角色名 #B79DF1
    选中 #36384A · 行悬停 #303141 · 菜单分隔 #313248 · 输入边框 #3C3C3C
-   表格表头保留站点的红色分组色（#4A2533），避免整页只有灰蓝、抓不住重点 */
+   表格表头保留站点的靛紫分组色（#423A78），避免整页只有灰蓝、抓不住重点 */
 .dark {
   --vp-c-bg: #1c1d2a;
   --vp-c-bg-alt: #161722;
   --vp-c-bg-soft: #232432;
   --vp-c-bg-el: #292a39;
   --vp-c-bg-elv: #232432;
-  --vp-nav-bg-color: #11121c;
+  /* 顶栏 + 左右悬浮栏共用 chrome 底色（比正文面板稍深一档） */
+  --escah-chrome-bg: #22232f;
+  --vp-nav-bg-color: var(--escah-chrome-bg);
 
   --vp-c-text-1: #e2e6ef; /* 比 IDE 的薰衣草白再亮一档、略微中性，长时间阅读更舒服 */
   --vp-c-text-2: #9d9d9d;
@@ -79,15 +89,16 @@
 
   /* 链接/高亮令牌：textLink / list.highlightForeground，不再用品红粉 */
   --escah-pink: #46a8f0;
-  --escah-purple: #b79df1;
+  --escah-purple: #c4b8ff;
+  --escah-link: #a99ce0;           /* 暗色角色名链接：够亮可读但不刺眼 */
   --escah-pink-soft: #46a8f0;
   --vp-c-brand-1: #46a8f0;
   --vp-c-brand-2: #5ea9f2;
   --vp-c-brand-3: #2488db;
   --vp-c-brand-soft: rgba(70, 168, 240, 0.16);
-  /* 站点的紫红渐变（原来的表格/分组条就是这种调），暗色下压暗一档 */
-  --escah-grad: linear-gradient(135deg, #7d2448, #5a2a6e);
-  --escah-grad-soft: linear-gradient(135deg, rgba(125, 36, 72, 0.22), rgba(90, 42, 110, 0.20));
+  /* 站点渐变：与浅色同系的深靛紫，暗色下压暗一档（2026-12-17 由紫红改靛紫） */
+  --escah-grad: linear-gradient(135deg, #4a3f8f, #5a4bd6);
+  --escah-grad-soft: linear-gradient(135deg, rgba(90, 75, 214, 0.22), rgba(127, 106, 232, 0.20));
 
   --escah-ssr: #e2c08d;
   --escah-sr: #a6adc8;
@@ -99,11 +110,11 @@
   --escah-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
   --escah-shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.5);
 
-  /* 冻结区：表头/筛选行回到红色分组色（与正文表格一致），数据首列仍用面板色 */
+  /* 冻结区：表头/筛选行回到靛紫分组色（与正文表格一致），数据首列仍用面板色 */
   --escah-freeze-bg: #232432;
-  --escah-freeze-head: #6f2a5c;
-  --escah-freeze-filter: #3f2240;
-  --escah-freeze-line: rgba(255, 205, 220, 0.35);
+  --escah-freeze-head: #423a78;
+  --escah-freeze-filter: #332d5c;
+  --escah-freeze-line: rgba(170, 160, 240, 0.35);
 
   --vp-code-block-bg: #1c1c1c; /* textCodeBlock.background */
   --vp-code-bg: #3c3c3c; /* textPreformat.background */
@@ -154,8 +165,8 @@
 }
 /* 版本号：badge.background / badge.foreground */
 .dark .site-access-wrap .site-version {
-  background: linear-gradient(135deg, #4a2438, #38324e);
-  color: #ffe3ea;
+  background: linear-gradient(135deg, #332d5c, #2e2a52);
+  color: #e6e2ff;
 }
 /* GitHub 图标 */
 .dark .escah-gh-link {
@@ -166,7 +177,7 @@
 }
 /* 侧栏当前页：list.activeSelectionBackground #36384A */
 .dark .VPSidebarItem.is-active > .item {
-  background: linear-gradient(90deg, #3f2a52, #36384a);
+  background: linear-gradient(90deg, #33305f, #36384a);
   border-radius: 6px;
 }
 .dark .VPSidebarItem.is-active > .item .text {
@@ -176,8 +187,8 @@
 .dark .home-hero {
   background:
     radial-gradient(circle at 88% 12%, rgba(90, 140, 230, 0.20), transparent 58%),
-    linear-gradient(135deg, #3a1c33, #24233f);
-  border: 1px solid #3a2a44;
+    linear-gradient(135deg, #2d2a55, #22243c);
+  border: 1px solid #343258;
   color: var(--vp-c-text-1);
 }
 .dark .home-hero h1 {
@@ -188,37 +199,22 @@
   opacity: 1;
 }
 .dark .home-hero::after {
-  background: radial-gradient(circle, rgba(190, 80, 140, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgba(140, 126, 235, 0.22), transparent 70%);
 }
 /* 表格工具按钮 / 最新 SSR 头像环：不再带粉色光晕 */
 .dark .escah-tbl-btn {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
 .dark .escah-tbl-btn:hover {
-  box-shadow: 0 4px 14px rgba(125, 36, 72, 0.45);
+  box-shadow: 0 4px 14px rgba(90, 75, 214, 0.45);
 }
 .dark .latest-ssr-avatar {
   box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5);
 }
 /* 稀有度角标：用编辑器令牌压掉原来的橙→荧光粉渐变 */
-.dark .rarity-badge.SSR { background: linear-gradient(135deg, #9e6a03, #6f6d9e); }
+.dark .rarity-badge.SSR { background: linear-gradient(135deg, #8a6a1f, #7466c8); }
 .dark .rarity-badge.SR { background: linear-gradient(135deg, #515c67, #6e7681); }
 .dark .rarity-badge.R { background: linear-gradient(135deg, #7d503b, #5a4038); }
-/* 角色浮窗：分组条恢复红色强调，数据标签列用同色系深底 */
-.dark .char-modal-body .section h5 {
-  color: #ffe3ea;
-  background: linear-gradient(90deg, #7d2448, #5a2a6e 55%, transparent);
-}
-.dark .char-modal-body th {
-  background: #3f2338;
-  color: #ffe3ea;
-}
-/* 角色浮窗标题栏 / 表格全屏工具条：面板色 + 分隔线 */
-.dark .char-modal-header {
-  background: linear-gradient(135deg, #6a2346, #3f2a5c);
-  border-bottom: 1px solid #4a3a5c;
-  color: #ffffff;
-}
 
 /* ========== 文字层级：正文最亮，导航同色系暗一档 ========== */
 /* 顶栏：站名用正文色；菜单未激活用 chrome 色，当前项/悬停用正文色 */
@@ -232,12 +228,8 @@
 .dark .VPNavBar .VPNavBarMenuLink.active {
   color: var(--vp-c-text-1);
 }
-/* 左侧栏：各级页面项同色系暗一档；分组标题/当前页用正文色 */
-.dark .VPSidebar .VPSidebarItem.level-1 .text,
-.dark .VPSidebar .VPSidebarItem.level-2 .text,
-.dark .VPSidebar .VPSidebarItem.level-3 .text {
-  color: var(--escah-chrome-text);
-}
+/* 左右侧栏文字层级统一由下方「左右共用」规则块按主题变量控制，
+   这里不再单独给左栏设 chrome-text（会盖掉共享规则导致暗色下左右不一致）。 */
 /* 正文标题纯白，正文 #E2E6EF，说明文字 #9D9D9D */
 .dark .vp-doc .escah-page-h1,
 .dark .vp-doc h2,
@@ -248,17 +240,12 @@
 .dark .escah-doc-outline-title {
   color: var(--escah-chrome-text);
 }
-.dark .escah-ol-item > a {
-  color: var(--escah-chrome-text);
-}
-.dark .escah-ol-item > a:hover {
-  color: var(--vp-c-text-1);
-  background: #303141;
-}
+/* 右栏文字颜色同样由「左右共用」规则块控制，不再单设 chrome-text */
+/* hover 与 active 同底色，避免「当前项两种底色」 */
+.dark .escah-ol-item > a:hover,
 .dark .escah-ol-item > a.active {
-  color: var(--vp-c-text-1);
-  background: linear-gradient(90deg, #3f2a52, #36384a);
-  border-left-color: var(--vp-c-text-1);
+  color: #c9bcff;
+  background: rgba(90, 75, 214, 0.28);
 }
 
 /* ========== 左右栏与正文同底 ==========
@@ -270,8 +257,8 @@
   box-shadow: none !important;
 }
 .dark .escah-tbl-fs-bar {
-  background: linear-gradient(135deg, #4a1f3a, #33294d);
-  border-bottom: 1px solid #4a3a5c;
+  background: linear-gradient(135deg, #332d5c, #2b284c);
+  border-bottom: 1px solid #3a385e;
   color: #ffffff;
 }
 
@@ -294,14 +281,21 @@
 /* ========== 全局微调 ========== */
 .VPNavBar.has-sidebar .wrapper .content .curtain,
 .VPNavBar .wrapper .content .curtain { backdrop-filter: blur(10px); }
-.VPNavBar .wrapper { border-bottom: 1px solid var(--escah-border); }
+/* 底部分隔线只用 VitePress 自带 .divider-line 一条（另在宽屏块把它拉满整行），
+   这里不再给 .wrapper 加 border-bottom，避免两条线叠加且起点不一致 */
 /* 顶部导航栏：置顶且必须不透明，避免向下滚动时正文透过毛玻璃显示出来。
    构建产物里 .curtain 仅含 backdrop-filter 而无实色底，故在此显式补背景。 */
 .VPNav { position: fixed !important; top: 0; left: 0; right: 0; z-index: 100 !important; }
-.VPNavBar,
+/* 只给 .VPNavBar 一层背景：三层都涂同一个半透明色会叠加成近乎实色，
+   比侧栏（单层）更白，看起来和侧栏不一样。wrapper/curtain 保持透明，
+   curtain 只留 backdrop-filter 的模糊。 */
+.VPNavBar {
+  background-color: var(--vp-nav-bg-color) !important;
+  opacity: 1 !important;
+}
 .VPNavBar .wrapper,
 .VPNavBar .wrapper .content .curtain {
-  background-color: var(--vp-nav-bg-color) !important;
+  background-color: transparent !important;
   opacity: 1 !important;
 }
 /* 标题左侧 logo：エスカレイヤー头像（config.ts themeConfig.logo），
@@ -338,8 +332,11 @@
 }
 
 /* ========== 镜像内容：忠实 PukiWiki 排版 + 轻度美化 ========== */
-/* 横向滚动容器：宽表格（如对比表/多列属性表）超出内容区时可横滑，避免被裁切 */
-.mirror-content { font-size: 14px; line-height: 1.55; color: var(--vp-c-text-1); overflow-x: auto; }
+/* 正文不再做横向滚动容器：宽表格已由各自的 .table-scroll 独立横滑。
+   之前这里用 overflow-x:auto，会让正文成为滚动容器并参与 overscroll 链——
+   手指在正文右滑、表格滑到边界后继续滑，会带动正文/整个页面横向平移。
+   改用 clip 裁切溢出但不创建滚动容器，横滑只留在 .table-scroll 内。 */
+.mirror-content { font-size: 14px; line-height: 1.55; color: var(--vp-c-text-1); overflow-x: clip; }
 /* <pre> 默认 white-space:pre 不折行，长中文/英文串会撑宽触发 .mirror-content 横向滚动条。
    改折行（仅 zh/ja 镜像内容区），保留 pre 的等宽字体与缩进视觉。全站仅觉醒页有裸 <pre>。 */
 .mirror-content pre {
@@ -358,7 +355,7 @@
   border: 1px solid var(--escah-border); padding: 5px 10px; text-align: left; vertical-align: top;
 }
 .table-scroll > table th { background: var(--escah-grad-soft); font-weight: 600; white-space: nowrap; }
-/* H1 / H2：整个标题标签加底色块，显眼并分割内容（非仅文字着色） */
+/* H1 / H2：整行淡紫底块 + 左侧竖条（恢复上一版方案） */
 .mirror-content h1,
 .mirror-content h2 {
   display: block;
@@ -374,11 +371,16 @@
 }
 .mirror-content h1 { font-size: 26px; }
 .mirror-content h2 { font-size: 20px; }
+/* H3：小节标题，左侧细紫条 + 淡紫底块（恢复上一版方案） */
 .mirror-content h3 {
-  margin: 1.0em 0 0.45em;
-  padding-bottom: 0.2em;
-  font-size: 17px; font-weight: 600;
-  border-bottom: 1px dashed var(--escah-border);
+  display: block;
+  margin: 1.2em 0 0.6em;
+  padding: 6px 12px;
+  font-size: 16px; font-weight: 400;
+  color: var(--vp-c-text-1);
+  background: var(--escah-grad-soft);
+  border-left: 3px solid var(--escah-purple);
+  border-radius: 0 8px 8px 0;
 }
 .mirror-content h4 { margin: 0.9em 0 0.35em; font-size: 15px; font-weight: 600; }
 .mirror-content h4::before { content: "◆"; color: var(--escah-purple); margin-right: 4px; }
@@ -418,15 +420,15 @@
   padding: 0 4px;
   font-size: 1em;
   line-height: 1.4;
-  color: var(--escah-purple);
-  background: rgba(156, 39, 176, 0.12);
+  color: var(--escah-link);
+  background: rgba(90, 75, 214, 0.09);
   border-radius: 4px;
   text-decoration: none;
   white-space: nowrap;
   vertical-align: baseline;
 }
 .mirror-content a.escah-ilink:hover {
-  background: rgba(156, 39, 176, 0.22);
+  background: rgba(90, 75, 214, 0.22);
   text-decoration: none;
 }
 /* 句末链接标签：chat.slashCommandBackground/Foreground (#34414B / #40A6FF) */
@@ -447,10 +449,10 @@
   padding: 0;
   font-size: 1em;
   line-height: inherit;
-  color: var(--escah-purple);
+  color: var(--escah-link);
   background: transparent;
   border: none;
-  border-bottom: 1px dotted var(--escah-purple);
+  border-bottom: 1px dotted var(--escah-link);
   border-radius: 0;
   text-decoration: none;
   white-space: normal;
@@ -458,17 +460,17 @@
   cursor: pointer;
 }
 .mirror-content .char-ref:hover {
-  background: var(--escah-purple);
+  background: var(--escah-link);
   color: #fff;
   text-decoration: none;
 }
 /* 角色名标签：list.highlightForeground #B79DF1（与蓝色链接区分） */
 .dark .mirror-content .char-ref {
-  color: #b79df1;
-  border-color: #b79df1;
+  color: #c4b8ff;
+  border-color: #c4b8ff;
 }
 .dark .mirror-content .char-ref:hover {
-  background: #b79df1;
+  background: #c4b8ff;
   color: #161722;
 }
 /* 头像链接（char-ref 包裹 img）去掉角色名标签的虚线底边，避免图像下方出现虚线；
@@ -491,6 +493,12 @@
 /* 正文内联头像（角色链接去链接化后的 <span data-char><img> 连续排列）需横向同行，
    覆盖 VitePress .vp-doc img 的 display:block，否则每个头像各占一行变成竖排 */
 .mirror-content p span[data-char] > img { display: inline-block; vertical-align: middle; }
+/* 教程页「教程中可获得的角色」：六个角色头像按一行三个并排，
+   覆盖 VitePress .vp-doc img 的 display:block（原先一个头像占一行） */
+.mirror-content .escah-panel > h2#content_1_8 ~ p a.char-ref > img {
+  display: inline-block;
+  vertical-align: middle;
+}
 .mirror-content ul, .mirror-content ol { margin: 0.4em 0; padding-left: 1.6em; }
 .mirror-content li { margin: 0.1em 0; }
 .mirror-content img { max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in; }
@@ -513,21 +521,21 @@
   vertical-align: top;
 }
 .mirror-content th {
-  background: rgba(156, 39, 176, 0.08);
+  background: rgba(90, 75, 214, 0.08);
   font-weight: 600;
   white-space: nowrap;
 }
 .dark .mirror-content th {
-  background: #6f2a5c; /* 表头平涂紫红，不跟标题抢渐变 */
-  color: #ffe3ea;
+  background: #423a78; /* 表头平涂紫红，不跟标题抢渐变 */
+  color: #e6e2ff;
 }
 /* 正文 h1/h2 标题条：比表格头更亮、带渐变和左侧高亮条，
    否则在暗底上比表头还暗，读者找不到章节起点 */
 .dark .mirror-content h1,
 .dark .mirror-content h2 {
-  background: linear-gradient(135deg, #7d2448, #5a2a6e);
+  background: linear-gradient(135deg, #4a3f8f, #5a4bd6);
   color: #ffffff;
-  border-left-color: #b79df1;
+  border-left-color: #c4b8ff;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
 }
 /* 标题条里的链接不要显示成蓝色小标签：跟标题一起白字、透明底 */
@@ -558,6 +566,9 @@
   position: relative;
   padding-left: 35px;
   margin-bottom: 1em;
+  /* 内容为空（如推文嵌入未加载）时 rgn-content 高度为 0，而 rgn-button 是
+     absolute + 26px 高，容器塌陷会让图标溢出底部被卡片裁切；保底撑出按钮高度 */
+  min-height: 26px;
 }
 .mirror-content .rgn-button {
   cursor: pointer;
@@ -640,7 +651,7 @@
   padding: 1px 7px; font-size: 14px; font-weight: 700; letter-spacing: 0.5px;
   border-radius: 999px; color: #fff;
 }
-.rarity-badge.SSR { background: linear-gradient(135deg, #f5a623, #e91e63); }
+.rarity-badge.SSR { background: linear-gradient(135deg, #f5a623, #7f6ae8); }
 .rarity-badge.SR { background: linear-gradient(135deg, #9aa5b1, #607d8b); }
 .rarity-badge.R { background: linear-gradient(135deg, #b07942, #8d6e63); }
 .charlist-empty { padding: 48px; text-align: center; color: var(--vp-c-text-2); }
@@ -652,33 +663,40 @@
   animation: escah-fade 0.15s ease;
 }
 .char-modal-mask.transparent { background: transparent; backdrop-filter: none; pointer-events: none; }
+/* 固定窗（点击后）：外观与悬停预览小窗 .char-hover 保持一致，避免 hover→pin 时
+   颜色/边框/圆角/阴影/字号突变。改这里请同步 CharHoverModal.vue 的 .char-hover 样式。 */
 .char-modal {
   position: fixed; z-index: 271;
   width: min(1500px, 92vw);
   max-height: min(920px, 92vh);
   display: flex; flex-direction: column;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--escah-border);
-  border-radius: 16px;
-  box-shadow: 0 24px 64px rgba(10, 10, 20, 0.35);
-  animation: escah-pop 0.18s cubic-bezier(0.34, 1.4, 0.64, 1);
+  background: var(--vp-c-bg, #fff);
+  color: var(--vp-c-text-1, #1b1b1f);
+  border: 1px solid var(--vp-c-divider, #e2e2e3);
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+  padding: 10px 12px;
+  font-size: 14px;
+  animation: escah-fade 0.15s ease;
   overflow: hidden;
 }
 .char-modal.transparent { pointer-events: auto; }
 @keyframes escah-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes escah-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: scale(1); } }
 .char-modal-header {
-  display: flex; align-items: center; gap: 12px;
-  padding: 12px 18px;
-  background: var(--escah-grad);
-  color: #fff;
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--vp-c-divider, #e2e2e3);
+  color: var(--vp-c-text-1, #1b1b1f);
   user-select: none;
 }
+.dark .char-modal-header { color: var(--vp-c-text-1); }
 /* 标题文字要能选中复制：header 整体 user-select:none（拖动时不该误选），
    但角色名是页面里最容易想复制的文本，这里单独放开，并配套
    CharHoverModal.startDrag 里的「从 .title 按下不启动拖动」。 */
 .char-modal-header .title {
-  font-size: 17px; font-weight: 700;
+  font-size: 14px; font-weight: 600;
   user-select: text; -webkit-user-select: text; cursor: text;
   /* 徽标在 DOM 里紧跟译名（手机端要同一行），桌面端用 order 排回「译名（本名） [SSR]」 */
   display: inline-flex; align-items: baseline;
@@ -688,30 +706,32 @@
 .char-modal-header .title .rarity-badge { order: 3; margin-left: 6px; }
 .char-modal-header .rarity-badge { position: static; }
 .char-modal-header .spacer { flex: 1; }
-.char-modal-header .hint { font-size: 14px; opacity: 0.8; }
-/* 右侧操作组：桌面端横排（间距与 header 一致），手机端在 mobile.css 里变成独立一行 */
-.char-modal-actions { display: flex; align-items: center; gap: 12px; }
+.char-modal-header .hint { font-size: 13px; color: var(--vp-c-text-2, #57606a); opacity: 0.85; }
+/* 右侧操作组：桌面端横排，手机端在 mobile.css 里变成独立一行 */
+.char-modal-actions { display: flex; align-items: center; gap: 8px; }
 /* 「打开完整详情页」手机端要挤进头部同一行，由 mobile.css 切成短文案「详情页」 */
 .char-modal-actions .label-short { display: none; }
-.char-modal-header button,
+/* 头部操作按钮：做成与预览小窗同风格的轻量描边按钮，不用整条渐变底/实心色块 */
 .char-modal-header a.fullpage {
-  padding: 4px 12px; font-size: 14px; font-weight: 600;
-  color: #fff; background: var(--escah-grad);
-  border: none; border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  padding: 4px 10px; font-size: 14px; font-weight: 600;
+  color: var(--vp-c-brand-1, #3451b2); background: var(--vp-c-bg-soft, #f6f6f7);
+  border: 1px solid var(--vp-c-divider, #e2e2e3); border-radius: 6px;
   text-decoration: none; cursor: pointer;
-  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+  transition: filter 0.15s;
 }
-.char-modal-header button:hover,
-.char-modal-header a.fullpage:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-  filter: brightness(1.06);
+.char-modal-header button.close {
+  padding: 4px 10px; font-size: 14px; font-weight: 600;
+  color: var(--vp-c-text-1, #1b1b1f); background: transparent;
+  border: 1px solid var(--vp-c-divider, #e2e2e3); border-radius: 6px;
+  cursor: pointer; transition: background 0.15s;
 }
+.char-modal-header a.fullpage:hover { filter: brightness(1.06); }
+.char-modal-header button.close:hover { background: var(--vp-c-bg-soft, #f6f6f7); }
 .char-modal-body {
-  padding: 14px 18px;
+  padding: 0;
   overflow-y: auto; /* 内容超出一屏时出现滚轮，浮窗高度受 .char-modal max-height 限制 */
   overflow-x: hidden;
+  overscroll-behavior: contain; /* 滚到边界不透传给背后页面 */
   font-size: 14px;
 }
 /* 浮窗滚动条：细窄柔和，明确提示可滚动 */
@@ -766,28 +786,47 @@
   align-items: start;
 }
 .char-modal-body .section h5 {
-  margin: 0 0 6px;
-  padding: 3px 10px;
-  font-size: 14px; font-weight: 700; color: #fff;
-  background: linear-gradient(90deg, var(--escah-purple), transparent);
-  border-radius: 6px;
+  margin: 0 0 4px;
+  padding: 4px 10px;
+  font-size: 14px; font-weight: 700;
+  color: var(--vp-c-text-1);
+  /* 与正文 h3 小节标题同款：淡紫底块 + 左竖条 + 右侧圆角 */
+  background: var(--escah-grad-soft);
+  border-left: 3px solid var(--escah-purple);
+  border-radius: 0 6px 6px 0;
 }
 .char-modal-body table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.char-modal-body th, .char-modal-body td { border: 1px solid var(--escah-border); padding: 3px 8px; text-align: left; }
-.char-modal-body th { background: var(--escah-grad-soft); font-weight: 600; white-space: nowrap; }
+.char-modal-body th, .char-modal-body td {
+  border: 1px solid var(--vp-c-divider, #e2e2e3);
+  padding: 3px 7px;
+  text-align: left;
+  vertical-align: top;
+  word-break: break-word;
+}
+.char-modal-body th { background: var(--vp-c-bg-soft, #f6f6f7); font-weight: 600; white-space: nowrap; }
 /* 数据单元格保留 <br> 换行（必殺技/固有効果 多行文本须与日文一致，不合并成一行） */
 .char-modal-body td { white-space: pre-line; }
-.char-modal-body .long-text { line-height: 1.7; }
+.char-modal-body .long-text { white-space: pre-line; }
 .char-modal-loading, .char-modal-error { padding: 60px 0; text-align: center; color: var(--vp-c-text-2); }
 
 /* ========== 镜像页元信息条 ========== */
+/* VitePress 默认给 .VPDoc（移动端 96px）与 .VPDoc .content（桌面 128px）底部留大内边距，
+   会把 meta-bar / 页脚远远推离正文；这里清零，由 meta-bar 自身的上间距提供留白。 */
+.VPDoc { padding-bottom: 0 !important; }
+.VPDoc .content { padding-bottom: 0 !important; }
 .meta-bar {
   display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center;
-  margin-top: 32px; padding: 10px 16px;
+  /* 收进正文 1200px 列，与正文卡片/页脚同宽同款；
+     #doc-bottom 在 .container 外，故用 max-width+margin auto 自行居中。 */
+  max-width: 1200px;
+  margin: 16px auto 0;
+  padding: 12px 20px;
+  box-sizing: border-box;
   font-size: 14px; color: var(--vp-c-text-2);
   background: var(--vp-c-bg-soft);
-  border: 1px dashed var(--escah-border);
-  border-radius: var(--escah-radius);
+  border: 1px solid var(--escah-border);
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(25, 30, 60, 0.05);
 }
 .meta-bar .badge { padding: 1px 8px; border-radius: 999px; font-weight: 600; }
 .meta-bar .badge.mt { background: rgba(245, 158, 11, 0.15); color: var(--escah-warn); }
@@ -917,8 +956,14 @@
   border: 1px solid var(--escah-border);
   border-radius: 12px;
   text-decoration: none !important;
-  cursor: pointer;
+  cursor: default;
   transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+/* 浮窗触发区收窄到头像与名字，点击手型也只给这两块 */
+.latest-ssr-avatar,
+.latest-ssr-name,
+.latest-ssr-ja {
+  cursor: pointer;
 }
 .latest-ssr-card:hover {
   transform: translateY(-3px);
@@ -936,7 +981,7 @@
   padding: 3px;
   border-radius: 18px;
   background: var(--escah-grad);
-  box-shadow: 0 5px 16px rgba(233, 30, 99, 0.22);
+  box-shadow: 0 5px 16px rgba(90, 75, 214, 0.22);
   flex: 0 0 auto;
 }
 .latest-ssr-avatar img {
@@ -1201,7 +1246,7 @@
 .recent-updates .date {
   flex-shrink: 0; padding: 1px 8px;
   font-size: 14px; font-weight: 600;
-  color: var(--escah-purple); background: rgba(156, 39, 176, 0.1);
+  color: var(--escah-purple); background: rgba(90, 75, 214, 0.1);
   border-radius: 999px;
 }
 
@@ -1257,37 +1302,32 @@
 .mirror-content img.escah-anim[data-anim-playing="1"],
 .escah-tbl-fs img.escah-anim[data-anim-playing="1"] { cursor: zoom-in; }
 
-/* ========== 侧栏分组标题底色：整行高亮区分分组名与页面名 ========== */
-/* 注意：本 VitePress 版本的分组头类为 .VPSidebarItem.level-0.collapsible
-   （无 is-group），故以 .collapsible 选中所有折叠分组头，给整行 .item 加底色。 */
-.VPSidebarItem.collapsible > .item {
+/* ========== 侧栏分组标题：GF2 风格简洁标题（2026-12-17）==========
+   旧样式是「淡紫圆角底 + 3px 粗紫竖条 + 大字」，用户反馈难看。
+   改成 GF2 左侧「目录」那种朴素标题：与正文同色、加粗小字、下方一条细分隔线，
+   左侧指示条 .indicator 隐藏，不再喧宾夺主。 */
+.VPSidebarItem.collapsible > .item,
+.dark .VPSidebarItem.collapsible > .item,
+.VPSidebarItem.level-1.collapsible > .item,
+.dark .VPSidebarItem.level-1.collapsible > .item {
   align-items: center;
-  background: var(--escah-grad-soft);   /* 品红紫淡渐变整行底色 */
-  border-left: 3px solid var(--escah-pink);
-  border-radius: 8px;
-  padding: 4px 10px !important;
-  margin: 5px 0 1px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  /* 纵向留白统一由 ≥1700 块接管（28px 行 + 2px margin） */
 }
+.VPSidebarItem.collapsible > .item .indicator { display: none !important; }
 .VPSidebarItem.collapsible > .item .text {
   font-weight: 700;
-  color: var(--escah-purple) !important;
+  font-size: 14px;              /* 全站最小字号 14px：大分类不得小于 14 */
+  letter-spacing: 0.06em;
+  /* 大分类用强调紫 + 加粗，和正文色的页面项拉开层级，一眼能分辨标题 vs 页面 */
+  color: var(--escah-pink) !important;
+  padding: 0 !important;
 }
-/* 嵌套分组（如「角色一览」）稍弱一档，避免喧宾夺主 */
-.VPSidebarItem.level-1.collapsible > .item {
-  background: rgba(156, 39, 176, 0.06);
-  border-left-color: var(--escah-purple);
-}
-/* 暗黑主题：底色换深色、文字提亮 */
-.dark .VPSidebarItem.collapsible > .item {
-  background: linear-gradient(135deg, #5a1d3c, #3f2a5c); /* 原来的紫红分组条，压暗版 */
-  border-left-color: #a24a6d;
-}
-.dark .VPSidebarItem.collapsible > .item .text {
-  color: var(--escah-chrome-text) !important;
-}
-.dark .VPSidebarItem.level-1.collapsible > .item {
-  background: linear-gradient(135deg, #47203a, #352a4e);
-}
+.dark .VPSidebarItem.collapsible > .item .text { color: var(--escah-purple) !important; }
+/* 分组头行内字号收紧后，caret 同步缩小 */
+.VPSidebarItem.collapsible > .item .caret { margin-left: auto; }
 
 /* ========== 侧栏分隔符（SIDEBAR_TREE 中的 _SB_DIV 节点） ========== */
 /* 生成时渲染为 <a href="...#__SB_DIV__">（空文本），这里去掉链接外观、
@@ -1329,17 +1369,6 @@
   min-width: 0;
 }
 
-/* ========== 顶栏控制条：宽度模式 / 收起侧栏 / 收起目录 ========== */
-.escah-nav-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: 14px;
-  /* 顶栏顺序（2026-12-08）：语言开关 → 明暗开关 → 控制条。
-     语言/明暗按钮在 DOM 里排在控制条之前，这里用 order 让控制条最后，
-     保证窄屏下先看到两个开关。 */
-  order: 2;
-}
 /* 桌面端原生的明暗开关排在 nav-bar-content-after 槽位之前（DOM 顺序），
    用 order 挪到语言开关右侧，和手机端的「语言 → 明暗」保持一致。 */
 .VPNavBarAppearance {
@@ -1382,34 +1411,6 @@
 .escah-ctrl-btn:hover {
   color: var(--escah-pink);
   border-color: var(--escah-pink);
-}
-/* 1280–1439：顶栏是按 1440 排的，全标签放不下（1280 时右侧会裁掉版本号/GitHub）。
-   三个布局按钮改两字短标签、收起问号，把这组压窄 100 多 px，
-   保证语言开关、版本号、GitHub 图标这一行完整可见。 */
-@media (max-width: 1439px) {
-  .escah-ctrl-btn[data-short] {
-    font-size: 0;
-    padding-left: 7px;
-    padding-right: 7px;
-  }
-  .escah-ctrl-btn[data-short]::after {
-    content: attr(data-short);
-    font-size: 14px;
-  }
-  .site-help { display: none; }
-}
-/* 1280–1339 内容区刚好卡满，短标签按钮再收 2px 内边距，
-   给最右侧 GitHub 图标留一点呼吸位 */
-@media (max-width: 1339px) {
-  .escah-ctrl-btn[data-short] {
-    padding-left: 5px;
-    padding-right: 5px;
-  }
-}
-/* 960–1279 顶栏本来就放不下这组控件（会裁掉一半），干脆整组收起，
-   只留语言开关 + 明暗开关；GitHub 在「extra」下拉里仍有入口。 */
-@media (max-width: 1279px) {
-  .escah-nav-controls { display: none; }
 }
 
 /* ========== 顶栏语言开关（中 / 日 双段） ==========
@@ -1587,30 +1588,7 @@
   .VPNavBarExtra .group:has(.item.appearance) { display: none; }
 }
 
-/* ========== 宽度模式 + 侧栏/目录收起 ========== */
-/* 标准模式（默认）：VitePress 默认 --vp-layout-max-width:1440px 居中，
-   侧栏内缩、正文居中、目录贴右内缩（即“导航在2、正文3-7、目录在9”）。
-   超宽模式：解除整页布局的 1440px 居中限制，让侧栏贴最左(0)、
-   目录贴最右(视口边)、正文填满二者之间(即“导航在1、正文2-9、目录在10”)，
-   内容随可用宽度自适应拉宽。 */
-.escah-ultrawide { --vp-layout-max-width: 100% !important; }
-.escah-ultrawide .VPDoc .container { max-width: 100% !important; }
-.escah-ultrawide .VPDoc .content-container,
-.escah-ultrawide .VPDoc.has-aside .content-container { max-width: 100% !important; }
-
-/* 侧栏贴最左：覆盖 VitePress ≥1440px 按 --vp-layout-max-width 做的居中偏移 */
-@media (min-width: 1440px) {
-  .escah-ultrawide .VPSidebar {
-    padding-left: 20px !important;
-    width: var(--vp-sidebar-width) !important;
-  }
-}
-/* 正文占最大、目录(aside)固定宽度贴最右：正文 flex-grow 吃满剩余空间，
-   目录不再 flex-grow 撑开导致飘在中间 */
-@media (min-width: 1280px) {
-  .escah-ultrawide .VPDoc .content { flex-grow: 1 !important; }
-  .escah-ultrawide .VPDoc .aside { flex-grow: 0 !important; }
-}
+/* ========== 侧栏/目录收起 ========== */
 
 /* 收起左侧导航栏（仅桌面，避免与移动端抽屉冲突） */
 @media (min-width: 960px) {
@@ -1720,12 +1698,12 @@
   cursor: pointer;
   color: #fff;
   background: var(--escah-grad);
-  box-shadow: 0 2px 8px rgba(233, 30, 99, 0.22);
+  box-shadow: 0 2px 8px rgba(90, 75, 214, 0.22);
   transition: transform 0.15s, box-shadow 0.15s;
 }
 .escah-tbl-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(233, 30, 99, 0.35);
+  box-shadow: 0 4px 12px rgba(90, 75, 214, 0.35);
 }
 .escah-tbl-filter {
   display: none;
@@ -1749,7 +1727,11 @@
   padding: 4px 6px;
   background: var(--vp-c-bg-soft);
 }
-.escah-col-filter {
+/* 只作用于筛选控件本身：筛选行 <td> 也带 escah-col-filter class，
+   若不限定到 input/select，td 会被套上圆角+白底+边框，
+   冻结表头拼接处就露出圆角缝隙、底色断层（2026-12-17 实测）。 */
+input.escah-col-filter,
+select.escah-col-filter {
   width: 100%;
   min-width: 60px;
   box-sizing: border-box;
@@ -1762,7 +1744,8 @@
   color: var(--vp-c-text-1);
   outline: none;
 }
-.escah-col-filter:focus {
+input.escah-col-filter:focus,
+select.escah-col-filter:focus {
   border-color: var(--escah-pink);
   box-shadow: 0 0 0 2px var(--vp-c-brand-soft);
 }
@@ -1800,6 +1783,14 @@
 .escah-tbl .table-scroll > table th {
   background: var(--escah-grad-soft);
   font-weight: 600;
+}
+/* 页面级覆盖（2026-12-18 试调）：raid-recommended 表格列宽上限 30vw → 20vw；
+   仅桌面生效，手机端仍走 mobile.css 的 58vw（避免窄屏一字一竖排）。 */
+@media (min-width: 768px) {
+  .escah-tbl.escah-tbl-col20 .table-scroll > table td,
+  .escah-tbl.escah-tbl-col20 .table-scroll > table th {
+    max-width: 20vw !important;
+  }
 }
 /* 可点击排序的表头 */
 .escah-sortable { cursor: pointer; user-select: none; }
@@ -1840,7 +1831,8 @@
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
-  background: var(--escah-grad);
+  /* 与角色浮窗头部一致的低饱和深靛紫，不再用刺眼的亮紫渐变 */
+  background: linear-gradient(135deg, #4a4576, #5b5490);
   color: #fff;
 }
 .escah-tbl-fs-bar span { font-weight: 600; }
@@ -1848,7 +1840,10 @@
 .escah-tbl-fs-scroll {
   flex: 1;
   overflow: auto;
-  padding: 14px 16px;
+  /* 不能有 padding：sticky 表头 top:0 / 首列 left:0 停在 padding 内边缘，
+     容器 padding 会在冻结区上方/左方留缝，滚动时底层内容从缝里透出。
+     单元格自身已有 padding:5px 9px，去掉容器 padding 不影响留白。 */
+  padding: 0;
 }
 .escah-tbl-fs-scroll table {
   width: max-content;
@@ -1898,19 +1893,19 @@
 /* 全屏表头：常态用半透明（与原站风格一致），仅「滚动时」由 JS 切不透明实色，
    避免半透明底色在 sticky 滚动时透出下方数据文字。浅色用淡粉紫半透明，暗色用深紫半透明。 */
 .escah-tbl-fs-scroll th {
-  background: rgba(156, 39, 176, 0.25);
+  background: rgba(90, 75, 214, 0.25);
   font-weight: 600;
   white-space: normal;
 }
 .dark .escah-tbl-fs-scroll th {
-  background: #6f2a5c;
-  color: #ffe3ea;
+  background: #423a78;
+  color: #e6e2ff;
 }
 /* enhanced 表格的冻结表头/筛选行默认是 background-color !important，
    这里用多一层 .dark 提高特异性，把平涂色盖回去（表头不渐变） */
 .dark .escah-tbl .table-scroll > table thead th,
 .dark .escah-tbl-fs-scroll thead th {
-  background-color: #6f2a5c !important;
+  background-color: #423a78 !important;
   background-image: none !important;
 }
 .dark .escah-tbl .table-scroll > table thead td.escah-tbl-filter-row,
@@ -1933,14 +1928,14 @@
   padding: 0 4px;
   font-size: 1em;
   line-height: 1.4;
-  color: var(--escah-purple);
-  background: rgba(156, 39, 176, 0.12);
+  color: var(--escah-link);
+  background: rgba(90, 75, 214, 0.09);
   border-radius: 4px;
   text-decoration: none;
   white-space: nowrap;
   vertical-align: baseline;
 }
-.escah-tbl-fs-scroll a.escah-ilink:hover { background: rgba(156, 39, 176, 0.22); text-decoration: none; }
+.escah-tbl-fs-scroll a.escah-ilink:hover { background: rgba(90, 75, 214, 0.22); text-decoration: none; }
 .dark .escah-tbl-fs-scroll a.escah-ilink { background: #34414b; color: #40a6ff; }
 .dark .escah-tbl-fs-scroll a.escah-ilink:hover { background: #3e4f5b; }
 /* 与正文 .mirror-content .char-ref 完全一致的「底部虚线」样式（2026-08-12 统一：
@@ -1952,10 +1947,10 @@
   padding: 0;
   font-size: 1em;
   line-height: inherit;
-  color: var(--escah-purple);
+  color: var(--escah-link);
   background: transparent;
   border: none;
-  border-bottom: 1px dotted var(--escah-purple);
+  border-bottom: 1px dotted var(--escah-link);
   border-radius: 0;
   text-decoration: none;
   white-space: normal;
@@ -1965,16 +1960,16 @@
   z-index: 5;
 }
 .escah-tbl-fs-scroll .char-ref:hover {
-  background: var(--escah-purple);
+  background: var(--escah-link);
   color: #fff;
   text-decoration: none;
 }
 .dark .escah-tbl-fs-scroll .char-ref {
-  color: #b79df1;
-  border-color: #b79df1;
+  color: #c4b8ff;
+  border-color: #c4b8ff;
 }
 .dark .escah-tbl-fs-scroll .char-ref:hover {
-  background: #b79df1;
+  background: #c4b8ff;
   color: #161722;
 }
 
@@ -2121,16 +2116,41 @@
   background-color: var(--escah-freeze-bg) !important;
   background-image: none !important;
 }
-/* 身份块整体右缘：1px 硬分隔线 + 柔和投影，让人一眼看出「这块是冻结的、浮在内容上方」，
-   而不是「文字被切掉/重叠错位」。投影只加在整块最右一列。 */
+/* 冻结身份块内部交界（画像/名称之间）不能有透明区域：
+   border-collapse:collapse 下相邻两格边框合并，若设 transparent 那条 1px 就没有
+   不透明内容覆盖，横向滚动时会透出底下的单元格（白行透白、深色行透深色）= 假缝。
+   正解：交界边框用冻结区自身底色填实，盖住下层；不加分隔线/投影。 */
 .escah-tbl .table-scroll > table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze) {
-  box-shadow: inset -1px 0 0 var(--escah-freeze-line), 6px 0 10px -6px rgba(31, 35, 41, 0.28);
-}
-/* 单列冻结时，分隔线/投影画在首列右缘 */
+.escah-tbl-fs-scroll table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze),
 .escah-tbl .table-scroll > table.escah-frozen-1 td:first-child:not(.escah-nofreeze),
 .escah-tbl-fs-scroll table.escah-frozen-1 td:first-child:not(.escah-nofreeze) {
-  box-shadow: inset -1px 0 0 var(--escah-freeze-line), 6px 0 10px -6px rgba(31, 35, 41, 0.28);
+  box-shadow: none;
+}
+/* 首列（画像）右缘：数据行用首列底色，表头/筛选行用冻结表头色，填实不留透明 */
+.escah-tbl .table-scroll > table.escah-frozen-1 td:first-child:not(.escah-nofreeze),
+.escah-tbl .table-scroll > table.escah-frozen-2 td:first-child:not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-frozen-1 td:first-child:not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-frozen-2 td:first-child:not(.escah-nofreeze) {
+  border-right-color: var(--escah-freeze-bg) !important;
+}
+.escah-tbl .table-scroll > table.escah-frozen-1 th:first-child:not(.escah-nofreeze),
+.escah-tbl .table-scroll > table.escah-frozen-2 th:first-child:not(.escah-nofreeze),
+.escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:first-child,
+.escah-tbl-fs-scroll table.escah-frozen-1 th:first-child:not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-frozen-2 th:first-child:not(.escah-nofreeze),
+.escah-tbl-fs-scroll thead.escah-tbl-filter-row td:first-child {
+  border-right-color: var(--escah-freeze-head) !important;
+}
+/* 第2列（名称）左缘同样填实 */
+.escah-tbl .table-scroll > table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze) {
+  border-left-color: var(--escah-freeze-bg) !important;
+}
+.escah-tbl .table-scroll > table.escah-frozen-2 th:nth-child(2):not(.escah-nofreeze),
+.escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2),
+.escah-tbl-fs-scroll table.escah-frozen-2 th:nth-child(2):not(.escah-nofreeze),
+.escah-tbl-fs-scroll thead.escah-tbl-filter-row td:nth-child(2) {
+  border-left-color: var(--escah-freeze-head) !important;
 }
 /* 角落单元格（thead 内的身份列）：两轴同时冻结，层级最高，用表头色 */
 .escah-tbl .table-scroll > table.escah-frozen-1 th:first-child:not(.escah-nofreeze),
@@ -2150,6 +2170,83 @@
 }
 .escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
   left: var(--escah-col1-w, 0px);
+}
+
+/* 冻结列右缘防缝（2026-12-17 用户反馈：画像/名称之间、名称与右侧数据列之间滚动时
+   透出 1px 底层内容）：
+   根因不是列宽算错——sticky 单元格各自按盒子做像素对齐，滚动容器/表格落在小数坐标
+   （如全屏面板 94vw → 39.406px）时，交界像素两边背景都可能没盖住，露出下层滚动列；
+   画像列的图片还略溢出列宽，缝隙显示成「图片竖条」。
+   做法：给冻结格加 2px 右侧同色出血条（background-color: inherit 自动跟随该格所属
+   行类型/主题的冻结底色，跨主题不用另配色）：
+   - 画像列出血条在名称列之下，补上列间缝并压住图片溢出；
+   - 名称列出血条伸出冻结块右缘，盖住紧随其后的滚动列。
+   用 ::before（::after 被表头排序箭头占用）；z-index:5 高于本格内链接/图片（1），
+   pointer-events:none 不影响交互。 */
+.escah-tbl .table-scroll > table.escah-frozen-1 > tbody > tr > td:first-child:not(.escah-nofreeze)::before,
+.escah-tbl .table-scroll > table.escah-frozen-2 > tbody > tr > td:first-child:not(.escah-nofreeze)::before,
+.escah-tbl .table-scroll > table.escah-frozen-2 > tbody > tr > td:nth-child(2):not(.escah-nofreeze)::before,
+.escah-tbl .table-scroll > table.escah-frozen-1 > tbody > tr > th:first-child:not(.escah-nofreeze)::before,
+.escah-tbl .table-scroll > table.escah-frozen-2 > tbody > tr > th:first-child:not(.escah-nofreeze)::before,
+.escah-tbl .table-scroll > table.escah-frozen-2 > tbody > tr > th:nth-child(2):not(.escah-nofreeze)::before,
+.escah-tbl .table-scroll > table.escah-frozen-1 > thead > tr > th:first-child:not(.escah-nofreeze)::before,
+.escah-tbl .table-scroll > table.escah-frozen-2 > thead > tr > th:first-child:not(.escah-nofreeze)::before,
+.escah-tbl .table-scroll > table.escah-frozen-2 > thead > tr > th:nth-child(2):not(.escah-nofreeze)::before,
+.escah-tbl-fs-scroll table.escah-frozen-1 tbody > tr > td:first-child:not(.escah-nofreeze)::before,
+.escah-tbl-fs-scroll table.escah-frozen-2 tbody > tr > td:first-child:not(.escah-nofreeze)::before,
+.escah-tbl-fs-scroll table.escah-frozen-2 tbody > tr > td:nth-child(2):not(.escah-nofreeze)::before,
+.escah-tbl-fs-scroll table.escah-frozen-1 tbody > tr > th:first-child:not(.escah-nofreeze)::before,
+.escah-tbl-fs-scroll table.escah-frozen-2 tbody > tr > th:first-child:not(.escah-nofreeze)::before,
+.escah-tbl-fs-scroll table.escah-frozen-2 tbody > tr > th:nth-child(2):not(.escah-nofreeze)::before,
+.escah-tbl-fs-scroll table.escah-frozen-1 thead > tr > th:first-child:not(.escah-nofreeze)::before,
+.escah-tbl-fs-scroll table.escah-frozen-2 thead > tr > th:first-child:not(.escah-nofreeze)::before,
+.escah-tbl-fs-scroll table.escah-frozen-2 thead > tr > th:nth-child(2):not(.escah-nofreeze)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -1px;
+  width: 2px;
+  background-color: inherit;
+  pointer-events: none;
+  z-index: 5;
+}
+/* 手机端筛选行已被 mobile.css 改为 position:static（不横向冻结），绝对定位伪元素
+   会失去定位祖先，故只在桌面端给筛选行身份列补出血条。 */
+@media (min-width: 960px) {
+  .escah-tbl .table-scroll > table.escah-frozen-1 > thead > tr.escah-tbl-filter-row > td:first-child:not(.escah-nofreeze)::before,
+  .escah-tbl .table-scroll > table.escah-frozen-2 > thead > tr.escah-tbl-filter-row > td:first-child:not(.escah-nofreeze)::before,
+  .escah-tbl .table-scroll > table.escah-frozen-2 > thead > tr.escah-tbl-filter-row > td:nth-child(2):not(.escah-nofreeze)::before,
+  .escah-tbl-fs-scroll table.escah-frozen-1 > thead > tr.escah-tbl-filter-row > td:first-child:not(.escah-nofreeze)::before,
+  .escah-tbl-fs-scroll table.escah-frozen-2 > thead > tr.escah-tbl-filter-row > td:first-child:not(.escah-nofreeze)::before,
+  .escah-tbl-fs-scroll table.escah-frozen-2 > thead > tr.escah-tbl-filter-row > td:nth-child(2):not(.escah-nofreeze)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -1px;
+    width: 2px;
+    background-color: inherit;
+    pointer-events: none;
+    z-index: 5;
+  }
+}
+/* shrink 表头原本 overflow:hidden 会把出血条裁掉；改成 clip + 2px 溢边后
+   文本省略号照旧生效，只放行右缘 1px 出血条。 */
+.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-1 > tbody > tr > th:first-child:not(.escah-nofreeze),
+.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-2 > tbody > tr > th:first-child:not(.escah-nofreeze),
+.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-2 > tbody > tr > th:nth-child(2):not(.escah-nofreeze),
+.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-1 > thead > tr > th:first-child:not(.escah-nofreeze),
+.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-2 > thead > tr > th:first-child:not(.escah-nofreeze),
+.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-2 > thead > tr > th:nth-child(2):not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-1 tbody > tr > th:first-child:not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-2 tbody > tr > th:first-child:not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-2 tbody > tr > th:nth-child(2):not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-1 thead > tr > th:first-child:not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-2 thead > tr > th:first-child:not(.escah-nofreeze),
+.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-2 thead > tr > th:nth-child(2):not(.escah-nofreeze) {
+  overflow: clip;
+  overflow-clip-margin: 2px;
 }
 
 /* 筛选行压扁：它和吸顶表头一起构成冻结区，原来一行 64px（表头 33 + 筛选 64 ≈ 97px），
@@ -2292,31 +2389,45 @@
 .escah-tbl-fs-scroll .escah-tbl-toolbar { position: static; }
 
 /* ========== 响应式 ========== */
-@media (max-width: 1200px) { .char-modal-body .sections { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 1200px) {
+  .char-modal-body .sections { grid-template-columns: 1fr 1fr; }
+  /* 两列时保持「必杀技/固有效果」在右列（与预览小窗一致），
+     而不是作为第三个网格项换行落到左下方 */
+  .char-modal-body .sections > .column:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; }
+  .char-modal-body .sections > .column:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .char-modal-body .sections > .column:nth-child(3) { grid-column: 2; grid-row: 2; }
+}
 @media (max-width: 720px) {
   .char-modal { width: 96vw; max-height: 88vh; }
   .char-modal-body { overflow-y: auto; }
   .char-modal-body .sections { grid-template-columns: 1fr; }
+  .char-modal-body .sections > .column:nth-child(n) { grid-column: auto; grid-row: auto; }
   .charlist-toolbar { position: static; }
   .home-hero { padding: 36px 20px; }
   .home-hero h1 { font-size: 24px; }
 }
 
-/* ========== 自定义树状目录（DocOutline，取代默认 outline） ========== */
+/* ========== 自定义树状目录（DocOutline，取代默认 outline）==========
+   2026-12-17 按 GF2「目录」卡片样式重做：
+   标题加粗 + 下分隔线；一级条目加粗深色、二级缩进浅灰；
+   当前项浅紫底圆角胶囊（.on 高亮），与 GF2 .toc a.on 一致。 */
 .escah-doc-outline {
   position: sticky;
   top: calc(var(--vp-nav-height, 64px) + 24px);
   max-height: calc(100vh - var(--vp-nav-height, 64px) - 48px);
   overflow-y: auto;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.4;
   padding-bottom: 24px;
 }
 .escah-doc-outline-title {
-  margin: 0 0 8px;
-  font-weight: 700;
+  margin: 0 0 6px;
+  padding: 0 8px 8px;
+  font-weight: 800;
   font-size: 14px;
+  letter-spacing: 0.5px;
   color: var(--vp-c-text-1);
+  border-bottom: 1px solid var(--escah-border);
 }
 .escah-outline-list {
   list-style: none;
@@ -2324,23 +2435,44 @@
   padding: 0;
 }
 .escah-outline-list .escah-outline-list {
-  padding-left: 11px;
-  margin-left: 5px;
-  border-left: 1px solid var(--vp-c-divider);
+  padding-left: 20px;   /* 二级相对一级缩进，对齐 GF2 .toc a.toc-sub */
+  margin: 2px 0 0;
+  border-left: none;
 }
-.escah-ol-item > a {
+/* ===== 左右悬浮栏条目：共用同一套规则（唯一定义，不再各写一套）=====
+   右侧目录链接 .escah-ol-item > a 与左侧页面树链接 .VPSidebar .link
+   视觉完全一致：圆角胶囊、4px/8px 内距、主题色文字、单行省略号。 */
+.escah-ol-item > a,
+.VPSidebar .VPSidebarItem .link {
   display: block;
-  padding: 3px 8px;
-  margin: 1px 0;
+  padding: 4px 8px;
+  margin: 2px 0;
   color: var(--vp-c-text-2);
   text-decoration: none;
-  border-radius: 4px;
-  border-left: 2px solid transparent;
+  border-radius: 7px;
+  border-left: none;
+  font-size: 14px;
+  line-height: 1.4;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  transition: color 0.15s, background 0.15s;
 }
+/* 页面项/目录项一律不加粗：靠颜色深浅与选中胶囊区分层级（加粗只留给大分类）。
+   左栏链接外还有 .item 包裹层，故用后代选择器 .link 而非 > .link。 */
+.escah-outline-list > .escah-ol-item > a,
+.VPSidebar .VPSidebarItem.level-1 .link { font-weight: 400; color: var(--vp-c-text-1); }
+.escah-outline-list .escah-outline-list > .escah-ol-item > a,
+.VPSidebar .VPSidebarItem.level-2 .link,
+.VPSidebar .VPSidebarItem.level-3 .link { color: var(--vp-c-text-2); }
+/* 左栏链接内部还有 .text 包裹层，颜色继承父级、清除 VitePress 默认内距 */
+.VPSidebar .VPSidebarItem .link .text {
+  color: inherit !important;        /* 必须 !important：否则会被 VitePress scoped 的 .text 颜色盖掉 */
+  font-weight: inherit !important;  /* 字重同样继承父级 .link，与右栏条目一致（否则默认 500 盖掉 600） */
+  padding: 0 !important;
+  line-height: 1.4 !important;
+}
+.VPSidebar .VPSidebarItem.is-active > .link .text { color: inherit !important; font-weight: inherit !important; }
 
 /* ========== 搜索冷加载提示（索引懒加载空窗期）[搜索功能已禁用] ========== */
 /* .VPLocalSearchBox.escah-search-loading .results::before {
@@ -2351,15 +2483,15 @@
   color: var(--vp-c-text-2);
   font-size: 14px;
 } */
-.escah-ol-item > a:hover {
-  color: var(--vp-c-text-1);
-  background: var(--vp-c-default-soft);
-}
-.escah-ol-item > a.active {
+/* 当前项/悬停共用同一胶囊底色（两侧共享） */
+.escah-ol-item > a:hover,
+.escah-ol-item > a.active,
+.VPSidebar .VPSidebarItem .link:hover,
+.VPSidebar .VPSidebarItem.is-active > .link {
   color: var(--vp-c-brand-1);
-  border-left-color: var(--vp-c-brand-1);
-  font-weight: 600;
+  background: var(--vp-c-brand-soft);
 }
+/* 当前项不加粗，仅靠浅紫胶囊 + 强调色区分 */
 
 /* ========== 页内表格目录（bedroom-scenes 等：标题已在表格前，仅注入跳转目录） ========== */
 .escah-table-toc {
@@ -2497,3 +2629,414 @@
   /* 手机只留两个开关之间那根线，左右外框的线撤掉 */
   .escah-header-switches .switch-sep { display: block; margin: 0 4px; }
 }
+
+/* ==========================================================================
+   仿 GF2 本地 Wiki 布局改造（2026-12-17）
+   - 宽屏（≥1700px）：正文固定 1200px 居中，左侧栏/右侧目录对称悬浮成卡片，
+     顶栏导航链接左对齐、语言/明暗开关右对齐。
+   - 页脚：切换站点 / GitHub / 版本号（见 Layout.vue #layout-bottom）。
+   - 标准宽度切换按钮已从顶栏删除（宽度固定）。
+   ========================================================================== */
+
+/* ---- 宽屏对称悬浮布局 ---- */
+@media (min-width: 1700px) {
+  :root {
+    /* 面板加宽到 232px（196 装不下 VitePress .group 的 208px 内容，撑出横滚），
+       与正文间距严格按 GF2：源码 (100vw−1240)/2−208 +196 +正文 padding20 = 32px */
+    --escah-doc-width: 1200px;
+    --escah-float-width: 232px;
+    --escah-float-gap: 32px;
+  }
+
+  /* VPContent 不再为固定侧栏预留左侧空间；正文由 .container 自己居中 */
+  .VPContent.has-sidebar {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .VPDoc .container {
+    max-width: var(--escah-doc-width) !important;
+  }
+  /* 可见正文就是 1200px：去掉 VitePress 默认的左右各 32px 内边距，
+     否则容器虽 1200、正文实得 1136，显得左右不对称。 */
+  .VPDoc .content {
+    max-width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .VPDoc.has-aside .content-container {
+    max-width: 100% !important;
+  }
+
+  /* 左侧导航栏：完全照抄 GF2 .toc —— 固定悬浮、196px、白卡、细边框、blur */
+  .VPSidebar {
+    /* 用 50% 而非 100vw：100vw 含滚动条宽（15px），会把两侧间距算歪成 5/19px；
+       50% 相对布局视口，配合 12px gap 得到与正文左右各 12px 的对称间距（GF2 同款）。 */
+    left: calc(50% - var(--escah-doc-width) / 2 - var(--escah-float-gap) - var(--escah-float-width)) !important;
+    width: var(--escah-float-width) !important;
+    padding: 0 10px !important;
+    top: 82px !important;
+    bottom: auto !important;
+    height: auto !important;
+    max-height: calc(100vh - 104px) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    /* 让 .VPSidebar 自身滚动：overlayScrollbar.ts 绑定的 host 就是它，
+       悬停淡入滑块才会生效；原生条已被全局规则隐藏。
+       若改成内部 .nav 滚动，则原生条常显且自绘滑块消失。 */
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    border: 1px solid #dfe5f0 !important;
+    border-radius: 10px !important;
+    background: var(--escah-chrome-bg) !important;
+    backdrop-filter: blur(6px) !important;
+    box-shadow: 0 6px 18px rgba(25, 35, 70, 0.12) !important;
+    transform: none !important;
+  }
+  .dark .VPSidebar {
+    background: var(--escah-chrome-bg) !important;
+    border-color: var(--escah-border) !important;
+  }
+  /* 悬浮卡片的 sticky curtain 失去意义，隐藏 */
+  .VPSidebar .curtain { display: none !important; }
+  /* 右侧目录卡同样要隐藏 curtain：VitePress 的 .aside-curtain 是
+     fixed 在底部、高 32px、z-index:10 的遮罩，悬浮卡里会盖住目录下半截
+     （截图里「目录」文字下半被挡只剩 2/3）。 */
+  .VPDoc .aside-curtain { display: none !important; }
+  /* GF2 .toc nav：flex 列、gap 2px、内部 6px 留白、自身滚动 */
+  /* VitePress 的 .group 固定按 sidebar 原始宽度算（比本卡宽 40px），
+     会把内容顶出卡片右缘、触发横向溢出；强制占满卡片内宽即可。 */
+  .VPSidebar > .nav > .group { width: 100% !important; box-sizing: border-box !important; }
+  .VPSidebar > .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0 !important;
+    flex: none !important;
+    /* 不滚动：滚动交给 .VPSidebar，配合悬停滑块；原生条已全局隐藏 */
+    overflow: visible !important;
+    padding: 6px !important;
+  }
+  /* ===== 统一两栏行距（关键）：清零 VitePress 给侧栏的所有纵向 padding/margin =====
+     右栏 .escah-ol-item > a 是 28px 高 + 2px margin => 行距 30px。
+     左栏必须逐项清零下面这些 VitePress 默认值，否则每个 level-0 组多 24px、
+     分组头再各带 margin/padding，导致左栏明显更松。 */
+  .VPSidebar .VPSidebarItem,
+  .VPSidebar .VPSidebarItem.level-0,
+  .VPSidebar .VPSidebarItem.collapsed.level-0 {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  /* 层级缩进：保留 VitePress 的子级左侧留白（之前被一并清零导致同级标题不缩进） */
+  .VPSidebar .VPSidebarItem .items { padding-left: 14px !important; margin: 0 !important; }
+  /* 分组头也压成与右栏逐项相同的 30px 行距（28 + 折叠 margin 2） */
+  .VPSidebar .VPSidebarItem.collapsible > .item {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 4px 8px !important;
+    margin: 1px 0 !important;
+  }
+  .VPSidebar .VPSidebarItem .link {
+    height: 28px !important;
+    min-height: 28px !important;
+    /* 右栏兄弟 margin 会折叠成 2px，左栏被 .item 包裹不折叠；
+       这里用 1px 让两者行距都等于 30px（28 + 2）。 */
+    margin: 1px 0 !important;
+    padding: 4px 8px !important;
+  }
+  /* 长标题（如 SandBox/道具价值速查表）单行省略号，不换行撑高行距
+     （GF2 .toc a: white-space:nowrap / overflow:hidden / text-overflow:ellipsis） */
+  .VPSidebar .VPSidebarItem .link .text,
+  .VPSidebar .VPSidebarItem .item .text {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  /* .link 外的 .item 包裹层在全局有 padding-top/bottom:2px（第1617行），
+     会让每行多 4px；宽屏模式下清零，使左栏行距与右栏一致。
+     另外像「SSR | SR | R」这类 level-2 纯文本节点没有 .link，只有 .item，
+     必须一起设成 28px，否则它那一格高度不同、上下行距被撑开。 */
+  /* 包裹层 .item 只清 padding，不设固定 height（里面有 .link，定高会挤压） */
+  .VPSidebar .VPSidebarItem .item {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  /* 纯文本行（如 level-2 的「SSR | SR | R」，没有 .link 只有 .item）单独补齐高度 */
+  .VPSidebar .VPSidebarItem:not(.collapsible) > .item:not(:has(.link)) {
+    padding: 4px 8px !important;
+    height: 28px !important;
+    margin: 1px 0 !important;
+  }
+  /* _SB_DIV 分隔线：GF2 目录卡没有多余留白，压到最小 */
+  .VPSidebar .VPSidebarItem a[href$="__SB_DIV__"] {
+    height: 1px !important;
+    min-height: 1px !important;
+    margin: 2px 4px !important;
+    padding: 0 !important;
+  }
+  /* 分组头（.item 是折叠按钮）不高亮背景，避免与页面链接的当前项胶囊
+     叠出「两种底色」；当前页高亮只落在真正的链接 .link 上（见文件末统一块）。 */
+
+  /* 右侧目录：与左侧 .toc 完全同款（GF2 .toc 方案） */
+  .VPDoc .aside {
+    position: fixed !important;
+    top: 82px !important;
+    bottom: auto !important;
+    left: calc(50% + var(--escah-doc-width) / 2 + var(--escah-float-gap)) !important;
+    width: var(--escah-float-width) !important;
+    max-width: var(--escah-float-width) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    flex: none !important;
+    order: 0 !important;
+    z-index: 30;
+  }
+  .VPDoc .aside-container {
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(100vh - 104px) !important;
+    padding: 0 10px !important;
+    overflow: hidden !important;
+    border: 1px solid #dfe5f0 !important;
+    border-radius: 10px !important;
+    background: var(--escah-chrome-bg) !important;
+    backdrop-filter: blur(6px) !important;
+    box-shadow: 0 6px 18px rgba(25, 35, 70, 0.12) !important;
+  }
+  .dark .VPDoc .aside-container {
+    background: var(--escah-chrome-bg) !important;
+    border-color: var(--escah-border) !important;
+  }
+  .VPDoc .aside-content { min-height: 0 !important; padding-bottom: 0 !important; }
+  .VPDocAside { display: block !important; }
+  .escah-doc-outline {
+    position: static !important;
+    top: auto !important;
+    max-height: calc(100vh - 104px - 52px) !important;
+    padding: 6px 0 8px !important;
+    overflow-y: auto !important;
+  }
+  /* 没有目录内容的页面（如首页）不显示空的右侧白卡 */
+  .VPDoc .aside:not(:has(.escah-doc-outline)) { display: none !important; }
+
+  /* 收起侧栏/目录：向上折叠，只留栏头标题那一条（宽度不变，高度收到约 54px）。
+     不再向侧面收成 56px 空窄条——那种窄条什么都没有、没有意义。 */
+  /* 覆盖第1613行「.escah-toc-collapsed .VPDocAside{display:none}」——
+     那会把整个目录连标题一起隐藏，宽屏向上收起必须保留标题栏 */
+  .escah-toc-collapsed .VPDoc .VPDocAside { display: block !important; }
+  .escah-nav-collapsed .VPSidebar,
+  .escah-toc-collapsed .VPDoc .aside {
+    /* 抵消第1608行的 translateX(-100%)：宽屏是向上折叠、原地留标题条，不向侧面滑走 */
+    transform: none !important;
+    /* 收起后不再占 232px 全宽：132px 刚好放下「全站页面」4字 + 箭头且两侧留白居中 */
+    width: 132px !important;
+    max-width: 132px !important;
+    min-width: 132px !important;
+    height: 54px !important;
+    max-height: 54px !important;
+    min-height: 54px !important;
+    bottom: auto !important;
+    overflow: hidden !important;
+    /* 收起态与展开态同一底色变量，明暗一致 */
+    background: var(--escah-chrome-bg) !important;
+  }
+  /* 收起的目录与左栏镜像对称：左栏收起后 x=89..221、距正文左缘 353 为 132px；
+     右栏收起也距正文右缘 1553 为 132px → x = 1553 + 132 = 1685。 */
+  .escah-toc-collapsed .VPDoc .aside {
+    left: calc(50% + var(--escah-doc-width) / 2 + var(--escah-float-gap) + 100px) !important;
+  }
+  /* 暗色折叠底色同样走 chrome 变量（已在 .dark 里定义），不再写死 rgba */
+  /* 收起时绝不改 left：文字显示位置必须与展开时完全一致，否则视觉跳动。
+     只收窄宽度、收低高度，left 仍用展开时的 50% 定位公式。 */
+  .escah-toc-collapsed .VPDoc .aside-container {
+    height: 54px !important;
+    max-height: 54px !important;
+    overflow: hidden !important;
+  }
+  /* 内容向上折起：只隐藏列表/分组，保留标题栏与其右侧展开箭头。
+     垂直居中关键：54px 卡 = 52px 标题 + 2px 上下边框。
+     展开时 .nav/.escah-doc-outline 有 6px 上内边距，会把 52px 标题顶出卡片下缘
+     被裁切、看着不居中；收起时只去掉纵向内边距，横向 6px/8px 保留，
+     这样文字 x 坐标与展开时完全一致、不跳动。 */
+  .escah-nav-collapsed .VPSidebar > .nav { padding: 0 6px !important; }
+  .escah-toc-collapsed .escah-doc-outline { padding: 0 !important; }
+  /* 编译后侧栏分组的类名是 .group（不是 .VPSidebarGroup）——写错导致收起后
+     内容仍占位、scrollHeight 758 > clientHeight 52，鼠标移上去就冒出滚动条。 */
+  .escah-nav-collapsed .VPSidebar > .nav > .group { display: none !important; }
+  .escah-toc-collapsed .escah-doc-outline > .escah-outline-list { display: none !important; }
+  /* 必须各自限定到所属栏：用通用类名会让「收起左栏」也把右栏标题居中、
+     右栏箭头跟着跳（用户看到的箭头左右乱跑）。 */
+  .escah-nav-collapsed .VPSidebar .escah-panel-title,
+  .escah-toc-collapsed .escah-doc-outline-title {
+    border-bottom: none !important;
+    margin: 0 !important;
+    /* 收起态窄卡：文字+箭头作为一组水平居中（展开时箭头靠右） */
+    justify-content: center !important;
+    gap: 8px;
+  }
+  .escah-nav-collapsed .VPSidebar .escah-panel-collapse-ico,
+  .escah-toc-collapsed .escah-doc-outline-title .escah-panel-collapse-ico { margin-left: 0 !important; }
+
+  /* 页脚收进正文 1200px 列，避免横穿左右悬浮栏下方。
+     #layout-bottom 是 .Layout(flex column) 的 flex item，margin:auto 会让它
+     收缩成内容宽，故显式给 width 并 align-self:center。 */
+  .escah-site-footer {
+    width: var(--escah-doc-width) !important;
+    flex: none !important;              /* flex-basis 会变成纵向高度，绝不能写 1200px */
+    align-self: center !important;
+    margin: 12px 0 24px !important;
+    background: var(--vp-c-bg-soft) !important;
+    border: 1px solid var(--escah-border) !important;
+    border-radius: 12px !important;     /* 与正文卡片/meta-bar 同弧度 */
+    /* 页脚内容（GitHub+版本号 / 站点切换）两行居中 */
+    justify-content: center !important;
+    box-shadow: 0 4px 14px rgba(25, 30, 60, 0.05) !important;
+  }
+
+  /* 顶栏与正文同宽：VitePress 默认 .container 铺满视口（1905px），
+     这里收进 1200px 正文列；站名取消绝对定位，logo+链接落在正文左缘、
+     语言/明暗开关靠右缘（与 GF2 的 .topbar-in 对齐方式一致）。 */
+  .VPNavBar.has-sidebar .wrapper { padding: 0 !important; }
+  /* 与正文 .VPDoc .content 的 32px 左右内边距保持一致，
+     使「顶栏 logo/链接」与「正文卡片」的左边缘严格对齐（GF2 同款对齐）。 */
+  .VPNavBar.has-sidebar .container {
+    max-width: var(--escah-doc-width) !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* 分隔线整行贯通：VitePress 默认给 .divider 加了 sidebar 宽度的左 padding，
+     导致线从 logo 后面才出现；宽屏下取消，全宽一条线 */
+  .VPNavBar.has-sidebar .divider { padding-left: 0 !important; }
+  .VPNavBar .divider-line { background-color: var(--escah-border) !important; }
+  /* 站名 <a class=title> 自带一条 1px border-bottom，只覆盖 logo 那一段，
+     和整行分隔线错开 1px、看起来粗细不一；去掉它，全站只留 .divider-line 一条 */
+  .VPNavBarTitle .title { border-bottom: none !important; }
+  .VPNavBar.has-sidebar .title {
+    position: static !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    width: auto !important;
+  }
+  .VPNavBar.has-sidebar .content {
+    /* GF2 .topbar-in{gap:22px}：站名与第一个导航项之间要有 22px，
+       否则「Wiki首页」贴在一起；链接之间仍是 4px（.menu gap）。 */
+    padding-left: 22px !important;
+    padding-right: 0 !important;
+  }
+}
+
+/* ---- 顶栏：所有桌面宽度都左对齐导航链接、右对齐语言/明暗开关 ---- */
+/* 搜索已禁用（占位 input 仍 flex-grow:1 吃掉大段宽度），显式隐藏，
+   否则导航链接被推到中间；隐藏后链接左对齐、语言/明暗开关靠 margin-left:auto 右对齐。
+   这段与宽度无关，必须放在 ≥1700 块之外，保证 1280–1699 也是左对齐。 */
+@media (min-width: 960px) {
+  .VPNavBarSearch { display: none !important; }
+  .VPNavBar .content-body { justify-content: flex-start !important; gap: 6px; }
+  .escah-header-switches { margin-left: auto !important; }
+
+  /* GF2 顶栏导航：链接内距 7px/14px、圆角 9px；当前项是紫色胶囊白字 */
+  .VPNavBar .VPNavBarMenu { gap: 4px; }
+  .VPNavBar .VPNavBarMenuLink {
+    padding: 7px 14px;
+    border-radius: 9px;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: color 0.15s, background 0.15s;
+  }
+  .VPNavBar .VPNavBarMenuLink:hover {
+    background: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+  }
+  .VPNavBar .VPNavBarMenuLink.active {
+    background: var(--vp-c-brand-1);
+    color: #ffffff;
+  }
+}
+
+/* ---- 卡片式正文：仿 GF2 .panel，每个 h2 一节包成一张白卡（2026-12-17）----
+   由 MirrorContent.wrapIntoPanels() 运行时把 h2 + 后续节点包进 .escah-panel。
+   不加数字序号，忠于原站章节名；每张卡白底、细边框、圆角、淡阴影。 */
+.vp-doc .mirror-content > .escah-panel {
+  background: var(--vp-c-bg-soft);
+  border: 1px solid var(--escah-border);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(25, 30, 60, 0.06);
+  padding: 20px 22px;
+  margin: 18px 0;
+}
+.vp-doc .mirror-content > .escah-panel-head { padding: 16px 22px; }
+/* 卡片内的 h2 作为节标题：取消整块渐变底，用简洁标题（恢复上一版方案） */
+.vp-doc .mirror-content > .escah-panel > h2 {
+  margin: 0 0 14px;
+  padding: 0 0 10px;
+  border: none;
+  border-bottom: 1px solid var(--escah-border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 18px;
+}
+.vp-doc .mirror-content > .escah-panel > h2::before { content: none; }
+
+/* ==========================================================================
+   左右悬浮卡样式统一（2026-12-17 用户要求「左右样式做成一样」）
+   两块卡都按 GF2「目录」卡片：标题加粗+下分隔线、一级加粗深色、二级缩进浅灰、
+   当前项浅紫胶囊高亮。左侧全站页面树与右侧页内目录共用同一套视觉规则。
+   ========================================================================== */
+
+/* 两侧卡标题栏：整条可点击收起/展开；标题文字 + 右侧箭头严格垂直居中。
+   去掉了旧的 padding-bottom:3px（会让 14px 文字相对 52px 行框上偏）。 */
+.escah-panel-title,
+.escah-doc-outline-title {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  line-height: 52px;
+  margin: 0 0 2px;
+  padding: 0 8px !important;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  color: var(--vp-c-text-1);
+  border-bottom: 1px solid var(--escah-border);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+}
+.escah-panel-title:hover,
+.escah-doc-outline-title:hover { background: var(--vp-c-brand-soft); }
+.escah-panel-title:focus-visible,
+.escah-doc-outline-title:focus-visible { outline: 2px solid var(--vp-c-brand-1); outline-offset: -2px; }
+.dark .escah-panel-title,
+.dark .escah-doc-outline-title { color: var(--escah-chrome-text); }
+/* 箭头用 CSS 边框画（不再用 ‹/› 字形——那字符在字体里偏下、旋转后看着更歪），
+   16×16 -flex 居中容器 + 7px 方块旋转 45°，几何中心严格对齐文字中心。 */
+.escah-panel-collapse-ico {
+  margin-left: auto;
+  flex: none;
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+.escah-panel-collapse-ico::after {
+  content: "";
+  position: absolute;
+  /* 7px 方块旋转 45°：中心应落在 16px 容器正中 (8,8)，
+     故 top/left = 8 − 7/2 = 4.5px；之前 top:3px left:4px 让箭头偏上 1.5px。 */
+  top: 4.5px; left: 4.5px;
+  width: 7px; height: 7px;
+  border-right: 2px solid var(--vp-c-text-2);
+  border-bottom: 2px solid var(--vp-c-text-2);
+  transform: rotate(-45deg);   /* 指向右 › */
+  transition: transform 0.2s;
+}
+.dark .escah-panel-collapse-ico::after { border-color: var(--escah-chrome-text); }
+/* 收起态箭头反向（左栏朝右、右栏朝左），表示点击会展开 */
+.escah-panel-collapse-ico.is-collapsed::after { transform: rotate(135deg); }
+/* 右栏展开态朝左 ‹，收起态朝右 ›（与左栏相反） */
+.escah-panel-collapse-ico.is-left::after { transform: rotate(135deg); }
+.escah-panel-collapse-ico.is-left.is-collapsed::after { transform: rotate(-45deg); }
+
+/* 左侧条目样式已并入上面「左右共用」的唯一规则块，此处不再重复定义。 */
+

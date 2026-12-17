@@ -45,7 +45,7 @@ function down() {
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(233, 30, 99, 0.32);
+  box-shadow: 0 4px 14px rgba(90, 75, 214, 0.32);
   transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
   display: flex;
   align-items: center;
@@ -53,7 +53,7 @@ function down() {
 }
 .escah-sb:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(233, 30, 99, 0.45);
+  box-shadow: 0 6px 18px rgba(90, 75, 214, 0.45);
 }
 .escah-sb:active {
   transform: translateY(0);

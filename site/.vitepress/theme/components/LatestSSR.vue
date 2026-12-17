@@ -41,23 +41,25 @@ function secondaryName(it: LatestItem): string {
 function activateCard(e: KeyboardEvent): void {
   if (e.key !== 'Enter' && e.key !== ' ' && e.key !== 'Spacebar') return
   e.preventDefault()
-  ;(e.currentTarget as HTMLElement).click()
+  // 卡片本身不再挂 data-char（避免整张卡片都触发浮窗），键盘触发点到头像/名字上
+  const trigger = (e.currentTarget as HTMLElement).querySelector<HTMLElement>('[data-char]')
+  trigger?.click()
 }
 </script>
 
 <template>
   <nav v-if="items.length" class="latest-ssr" :aria-label="label">
-    <!-- 与正文角色名/头像同一套方案：打 data-char，由全局委托负责悬停预览与点击固定浮窗 -->
+    <!-- 只有头像与名字挂 data-char（由全局委托负责悬停预览与点击固定浮窗），
+         卡片空白/日期区域不再触发浮窗 -->
     <div
       v-for="it in items"
       :key="it.name"
       class="latest-ssr-card"
       role="button"
       tabindex="0"
-      :data-char="it.name"
       @keydown="activateCard"
     >
-      <span class="latest-ssr-avatar">
+      <span class="latest-ssr-avatar" :data-char="it.name">
         <img
           v-if="it.icon"
           :src="avatarSrc(it.icon)"
@@ -70,8 +72,8 @@ function activateCard(e: KeyboardEvent): void {
         <span v-else class="latest-ssr-fallback">{{ it.name.slice(0, 1) }}</span>
       </span>
       <span class="latest-ssr-names">
-        <span class="latest-ssr-name">{{ primaryName(it) }}</span>
-        <span v-if="secondaryName(it)" class="latest-ssr-ja">{{ secondaryName(it) }}</span>
+        <span class="latest-ssr-name" :data-char="it.name">{{ primaryName(it) }}</span>
+        <span v-if="secondaryName(it)" class="latest-ssr-ja" :data-char="it.name">{{ secondaryName(it) }}</span>
         <time v-if="it.date" class="latest-ssr-date" :datetime="it.date">{{ it.date }}</time>
       </span>
     </div>

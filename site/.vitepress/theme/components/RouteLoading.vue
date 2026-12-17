@@ -104,7 +104,7 @@ onUnmounted(clearTimers)
   position: relative;
   height: 5px;
   overflow: hidden;
-  background: rgba(233, 30, 99, 0.16);
+  background: rgba(90, 75, 214, 0.16);
 }
 .escah-route-loading-bar span {
   position: absolute;
@@ -115,9 +115,9 @@ onUnmounted(clearTimers)
   border-radius: 0 3px 3px 0;
   background: linear-gradient(
     90deg,
-    rgba(233, 30, 99, 0) 0%,
-    var(--escah-pink, #e91e63) 50%,
-    rgba(233, 30, 99, 0) 100%
+    rgba(90, 75, 214, 0) 0%,
+    var(--escah-pink, #5a4bd6) 50%,
+    rgba(90, 75, 214, 0) 100%
   );
   animation: escahRouteSlide 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -144,10 +144,10 @@ onUnmounted(clearTimers)
   line-height: 1.2;
   color: var(--vp-c-text-1);
   background: var(--vp-c-bg-soft);
-  border: 2px solid var(--escah-pink, #e91e63);
+  border: 2px solid var(--escah-pink, #5a4bd6);
   box-shadow:
     0 10px 30px rgba(0, 0, 0, 0.18),
-    0 0 0 4px rgba(233, 30, 99, 0.12);
+    0 0 0 4px rgba(90, 75, 214, 0.12);
   animation: escahRoutePop 0.22s ease-out;
 }
 @keyframes escahRoutePop {
@@ -164,7 +164,7 @@ onUnmounted(clearTimers)
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 3px solid var(--escah-pink, #e91e63);
+  border: 3px solid var(--escah-pink, #5a4bd6);
   border-top-color: transparent;
   animation: escahRouteSpin 0.8s linear infinite;
 }

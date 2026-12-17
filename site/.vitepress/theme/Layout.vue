@@ -18,6 +18,7 @@ import { useI18n } from './i18n'
 import { uiPrefs, applyUiClasses } from './uiPrefs'
 import { initMobileUX, refreshMobileUX } from './mobileUX'
 import { initAnimMedia, refreshAnimMedia, playAnimImage } from './animMedia'
+import { initImgNatural, refreshImgNatural } from './imgNatural'
 import { initLangScroll, restoreLangScroll } from './langScroll'
 import { initOverlayScrollbars, refreshOverlayScrollbars } from './overlayScrollbar'
 
@@ -79,6 +80,8 @@ onMounted(() => {
   initMobileUX()
   // 动图海报优先：鼠标设备进视口自动播放，触屏点按才播
   initAnimMedia()
+  // 正文图片不放大超过原图（避免 width 属性大于实际像素时被拉糊）
+  initImgNatural()
   // 语言切换后回到「同一处内容」（中/日页结构同源，按标题序号对齐，见 langScroll.ts）
   initLangScroll()
   // 侧栏 / 目录的悬停淡入滚动条（原生滚动条无法做过渡，见 overlayScrollbar.ts）
@@ -86,6 +89,7 @@ onMounted(() => {
   // v-html 正文可能晚于 Layout 挂载落地，下一拍再扫一次
   nextTick(() => {
     refreshAnimMedia()
+    refreshImgNatural()
     stabilizeQQNav()
     localizeThemeSwitch()
     pinTitleLang()
@@ -114,6 +118,7 @@ watch(
     nextTick(() => {
       refreshMobileUX()
       refreshAnimMedia()
+      refreshImgNatural()
       stabilizeQQNav()
       // 语言切换（同 slug 换 /zh ↔ /ja）后恢复阅读位置；普通跳转不受影响
       restoreLangScroll(path)
@@ -235,44 +240,41 @@ function stabilizeQQNav() {
       <!-- 搜索功能已禁用 <VPNavBarSearch /> -->
     </template>
     <template #nav-bar-content-after>
-      <div class="escah-nav-controls">
-        <button
-          class="escah-ctrl-btn"
-          :data-short="uiPrefs.ultraWide ? '超宽' : '标准'"
-          :title="uiPrefs.ultraWide ? '切换为标准宽度' : '切换为超宽模式'"
-          @click="uiPrefs.ultraWide = !uiPrefs.ultraWide"
-        >
-          {{ uiPrefs.ultraWide ? '超宽' : '标准' }}宽度
-        </button>
-        <button
-          class="escah-ctrl-btn"
-          data-short="侧栏"
-          :title="uiPrefs.navCollapsed ? '展开左侧导航栏' : '收起左侧导航栏'"
-          @click="uiPrefs.navCollapsed = !uiPrefs.navCollapsed"
-        >
-          {{ uiPrefs.navCollapsed ? '展开侧栏' : '收起侧栏' }}
-        </button>
-        <button
-          class="escah-ctrl-btn"
-          data-short="目录"
-          :title="uiPrefs.tocCollapsed ? '展开右侧目录栏' : '收起右侧目录栏'"
-          @click="uiPrefs.tocCollapsed = !uiPrefs.tocCollapsed"
-        >
-          {{ uiPrefs.tocCollapsed ? '展开目录' : '收起目录' }}
-        </button>
-        <SiteAccessSwitch :gh-link="ghLink" />
-      </div>
-      <!-- 语言开关独立于 .escah-nav-controls：后者 ≤960px 会整组隐藏，
-           但手机上也需要一键切换语言（原版语言入口在抽屉里，要点两下）。 -->
-      <!-- 两个开关包在一组里，组件之间用竖线分隔：|菜单|语言|明暗| -->
+      <!-- 仿 GF2 本地 Wiki 顶栏：只保留语言 / 明暗两个开关并右对齐；
+           导航链接（首页/官方帮助中心/角色一览/原WiKi站点）由 config.ts 的 nav 渲染在左侧；
+           「标准宽度」「收起侧栏」「收起目录」「切换站点/GitHub/版本号」已从顶栏移除，
+           分别改为：固定正文宽度、点击左右栏标题收起/展开、切换站点/GitHub/版本号进页脚。 -->
+      <!-- 两个开关包在一组里，组件之间用竖线分隔：|语言|明暗| -->
       <div class="escah-header-switches">
         <LangToggle />
         <span class="switch-sep" aria-hidden="true"></span>
         <ThemeToggle />
       </div>
     </template>
+    <template #layout-bottom>
+      <!-- 切换站点（GH/CF Pages）、GitHub 仓库图标、前端版本号统一放到页脚 -->
+      <footer class="escah-site-footer">
+        <SiteAccessSwitch :gh-link="ghLink" />
+      </footer>
+    </template>
     <template #doc-bottom>
       <MetaBar />
+    </template>
+    <template #sidebar-nav-before>
+      <!-- 左侧悬浮卡标题栏：整条可点击收起/展开（GF2 目录卡样式） -->
+      <div
+        class="escah-panel-title"
+        role="button"
+        tabindex="0"
+        :lang="lang.startsWith('zh') ? 'zh-CN' : 'ja'"
+        :title="uiPrefs.navCollapsed ? '展开左侧导航栏' : '收起左侧导航栏'"
+        @click="uiPrefs.navCollapsed = !uiPrefs.navCollapsed"
+        @keydown.enter="uiPrefs.navCollapsed = !uiPrefs.navCollapsed"
+        @keydown.space.prevent="uiPrefs.navCollapsed = !uiPrefs.navCollapsed"
+      >
+        <span class="escah-panel-title-text">{{ lang.startsWith('zh') ? '全站页面' : 'ページ一覧' }}</span>
+        <span class="escah-panel-collapse-ico" :class="{ 'is-collapsed': uiPrefs.navCollapsed }" aria-hidden="true"></span>
+      </div>
     </template>
     <template #aside-top>
       <DocOutline />
@@ -333,9 +335,22 @@ function stabilizeQQNav() {
   border-radius: 999px; font-weight: 600; text-decoration: none;
   transition: transform 0.15s, box-shadow 0.15s;
 }
-.home-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233, 30, 99, 0.35); }
+.home-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(90, 75, 214, 0.35); }
 /* 暗色：404 继续用渐变标题/按钮，只把光晕压暗 */
 .dark .home-btn:hover {
-  box-shadow: 0 8px 24px rgba(125, 36, 72, 0.45);
+  box-shadow: 0 8px 24px rgba(90, 75, 214, 0.45);
+}
+
+/* ===== 页脚：切换站点 / GitHub / 版本号（从顶栏移入） ===== */
+.escah-site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  margin-top: 8px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--escah-border);
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
 }
 </style>

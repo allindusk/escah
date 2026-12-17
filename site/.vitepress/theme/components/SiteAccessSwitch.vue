@@ -57,45 +57,65 @@ function onChange(e: Event) {
 
 <template>
   <span v-if="options.length > 1" class="site-access-wrap">
-    <select
-      class="escah-ctrl-btn site-access-switch"
-      :value="current"
-      title="切换站点访问方式（GitHub Pages / Cloudflare Pages 两个镜像内容一致，哪个打开快就用哪个）"
-      @change="onChange"
-    >
-      <option v-for="o in options" :key="o.key" :value="o.key">{{ o.label }}</option>
-    </select>
-    <span class="site-help" tabindex="0" role="img" aria-label="站点说明">❓
-      <span class="site-help-tip">
-        <strong>为什么要切换站点？</strong><br />
-        <b>GitHub Pages</b>：与代码仓库同源、稳定可靠；但国内访问可能偏慢、缓存刷新偶有延迟。<br />
-        <b>Cloudflare Pages</b>：全球 CDN 更快、地址更短（根路径）；但个别网络可能受限。<br />
-        两个镜像内容完全一致，哪个打开快就用哪个。
+    <!-- 两行居中：上为 GitHub 图标 + 版本号 -->
+    <span class="site-access-right">
+      <a
+        v-if="ghLink"
+        class="escah-ctrl-btn escah-gh-link"
+        :href="ghLink"
+        target="_blank"
+        rel="noopener noreferrer"
+        title="GitHub 仓库"
+        aria-label="GitHub 仓库"
+      >
+        <svg class="escah-gh-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"
+            fill="currentColor"
+          />
+        </svg>
+      </a>
+      <span class="site-version" :title="'站点前端版本 ' + SITE_VERSION">v{{ SITE_VERSION }}</span>
+    </span>
+    <!-- 下为切换站点（含说明） -->
+    <span class="site-access-center">
+      <select
+        class="escah-ctrl-btn site-access-switch"
+        :value="current"
+        title="切换站点访问方式（GitHub Pages / Cloudflare Pages 两个镜像内容一致，哪个打开快就用哪个）"
+        @change="onChange"
+      >
+        <option v-for="o in options" :key="o.key" :value="o.key">{{ o.label }}</option>
+      </select>
+      <span class="site-help" tabindex="0" role="img" aria-label="站点说明">❓
+        <span class="site-help-tip">
+          <strong>为什么要切换站点？</strong><br />
+          <b>GitHub Pages</b>：与代码仓库同源、稳定可靠；但国内访问可能偏慢、缓存刷新偶有延迟。<br />
+          <b>Cloudflare Pages</b>：全球 CDN 更快、地址更短（根路径）；但个别网络可能受限。<br />
+          两个镜像内容完全一致，哪个打开快就用哪个。
+        </span>
       </span>
     </span>
-    <a
-      v-if="ghLink"
-      class="escah-ctrl-btn escah-gh-link"
-      :href="ghLink"
-      target="_blank"
-      rel="noopener noreferrer"
-      title="GitHub 仓库"
-      aria-label="GitHub 仓库"
-    >
-      <svg class="escah-gh-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"
-          fill="currentColor"
-        />
-      </svg>
-    </a>
-    <span class="site-version" :title="'站点前端版本 ' + SITE_VERSION">v{{ SITE_VERSION }}</span>
   </span>
 </template>
 
 <style scoped>
 .site-access-wrap {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 4px;
+}
+/* 两行各自水平居中：上行 GitHub+版本号，下行站点切换+说明 */
+.site-access-center {
+  position: relative; /* 浮窗以此行为定位基准，跟随下拉+问号这一组 */
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.site-access-right {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -116,9 +136,14 @@ function onChange(e: Event) {
 }
 .site-help-tip {
   position: absolute;
-  top: calc(100% + 6px);
-  right: 0;
+  /* 向上弹出：页脚在文档最底部，向下弹会把文档撑高 200+px 形成大片空白；
+     以所在行（站点切换 + 问号）居中，避免锚到整条 footer 右缘跑偏/出屏 */
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
   width: 250px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
   padding: 8px 10px;
   background: var(--vp-c-bg-soft, #fff);
   border: 1px solid var(--vp-c-divider, #ddd);
@@ -145,14 +170,13 @@ function onChange(e: Event) {
   display: inline-flex;
   align-items: center;
   height: 28px;
-  padding: 0 8px;
+  padding: 0 4px;
   margin-left: 2px;
-  border-radius: 6px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
-  color: var(--vp-c-white, #fff);
-  background: var(--escah-grad, linear-gradient(135deg, #e91e63, #ff6f91));
+  color: var(--vp-c-text-2);
+  background: none;
   letter-spacing: 0.3px;
   user-select: none;
   cursor: default;

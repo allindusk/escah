@@ -2,8 +2,8 @@ import { defineConfig } from 'vitepress'
 import sidebarJa from './generated/sidebar.ja.json'
 import sidebarZh from './generated/sidebar.zh.json'
 import { fileURLToPath } from 'node:url'
-import { dirname, resolve } from 'node:path'
-import { existsSync, readFileSync } from 'node:fs'
+import { dirname, resolve, sep } from 'node:path'
+import { existsSync, readFileSync, createReadStream, statSync } from 'node:fs'
 import { seoHead, seoTransformPageData, seoTransformHead, LOGO_PATH } from './seo'
 
 // 站点 base：GitHub Pages 为 /escah/，Cloudflare Pages 为 /（CI 用 BASE 环境变量区分）
@@ -181,8 +181,8 @@ const navZh = [
 // 首屏预置阅读布局：theme 的 JS 启动前先按 localStorage 里的偏好挂好 html 类，
 // 避免「先按默认宽度渲染、JS 启动后再切换」的闪烁。
 // 判定规则必须与 theme/uiPrefs.ts 的 DEFAULT / VER 保持一致：
-// 无存档、或存档版本 < 3（旧默认曾是超宽）→ 标准宽度；存档里明确 ultraWide:true → 超宽。
-const PREF_BOOT = `(function(){try{var s=localStorage.getItem('escah-ui-prefs');var p=s?JSON.parse(s):null;var el=document.documentElement;if(p&&Number(p.v)>=3&&p.ultraWide===true){el.classList.add('escah-ultrawide')}if(p){if(p.navCollapsed)el.classList.add('escah-nav-collapsed');if(p.tocCollapsed)el.classList.add('escah-toc-collapsed')}}catch(e){}})()`
+// 只恢复侧栏/目录收起偏好（标准/超宽切换已移除，正文宽度固定）。
+const PREF_BOOT = `(function(){try{var s=localStorage.getItem('escah-ui-prefs');var p=s?JSON.parse(s):null;var el=document.documentElement;if(p){if(p.navCollapsed)el.classList.add('escah-nav-collapsed');if(p.tocCollapsed)el.classList.add('escah-toc-collapsed')}}catch(e){}})()`
 
 // 手机 QQ（X5）顶栏兜底：X5 会把 `env(...)` / `calc(var(...) + env(...))` 判成非法值，
 // 且这种“计算时无效”会让后面那条 !important 的高度声明整体失效（不会回退到前一条 56px），
@@ -212,6 +212,49 @@ export default defineConfig({
         configureServer(server) {
           server.middlewares.use((req, res, next) => {
             const url = (req.url || '').split('?')[0]
+            // dev 启动时 Vite 会把 publicDir 文件列表缓存在内存；watch.ignored 里排除了
+            // **/public/img/**，于是 sync-site 在 dev 运行期间新增的图片不会进入清单，
+            // 请求会落到 VitePress 路由回退返回 index.html（页面显示裂图）。这里对 /img/
+            // 直接按磁盘实时读取，新图无需重启 dev。
+            if ((req.method === 'GET' || req.method === 'HEAD') && /\.(webp|png|jpe?g|gif|svg|avif|ico)$/i.test(url)) {
+              let rel = url
+              if (rel.startsWith(BASE)) rel = rel.slice(BASE.length)
+              else rel = rel.replace(/^\/+/, '')
+              if (rel.startsWith('img/')) {
+                let decoded = rel
+                try { decoded = decodeURIComponent(rel) } catch { /* 非法编码交给后续处理 */ }
+                const baseDir = resolve(process.cwd(), 'public', 'img')
+                const file = resolve(process.cwd(), 'public', decoded)
+                if ((file === baseDir || file.startsWith(baseDir + sep)) && existsSync(file)) {
+                  try {
+                    const st = statSync(file)
+                    if (st.isFile()) {
+                      const ext = decoded.slice(decoded.lastIndexOf('.') + 1).toLowerCase()
+                      const mime: Record<string, string> = {
+                        webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg',
+                        gif: 'image/gif', svg: 'image/svg+xml', avif: 'image/avif', ico: 'image/x-icon',
+                      }
+                      res.statusCode = 200
+                      res.setHeader('Content-Type', mime[ext] || 'application/octet-stream')
+                      res.setHeader('Content-Length', st.size)
+                      res.setHeader('Cache-Control', 'no-cache')
+                      res.setHeader('Last-Modified', st.mtime.toUTCString())
+                      if (req.method === 'HEAD') return res.end()
+                      const stream = createReadStream(file)
+                      stream.on('error', () => {
+                        if (!res.headersSent) {
+                          res.statusCode = 500
+                          res.removeHeader('Content-Length')
+                        }
+                        if (!res.writableEnded) res.end()
+                      })
+                      stream.pipe(res)
+                      return
+                    }
+                  } catch { /* 读取失败时回退到后续中间件 */ }
+                }
+              }
+            }
             if (url === '/favicon.ico' || url === `${BASE}favicon.ico`) {
               res.statusCode = 302
               res.setHeader('Location', LOGO_PATH)

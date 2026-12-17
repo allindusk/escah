@@ -214,7 +214,7 @@ export function seoHead(): HeadTag[] {
     ['meta', { name: 'robots', content: 'index,follow,max-image-preview:large,max-snippet:-1' }],
     ['meta', { name: 'applicable-device', content: 'pc,mobile' }],
     ['meta', { name: 'format-detection', content: 'telephone=no' }],
-    ['meta', { name: 'theme-color', content: '#e91e63' }],
+    ['meta', { name: 'theme-color', content: '#5a4bd6' }],
     ['meta', { property: 'og:site_name', content: SITE_NAME }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:image', content: OG_IMAGE }],
