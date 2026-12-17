@@ -5742,11 +5742,21 @@ def render_locale(slug: str, locale: str) -> str | None:
                 # 长词优先可避免 SR/R 钻进已包裹的 SSR 内部造成嵌套坏链。
                 wrap_pairs: "list[tuple[str, str]]" = []
                 wrap_boundaries: "set[str]" = set()
-                for href, ja_text, is_char, *_ in src_links:
+                for href, ja_text, is_char, ph, *_ in src_links:
                     disp = _disp_name(ja_text, href, is_char, locale)
                     if (disp, is_char) in seen_links:
                         continue
                     seen_links.add((disp, is_char))
+                    # 2026-12-18（用户报角色页顶栏「SSR角色一览 | SR角色一览 | R角色一览」断链并重复）：
+                    # 原块内链接由 {{keyN}} 承载时，优先用该 key 的节点级中文译文作为锚定文本与显示名。
+                    # 角色页 key 译作「SSR角色一览」，而 _disp_name 走 link_terms 只给「SSR角色」，
+                    # 后者是前者的前缀，先包走「SSR角色」导致「一览」裸露；且「SR角色」又在
+                    # 「SSR角色」里子串命中，最终未包上的链接以【SR角色】【R角色】兜底追加到行尾。
+                    key_zh = ""
+                    if not is_char:
+                        _km = _KEY_RE.search(ph or "")
+                        if _km:
+                            key_zh = (keys.get("key" + _km.group(1), {}).get("zh") or "").strip()
                     if is_char:
                         # 2026-12-08（用户报「圣剑科斯莫斯【幻境】」）：
                         #   ① 名字在正文里只出现一次 → 原位包成浮窗，不另挂徽标；
@@ -5775,29 +5785,34 @@ def render_locale(slug: str, locale: str) -> str | None:
                             )
                         continue
                     needle = None
-                    for cand in (ja_text, disp):
-                        is_ascii = bool(re.fullmatch(r"[A-Za-z0-9]+", cand or ""))
-                        # 全 ASCII 缩写（如 SSR/SR/R）启用边界匹配，避免被更长缩写
-                        # 子串误算（SSR 内的 R 不应算作独立 R 的出现）。
-                        cnt = _count_outside_tags(blk_zh, cand, boundary=is_ascii) if is_ascii \
-                            else _count_outside_tags(blk_zh, cand)
+                    for cand in ((key_zh, ja_text, disp) if key_zh else (ja_text, disp)):
+                        # 以 ASCII 字母/数字开头的锚定文本（如 SSR/SR/R、SSR角色一览）
+                        # 启用左边界匹配，避免「SR角色一览」被算进「SSR角色一览」内部、
+                        # 「R角色一览」被算进「SR角色一览」内部而导致计数 >1 或错包。
+                        need_boundary = bool(cand and cand[0].isascii() and cand[0].isalnum())
+                        cnt = (_count_outside_tags(blk_zh, cand, boundary=True) if need_boundary
+                               else _count_outside_tags(blk_zh, cand))
                         if cand and cnt == 1:
                             needle = cand
-                            if is_ascii:
+                            if need_boundary:
                                 wrap_boundaries.add(cand)
                             break
                     if needle:
+                        # 锚定文本若是 key 的完整中文译文（如「SSR角色一览」），
+                        # 链接内文也用它，不能只写短名「SSR角色」而吞掉后面的「一览」。
+                        anchor_label = key_zh if key_zh and needle == key_zh else disp
                         wrap_pairs.append((
                             needle,
                             f'<a href="{_html.escape(_normalize_link_href(href)[0], quote=True)}"'
                             f'{_normalize_link_href(href)[1]}'
-                            f' class="escah-ilink">{_html.escape(disp, quote=False)}</a>',
+                            f' class="escah-ilink">{_html.escape(anchor_label, quote=False)}</a>',
                         ))
                     else:
                         href2, target = _normalize_link_href(href)
+                        label = key_zh or disp
                         extra += (
                             f'<a href="{_html.escape(href2, quote=True)}"{target}'
-                            f' class="escah-ilink">【{_html.escape(disp, quote=False)}】</a>'
+                            f' class="escah-ilink">【{_html.escape(label, quote=False)}】</a>'
                         )
                 if wrap_pairs:
                     wrap_pairs.sort(key=lambda p: -len(p[0]))
