@@ -4059,3 +4059,28 @@ pages:
   category: subpage
   subgroup: equipment
   mode: static
+- name: 広域戦マップ/閂市
+  slug: wide-map-001
+  category: subpage
+  subgroup: wide-battle
+  mode: static
+- name: 広域戦マップ/チュートリアル
+  slug: wide-map-002
+  category: subpage
+  subgroup: wide-battle
+  mode: static
+- name: 広域戦マップ/ハニー諸島
+  slug: wide-map-003
+  category: subpage
+  subgroup: wide-battle
+  mode: static
+- name: 広域戦マップ/鹿の国
+  slug: wide-map-004
+  category: subpage
+  subgroup: wide-battle
+  mode: static
+- name: 広域戦マップ/天下四分
+  slug: wide-map-005
+  category: subpage
+  subgroup: wide-battle
+  mode: static

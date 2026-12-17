@@ -151,8 +151,11 @@ CHAR_DIR_SECTIONS: "dict[str, tuple[str, ...] | None]" = {
 # 「装備リスト」是 2026-10-07 新增的总表页（由 `装備一覧` 链入，故同一轮即可登记并扫描）。
 SUBPAGE_DIRS = ("装備一覧", "超昂装備", "装備リスト")
 
-# ---- 自动增长的子页目录（非装备：B宇宙BOSS / 主线关卡）----
+# ---- 自动增长的子页目录（非装备：B宇宙BOSS / 主线关卡 / 广域战地图）----
 # 2026-11-25 用户要求：角色、装备、主线关卡、B宇宙BOSS，有新增都要抓 raw。
+# 2026-12-18 用户要求：广域战地图也纳入镜像列表。`イベント50_広域戦` 的
+# 「地图清单」按 `広域戦マップ/XXX` 链接到各张地图，新增地图沿用同一规律自动登记。
+#
 # 后两类此前**完全没有登记规则**（buniv-002 是手工加的），于是新页永远进不了 raw。
 # 与 Phase 3 的差别：
 #   · 目录页里混着大量角色/活动链接，**不能全收**，必须带名字过滤；
@@ -172,6 +175,13 @@ AUTO_SUBPAGE_RULES: "tuple[dict, ...]" = (
         "prefix": "mq",
         "subgroup": "main-quest",
         "match": lambda n: n.startswith("メインクエスト/"),
+    },
+    {
+        "dir": "イベント50_広域戦",
+        "label": "广域战地图",
+        "prefix": "wide-map",
+        "subgroup": "wide-battle",
+        "match": lambda n: n.startswith("広域戦マップ/"),
     },
 )
 
@@ -634,7 +644,7 @@ def discover(offline: bool = False) -> None:
                 log.info("Phase 3：新登记子页 %s → %s", name, slug)
         log.info("Phase 3 完成：新增装备子页 %d 个", sub_new)
 
-        # ---- Phase 4: B宇宙BOSS / 主线关卡目录 → 新增子页 ----
+        # ---- Phase 4: B宇宙BOSS / 主线关卡 / 广域战地图目录 → 新增子页 ----
         # 与 Phase 3 同款做法，但带名字过滤（目录页里混着角色/活动/攻略链接，不能全收）。
         for rule in AUTO_SUBPAGE_RULES:
             dir_name = rule["dir"]

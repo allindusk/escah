@@ -162,7 +162,7 @@ cd site && node build.mjs build                  # 换机后验证一次产物�
 
 | 命令 | 作用 | 常用参数 |
 |---|---|---|
-| `discover` | 五段发现（MenuBar → 观察页；角色目录 → 角色详情；装备目录 → 装备子页；B宇宙BOSS / 主线关卡目录 → 子页；イベント一覧 → 当期活动），随后自动 `sync-plan` | `--offline`（只读已入库 raw） |
+| `discover` | 五段发现（MenuBar → 观察页；角色目录 → 角色详情；装备目录 → 装备子页；B宇宙BOSS / 主线关卡 / 广域战地图目录 → 子页；イベント一覧 → 当期活动），随后自动 `sync-plan` | `--offline`（只读已入库 raw） |
 | `fetch` | 按注册表抓取页面（断点续抓，只补还没有快照的页） | `--force`、`--mode all\|watch\|static`、`--pages` |
 | `parse` | 解析快照 → 日文片段 / 角色 JSON；角色增量区分「重解析正文」与「只刷新元信息」 | `--pages`、`--force`、`--no-mark`（CI 专用，不写解析进度） |
 | `assets` | 下载页面引用的图片（哈希命名去重） | `--force`、`--index-only`（只重建对照表） |
