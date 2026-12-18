@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-17T10:18:03+00:00",
+ "generated_at": "2026-12-18T10:07:33+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2876,
-  "on_disk": 3200,
-  "mapped": 2876,
+  "pending": 2877,
+  "on_disk": 3201,
+  "mapped": 2877,
   "orphan": 324,
-  "total_bytes": 1675245,
+  "total_bytes": 639567,
   "with_page_refs": 1283
  },
  "entries": [
@@ -9777,7 +9777,7 @@
    "file": "3eea161ed80959be.webp",
    "name": "img_聖夜クミコ_icon",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E88196E5A49CE382AFE3839FE382B35F69636F6E2E706E67.png",
-   "bytes": 5896,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "CV一覧",
@@ -11795,7 +11795,7 @@
    "file": "d24b7ae288b1915f.webp",
    "name": "img_魔女マウラ_NPC_icon",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E9AD94E5A5B3E3839EE382A6E383A95F4E50435F69636F6E2E706E67.png",
-   "bytes": 4422,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "NPC",
@@ -12244,6 +12244,7 @@
     "イベント22_レイドイベント『堕威大仏』",
     "イベント32_レイドイベント『大往嬢』",
     "イベント46_レイドイベント『狂王』",
+    "イベント50_広域戦",
     "イベント60_レイドイベント『ヴリトラ』",
     "イベント86_殲滅戦",
     "イベント96_ＨＯ！ ＨＯ！ リベリオン",
@@ -12287,7 +12288,12 @@
     "実装履歴",
     "寝室シーン一覧",
     "小ネタ・小ワザ集",
+    "広域戦マップ/チュートリアル",
+    "広域戦マップ/ハニー諸島",
     "広域戦マップ/マップリスト",
+    "広域戦マップ/天下四分",
+    "広域戦マップ/閂市",
+    "広域戦マップ/鹿の国",
     "序盤の手引き",
     "必殺技一覧",
     "怨念がおんねん",
@@ -19925,7 +19931,7 @@
    "file": "02c019f6fc4d39b1.webp",
    "name": "メイドハータン_メイドハータン_sd",
    "url": "https://escalationheroines.wikiru.jp/attach2/E383A1E382A4E38389E3838FE383BCE382BFE383B3_E383A1E382A4E38389E3838FE383BCE382BFE383B35F73642E676966.gif",
-   "bytes": 173994,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/02c019f6fc4d39b1.webp"
@@ -23217,7 +23223,7 @@
    "file": "ab08f7a25a53ccd8.webp",
    "name": "幻魔リシュリー_幻魔リシュリー_sd",
    "url": "https://escalationheroines.wikiru.jp/attach2/E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC_E5B9BBE9AD94E383AAE382B7E383A5E383AAE383BC5F73642E676966.gif",
-   "bytes": 387238,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/ab08f7a25a53ccd8.webp"
@@ -27328,7 +27334,7 @@
    "file": "a57e9af019926f30.webp",
    "name": "聖夜クミコ_聖夜クミコ",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE382AFE3839FE382B3_E88196E5A49CE382AFE3839FE382B32E706E67.png",
-   "bytes": 89162,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a57e9af019926f30.webp"
@@ -27337,7 +27343,7 @@
    "file": "f718983540a792fd.webp",
    "name": "聖夜クミコ_聖夜クミコ_sd",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE382AFE3839FE382B3_E88196E5A49CE382AFE3839FE382B35F73642E676966.gif",
-   "bytes": 221418,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/f718983540a792fd.webp"
@@ -27346,7 +27352,7 @@
    "file": "f0d10896e4b91c8d.webp",
    "name": "聖夜クミコ_聖夜クミコ_強化",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE382AFE3839FE382B3_E88196E5A49CE382AFE3839FE382B35FE5BCB7E58C962E706E67.png",
-   "bytes": 116080,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/f0d10896e4b91c8d.webp"
@@ -27508,7 +27514,7 @@
    "file": "44f83f62ef1ede95.webp",
    "name": "聖夜ヴィアール_聖夜ヴィアール_sd",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE383B4E382A3E382A2E383BCE383AB_E88196E5A49CE383B4E382A3E382A2E383BCE383AB5F73642E676966.gif",
-   "bytes": 260038,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/44f83f62ef1ede95.webp"
@@ -27937,7 +27943,7 @@
    "file": "3a80f3a127674e77.webp",
    "name": "装備リスト_キャンビー剣",
    "url": "https://escalationheroines.wikiru.jp/attach2/E8A385E58299E383AAE382B9E38388_E382ADE383A3E383B3E38393E383BCE589A32E706E67.png",
-   "bytes": 2590,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "イベント110_扇情のハッピークリスマス",
@@ -30236,6 +30242,15 @@
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/43015f0a7df02e71.webp"
+  },
+  {
+   "file": "e0fba6fed7cc513c.webp",
+   "name": "閃忍ゲッカ_閃忍ゲッカ_sd",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E99683E5BF8DE382B2E38383E382AB_E99683E5BF8DE382B2E38383E382AB5F73642E676966.gif",
+   "bytes": 223988,
+   "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e0fba6fed7cc513c.webp"
   },
   {
    "file": "2195eecc6a7ef9b9.webp",

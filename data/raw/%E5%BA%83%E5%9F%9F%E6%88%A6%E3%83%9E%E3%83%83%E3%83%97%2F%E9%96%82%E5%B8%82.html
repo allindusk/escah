@@ -1,0 +1,972 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html lang="ja">
+<head>
+<script>(function(){try{var m=document.cookie.match(/(?:^|;\s*)wkr_theme=(dark|light)/);document.documentElement.setAttribute('data-theme',m?m[1]:'light');}catch(e){}})();</script>
+<link rel="canonical" href="https://escalationheroines.wikiru.jp?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" />
+<!-- OGP -->
+<meta property="og:site_name" content="超昂大戦エスカレーションヒロインズ攻略 Wiki">
+<meta property="og:title" content="広域戦マップ/閂市">
+<meta property="og:description" content="広域戦マップ/閂市 - 概要 説明文「突如フーマンが大量発生！市内全域が制圧されたもよう！ダイビート隊員はただちに全隊員出撃しすべての地域を解放せよ！」 陣地数40 フェイズ進行スタミナ消費40 全制圧時ターン送り報酬 PP320 黄色トークン...">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://escalationheroines.wikiru.jp?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82">
+<meta property="og:image" content="https://escalationheroines.wikiru.jp/image/ogp.jpg">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="広域戦マップ/閂市">
+<meta name="twitter:description" content="広域戦マップ/閂市 - 概要 説明文「突如フーマンが大量発生！市内全域が制圧されたもよう！ダイビート隊員はただちに全隊員出撃しすべての地域を解放せよ！」 陣地数40 フェイズ進行スタミナ消費40 全制圧時ターン送り報酬 PP320 黄色トークン...">
+<meta name="twitter:image" content="https://escalationheroines.wikiru.jp/image/ogp.jpg">
+
+ <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+ <meta http-equiv="content-style-type" content="text/css" />
+
+ <title>【エスカレ】広域戦マップ/閂市 - 超昂大戦エスカレーションヒロインズ攻略 Wiki</title>
+
+ <link rel="SHORTCUT ICON" href="image/favicon.ico" />
+ <link rel="stylesheet" type="text/css" media="screen,print" href="skin/pukiwiki.css?20230825" />
+ <link rel="stylesheet" type="text/css" href="skin/wkr-dark.css?v2" /> <link rel="stylesheet" type="text/css" media="print" href="skin/pukiwiki.print.css" />
+ <link rel="alternate" type="application/rss+xml" title="RSS" href="./?cmd=rss" /> <script type="text/javascript" src="skin/default.js?2"></script>
+ <script type="text/javascript" src="skin/wkr-theme.js?v2" defer></script>
+ <meta name="viewport" content="width=1024">
+
+
+<script>
+(function(){
+	let nkHandleLazyLoad = (images) => {
+	  images.forEach(img => {
+	    if (img.dataset.src) {
+	      img.src = img.dataset.src;
+	    }
+	  });
+	}
+	document.addEventListener('DOMContentLoaded', function(){
+	  if ('loading' in HTMLImageElement.prototype) {
+	    var images = document.querySelectorAll('img[loading="lazy"]');
+	    nkHandleLazyLoad(images);
+
+		// MutationObserverを初期化
+		const observer = new MutationObserver(function (mutations) {
+		mutations.forEach(function (mutation) {
+		  if (mutation.type === 'childList') {
+		    var nodes = mutation.addedNodes;
+		    for (var i = 0; i < nodes.length; i++) {
+		      var node = nodes[i];
+		      if (node.nodeType === Node.ELEMENT_NODE) {
+		        const images = node.querySelectorAll('img[loading="lazy"]');
+		        if (images.length > 0) {
+		          nkHandleLazyLoad(images);
+		        }
+		      }
+		    }
+		  }
+		});
+		});
+
+		// どの要素に対して変更を監視するかを指定
+		observer.observe(document.body, { childList: true, subtree: true });
+
+	  } else {
+	    var script = document.createElement('script');
+	    script.src =
+	      'https://cdnjs.cloudflare.com/ajax/libs/lazysizes/5.3.0/lazysizes.min.js';
+	    document.body.appendChild(script);
+	  }
+	});
+})(window,document);
+</script>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.7/jquery.min.js"></script>
+    <script type="text/javascript" src="script/ddaccordion.js"></script>
+    <script type="text/javascript" src="script/ddaccordion.ini.js"></script>
+<script type="text/javascript">
+$(function() {
+	var topBtn = $('#page-top');	
+	topBtn.hide();
+	$(window).scroll(function () {
+		if ($(this).scrollTop() > 100) {
+			topBtn.fadeIn();
+		} else {
+			topBtn.fadeOut();
+		}
+	});
+	//スクロールしてトップ
+    topBtn.click(function () {
+		$('body,html').animate({
+			scrollTop: 0
+		}, 500);
+		return false;
+    });
+});
+
+// pcommentプラグイン用の名前空間を作成
+var PCommentPlugin = {
+    originalFormParents: {},
+    originalFormNextSiblings: {},
+
+    showCommentForm: function(event) {
+        console.log('PComment: showCommentForm');
+        var radio = event.target;
+        var commentId = radio.value;
+        var formId = radio.closest('.pcomment').id;
+        console.log('PComment: commentId: ' + commentId + ', formId: ' + formId);
+
+        var commentElement = document.querySelector('#' + formId + ' [data-comment-id="comment_' + commentId + '"]');
+        var form = document.querySelector('#' + formId + ' #pcomment-form');
+        
+        if (!form) {
+            console.error('PComment: pcomment form not found for ' + formId);
+            return;
+        }
+
+        console.log('PComment: form: ' + form);
+
+        if (!this.originalFormParents[formId]) {
+            this.originalFormParents[formId] = form.parentNode;
+            this.originalFormNextSiblings[formId] = form.nextSibling;
+        }
+
+        var existingCancelLink = form.querySelector('.cancel-link');
+        if (existingCancelLink) {
+            existingCancelLink.remove();
+        }
+
+        var cancelLink = document.createElement('div');
+        cancelLink.className = 'cancel-link';
+        cancelLink.innerHTML = `
+            <a class="js-abonelink" style="cursor: pointer; color: #215dc6; background-color: inherit; text-decoration: none;" onclick="PCommentPlugin.cancelForm('${commentId}', '${formId}')">返信をキャンセル</a>
+        `;
+        form.insertBefore(cancelLink, form.firstChild);
+
+        ['digest', 'refer', 'page', 'nodate', 'dir', 'count'].forEach(function(name) {
+            var input = form.querySelector('input[name="' + name + '"]');
+            if (input) {
+                input.value = document.querySelector('#' + formId + ' input[name="' + name + '"]').value;
+            }
+        });
+
+        commentElement.parentNode.insertBefore(form, commentElement.nextSibling);
+
+        // フォームまで自動スクロール
+        //setTimeout(function() {
+        //    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        //}, 100);
+    },
+
+    cancelForm: function(commentId, formId) {
+        var form = document.querySelector('#' + formId + ' #pcomment-form');
+        if (form && this.originalFormParents[formId]) {
+            var cancelLink = form.querySelector('.js-abonelink').parentNode;
+            if (cancelLink) {
+                cancelLink.remove();
+            }
+            this.originalFormParents[formId].insertBefore(form, this.originalFormNextSiblings[formId]);
+            var radio = document.querySelector('#' + formId + ' input[name="reply"][value="' + commentId + '"]');
+            if (radio) {
+                radio.checked = false;
+            }
+        }
+    },
+
+    init: function() {
+        var pcommentDivs = document.querySelectorAll('.pcomment');
+        pcommentDivs.forEach(function(div, index) {
+            if (!div.id) {
+                div.id = 'pcomment-' + index;
+            }
+            var radios = div.querySelectorAll('input[type="radio"][name="reply"]');
+            radios.forEach(function(radio) {
+                radio.addEventListener('change', function(event) {
+                    PCommentPlugin.showCommentForm(event);
+                });
+            });
+        });
+    }
+};
+
+// DOMContentLoadedイベントでpcommentプラグインの初期化
+document.addEventListener('DOMContentLoaded', function() {
+    PCommentPlugin.init();
+});
+
+</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S8SSE7XDQV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-S8SSE7XDQV');
+</script>
+
+<!-- 外部リンクを別ウインドウで開く -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js" type="text/javascript"></script>
+<script type="text/javascript">  
+    jQuery(document).ready(function(){
+        jQuery('a[href^=http]')
+        .not('[href*="'+location.hostname+'"]')
+        .not('.exclude-icon')
+        .attr({target:"_blank"})
+        .append(' 🌐')
+    });
+</script> 
+
+<meta name="description" content="広域戦マップ/閂市 - 概要 説明文「突如フーマンが大量発生！市内全域が制圧されたもよう！ダイビート隊員はただちに全隊員出撃しすべての地域を解放せよ！」 陣地数40 フェイズ進行スタミナ消費40 全制圧時ターン送り報酬 PP320 黄色トークン..." />
+
+<script async src="https://fundingchoicesmessages.google.com/i/pub-6756084042400545?ers=1"></script><script>(function() {function signalGooglefcPresent() {if (!window.frames['googlefcPresent']) {if (document.body) {const iframe = document.createElement('iframe'); iframe.style = 'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;'; iframe.style.display = 'none'; iframe.name = 'googlefcPresent'; document.body.appendChild(iframe);} else {setTimeout(signalGooglefcPresent, 0);}}}signalGooglefcPresent();})();</script>
+<script>
+function getResolution() {
+  return screen.width + ' x ' + screen.height + 'px';
+}
+
+function getCookieId() {
+  var cookieId = document.cookie.replace(/(?:(?:^|.*;\s*)pukiwiki_cookie_id\s*\=\s*([^;]*).*$)|^.*$/, "$1");
+  if (!cookieId) {
+    cookieId = Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
+    document.cookie = "pukiwiki_cookie_id=" + cookieId + "; path=/; expires=Fri, 31 Dec 9999 23:59:59 GMT";
+  }
+  return cookieId;
+}
+
+document.cookie = "resolution=" + getResolution() + "; path=/";
+document.cookie = "cookie_id=" + getCookieId() + "; path=/";
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+<!-- mbacremember plugin script -->
+<script>
+// 状態の保存
+function saveMbacrState(id, state) {
+    try {
+        var states = JSON.parse(localStorage.getItem('mbacr_states') || '{}');
+        states[id] = state;
+        localStorage.setItem('mbacr_states', JSON.stringify(states));
+    } catch(e) {
+        console.warn('Save state failed:', e);
+    }
+}
+
+// クリックハンドラ
+function handleMbacrClick(contentId, buttonId) {
+    var content = document.getElementById(contentId);
+    var button = document.getElementById(buttonId);
+    if (content && button) {
+        var computedStyle = window.getComputedStyle(content);
+        var isVisible = computedStyle.display !== 'none';
+        
+        // 表示状態を反転
+        content.style.display = isVisible ? 'none' : 'block';
+        button.innerHTML = isVisible ? '+' : '-';
+        
+        // 状態を保存
+        saveMbacrState(contentId, !isVisible);
+    }
+    return false;
+}
+
+// 状態の復元
+function restoreMbacrStates() {
+    try {
+        var states = JSON.parse(localStorage.getItem('mbacr_states') || '{}');
+        document.querySelectorAll('.mbacr_btn').forEach(function(btn) {
+            var contentId = btn.getAttribute('data-content-id');
+            var buttonId = btn.getAttribute('data-button-id');
+            if (contentId && states.hasOwnProperty(contentId)) {
+                var content = document.getElementById(contentId);
+                var button = document.getElementById(buttonId);
+                if (content && button) {
+                    content.style.display = states[contentId] ? 'block' : 'none';
+                    button.innerHTML = states[contentId] ? '-' : '+';
+                }
+            }
+        });
+    } catch(e) {
+        console.warn('Restore states failed:', e);
+    }
+}
+
+// DOMContentLoadedイベントで初期化
+document.addEventListener('DOMContentLoaded', restoreMbacrStates);
+
+// モーダルウィンドウ監視
+var observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+        if (mutation.target.classList.contains('modal_window') && 
+            mutation.target.classList.contains('active')) {
+            // モーダルウィンドウが表示された時に状態を復元
+            setTimeout(restoreMbacrStates, 100);
+        }
+    });
+});
+
+// モーダルウィンドウの監視を開始
+document.addEventListener('DOMContentLoaded', function() {
+    var modalWindow = document.querySelector('.modal_window');
+    if (modalWindow) {
+        observer.observe(modalWindow, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+    }
+});
+</script>
+
+<!-- Geniee Wrapper Head Tag -->
+<script>
+  window.gnshbrequest = window.gnshbrequest || {cmd:[]};
+  window.gnshbrequest.cmd.push(function(){
+    window.gnshbrequest.registerPassback("1475070");
+    window.gnshbrequest.registerPassback("1536316");
+    window.gnshbrequest.registerPassback("1548387");
+    window.gnshbrequest.registerPassback("1551138");
+    window.gnshbrequest.registerPassback("1558324");
+    window.gnshbrequest.registerPassback("1558325");
+    window.gnshbrequest.registerPassback("1593804");
+    window.gnshbrequest.registerPassback("1611807");
+    window.gnshbrequest.registerPassback("1689222");
+    window.gnshbrequest.forceInternalRequest();
+  });
+</script>
+<script async src="https://securepubads.g.doubleclick.net/tag/js/gpt.js"></script>
+<script async src="https://cpt.geniee.jp/hb/v1/179425/666/wrapper.min.js"></script>
+<!-- /Geniee Wrapper Head Tag -->
+</head>
+<body>
+
+
+<div id="header">
+ <a href="./"><img id="logo" src="image/pukiwiki.png" width="80" height="80" alt="[PukiWiki]" title="[PukiWiki]" /></a>
+
+ <h1 class="title"><a href="./?plugin=related&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82">広域戦マップ/閂市</a> </h1>
+
+    <span class="small">
+   <span class="topicpath-top"><a href="./" title="超昂大戦エスカレーションヒロインズ攻略 Wiki" class="" data-mtime="">Top</a><span class="topicpath-slash"> / </span></span><a href="./?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97">広域戦マップ</a><span class="topicpath-slash"> / </span>閂市   </span>
+ 
+</div>
+
+<div id="navigator">
+ [ <a href="./" >トップ</a> ] &nbsp;
+
+ [
+ 	<a href="./?cmd=edit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82" >編集</a> |
+<a href="./?cmd=guiedit&page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82">編集（GUI）</a> |
+			<a href="./?cmd=freeze&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82" >凍結</a> |
+	  <a href="./?cmd=diff&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82" >差分</a> 	| <a href="./?cmd=backup&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82" >履歴</a>  	| <a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82" >添付</a>  | <a href="./?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82" >リロード</a> ] &nbsp;
+
+ [
+ 	<a href="./?plugin=newpage&amp;refer=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82" >新規</a> |
+    <a href="./?cmd=list" >一覧</a>  | <a href="./?cmd=search" >検索</a> | <a href="./?RecentChanges" >最終更新</a> | <a href="./?Help" >ヘルプ</a> ]
+
+</div>
+
+<hr class="full_hr" />
+<table border="0" style="width:100%">
+ <tr>
+  <td class="menubar">
+<a href="chgsp.php?rd=http://escalationheroines.wikiru.jp/?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82" rel="nofollow">スマホ版表示に切り替える</a>
+<br><br>
+<br><br>
+<div id="google_translate_element"></div><script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'ja', includedLanguages: 'en,ko,zh-TW,ja', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, gaTrack: true, gaId: 'UA-48994870-1'}, 'google_translate_element');
+}
+</script><script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<br>
+<br>
+<br>
+<br>
+<br>
+<!-- PC_300x250_menu_wikiru汎用 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:250px"
+     data-ad-client="ca-pub-6756084042400545"
+     data-ad-slot="6243394662"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+<br>
+
+   <div id="menubar"><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https:\/\/escalationheroines.wikiru.jp\/?E5BA83E59F9FE688A6E3839EE38383E383972FE99682E5B882"},"url":"https:\/\/escalationheroines.wikiru.jp\/?E5BA83E59F9FE688A6E3839EE38383E383972FE99682E5B882","headline":"\u5e83\u57df\u6226\u30de\u30c3\u30d7\/\u9582\u5e02 | \u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki","author":{"@type":"Person","name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki\u7ba1\u7406\u4eba"},"publisher":{"@type":"Organization","name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki"},"datePublished":"2026-09-04T06:09:39+00:00","dateModified":"2026-09-04T06:09:39+00:00"}</script><script type="application/ld+json">{"@context":"https:\/\/schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"\u8d85\u6602\u5927\u6226\u30a8\u30b9\u30ab\u30ec\u30fc\u30b7\u30e7\u30f3\u30d2\u30ed\u30a4\u30f3\u30ba\u653b\u7565 Wiki","item":"https:\/\/escalationheroines.wikiru.jp\/"},{"@type":"ListItem","position":2,"name":"\u5e83\u57df\u6226\u30de\u30c3\u30d7","item":"https:\/\/escalationheroines.wikiru.jp\/?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97"},{"@type":"ListItem","position":3,"name":"\u9582\u5e02","item":"https:\/\/escalationheroines.wikiru.jp\/?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97\/%E9%96%82%E5%B8%82"}]}</script>
+<p>現在、<strong>239人</strong>が閲覧中です</p>
+<h2 id="content_4_0">サイト内検索</h2>
+<form action="./?cmd=search" method="post"> 
+<div><input type="hidden" name="encode_hint" value="ぷ" /></div> 
+<div><input type="hidden" name="encode_hint" value="ぷ" /></div>
+ <div>
+  <input type="text"  name="word" value="" size="20" />
+  <label><input type="radio" name="type" value="AND"  checked="checked" /> AND検索</label>
+  <label><input type="radio" name="type" value="OR"  /> OR検索</label>
+  &nbsp;<input type="submit" value="検索" />
+ </div>
+
+</form>
+<hr class="full_hr" />
+<p><span style="color:red"><strong>メンテナンス情報</strong></span><br />
+毎週水曜日 10:00 ～ 16:00</p>
+<hr class="full_hr" />
+<p><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><span style="color:red"><strong><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7" title="イベント一覧" class="" data-mtime="">イベント</a></strong></span></span></p>
+<p><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9" title="イベント110_扇情のハッピークリスマス" class="" data-mtime=""><img src="attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_62616E6E65722E706E67.png" alt="banner.png" title="banner.png" width="264" height="148" /></a><br />
+<a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9" title="イベント110_扇情のハッピークリスマス" class="" data-mtime="">扇情のハッピークリスマス</a><br />
+12/16 [水曜] 16:00 ～ 12/31 23:59<br />
+（12/23[水曜]メンテナンス有り）<br />
+（12/30]水曜]メンテナンス無し）</p>
+
+<div style="text-align:right"><a href="./?cmd=edit&amp;page=%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7%2F%E9%96%8B%E5%82%AC%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88" title="Edit イベント一覧/開催イベント"><img src="image/edit.png" width="20" height="20" alt="Edit" title="Edit イベント一覧/開催イベント" />EDIT</a></div>
+<hr class="full_hr" />
+<p><strong><span style="color:red">12/16新キャラ</span></strong><br />
+SSR「<a href="./?%E8%81%96%E5%A4%9C%E3%82%AF%E3%83%9F%E3%82%B3" class="" data-mtime="">聖夜クミコ</a>」<br />
+<strong><span style="color:red">12/2新キャラ</span></strong><br />
+SSR「<a href="./?%E8%81%96%E5%A4%9C%E3%83%B4%E3%82%A3%E3%82%A2%E3%83%BC%E3%83%AB" class="" data-mtime="">聖夜ヴィアール</a>」<br />
+<strong><span style="color:red">11/25新キャラ</span></strong><br />
+SSR「<a href="./?%E5%B9%BB%E9%AD%94%E3%83%AA%E3%82%B7%E3%83%A5%E3%83%AA%E3%83%BC" class="" data-mtime="">幻魔リシュリー</a>」</p>
+<hr class="full_hr" />
+<p><span style="color:red"><strong>外部キャンペーン</strong></span><br />
+◆<strong><a href="https://games.dmm.co.jp/campaign/15thanniversary" rel="nofollow">FANZA 15th Anniversary Festival</a></strong><br />
+12月10日 12:00 ～ 1月12日 17:59<br />
+<span style="color:blue">10連ガチャチケット×１</span></p>
+<hr class="full_hr" />
+<p><span style="color:red"><strong>シリアルコード配布</strong></span><br />
+◆<strong>超昂月間ブログ</strong><br />
+<span style="color:blue">プレミアムガチャチケット×1 (最下段記載）</span><br />
+<a href="https://www.alicesoft.com/information/2026/entry004091.html" rel="nofollow">1月号</a> 1月18日 23:59まで<br />
+<a href="https://www.alicesoft.com/information/2026/entry004069.html" rel="nofollow">6周年ブログ</a> 12月18日 23:59まで</p>
+<p>◆<strong>アリスソフト放送局</strong><br />
+<span style="color:blue">単発ガチャチケット×1</span><br />
+<span style="color:blue">※歯抜け有(動画内で英数字の発表)</span><br />
+<a href="https://www.alicesoft.com/information/2026/entry004100.html" rel="nofollow">第60回</a> 12月24日 17:59まで</p>
+<p>◆<strong>1分でわかる！超昂大戦</strong><br />
+<span style="color:blue">単発ガチャチケット×1（コメント欄にコード有）</span><br />
+<a href="https://www.youtube.com/shorts/EMgbaMAEUXo" rel="nofollow">第21回</a></p>
+<p>◆<strong>BugBug.NEWS</strong><br />
+<span style="color:blue">単発ガチャチケット×1</span><br />
+<a href="https://www.bugbug.news/b_game/286584/" rel="nofollow">12月11日付記事</a> 12月23日 23:59まで</p>
+<hr class="full_hr" />
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_1">お知らせ</h2>
+<p><span style="color:red"><strong>アップデート情報</strong></span><br />
+12月9日(水)<br />
+・期間限定イベント実装<br />
+　「扇情のハッピークリスマス」<br />
+・ショップに無料プレミアムガチャチケット<br />
+・ショップに商品追加</p>
+<p>・プレイヤースタミナ回復アイテムの使用可能上限を<br />
+　999まで引き上げました<br />
+　※現スタミナが999以下の状態で使用した回復アイテム分は余剰分も回復します<br />
+・ヘルプ＞ホーム＞スタミナ(ST)を更新</p>
+<p>・サポーター「魔女マウラ」において<br />
+　同一対象に対する効果の重複上限を最大2回に調整<br />
+　※重複や対象範囲について誤解を招く表現となっていたため説明文を調整するとともに、<br />
+　　実際の挙動も最大2回まで重複するよう変更しております</p>
+<hr class="full_hr" />
+<p><span style="color:red"><strong>期間限定ガチャ</strong></span><br />
+<strong>12月16日 16:00 ～ 12月23日 9:59</strong><br />
+◆<a href="./?%E8%81%96%E5%A4%9C%E3%82%AF%E3%83%9F%E3%82%B3" class="" data-mtime="">聖夜クミコ</a><br />
+◆<a href="./?%E8%81%96%E5%A4%9C%E3%83%8B%E3%83%AB" class="" data-mtime="">聖夜ニル</a><br />
+◆<a href="./?%E9%AD%94%E5%A5%B3%E3%83%9F%E3%83%A4%E3%83%93" class="" data-mtime="">魔女ミヤビ</a><br />
+◆<a href="./?%E8%81%96%E5%A4%9C%E3%82%B7%E3%82%BA%E3%82%AF" class="" data-mtime="">聖夜シズク</a></p>
+<hr class="full_hr" />
+<p><span style="color:red"><strong>限定スキン</strong></span><br />
+<strong>12月16日 16:00 ～ 12月31日 23:59</strong><br />
+◆<a href="./?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%83%AB%E3%83%93%E3%83%BC" class="" data-mtime="">エスカ・ルビー</a>　クリスマススキン<br />
+◆<a href="./?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%83%88%E3%83%91%E3%83%BC%E3%82%BA" class="" data-mtime="">エスカ・トパーズ</a>　クリスマススキン<br />
+◆<a href="./?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%82%A2%E3%83%A1%E3%82%A4%E3%82%BA" class="" data-mtime="">エスカ・アメイズ</a>　クリスマススキン<br />
+◆<a href="./?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%82%B5%E3%83%95%E3%82%A1%E3%82%A4%E3%82%A2" class="" data-mtime="">エスカ・サファイア</a>　クリスマススキン</p>
+<hr class="full_hr" />
+<p><span style="color:red"><strong>商品追加</strong></span><br />
+<strong>12月16日 16:00 ～ 12月31日 23:59</strong><br />
+◆'26クリスマスイベント記念巫女絵馬ガチャチケットセット<br />
+◆'26クリスマスカクセイツリーセット<br />
+◆'26クリスマスイベント記念ログインパス<br />
+◆'26クリスマスイベント記念元気の原液セット<br />
+◆初心者応援10連ガチャチケットセット<br />
+◆スキンチケットバリューセット</p>
+<p><strong>12月16日 16:00 ～ 12月23日 9:59</strong><br />
+◆聖夜クミコＰＵガチャチケットセット　4種<br />
+◆聖夜ニルＰＵガチャチケットセット　3種<br />
+◆魔女ミヤビＰＵガチャチケットセット　3種<br />
+◆聖夜シズクＰＵガチャチケットセット　3種<br />
+◆'26クリスマスイベント記念(前半)セット　4種</p>
+<p><strong>12月10日 12:00 ～ 1月12日 17:59</strong><br />
+◆FANZA GAMES15周年記念セット<br />
+◆壁に開限・金5個セット</p>
+<p><strong>12月2日 17:30 ～ 12月21日 3:59</strong><br />
+◆未入手逸品確定チケットセット（2026年12月）</p>
+<hr class="full_hr" />
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_2">掲示板</h2>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_4_3">交流用掲示板</h3>
+<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">雑談掲示板</a></span></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_4_4">攻略掲示板</h3>
+<ul class="list1 list-indent1"><li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">質問掲示板</a></span></li>
+<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E6%83%85%E5%A0%B1%E6%8F%90%E4%BE%9B%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">情報提供掲示板</a></span></li>
+<li><span style="font-size:16px;display:inline-block;line-height:130%;text-indent:0"><a href="./?%E3%83%90%E3%82%B0%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">バグ報告掲示板</a></span></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_4_5">管理掲示板</h3>
+<ul class="list1 list-indent1"><li><a href="./?CO%E5%A0%B1%E5%91%8A%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">CO報告掲示板</a></li>
+<li><a href="./?%E7%B7%A8%E9%9B%86%E8%80%85%E7%94%A8%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">編集者用掲示板</a></li>
+<li><a href="./?Wiki%E7%AE%A1%E7%90%86%E6%8E%B2%E7%A4%BA%E6%9D%BF" class="" data-mtime="">Wiki管理掲示板</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_6">はじめに</h2>
+<ul class="list1 list-indent1"><li><a href="./?Wiki%E5%88%A9%E7%94%A8%E3%81%AE%E3%82%AC%E3%82%A4%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3" class="" data-mtime="">Wiki利用のガイドライン</a></li>
+<li><a href="./?%E7%B7%A8%E9%9B%86%E3%81%AE%E3%82%AC%E3%82%A4%E3%83%89%E3%83%A9%E3%82%A4%E3%83%B3" class="" data-mtime="">編集のガイドライン</a></li>
+<li><a href="./?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%E6%AC%84%E3%81%AENGID%E6%A9%9F%E8%83%BD" class="" data-mtime="">コメント欄のNGID機能</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_7">ゲームガイド</h2>
+<ul class="list1 list-indent1"><li><a href="./?%E5%BA%8F%E7%9B%A4%E3%81%AE%E6%89%8B%E5%BC%95%E3%81%8D" class="" data-mtime="">序盤の手引き</a></li>
+<li><a href="./?%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F" class="" data-mtime="">よくある質問</a></li>
+<li><a href="./?%E5%B0%8F%E3%83%8D%E3%82%BF%E3%83%BB%E5%B0%8F%E3%83%AF%E3%82%B6%E9%9B%86" class="" data-mtime="">小ネタ・小ワザ集</a></li></ul>
+<ul class="list1 list-indent1"><li><a href="./?%E3%82%AC%E3%83%81%E3%83%A3" class="" data-mtime="">ガチャ</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_8">キャラクター</h2>
+<ul class="list1 list-indent1"><li><a href="./?%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E4%B8%80%E8%A6%A7" class="" data-mtime="">キャラクター一覧</a><br />
+├ <a href="./?SSR" class="" data-mtime="">SSR</a> | <a href="./?SR" class="" data-mtime="">SR</a> | <a href="./?R" class="" data-mtime="">R</a><br />
+├ <a href="./?%E3%82%B5%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%BC" class="" data-mtime="">サポーター</a><br />
+└ <a href="./?NPC" class="" data-mtime="">NPC</a></li></ul>
+<hr class="full_hr" />
+<ul class="list1 list-indent1"><li><a href="./?%E5%BF%85%E6%AE%BA%E6%8A%80%E4%B8%80%E8%A6%A7" class="" data-mtime="">必殺技一覧</a></li>
+<li><a href="./?%E5%9B%BA%E6%9C%89%E5%8A%B9%E6%9E%9C%E4%B8%80%E8%A6%A7" class="" data-mtime="">固有効果一覧</a></li>
+<li><a href="./?%E7%89%B9%E6%AE%8A%E5%B1%9E%E6%80%A7%E4%B8%80%E8%A6%A7" class="" data-mtime="">特殊属性一覧</a></li></ul>
+<hr class="full_hr" />
+<ul class="list1 list-indent1"><li><a href="./?%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7" class="" data-mtime="">寝室シーン一覧</a><span style="color:red">(R18)</span></li>
+<li><a href="./?%E5%8E%9F%E7%94%BB%E5%88%A5%E7%B4%A2%E5%BC%95" class="" data-mtime="">原画別索引</a></li>
+<li><a href="./?CV%E4%B8%80%E8%A6%A7" class="" data-mtime="">CV一覧</a></li>
+<li><a href="./?%E5%AE%9F%E8%A3%85%E5%B1%A5%E6%AD%B4" class="" data-mtime="">実装履歴</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_9">システム</h2>
+<ul class="list1 list-indent1"><li><a href="./?%E6%88%A6%E9%97%98" class="" data-mtime="">戦闘</a><br />
+├ <a href="./?%E3%83%AC%E3%82%A4%E3%83%89" class="" data-mtime="">レイド</a><br />
+│　├ <a href="./?%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9" class="" data-mtime="">レイドおすすめキャラ</a><br />
+│　├ <a href="./?%E3%83%90%E3%83%95%E3%83%BB%E3%83%87%E3%83%90%E3%83%95%E8%83%BD%E5%8A%9B%E3%82%AD%E3%83%A3%E3%83%A9%E3%80%80%E4%B8%80%E8%A6%A7%E3%81%BE%E3%81%A8%E3%82%81" title="バフ・デバフ能力キャラ　一覧まとめ" class="" data-mtime="">レイドバフ・デバフ別キャラ一覧</a><br />
+│　└ <a href="./?%E3%83%AC%E3%82%A4%E3%83%89%E7%94%A8%E7%B7%A8%E6%88%90%E4%BE%8B" class="" data-mtime="">レイド用編成例</a><br />
+├ <a href="./?B%E3%83%A6%E3%83%8B%E3%83%90%E3%83%BC%E3%82%B9" title="Bユニバース" class="" data-mtime="">Bユニバース（強敵戦）</a><br />
+├ <a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8850_%E5%BA%83%E5%9F%9F%E6%88%A6" title="イベント50_広域戦" class="" data-mtime="">広域戦</a><br />
+│　└ <a href="./?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E3%83%9E%E3%83%83%E3%83%97%E3%83%AA%E3%82%B9%E3%83%88" title="広域戦マップ/マップリスト" class="" data-mtime="">マップリスト</a><br />
+└ <a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%8886_%E6%AE%B2%E6%BB%85%E6%88%A6" title="イベント86_殲滅戦" class="" data-mtime="">殲滅戦</a></li></ul>
+<hr class="full_hr" />
+<ul class="list1 list-indent1"><li><a href="./?%E9%99%90%E7%95%8C%E7%AA%81%E7%A0%B4" class="" data-mtime="">限界突破</a></li>
+<li><a href="./?%E8%A6%9A%E9%86%92%E5%BC%B7%E5%8C%96" class="" data-mtime="">覚醒強化</a></li>
+<li><a href="./?%E3%83%AC%E3%83%99%E3%83%AB%E4%B8%8A%E9%99%90UP" class="" data-mtime="">レベル上限UP</a></li></ul>
+<hr class="full_hr" />
+<ul class="list1 list-indent1"><li><a href="./?%E5%AE%9D%E7%AE%B1" class="" data-mtime="">宝箱</a></li>
+<li><a href="./?%E4%BA%A4%E6%8F%9B%E6%89%80" class="" data-mtime="">交換所</a><br />
+└ <a href="./?%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E4%BA%A4%E6%8F%9B%E6%89%80" class="" data-mtime="">キャラクター交換所</a></li>
+<li><a href="./?%E3%82%B3%E3%83%AC%E3%82%AF%E3%82%B7%E3%83%A7%E3%83%B3" class="" data-mtime="">コレクション</a></li></ul>
+<hr class="full_hr" />
+<ul class="list1 list-indent1"><li><a href="./?%E3%82%B7%E3%83%A7%E3%83%83%E3%83%97" title="ショップ" class="" data-mtime="">ショップ（VIPランク）</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_10">装備･アイテム</h2>
+<ul class="list1 list-indent1"><li><a href="./?%E8%A3%85%E5%82%99%E4%B8%80%E8%A6%A7" class="" data-mtime="">装備一覧</a><br />
+└ <a href="./?%E8%B6%85%E6%98%82%E8%A3%85%E5%82%99" class="" data-mtime="">超昂装備</a></li>
+<li><a href="./?%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E4%B8%80%E8%A6%A7" class="" data-mtime="">アイテム一覧</a><br />
+└ <a href="./?SandBox/%E3%82%A2%E3%82%A4%E3%83%86%E3%83%A0%E4%BE%A1%E5%80%A4%E6%97%A9%E8%A6%8B%E8%A1%A8" title="SandBox/アイテム価値早見表" class="" data-mtime="">[初心者用]アイテム価値早見表</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_11">クエスト･ミッション</h2>
+<ul class="list1 list-indent1"><li><a href="./?%E3%83%A1%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC" class="" data-mtime="">メインストーリー</a><br />
+└ <a href="./?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB/%E5%85%A8%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AA%E3%83%BC%E5%AE%9F%E8%A3%85%E9%A0%86" title="テーブル/全ストーリー実装順" class="" data-mtime="">全シナリオ実装順</a></li>
+<li><a href="./?%E3%83%A1%E3%82%A4%E3%83%B3%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88" class="" data-mtime="">メインクエスト</a></li>
+<li><a href="./?%E3%83%87%E3%82%A4%E3%83%AA%E3%83%BC%E3%82%AF%E3%82%A8%E3%82%B9%E3%83%88" class="" data-mtime="">デイリークエスト</a></li>
+<li><a href="./?%E3%83%9F%E3%83%83%E3%82%B7%E3%83%A7%E3%83%B3%E4%B8%80%E8%A6%A7" class="" data-mtime="">ミッション一覧</a></li></ul>
+<hr class="full_hr" />
+<ul class="list1 list-indent1"><li><a href="./?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E4%B8%80%E8%A6%A7" class="" data-mtime="">イベント一覧</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_12">その他</h2>
+<ul class="list1 list-indent1"><li><a href="./?%E7%94%A8%E8%AA%9E%E9%9B%86" class="" data-mtime="">用語集</a> / <a href="./?%E4%BF%97%E8%AA%9E%E9%9B%86" class="" data-mtime="">俗語集</a></li>
+<li><a href="./?Tips%E4%B8%80%E8%A6%A7" class="" data-mtime="">Tips一覧</a></li>
+<li><a href="./?%E3%82%B2%E3%83%BC%E3%83%A0%E5%A4%96%E4%BC%81%E7%94%BB" class="" data-mtime="">ゲーム外企画</a></li>
+<li><a href="./?%E4%BA%8B%E5%89%8D%E7%99%BB%E9%8C%B2%E7%89%B9%E5%85%B8" class="" data-mtime="">事前登録特典</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_13">公式リンク</h2>
+<ul class="list1 list-indent1"><li><a href="https://pc-play.games.dmm.com/play/escalationheroines/" rel="nofollow">ゲーム開始URL</a></li>
+<li><a href="https://www.dmm.co.jp/netgame/community/-/commu/detail/=/id=5633/" rel="nofollow">公式コミュニティ(FANZA)</a></li>
+<li><a href="https://www.alicesoft.com/" rel="nofollow">アリスソフト公式サイト</a><br />
+├ <a href="https://www.alicesoft.com/escalationheroines/" rel="nofollow">超昂大戦公式サイト</a><br />
+└ <a href="https://www.alicesoft.com/information/game/cat377/" rel="nofollow">超昂大戦公式ニュース</a></li>
+<li><a href="https://twitter.com/EscaH_PR" rel="nofollow">公式X(Twitter)</a></li>
+<li><a href="https://prod.e-heroines.net/server/product/AppSub" rel="nofollow">おしらせ・ヘルプ</a></li>
+<li><a href="https://www.bugbug.news/tag/post_tag-7528/" rel="nofollow">超昂大戦特集(BugBug.NEWS)</a></li></ul>
+<p><a href="https://www.alicesoft.com/information/2022/entry003123.html" rel="nofollow"><img src="attach2/696D67_E8B685E69882E5A4A7E688A6E5889DE5BF83E88085E8AC9BE5BAA75F62616E6E65722E6A7067.jpg" alt="超昂大戦初心者講座_banner.jpg" title="超昂大戦初心者講座_banner.jpg" width="265" height="47" /><br class="spacer" />超昂大戦初心者講座</a><br />
+<a href="https://www.alicesoft.com/information/game/cat377/" rel="nofollow"><img src="attach2/696D67_E69C88E99693E38396E383ADE382B05FE383ADE382B42E706E67.png" alt="月間ブログ_ロゴ.png" title="月間ブログ_ロゴ.png" width="265" height="46" /><br class="spacer" />超昂大戦公式ニュース</a><br />
+<a href="https://www.alicesoft.com/escalationheroines/special/comic/" rel="nofollow"><img src="attach2/696D67_E38286E3828BE382ABE383AC5F62616E6E65722E706E67.png" alt="ゆるカレ_banner.png" title="ゆるカレ_banner.png" width="265" height="47" /><br class="spacer" />ゆるっとエスカレーション(公式4コマ漫画)</a><br />
+<a href="https://www.alicesoft.com/information/radio/" rel="nofollow"><img src="attach2/696D67_E382A2E383AAE382B9E382BDE38395E38388E694BEE98081E5B1805F62616E6E65722E706E67.png" alt="アリスソフト放送局_banner.png" title="アリスソフト放送局_banner.png" width="265" height="47" /><br class="spacer" />アリスソフト放送局(ネットラジオ)</a><br />
+<a href="https://www.youtube.com/watch?v=xFC3s77AV0I&amp;list=PLG0kE08S6G8TfS9alOQFTOYtPU5tJlTWO" rel="nofollow"><img src="attach2/696D67_31E58886E381A7E3828FE3818BE3828BEFBC81E8B685E69882E5A4A7E688A65F62616E6E65722E706E67.png" alt="1分でわかる！超昂大戦_banner.png" title="1分でわかる！超昂大戦_banner.png" width="138" height="40" /><br class="spacer" />1分でわかる！超昂大戦（初心者動画）</a><br />
+<a href="https://www.youtube.com/playlist?list=PLG0kE08S6G8Rt_A7hvfsJoN0QYyFZXV4_" rel="nofollow"><img src="attach2/696D67_31E58886E381A7E3828FE3818BE3828BEFBC81E8B685E69882E5A4A7E688A620E383A1E383A2E383A1E383A2E38380E382A4E3838AE383A25F62616E6E65722E706E67.png" alt="1分でわかる！超昂大戦 メモメモダイナモ_banner.png" title="1分でわかる！超昂大戦 メモメモダイナモ_banner.png" width="139" height="50" /><br class="spacer" />1分でわかる！超昂大戦 メモメモダイナモ!!</a></p>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_14">編集者用ページ</h2>
+<ul class="list1 list-indent1"><li><a href="./?%E9%9B%9B%E5%BD%A2" title="雛形" class="" data-mtime="">雛形一覧</a></li>
+<li><a href="./?img" title="img" class="" data-mtime="">共通画像保管庫</a></li>
+<li><a href="./?%E7%B7%B4%E7%BF%92%E7%94%A8%E3%81%8A%E7%A0%82%E5%A0%B4" class="" data-mtime="">練習用お砂場</a></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_15">更新履歴</h2>
+<h5>最新の30件</h5>
+<div><h5>5分以内に更新</h5>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/雑談掲示板 ">コメント/雑談掲示板</a> </li>
+</ul><h5>3時間以内に更新</h5>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?MenuBar" title="MenuBar ">MenuBar</a> </li>
+</ul><h5>1日以内に更新</h5>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%AC%E3%82%A4%E3%83%89%E7%94%A8%E7%B7%A8%E6%88%90%E4%BE%8B" title="レイド用編成例 ">レイド用編成例</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9" title="コメント/レイドおすすめキャラ ">コメント/レイドおすすめキャラ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E5%B0%8F%E3%83%8D%E3%82%BF%E3%83%BB%E5%B0%8F%E3%83%AF%E3%82%B6%E9%9B%86" title="小ネタ・小ワザ集 ">小ネタ・小ワザ集</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9" title="イベント110_扇情のハッピークリスマス ">イベント110_扇情のハッピークリスマス</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%96%E3%83%A9%E3%82%A4%E3%83%89%E3%83%BB%E3%82%B9%E3%83%90%E3%83%AB" title="ブライド・スバル ">ブライド・スバル</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E9%96%83%E5%BF%8D%E3%82%B2%E3%83%83%E3%82%AB" title="閃忍ゲッカ ">閃忍ゲッカ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%90%E3%83%AC%E3%83%B3%E3%82%BF%E3%82%A4%E3%83%B3%E3%83%AA%E3%82%B3%E3%83%AA%E3%82%B9" title="バレンタインリコリス ">バレンタインリコリス</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E7%99%BD%E3%81%AE%E5%B9%BB%E8%BA%AB%E3%83%9F%E3%83%8B%E3%82%B7%E3%83%AF%E3%83%88%E3%83%AB" title="白の幻身ミニシワトル ">白の幻身ミニシワトル</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E7%A5%9E%E9%A8%8E%E3%83%89%E3%83%9F%E3%83%8A%E3%83%BC%E3%83%AB" title="神騎ドミナール ">神騎ドミナール</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E9%96%83%E5%BF%8D%E3%83%8F%E3%83%BC%E3%82%BF%E3%83%B3" title="閃忍ハータン ">閃忍ハータン</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%93%E3%83%BC%E3%83%88%E3%82%B9%E3%83%88%E3%83%BC%E3%83%A0%E3%83%BB%E3%83%8F%E3%83%85%E3%82%AD" title="ビートストーム・ハヅキ ">ビートストーム・ハヅキ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%80%E3%83%B3%E3%82%B9%E3%82%AF%E3%82%A4%E3%83%BC%E3%83%B3%E3%83%BB%E3%83%94%E3%82%AB" title="ダンスクイーン・ピカ ">ダンスクイーン・ピカ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%8F%E3%83%AD%E3%82%A6%E3%82%A3%E3%83%B3%E3%83%B4%E3%82%A3%E3%82%A2%E3%83%BC%E3%83%AB" title="ハロウィンヴィアール ">ハロウィンヴィアール</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%90%E3%83%93%E3%83%AD%E3%83%8B%E3%82%A2%E3%83%BB%E3%83%8B%E3%83%AB" title="バビロニア・ニル ">バビロニア・ニル</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7" title="コメント/寝室シーン一覧 ">コメント/寝室シーン一覧</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%93%E3%83%BC%E5%89%A3" title="キャンビー剣 ">キャンビー剣</a> </li>
+</ul><h5>1週間以内に更新</h5>
+<ul class="recent_list"></ul><strong>2026-12-17</strong>
+<ul class="recent_list"> <li><a href="https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%82%AF%E3%83%9F%E3%82%B3" title="聖夜クミコ ">聖夜クミコ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2FNPC" title="テーブル/NPC ">テーブル/NPC</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E3%82%B5%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%BC" title="テーブル/サポーター ">テーブル/サポーター</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E5%8E%9F%E7%94%BB%E5%88%A5%E7%B4%A2%E5%BC%95" title="原画別索引 ">原画別索引</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E7%83%8F%E4%B8%B8%E7%BE%85%E5%96%89" title="烏丸羅喉 ">烏丸羅喉</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E9%AD%94%E5%A5%B3%E3%83%9E%E3%82%A6%E3%83%A9" title="魔女マウラ ">魔女マウラ</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%83%A1%E3%82%A4%E3%83%89%E3%83%8F%E3%83%BC%E3%82%BF%E3%83%B3" title="メイドハータン ">メイドハータン</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E5%B9%BB%E9%AD%94%E3%83%AA%E3%82%B7%E3%83%A5%E3%83%AA%E3%83%BC" title="幻魔リシュリー ">幻魔リシュリー</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%83%B4%E3%82%A3%E3%82%A2%E3%83%BC%E3%83%AB" title="聖夜ヴィアール ">聖夜ヴィアール</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E8%A3%85%E5%82%99%E3%83%AA%E3%82%B9%E3%83%88" title="装備リスト ">装備リスト</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?mDDD-BED" title="mDDD-BED ">mDDD-BED</a> </li>
+ <li><a href="https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88%2F%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF" title="コメント/質問掲示板 ">コメント/質問掲示板</a> </li>
+</ul></div>
+<hr class="full_hr" />
+<p><a href="./?%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4%E3%83%9A%E3%83%BC%E3%82%B8" title="更新履歴ページ" class="" data-mtime="">更新履歴をもっとみる</a></p>
+<hr class="full_hr" />
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_4_16">カウンター</h2>
+<ul class="list1 list-indent1"><li>合計：4024</li>
+<li>今日：5</li>
+<li>昨日：1</li></ul>
+<hr class="full_hr" />
+<p><span style="font-size:11px;display:inline-block;line-height:130%;text-indent:0">〔<a href="./?cmd=edit&amp;page=MenuBar" title="Edit MenuBar">MENU編集</a></span>〕</p>
+</div>
+<!-- 300x600_1枠目_wikiru汎用 -->
+<script src="//i2ad.jp/customer/ads/ad.php?id=AYAMQFxEEER31b4v8YZnKA"></script>
+<br>
+<h2>
+<span style="font-size:12px;display:inline-block;line-height:130%;text-indent:0px">Official Post</span>
+</h2>
+<a class="twitter-timeline" data-lang="ja" data-height="500" width="300" href="https://twitter.com/EscaH_PR">Tweets by EscaH_PR</a> <script async src="//platform.twitter.com/widgets.js" charset="utf-8"></script>
+<div class="sticky-ads">
+<!-- 300x600_2枠目_wikiru汎用 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
+     crossorigin="anonymous"></script>
+<ins class="adsbygoogle"
+     style="display:inline-block;width:300px;height:600px"
+     data-ad-client="ca-pub-6756084042400545"
+     data-ad-slot="4423084522"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</div>
+<br>
+  <td valign="top">
+<!-- 728x90_wikiru汎用 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6756084042400545"
+     crossorigin="anonymous"></script>
+<div style="display:flex;align-items:flex-start;gap:10px;">
+  <div style="flex:0 0 336px;">
+    <!-- wikiru汎用_336x280_header -->
+    <ins class="adsbygoogle"
+         style="display:inline-block;width:336px;height:280px"
+         data-ad-client="ca-pub-6756084042400545"
+         data-ad-slot="8665749617"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+<!-- Geniee Wrapper Body Tag 1689222 -->
+<div data-cptid="1689222" style="display: block;">
+<script>
+  window.gnshbrequest.cmd.push(function() {
+    window.gnshbrequest.applyPassback("1689222", "[data-cptid='1689222']");
+  });
+</script>
+</div>
+<!-- /Geniee Wrapper Body Tag 1689222 -->
+</div>
+<br>
+      <div id="body"><h3 id="content_1_0">概要  <a class="anchor_super" id="bed35fa0" href="./?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82#bed35fa0" title="bed35fa0">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82&amp;id=bed35fa0" title="Edit #bed35fa0"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #bed35fa0" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82&amp;id=1" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<ul class="list1 list-indent1"><li>説明文「突如フーマンが大量発生！市内全域が制圧されたもよう！ダイビート隊員はただちに全隊員出撃しすべての地域を解放せよ！」</li>
+<li>陣地数40</li>
+<li>フェイズ進行スタミナ消費40</li>
+<li>全制圧時ターン送り報酬 PP320 黄色トークン120</li>
+<li>BOSS迎撃報酬 金の巫女絵馬</li>
+<li>実装履歴
+<ul class="list2 list-indent1"><li>2023/05/24　マップ実装</li>
+<li>2023/10/18　マップ拡張</li>
+<li>2024/01/24　マップ拡張</li></ul></li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_1">攻略の指針  <a class="anchor_super" id="n2fb157c" href="./?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82#n2fb157c" title="n2fb157c">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82&amp;id=n2fb157c" title="Edit #n2fb157c"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #n2fb157c" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82&amp;id=2" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<ul class="list1 list-indent1"><li>クリアするだけなら80人ほど、スキップ戦闘を多用したい場合は120人ほどの手持ちユニットが必要となる。
+<ul class="list2 list-indent1"><li>各陣地の敵の強さは控え目で必要参戦人数も少ないが、その分敵の駐留数や補充数の多い陣地も多数存在し、後続陣地にも劣らぬ難度となっている。</li></ul></li>
+<li>マップ終盤では敵からの侵攻により、最大3箇所の味方陣地が同時に攻撃を受けるケースがある。
+<ul class="list2 list-indent1"><li>手元キャラ数が100キャラ以下の場合、防衛に回す余力が不足する危険性があるため、大量の参戦人数（45人以上）を要求される陣地のクリアは出来るだけ最終盤に回した方がよい。</li></ul></li>
+<li>一度に大量の人員を消費する陣地、装置を上手く使わないと返り討ちにあう陣地など、ゲームシステムを把握しておかないと躓く要素も多い。</li>
+<li>「とらばさみ」の設置や味方バフ装置のランクアップなど、装置の有効活用が重要になる。</li>
+<li>怪電波装置が隣接している陣地を攻める場合は強烈な☆のマイナス補正がかかる。</li>
+<li>敵駐留数の多い陣地と敵補充数の多い陣地には特に気を配りたい。</li>
+<li>全ての陣地で時短戦闘が可能であるため、十分な手元戦力がある場合は時短戦闘をメインにして数で押し切ることが出来る、</li></ul>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h2 id="content_1_2">第2回開催時以降の戦力配置  <a class="anchor_super" id="h2eafb62" href="./?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82#h2eafb62" title="h2eafb62">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82&amp;id=h2eafb62" title="Edit #h2eafb62"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #h2eafb62" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82&amp;id=3" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h2>
+<div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">陣地名</th><th class="style_th">難度</th><th class="style_th">敵部隊数</th><th class="style_th">部隊補充数</th><th class="style_th">最終報酬</th><th class="style_th">装置</th><th class="style_th">参戦人数設定</th><th class="style_th">ターン送り報酬</th><th class="style_th">備考</th></tr>
+</thead><tbody><tr><td class="style_td">ダイビート基地</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;"></td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;"></td><td class="style_td" style="text-align:center;"></td><td class="style_td" style="text-align:center;">－</td><td class="style_td" style="text-align:center;">PP40</td><td class="style_td" style="text-align:left; width:440px;">初期自陣</td></tr>
+<tr><td class="style_td">西部大通り</td><td class="style_td" style="text-align:center;">20</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">銀の巫女絵馬</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">PP40<br class="spacer" />黄色トークン10</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">なかよし公園</td><td class="style_td" style="text-align:center;">22</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">PP20</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">閑静な住宅街</td><td class="style_td" style="text-align:center;">22</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">PP20</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">閂元町駅前</td><td class="style_td" style="text-align:center;">100</td><td class="style_td" style="text-align:center;">●●●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;"><strong>金の巫女絵馬</strong></td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:25人<br class="spacer" />中:35人<br class="spacer" />多:45人<br class="spacer" />大量:70人</td><td class="style_td" style="text-align:center;">黄色トークン20</td><td class="style_td" style="text-align:left; width:440px;">（第1回開催時の情報） <br class="spacer" /> 少でクリアはSSR☆5全体必殺複数人にアルゴルや速度バフでの加速が必要<br class="spacer" />強力な攻撃バフがあれば攻撃役のレアリティはRでもクリアは可能（そのバフ持ちはSR以上に多いが……）<br class="spacer" />基本中か多が必要なため防衛が困難。残り１まで削って制圧は最後に回すことを推奨</td></tr>
+<tr><td class="style_td">氷村重工</td><td class="style_td" style="text-align:center;">32</td><td class="style_td" style="text-align:center;">●●●●●●</td><td class="style_td" style="text-align:center;">2</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:25人<br class="spacer" />多:35人<br class="spacer" />大量:40人</td><td class="style_td" style="text-align:center;">PP10</td><td class="style_td" style="text-align:left; width:440px;">難易度が45から32に低下、さらに部隊補充数が3から2に緩和されたため第1回開催時ほどの難所ではなくなった。<br class="spacer" />ただし駐留部隊数は6と依然重く回復2は無視できない負荷である点は十分な注意が必要。<br class="spacer" />隣接陣地にとらばさみを建設して対応してもよい。</td></tr>
+<tr><td class="style_td">閂自然公園</td><td class="style_td" style="text-align:center;">28</td><td class="style_td" style="text-align:center;">●●●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">小:30人<br class="spacer" />中:35人<br class="spacer" />多:40人<br class="spacer" />大量:50人</td><td class="style_td" style="text-align:center;">PP20</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">中央繁華街</td><td class="style_td" style="text-align:center;">61</td><td class="style_td" style="text-align:center;">●●●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">ドラ猫の鈴</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">小:30人<br class="spacer" />中:45人<br class="spacer" />多:60人<br class="spacer" />大量:70人</td><td class="style_td" style="text-align:center;">PP10<br class="spacer" />黄色トークン10</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">十八山麓</td><td class="style_td" style="text-align:center;">39</td><td class="style_td" style="text-align:center;">●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:25人<br class="spacer" />多:35人<br class="spacer" />大量:50人</td><td class="style_td" style="text-align:center;">PP10</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">閂タワー</td><td class="style_td" style="text-align:center;">49</td><td class="style_td" style="text-align:center;">●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;"></td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">多:50人<br class="spacer" />大量:60人</td><td class="style_td" style="text-align:center;">PP10<br class="spacer" />黄色トークン10</td><td class="style_td" style="text-align:left; width:440px;">第1回開催時には参戦人数が200人に設定されていたため1度でも出撃すると手持ち戦力がゼロになるという高難度エリアだった。<br class="spacer" />第2回目以降は参戦人数が50人に引き下げられたため特に大きな難所ではなくなった。</td></tr>
+<tr><td class="style_td" colspan="9" style="background-color:#DEDEF0; text-align:left;"><strong>第2回開催時からの追加陣地</strong></td></tr>
+<tr><th class="style_th">陣地名</th><th class="style_th" style="text-align:center;">難度</th><th class="style_th" style="text-align:center;">敵部隊数</th><th class="style_th" style="text-align:center;">部隊補充数</th><th class="style_th" style="text-align:center;">最終報酬</th><th class="style_th" style="text-align:center;">装置</th><th class="style_th" style="text-align:center;">参戦人数設定</th><th class="style_th" style="text-align:center;">ターン送り報酬</th><th class="style_th" style="text-align:left; width:440px;">備考</th></tr>
+<tr><td class="style_td">小浜ビジネスタウン</td><td class="style_td" style="text-align:center;">25</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">敵数90体で少は制限時間80秒<br class="spacer" />敵は強くないが範囲必殺と速度が必要</td></tr>
+<tr><td class="style_td">閂港</td><td class="style_td" style="text-align:center;">25</td><td class="style_td" style="text-align:center;">●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:25人<br class="spacer" />多:35人<br class="spacer" />大量:50人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">浜辺市場</td><td class="style_td" style="text-align:center;">26</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">巫女絵馬</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:10人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">PP20<br class="spacer" />黄色トークン10</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">高嶺の住宅街</td><td class="style_td" style="text-align:center;">30</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">2</td><td class="style_td" style="text-align:center;">カクセイの木・小</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:18人<br class="spacer" />中:23人<br class="spacer" />多:28人<br class="spacer" />大量:35人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">海の商店街</td><td class="style_td" style="text-align:center;">38</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">蛇神神社</td><td class="style_td" style="text-align:center;">40</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">のののが祀られているという神社</td></tr>
+<tr><td class="style_td">月想館学園</td><td class="style_td" style="text-align:center;">64</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">蝶鉱石x10</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:25人<br class="spacer" />中:35人<br class="spacer" />多:45人<br class="spacer" />大量:55人</td><td class="style_td" style="text-align:center;">PP20<br class="spacer" />黄色トークン10</td><td class="style_td" style="text-align:left; width:440px;">メインクエスト第2部に登場<br class="spacer" />ライカ・イノリ達の通う想破運営の学園</td></tr>
+<tr><td class="style_td">六条学園</td><td class="style_td" style="text-align:center;">120</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;"><strong>金の巫女絵馬</strong></td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:30人<br class="spacer" />中:40人<br class="spacer" />多:50人<br class="spacer" />大量:60人</td><td class="style_td" style="text-align:center;">黄色トークン10</td><td class="style_td" style="text-align:left; width:440px;">高難度エリア<br class="spacer" />敵の攻撃力が高く、アタッカーが集中砲火を受けるとあっと言う間に落とされる<br class="spacer" />敵のスタミナと数は大したことはないので招き猫装備の囮役に時間を稼いで貰うと勝ち易い<br class="spacer" />キャラ所持数が120人以上なら大量戦闘によるスキップのみで制圧可能<br class="spacer" />限界突破されたLv100以上のキャラクターなら20人以下の人数でも勝利できるので、<br class="spacer" />手持ちキャラクターが80人ほど居ればスキップ戦闘＋精鋭部隊の組み合わせで制圧できる。<br class="spacer" />周辺陣地に☆を上げる装置を設置するのも有効。<br class="spacer" />装置はランクの上昇によって強化できるため高い補助効果を発揮する。</td></tr>
+<tr><td class="style_td">閂市役所</td><td class="style_td" style="text-align:center;">50</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">2</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">沼海水浴場</td><td class="style_td" style="text-align:center;">51</td><td class="style_td" style="text-align:center;">●●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">カクセイの木・小</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">第三セクター</td><td class="style_td" style="text-align:center;">57</td><td class="style_td" style="text-align:center;">●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">カクセイの木・中</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:35人<br class="spacer" />中:50人<br class="spacer" />多:80人<br class="spacer" />大量:120人</td><td class="style_td" style="text-align:center;">PP20<br class="spacer" />黄色トークン10</td><td class="style_td" style="text-align:left; width:440px;">大人数出撃陣地<br class="spacer" />出現する敵の数は36体と少なめであるが、個別のHPが高く硬い雑魚が並ぶタイプである。<br class="spacer" />スキップを行わず手動で戦う場合は、出撃メンバーに育成の完了していない低レベルキャラクターが混入すると、<br class="spacer" />そこがボトルネックとなり時間切れを迎えるリスクがある。<br class="spacer" />出撃メンバーをしっかり調整して、火力のあるメンバーで当たればそこまで苦労はしないだろう。<br class="spacer" />☆の低いキャラクターの全体必殺技攻撃では、敵雑魚を瞬殺できないケースも多々あるので注意。<br class="spacer" />エリア名の第三セクターが何の第三セクターなのかは不明。</td></tr>
+<tr><td class="style_td">シャッター街</td><td class="style_td" style="text-align:center;">43</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">亀甲アイランド</td><td class="style_td" style="text-align:center;">70</td><td class="style_td" style="text-align:center;">●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">カクセイの木・中</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">黄色トークン10</td><td class="style_td" style="text-align:left; width:440px;">元ネタは神戸六甲山と六甲アイランドか？<br class="spacer" />イベントシナリオなどに登場するアミューズメントパークの所在地。<br class="spacer" />地下にバインドが仮封印されていたりと結構物騒。</td></tr>
+<tr><td class="style_td">東部駅前</td><td class="style_td" style="text-align:center;">48</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:25人<br class="spacer" />中:35人<br class="spacer" />多:45人<br class="spacer" />大量:55人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">閂製菓工場</td><td class="style_td" style="text-align:center;">34</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">PP20</td><td class="style_td" style="text-align:left; width:440px;">バレンタインイベント等で稀に登場する閂製菓工場所在地</td></tr>
+<tr><td class="style_td" colspan="9" style="background-color:#DEDEF0; text-align:left;"><strong>第3回開催時からの追加陣地</strong></td></tr>
+<tr><th class="style_th">陣地名</th><th class="style_th" style="text-align:center;">難度</th><th class="style_th" style="text-align:center;">敵部隊数</th><th class="style_th" style="text-align:center;">部隊補充数</th><th class="style_th" style="text-align:center;">最終報酬</th><th class="style_th" style="text-align:center;">装置</th><th class="style_th" style="text-align:center;">参戦人数設定</th><th class="style_th" style="text-align:center;">ターン送り報酬</th><th class="style_th" style="text-align:left; width:440px;">備考</th></tr>
+<tr><td class="style_td">東工場地区</td><td class="style_td" style="text-align:center;">86</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">カクセイの木・小</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:50人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">国防軍閂支部</td><td class="style_td" style="text-align:center;">41</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;"></td></tr>
+<tr><td class="style_td">閂ホール</td><td class="style_td" style="text-align:center;">71</td><td class="style_td" style="text-align:center;">●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">ビートアイドルのライブイベントが開かれたり、NAUのイベントが開かれたり、同人誌即売会が行われていたりと、シナリオ中に登場するイベント会場の所在地がここと思われる。</td></tr>
+<tr><td class="style_td">うろろ黄島</td><td class="style_td" style="text-align:center;">85</td><td class="style_td" style="text-align:center;">●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">カクセイの木・中</td><td class="style_td" style="text-align:center;">少:45人<br class="spacer" />中:75人<br class="spacer" />多:90人<br class="spacer" />大量:120人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">駐留数は1しかないが必要参戦人数が45～120と極めて大きいため、防衛時の負担を考慮すれば、早期の攻略は推奨されない。</td></tr>
+<tr><td class="style_td">ボインボーブリッジ</td><td class="style_td" style="text-align:center;">26</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">2</td><td class="style_td" style="text-align:center;">カクセイの木・小</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:25人<br class="spacer" />中:33人<br class="spacer" />多:40人<br class="spacer" />大量:50人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">　</td></tr>
+<tr><td class="style_td">満天天文台</td><td class="style_td" style="text-align:center;">33</td><td class="style_td" style="text-align:center;">●●●●</td><td class="style_td" style="text-align:center;">2</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">　</td></tr>
+<tr><td class="style_td">そわそわニュータウン</td><td class="style_td" style="text-align:center;">77</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">2</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:20人<br class="spacer" />中:25人<br class="spacer" />多:30人<br class="spacer" />大量:35人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">　</td></tr>
+<tr><td class="style_td">閂シティモール</td><td class="style_td" style="text-align:center;">22</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">2</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">PP20</td><td class="style_td" style="text-align:left; width:440px;">イベントシナリオなどに登場する大型ショッピングモールの所在地。</td></tr>
+<tr><td class="style_td">閂採石場</td><td class="style_td" style="text-align:center;">120</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;"><strong>金の巫女絵馬</strong></td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:50人<br class="spacer" />中:75人<br class="spacer" />多:100人<br class="spacer" />大量:125人</td><td class="style_td" style="text-align:center;">黄色トークン20</td><td class="style_td" style="text-align:left; width:440px;">駐留数3かつ難易度120であり、周辺敵陣地には複数の怪電波装置も設置されている。加え必要参戦人数が50～125と極めて大きい。敵部隊回復数は0なので、防衛の負担を考慮し1まで削りきった後に攻略は後回しにするのも良いだろう。</td></tr>
+<tr><td class="style_td">動物ひろば</td><td class="style_td" style="text-align:center;">32</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">　</td></tr>
+<tr><td class="style_td">爆鍾乳洞</td><td class="style_td" style="text-align:center;">43</td><td class="style_td" style="text-align:center;">●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">　</td></tr>
+<tr><td class="style_td">西部学園</td><td class="style_td" style="text-align:center;">63</td><td class="style_td" style="text-align:center;">●●●●●</td><td class="style_td" style="text-align:center;">2</td><td class="style_td" style="text-align:center;">全知全能の白鯨</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:20人<br class="spacer" />中:25人<br class="spacer" />多:30人<br class="spacer" />大量:35人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">　</td></tr>
+<tr><td class="style_td">閂市民病院</td><td class="style_td" style="text-align:center;">25</td><td class="style_td" style="text-align:center;">●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">PP20</td><td class="style_td" style="text-align:left; width:440px;">　</td></tr>
+<tr><td class="style_td">帰り木公園</td><td class="style_td" style="text-align:center;">39</td><td class="style_td" style="text-align:center;">●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">カクセイの木・中</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">PP20</td><td class="style_td" style="text-align:left; width:440px;">　</td></tr>
+<tr><td class="style_td">シーサイドホテル</td><td class="style_td" style="text-align:center;">48</td><td class="style_td" style="text-align:center;">●●●●</td><td class="style_td" style="text-align:center;">2</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:15人<br class="spacer" />中:20人<br class="spacer" />多:25人<br class="spacer" />大量:30人</td><td class="style_td" style="text-align:center;">-</td><td class="style_td" style="text-align:left; width:440px;">　</td></tr>
+</tbody></table></div>
+
+<div class="jumpmenu"><a href="#navigator">&uarr;</a></div><h3 id="content_1_3">過去開催時の戦力配置 <a class="anchor_super" id="z5828873" href="./?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82#z5828873" title="z5828873">&dagger;</a> <a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=guiedit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82&amp;id=z5828873" title="Edit #z5828873"><img class="lazyload" data-src="image/guiedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="20" height="20" alt="Edit" title="Edit #z5828873" /> </a><a class="anchor_super" href="https://escalationheroines.wikiru.jp/?cmd=secedit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82&amp;id=4" title="Edit"> <img class="lazyload" data-src="image/paraedit.png" loading="lazy" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="9" height="9" alt="Edit" title="Edit" /></a></h3>
+<script>
+// 折りたたみ切り替え関数
+function tglRgn(button) {
+    var container = button.closest('.rgn-container');
+    var description = container.querySelector('.rgn-description');
+    var content = container.querySelector('.rgn-content');
+    var plusIcon = button.querySelector('.plus-icon');
+    var minusIcon = button.querySelector('.minus-icon');
+    var isCollapsed = description.style.display != 'none';
+    
+    description.style.display = isCollapsed ? 'none' : 'block';
+    content.style.display = isCollapsed ? 'block' : 'none';
+    plusIcon.style.display = isCollapsed ? 'none' : 'block';
+    minusIcon.style.display = isCollapsed ? 'block' : 'none';
+    
+    if (isCollapsed) {
+        // 展開時、内容が空の場合のみ全角スペースを追加
+        if (content.innerHTML.trim() === '') {
+            content.innerHTML = '　';
+        }
+    } else {
+        // 折りたたみ時、内容が全角スペースのみの場合、それを削除
+        if (content.innerHTML === '　') {
+            content.innerHTML = '';
+        }
+    }
+}
+
+// ハッシュ変更時の処理
+function openAllParentRegions(element) {
+    let currentElement = element;
+    const openedRegions = [];
+    
+    // 親方向に向かってすべてのregionを探索
+    while (currentElement) {
+        const regionContainer = currentElement.closest('.rgn-container');
+        if (!regionContainer) break;
+        
+        const content = regionContainer.querySelector('.rgn-content');
+        const button = regionContainer.querySelector('.rgn-button');
+        
+        if (content && content.style.display === 'none') {
+            tglRgn(button);
+            openedRegions.push(regionContainer);
+        }
+        
+        // 次の親要素の探索のため、現在のregionの外側から検索を開始
+        currentElement = regionContainer.parentElement;
+    }
+    
+    return openedRegions;
+}
+
+function handleHashChange() {
+    if (location.hash) {
+        const targetId = location.hash.substring(1);
+        const targetElement = document.getElementById(targetId);
+        
+        if (targetElement) {
+            // すべての親regionを開く
+            const openedRegions = openAllParentRegions(targetElement);
+            
+            // アニメーションが完了してから要素までスクロール
+            if (openedRegions.length > 0) {
+                setTimeout(function() {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }, 100 * openedRegions.length); // regionの数に応じて待ち時間を調整
+            } else {
+                targetElement.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    }
+}
+
+// イベントリスナーの設定
+window.addEventListener('hashchange', handleHashChange);
+window.addEventListener('load', handleHashChange);
+</script>
+<style>
+.plus-icon, .minus-icon {
+    width: 22px;
+    height: 22px;
+    position: absolute;
+    top: -3px;
+}
+.rgn-container {
+    transition: all 0.3s ease-in-out;
+}
+.rgn-content {
+    transition: display 0.3s ease-in-out;
+}
+</style><div class="rgn-container" style="
+    position:relative;
+    padding-left:35px;
+    margin-bottom: 1em;
+"><div class="rgn-button" onclick="tglRgn(this)" style="
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor:pointer;
+    height:26px;
+    left:0;
+    position:absolute;
+    top:0;
+    width:26px;
+"><svg class="plus-icon" style="display: block" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96l0 320c0 17.7 14.3 32 32 32l320 0c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L64 64zM0 96C0 60.7 28.7 32 64 32l320 0c35.3 0 64 28.7 64 64l0 320c0 35.3-28.7 64-64 64L64 480c-35.3 0-64-28.7-64-64L0 96zM208 352l0-80-80 0c-8.8 0-16-7.2-16-16s7.2-16 16-16l80 0 0-80c0-8.8 7.2-16 16-16s16 7.2 16 16l0 80 80 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-80 0 0 80c0 8.8-7.2 16-16 16s-16-7.2-16-16z"/></svg><svg class="minus-icon" style="display: none" viewBox="0 0 448 512"><path fill="currentColor" d="M64 64C46.3 64 32 78.3 32 96V416c0 17.7 14.3 32 32 32H416c17.7 0 32-14.3 32-32V96c0-17.7-14.3-32-32-32H64zM0 96C0 60.7 28.7 32 64 32H416c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zM128 256c0-8.8 7.2-16 16-16H304c8.8 0 16 7.2 16 16s-7.2 16-16 16H144c-8.8 0-16-7.2-16-16z"/></svg></div><div class="rgn-description" style="display: block"><p>第1回開催時の戦力配置</p>
+</div><div class="rgn-content" style="display: none">
+<ul class="list1 list-indent1"><li>第1回開催時の全制圧時ターン送り報酬：PP120 宝箱27</li>
+<li>第1回開催時のBOSS迎撃報酬：金の巫女絵馬
+<div class="ie5"><table class="style_table" cellspacing="1" border="0"><thead><tr><th class="style_th">陣地名</th><th class="style_th">難度</th><th class="style_th">敵部隊数</th><th class="style_th">部隊補充数</th><th class="style_th">最終報酬</th><th class="style_th">装置</th><th class="style_th">参戦人数設定</th><th class="style_th">ターン送り報酬</th><th class="style_th">備考</th><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=-1&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">追加</a></td></tr>
+</thead><tbody><tr><td class="style_td">ダイビート基地</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;"></td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;"></td><td class="style_td" style="text-align:center;"></td><td class="style_td" style="text-align:center;">－</td><td class="style_td" style="text-align:center;">PP10<br class="spacer" />宝箱2</td><td class="style_td" style="text-align:left;">初期自陣</td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=2&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+<tr><td class="style_td">西部大通り</td><td class="style_td" style="text-align:center;">15</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">銀の巫女絵馬</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:25人<br class="spacer" />中:45人<br class="spacer" />多:50人<br class="spacer" />大量:60人</td><td class="style_td" style="text-align:center;">PP20<br class="spacer" />宝箱2</td><td class="style_td" style="text-align:left;"></td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=3&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+<tr><td class="style_td">なかよし公園</td><td class="style_td" style="text-align:center;">30</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:25人<br class="spacer" />中:45人<br class="spacer" />多:50人<br class="spacer" />大量:60人</td><td class="style_td" style="text-align:center;">PP20<br class="spacer" />宝箱2</td><td class="style_td" style="text-align:left;"></td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=4&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+<tr><td class="style_td">閑静な住宅街</td><td class="style_td" style="text-align:center;">30</td><td class="style_td" style="text-align:center;">●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">？</td><td class="style_td" style="text-align:center;">PP10<br class="spacer" />宝箱3</td><td class="style_td" style="text-align:left;"></td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=5&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+<tr><td class="style_td">閂元町駅前</td><td class="style_td" style="text-align:center;">100</td><td class="style_td" style="text-align:center;">●●●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">金の巫女絵馬</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">少:25人<br class="spacer" />中:50人<br class="spacer" />多:80人</td><td class="style_td" style="text-align:center;">宝箱3</td><td class="style_td" style="text-align:left;">少でクリアはSSR☆5全体必殺複数人にアルゴルや速度バフでの加速が必要<br class="spacer" />強力な攻撃バフがあれば攻撃役のレアリティはRでもクリアは可能（そのバフ持ちはSR以上に多いが……）<br class="spacer" />基本中か多が必要なため防衛が困難。残り１まで削って制圧は最後に回すことを推奨</td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=6&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+<tr><td class="style_td">氷村重工</td><td class="style_td" style="text-align:center;">45</td><td class="style_td" style="text-align:center;">●●●●●●</td><td class="style_td" style="text-align:center;">3</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:20人<br class="spacer" />中:30人<br class="spacer" />多:50人<br class="spacer" />大量:60人</td><td class="style_td" style="text-align:center;">PP10<br class="spacer" />宝箱3</td><td class="style_td" style="text-align:left;">部隊補充数3なので手元に61人以上（戦闘4回分）のキャラがいないと詰み<br class="spacer" />よって<span style="color:#ff0000"><strong>所持キャラ60人以下のプレイヤーはクリア不可</strong></span><br class="spacer" />現実的なクリアラインは所持キャラ80～90人程度？</td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=7&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+<tr><td class="style_td">閂自然公園</td><td class="style_td" style="text-align:center;">45</td><td class="style_td" style="text-align:center;">●●●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">中:45人<br class="spacer" />多:70人<br class="spacer" />大量:90人</td><td class="style_td" style="text-align:center;">PP20<br class="spacer" />宝箱3</td><td class="style_td" style="text-align:left;"></td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=8&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+<tr><td class="style_td">中央繁華街</td><td class="style_td" style="text-align:center;">90</td><td class="style_td" style="text-align:center;">●●●●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">ドラ猫の鈴</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">中:45人<br class="spacer" />多:70人<br class="spacer" />大量:90人</td><td class="style_td" style="text-align:center;">PP10<br class="spacer" />宝箱3</td><td class="style_td" style="text-align:left;">複数ターンの全力戦闘を要求され奪い返されると非常に痛いので取った後の返しに注意</td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=9&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+<tr><td class="style_td">十八山麓</td><td class="style_td" style="text-align:center;">60</td><td class="style_td" style="text-align:center;">●●</td><td class="style_td" style="text-align:center;">1</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">少:25人<br class="spacer" />中:45人<br class="spacer" />多:50人<br class="spacer" />大量:90人</td><td class="style_td" style="text-align:center;">PP10<br class="spacer" />宝箱3</td><td class="style_td" style="text-align:left;"></td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=10&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+<tr><td class="style_td">閂タワー</td><td class="style_td" style="text-align:center;">75</td><td class="style_td" style="text-align:center;">●●●●</td><td class="style_td" style="text-align:center;">0</td><td class="style_td" style="text-align:center;">　</td><td class="style_td" style="text-align:center;">怪電波装置</td><td class="style_td" style="text-align:center;">多:200人</td><td class="style_td" style="text-align:center;">PP10<br class="spacer" />宝箱3</td><td class="style_td" style="text-align:left;">出撃すると残人数0になってしまい防衛戦力を残せない。<br class="spacer" />なので、ターン終わりにその時の最強戦力5名を優先設定にして攻めよう。来襲カウンターの残りに気を付けて。<br class="spacer" />後に回すほど来襲カウンターの増加数が増えるので早期に制圧することを推奨。<br class="spacer" />多固定で２軍以下でも防衛しやすいためその点でも早期制圧向き。</td><td class="style_td"><a href="https://escalationheroines.wikiru.jp/?cmd=table_edit&amp;mode=edit&amp;page=%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB%2F%E5%BA%83%E5%9F%9F%E6%88%A6%EF%BC%88%E7%AC%AC1%E5%9B%9E%E9%96%8B%E5%82%AC%E6%99%82%EF%BC%BB%E9%96%82%E5%B8%82%EF%BC%BD%E6%95%B5%E6%88%A6%E5%8A%9B%E9%85%8D%E7%BD%AE%EF%BC%89&amp;table=2&amp;row=11&amp;from=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97%2F%E9%96%82%E5%B8%82" rel="nofollow">編集</a></td></tr>
+</tbody></table></div></li></ul>
+
+</div></div>
+<hr class="full_hr" />
+</div>
+<br>
+<div class="sticky-ads">
+<table>
+<tr>
+<td>
+<script async src="//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- 336x280_wikiru汎用 -->
+<ins class="adsbygoogle"
+     style="display:inline-block;width:336px;height:280px"
+     data-ad-client="ca-pub-6756084042400545"
+     data-ad-slot="1109012249"></ins>
+<script>
+(adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</td>
+<td>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<!-- 336x280_2枠目_wikiru汎用 -->
+<ins class="adsbygoogle"
+     style="display:inline-block;width:336px;height:280px"
+     data-ad-client="ca-pub-6756084042400545"
+     data-ad-slot="8922900187"></ins>
+<script>
+     (adsbygoogle = window.adsbygoogle || []).push({});
+</script>
+</td>
+</tr>
+</table>
+</div>
+  </td>
+ </tr>
+</table>
+
+<!-- Geniee Body Tag 1554669 -->
+<div data-cptid="1554669" style="display: block;">
+<script>
+  window.gnshbrequest.cmd.push(function() {
+    window.gnshbrequest.applyThirdPartyTag("1554669", "[data-cptid='1554669']");
+  });
+</script>
+</div>
+<!-- /Geniee Body Tag 1554669 -->
+
+
+<p id="page-top"><a href="#wrap"><b><font size="7">↑</font></b></a></p>
+
+
+
+<hr class="full_hr" />
+<!-- Toolbar -->
+<div id="toolbar">
+ <a href="./"><img src="image/top.png" width="20" height="20" alt="トップ" title="トップ" /></a>
+ &nbsp;
+ 	<a href="./?cmd=edit&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82"><img src="image/edit.png" width="20" height="20" alt="編集" title="編集" /></a>			<a href="./?cmd=freeze&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82"><img src="image/freeze.png" width="20" height="20" alt="凍結" title="凍結" /></a>	  <a href="./?cmd=diff&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82"><img src="image/diff.png" width="20" height="20" alt="差分" title="差分" /></a>	<a href="./?cmd=backup&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82"><img src="image/backup.png" width="20" height="20" alt="履歴" title="履歴" /></a>			<a href="./?plugin=attach&amp;pcmd=upload&amp;page=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82"><img src="image/file.png" width="20" height="20" alt="添付" title="添付" /></a>		<a href="./?plugin=template&amp;refer=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82"><img src="image/copy.png" width="20" height="20" alt="複製" title="複製" /></a>	<a href="./?plugin=rename&amp;refer=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82"><img src="image/rename.png" width="20" height="20" alt="名前変更" title="名前変更" /></a> <a href="./?%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82"><img src="image/reload.png" width="20" height="20" alt="リロード" title="リロード" /></a> &nbsp;
+	<a href="./?plugin=newpage&amp;refer=%E5%BA%83%E5%9F%9F%E6%88%A6%E3%83%9E%E3%83%83%E3%83%97/%E9%96%82%E5%B8%82"><img src="image/new.png" width="20" height="20" alt="新規" title="新規" /></a> <a href="./?cmd=list"><img src="image/list.png" width="20" height="20" alt="一覧" title="一覧" /></a> <a href="./?cmd=search"><img src="image/search.png" width="20" height="20" alt="検索" title="検索" /></a> <a href="./?RecentChanges"><img src="image/recentchanges.png" width="20" height="20" alt="最終更新" title="最終更新" /></a> &nbsp; <a href="./?Help"><img src="image/help.png" width="20" height="20" alt="ヘルプ" title="ヘルプ" /></a> &nbsp; <a href="./?cmd=rss&amp;ver=1.0"><img src="image/rss.png" width="36" height="14" alt="最終更新のRSS" title="最終更新のRSS" /></a></div>
+
+<div id="lastmodified">Last-modified: 2026-09-04 (金) 15:09:39<span class="page_passage" data-mtime="2026-09-04T15:09:39+09:00"></span></div>
+
+
+<script>
+/* double post */
+$(function () { $("div.pcomment form").submit(function () { $(this).find(':submit').attr('disabled', 'disabled'); }); }); 
+</script>
+
+<div id="footer">
+
+運営中のwiki一覧: <a href="https://bungo.wikiru.jp/" class="exclude-icon">文豪とアルケミスト(文アル)攻略 Wiki</a> | <a href="https://otogi.wikiru.jp/" class="exclude-icon">オトギフロンティア(オトフロ)攻略 Wiki</a> | <a href="https://azurlane.wikiru.jp/" class="exclude-icon">アズールレーン(アズレン)攻略 Wiki</a> | <a href="https://taimanin-rpg.wikiru.jp/" class="exclude-icon">対魔忍RPG攻略 Wiki</a> | <a href="https://arknights.wikiru.jp/" class="exclude-icon">アークナイツ攻略 Wiki</a> | <a href="https://langrisser.wikiru.jp/" class="exclude-icon">ラングリッサーモバイル攻略 Wiki</a> | <a href="https://artwhirl.wikiru.jp/" class="exclude-icon">アートワール攻略 Wiki</a> | <a href="https://ayarabu.wikiru.jp/" class="exclude-icon">あやかしランブル！(あやらぶ)攻略 Wiki</a> | <a href="https://twst.wikiru.jp/" class="exclude-icon">ツイステッドワンダーランド(ツイステ)攻略 Wiki</a> | <a href="https://detarikiz.wikiru.jp/" class="exclude-icon">デタリキZ攻略 Wiki</a> | <a href="https://tonofura.wikiru.jp/" class="exclude-icon">Deep One 虚無と夢幻のフラグメント攻略Wiki</a> | <a href="https://bluearchive.wikiru.jp/" class="exclude-icon">ブルーアーカイブ（ブルアカ）攻略 Wiki</a> | <a href="https://misttraingirls.wikiru.jp/" class="exclude-icon">ミストトレインガールズ攻略 Wiki</a> | <a href="https://minashigo.wikiru.jp/" class="exclude-icon">ミナシゴノシゴト攻略 Wiki</a> | <a href="https://edensgrenze.wikiru.jp/" class="exclude-icon">エデンズリッターグレンツェ攻略 Wiki</a> | <a href="https://senkoi.wikiru.jp/" class="exclude-icon">戦国†恋姫オンライン～奥宴新史～攻略 Wiki</a> | <a href="https://umamusume.wikiru.jp/" class="exclude-icon">ウマ娘 プリティダービー 攻略 Wiki</a> | <a href="https://angelic.wikiru.jp/" class="exclude-icon">エンジェリックリンク（エンクリ）攻略 Wiki</a> | <a href="https://neural-cloud.wikiru.jp/" class="exclude-icon">ニューラルクラウド攻略 Wiki</a> | <a href="https://legeclo.wikiru.jp/" class="exclude-icon">れじぇくろ！ ～レジェンド・クローバー～攻略 Wiki</a> | <a href="https://tenkafuma.wikiru.jp/" class="exclude-icon">天下布魔攻略 Wiki</a> | <a href="https://monmusu-td.wikiru.jp/" class="exclude-icon">モンスター娘TD攻略 Wiki</a> | <a href="https://crimson-youmataisen.wikiru.jp/" class="exclude-icon">クリムゾン妖魔大戦攻略 Wiki</a> | <a href="https://arknights-endfield.wikiru.jp/" class="exclude-icon">アークナイツ エンドフィールド攻略 Wiki</a> | <a href="https://dollsfrontline2.wikiru.jp/" class="exclude-icon">ドールズフロントライン2：エクシリウム攻略 Wiki</a> | <a href="https://v-rising.wikiru.jp/" class="exclude-icon">V Rising日本語攻略 Wiki</a> | <a href="https://nikke.wikiru.jp/" class="exclude-icon">勝利の女神：NIKKE攻略 Wiki</a> | <a href="https://dolphin-wave.wikiru.jp/" class="exclude-icon">ドルフィンウェーブ（ドルウェブ）攻略Wiki</a> | <a href="https://jewel-reincarnation.wikiru.jp/" class="exclude-icon">宝石姫 Reincarnation攻略Wiki</a> | <a href="https://alliancesages.wikiru.jp/" class="exclude-icon">アライアンスセージ攻略Wiki</a> | <a href="https://cravesaga.wikiru.jp/" class="exclude-icon">クレイヴ・サーガ（クレサガ）攻略Wiki</a> | <a href="https://aethergazer.wikiru.jp/" class="exclude-icon">エーテルゲイザー攻略Wiki</a> | <a href="https://twinklestarknights.wikiru.jp/" class="exclude-icon">ティンクルスターナイツ（クルスタ）攻略Wiki</a> | <a href="https://reverse1999.wikiru.jp/" class="exclude-icon">リバース：1999攻略Wiki</a> | <a href="https://kfk.wikiru.jp/" class="exclude-icon">Kemono Friends：Kingdom Wiki</a> | <a href="https://snowbreak.wikiru.jp/" class="exclude-icon">スノウブレイク 攻略 Wiki</a> | <a href="https://honeycome.wikiru.jp/" class="exclude-icon">ハニカム 攻略wiki</a> | <a href="https://girlscreation.wikiru.jp/" class="exclude-icon">ガールズクリエイション（ガークリ）攻略 Wiki</a> | <a href="https://sweethomemaid.wikiru.jp/" class="exclude-icon">スイートホームメイド攻略 Wiki</a> | <a href="https://modernwarships.wikiru.jp/" class="exclude-icon">Modern Warships 攻略 Wiki</a> | <a href="https://ashechoes.wikiru.jp/" class="exclude-icon">アッシュエコーズ-白荊回廊-攻略 Wiki</a> | <a href="https://lilyange.wikiru.jp/" class="exclude-icon">りりぃあんじぇ（りりあん） 攻略Wiki</a> | <a href="https://unlightrevive.wikiru.jp/" class="exclude-icon">UNLIGHT：Revive 攻略Wiki</a> | <a href="https://azurpromilia.wikiru.jp/" class="exclude-icon">アズールプロミリア 有志Wiki</a> | <a href="https://sakurazimarpfer.wikiru.jp/" class="exclude-icon">桜島RPサーバーWiki</a> | <a href="https://madisland.wikiru.jp/" class="exclude-icon">Mad Island 攻略Wiki</a> | <a href="https://tenshoku-maou.wikiru.jp/" class="exclude-icon">転職魔王～リストラ勇者のお仕置きセレナーデ～ 攻略Wiki</a> | <a href="https://svs.wikiru.jp/" class="exclude-icon">サマバケ！すくらんぶる 攻略wiki</a> | <a href="https://orisries.wikiru.jp/" class="exclude-icon">オリスライズ 攻略wiki</a> | <a href="https://noctilucent.wikiru.jp/" class="exclude-icon">ノクティルセント：暁の前に 攻略Wiki</a> | <a href="https://suzuran.wikiru.jp/" class="exclude-icon">鈴蘭の剣攻略Wiki</a> | <a href="https://donguri.wikiru.jp/" class="exclude-icon">5chどんぐり非公式まとめwiki</a> | <a href="https://mugenrou.wikiru.jp/" class="exclude-icon">夢幻楼と眠れぬ蝶 攻略Wiki</a> | <a href="https://resonance.wikiru.jp/" class="exclude-icon">レゾナンス：無限号列車 攻略 Wiki</a> | <a href="https://vtuber-database.wikiru.jp/" class="exclude-icon">Vtuber総合データベースwiki</a> | <a href="https://aigiscenario.wikiru.jp/" class="exclude-icon">千年戦争アイギスシナリオwiki</a> | <a href="https://angelica-aster.wikiru.jp/" class="exclude-icon">ANGELICA ASTER 攻略Wiki</a> | <a href="https://elins-inn.wikiru.jp/" class="exclude-icon">Elin 攻略有志wiki</a> | <a href="https://karin-lk.wikiru.jp/" class="exclude-icon">魔王カリンちゃんRPG ～恋姫建国奔走記～攻略 Wiki</a> | <a href="https://etechrore.wikiru.jp/" class="exclude-icon">エタクロニクル：Re攻略考察wiki</a> | <a href="https://touhou-dm.wikiru.jp/" class="exclude-icon">東方ダンジョンメーカー攻略wiki</a> | <a href="https://dnabyss.wikiru.jp/" class="exclude-icon">デュエットナイトアビス(二重螺旋)攻略 Wiki</a> | <a href="https://madodra.wikiru.jp/" class="exclude-icon">魔法少女まどか☆マギカ Magia Exedra（まどドラ）攻略有志Wiki</a> | <a href="https://touhounomeikyuu-tri.wikiru.jp/" class="exclude-icon">東方の迷宮Tri 夢見る乙女と神秘の宝珠 攻略有志Wiki</a> | <a href="https://siprj.wikiru.jp/" class="exclude-icon">STELLAR IDOL PROJECT（ステラP）攻略Wiki</a> | <a href="https://adult-seiyu.wikiru.jp/" class="exclude-icon">エロゲー・エロアニメ声優総合Wiki</a> | <a href="https://stellasora.wikiru.jp/" class="exclude-icon">ステラソラ攻略有志 Wiki</a> | <a href="https://muvluv-girls-garden.wikiru.jp/" class="exclude-icon">マブラヴ ガールズガーデン攻略 Wiki</a> | <a href="https://horizon-walker.wikiru.jp/" class="exclude-icon">ホライゾンウォーカー攻略 Wiki</a> | <a href="https://reet.wikiru.jp/" class="exclude-icon">エターナルツリー新生(REエタツリ)攻略 Wiki</a> | <a href="https://aicomi.wikiru.jp/" class="exclude-icon">アイコミ 攻略wiki</a> | <a href="https://kaiitoumetsutan-trpg.wikiru.jp/" class="exclude-icon">TRPG怪異討滅譚5版対応Wiki</a> | <a href="https://koihime-taisen.wikiru.jp/" class="exclude-icon">恋姫大戦 攻略Wiki</a> | <a href="https://techcronoss.wikiru.jp/" class="exclude-icon">テクロノス攻略 Wiki</a> | <a href="https://taimaninsquad.wikiru.jp/" class="exclude-icon">対魔忍スクワッド攻略 Wiki</a> | <a href="https://bloxd.wikiru.jp/" class="exclude-icon">bloxd攻略 Wiki</a> | <a href="https://rlyehshoujotai.wikiru.jp/" class="exclude-icon">邪神戦記ルルイエ少女隊攻略 Wiki</a> | <a href="https://killer-inn.wikiru.jp/" class="exclude-icon">キラーイン攻略 Wiki</a> | <a href="https://acacia.wikiru.jp/" class="exclude-icon">Acacia総合有志wiki</a> | <a href="https://drapline.wikiru.jp/" class="exclude-icon">DRAPLINE攻略 Wiki</a> | <a href="https://rezoriri.wikiru.jp/" class="exclude-icon">レゾナンスリリウム（レゾリリ）攻略 Wiki</a> | <a href="https://dotabyss.wikiru.jp/" class="exclude-icon">ドットアビスX攻略 Wiki</a> | <a href="https://astraeoratio.wikiru.jp/" class="exclude-icon">アストラエ・オラティオ（アスオラ）攻略 Wiki</a> | <a href="https://amaloke.wikiru.jp/" class="exclude-icon">甘夏ろけーしょん 攻略wiki</a> | <a href="https://starward.wikiru.jp/" class="exclude-icon">星の翼（Starward）日本語wiki</a> | <a href="https://iv-n-tight.wikiru.jp/" class="exclude-icon">イヴンタイト攻略 Wiki</a> | <a href="https://fareidolia.wikiru.jp/" class="exclude-icon">ファレイドリア攻略 Wiki</a> | <a href="https://aroplapunch.wikiru.jp/" class="exclude-icon">アロプラパンチ Wiki</a> | <a href="https://shintousenki.wikiru.jp/" class="exclude-icon">神刀戦姫攻略 Wiki</a> | <a href="https://project-rusher.wikiru.jp/" class="exclude-icon">Project：RUSHER 非公式日本語 Wiki</a> | <a href="https://kurisute.wikiru.jp/" class="exclude-icon">クリステの遺宝攻略 Wiki</a> | <a href="https://osawari-re.wikiru.jp/" class="exclude-icon">おさわり勇者さま Re：Quest攻略 Wiki</a> | <a href="https://omngtkwn.wikiru.jp/" class="exclude-icon">大物が来たわね♥wiki</a> | <a href="https://ideal.wikiru.jp/" class="exclude-icon">ideal eve＇s room攻略 Wiki</a> | <a href="https://cinderia.wikiru.jp/" class="exclude-icon">Cinderia（灰燼之国）日本語攻略Wiki</a> | <a href="https://haiiro.wikiru.jp/" class="exclude-icon">【改造FE】ファイアーエムブレム 灰色の城砦攻略Wiki</a> | <a href="https://lapsus-anima.wikiru.jp/" class="exclude-icon">ラプサスアニマ攻略Wiki</a> | <a href="https://fushidaralife.wikiru.jp/" class="exclude-icon">ふしだら幻想郷生活 攻略Wiki</a> | <a href="https://crc3d3.wikiru.jp/" class="exclude-icon">カスタムロマンスシティ3D3 攻略wiki</a> | <a href="https://felilium.wikiru.jp/" class="exclude-icon">ファイアーエムブレム LILIUM攻略Wiki</a> | <a href="https://axelcity2fs.wikiru.jp/" class="exclude-icon">AXEL CITY2 THE FINAL STORM Wiki</a> | <a href="https://tokyo-md.wikiru.jp/" class="exclude-icon">東京マリオネットドールズX攻略Wiki</a><br><br>
+ Site admin: <a href="https://escalationheroines.wikiru.jp/script/mailform/escalationheroines/">超昂大戦エスカレーションヒロインズ攻略 Wiki管理人</a><br>
+ <a href="https://wikiru.jp/">無料レンタルwiki by wikiru.jp</a><br>
+ <p>
+ <strong>PukiWiki 1.5.4</strong> &copy; 2001-2024 .
+ Powered by PHP 8.3.38. HTML convert time: 0.072 sec.
+ </p>
+<a href="https://greasyfork.org/ja/scripts/393034" class="exclude-icon">wikiru.jp コメントあぼーん</a> Copyright © 2017 Shikikan. License is <a href="https://www.apache.org/licenses/LICENSE-2.0" class="exclude-icon">Apache License 2.0</a><br>
+<a href="https://wikiru.jp/privacypolicy.html">wikiru.jpのプライバシーポリシー</a> | <a href="https://wikiru.jp/emergency_support.html">wikiru.jp運営の緊急サポートについて</a>
+</div>
+</div>
+<div style="margin:8px 0;padding:6px 10px;border:1px solid #ccc;border-radius:4px;background:#f7f7f7;color:#555;font-size:11px;line-height:1.6;"><strong>bodycache</strong><br />このページはキャッシュ対象外です（変換 0.0ms）</div><script type="text/javascript" src="skin/modalAnimation.js"></script>
+<script type="text/javascript" src="skin/modal.js"></script>
+</body>
+</html>
