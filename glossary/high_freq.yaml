@@ -3364,3 +3364,6 @@ high_freq:
   # 中日同形、确认无需翻译（same_form.py 归位；k==v → _HF_SAMESHAPE）
   宝箱 x1: 宝箱 x1
   宝箱 x15: 宝箱 x15
+
+  # 中日同形、确认无需翻译（same_form.py 归位；k==v → _HF_SAMESHAPE）
+  金200: 金200

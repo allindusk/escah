@@ -5424,7 +5424,10 @@ def render_locale(slug: str, locale: str) -> str | None:
                 # 没有"同一句"的概念 —— 原来把它们全塞进共享桶 "__top__"，导致同页第二次
                 # 出现的同一角色直接丢链接（实测 unique-effects：537 个内链只剩 366 个，
                 # 与 ja 不再一一对应）。块外一律不去重。
-                if bid is not None:
+                if bid is not None and is_char:
+                    # 块内去重仅针对角色链接（同一句里同一角色反复出现，避免句末堆
+                    # 重复标签）；普通内链（装备/页面）按原文次数一一保留，确保 zh
+                    # 与 ja 链接数量一致（如 equip-124 同一句两次「风火二轮·B」）。
                     if (disp, is_char) in _seen_per_block[bid]:
                         el.drop_tag()
                         return
@@ -5744,9 +5747,12 @@ def render_locale(slug: str, locale: str) -> str | None:
                 wrap_boundaries: "set[str]" = set()
                 for href, ja_text, is_char, ph, *_ in src_links:
                     disp = _disp_name(ja_text, href, is_char, locale)
-                    if (disp, is_char) in seen_links:
-                        continue
-                    seen_links.add((disp, is_char))
+                    # 去重只对块内角色链接生效（同句同角色重复出现时只留一个浮窗）；
+                    # 普通内链按原文出现次数保留（如 equip-124 同句两处「风火二轮·B」）。
+                    if is_char:
+                        if (disp, is_char) in seen_links:
+                            continue
+                        seen_links.add((disp, is_char))
                     # 2026-12-18（用户报角色页顶栏「SSR角色一览 | SR角色一览 | R角色一览」断链并重复）：
                     # 原块内链接由 {{keyN}} 承载时，优先用该 key 的节点级中文译文作为锚定文本与显示名。
                     # 角色页 key 译作「SSR角色一览」，而 _disp_name 走 link_terms 只给「SSR角色」，
