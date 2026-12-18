@@ -455,6 +455,12 @@
     max-width: 58vw;
     padding: 4px 7px;
   }
+  /* 角色详情页合并后的 6 列网格表：手机上单列较窄，收紧左右内边距让 3 字标签/短数字不折行 */
+  .escah-tbl .table-scroll > table.escah-tbl-char td,
+  .escah-tbl .table-scroll > table.escah-tbl-char th {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
   /* shrink 表（角色一览等）首列原本 nowrap，长角色名会把首列撑到 200px+ 并顶掉半个屏。
      手机上允许折行。 */
   .escah-tbl .table-scroll > table.escah-tbl-shrink th:first-child,
@@ -547,15 +553,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 7px 6px;
+    padding: 6px 4px;
     font-size: 14px;
   }
+  .escah-filter-icon { width: 20px; height: 20px; }
   .escah-tbl-filter-row > .escah-tbl-filter-cell {
     padding: 3px 4px;
   }
   .escah-tbl .table-scroll > table.escah-tbl-shrink .escah-tbl-filter-row td,
   .escah-tbl-fs-scroll table.escah-tbl-shrink .escah-tbl-filter-row td {
-    min-width: 62px !important;
+    min-width: 44px !important;
   }
   /* 多选筛选浮层：手机屏幕窄，限宽并靠边对齐防溢出 */
   .escah-filter-pop {
@@ -586,7 +593,6 @@
     position: static !important;
     top: auto !important;
     z-index: 1 !important;
-    box-shadow: none !important;
   }
   /* 吸顶表头向上多探 1px：真机触摸滚动的 scrollTop 通常是分数，高 DPR 下 sticky top:0
      容易在表头上沿留一条透出底层内容的亚像素细线（PC 整数滚动/模拟复现不了）。
@@ -980,7 +986,7 @@
     grid-template-areas: 'avatar title actions';
     align-items: center;
     gap: 2px 10px;
-    padding: 8px 12px;
+    padding: 8px 12px 4px;
   }
   /* 头像≈两行文字高（scoped 样式写死 34px，须 !important） */
   .char-modal-header .char-avatar {
@@ -1069,7 +1075,7 @@
     text-align: center;
   }
   .char-modal-body {
-    padding: 0 12px 12px;
+    padding: 4px 12px 12px;
   }
   .char-modal-body th,
   .char-modal-body td {

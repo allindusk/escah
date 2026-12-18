@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import hashlib
+import html as _html
 import json
 import os
 import posixpath
@@ -635,6 +636,9 @@ def _write_md(path, title: str, fragment: str, from_slug: str, source_url: str, 
     sanitized = _strip_dangerous_html(sanitized)
     # 上游「テーブル/…」表页外链 → 站内已镜像页面小节（见 _rewrite_alias_links）
     sanitized = _rewrite_alias_links(sanitized, locale, from_slug)
+    # 表头规范化统一在生成阶段完成（保留原站窄列意图、最多 3 行、补 title；
+    # 角色列表四页额外按每行最多 2 字重排，进一步收窄列宽）
+    sanitized = _normalize_table_headers_html(sanitized, from_slug in _HEADER_PAIR_SLUGS)
     frag_file.write_text(
         json.dumps({"html": sanitized}, ensure_ascii=False),
         encoding="utf-8",
@@ -703,6 +707,193 @@ def _augment_term_originals(zh_html: str, ja_html: str) -> str:
         return m.group(0)
 
     return re.sub(r"<dt>(.*?)</dt>", repl, zh_html, flags=re.S)
+
+
+# ---- 表头规范化（2026-12-18） -------------------------------------------------
+# PukiWiki 表头常用 <br> 把长表头拆成多行以收窄列宽（如「快<br>速<br>扫<br>荡<br>券」），
+# 也常用连续空 <br> 垫高表头。这里在生成 frag 时统一处理，避免前端临时猜：
+#   · 丢弃空行段（去掉垫高的空 <br>）；
+#   · 行段 ≤3 的原样保留（尊重原站断行/列宽意图）；
+#   · 行段 >3 的均分合并为最多 3 行（6 个单字 → 快速 / 扫荡 / 券券），限制表头高度；
+#   · 保留表头里的 <a>/<strong>/<span> 等行内元素，并补 title 属性显示完整表头。
+# 幂等：已处理过的表头再次执行不会继续合并（≤3 段走原样分支）。
+_HEADER_CJK_RE = re.compile(r"^[\u3000-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef·・]$")
+_HEADER_MAX_LINES = 3
+_TH_RE = re.compile(r"(<th\b[^>]*>)(.*?)(</th>)", re.I | re.S)
+_BR_RE = re.compile(r"<br\b[^>]*>", re.I)
+_TAG_SPLIT_RE = re.compile(r"(<[^>]+>)")
+_TH_STYLE_RE = re.compile(r'\sstyle\s*=\s*"([^"]*)"', re.I)
+# 角色列表四个页面：表头强制每行最多 2 个汉字（窄列，减少表格总宽）
+_HEADER_PAIR_SLUGS = {"characters", "list-ssr", "list-sr", "list-r"}
+
+
+def _norm_th_segment_html(frag: str) -> str:
+    parts = _TAG_SPLIT_RE.split(frag)
+    out = []
+    for part in parts:
+        if not part:
+            continue
+        if part.startswith("<"):
+            out.append(part)
+        else:
+            out.append(re.sub(r"[\s\u3000]+", " ", part))
+    return "".join(out).strip()
+
+
+def _th_segment_text(frag: str) -> str:
+    return re.sub(r"\s+", " ", _html.unescape(_TAG_RE.sub("", frag))).strip()
+
+
+def _join_header_text(segs: list[str]) -> str:
+    out = ""
+    for seg in segs:
+        if out and seg:
+            a, b = out[-1], seg[0]
+            if not (_HEADER_CJK_RE.match(a) and _HEADER_CJK_RE.match(b)):
+                out += " "
+        out += seg
+    return out
+
+
+def _header_text_em(text: str) -> float:
+    """按字符估算表头文本宽度（单位 em）：CJK/全角 1em，西文数字约 0.55em。"""
+    w = 0.0
+    for ch in text:
+        if ch.isspace():
+            w += 0.3
+        elif ord(ch) >= 0x2E80:
+            w += 1.0
+        else:
+            w += 0.55
+    return w
+
+
+def _th_add_attr(open_tag: str, name: str, value: str) -> str:
+    if re.search(rf"\s{name}\s*=", open_tag, re.I):
+        return open_tag
+    return open_tag[:-1] + f' {name}="{_html.escape(value, quote=True)}">'
+
+
+def _th_add_style(open_tag: str, extra: str) -> str:
+    m = _TH_STYLE_RE.search(open_tag)
+    if m:
+        old = m.group(1).strip().rstrip(";")
+        merged = f"{old}; {extra}" if old else extra
+        return open_tag[:m.start()] + f' style="{merged}"' + open_tag[m.end():]
+    return open_tag[:-1] + f' style="{extra}">'
+
+
+def _th_add_class(open_tag: str, cls: str) -> str:
+    m = re.search(r'\sclass\s*=\s*"([^"]*)"', open_tag, re.I)
+    if m:
+        val = m.group(1).strip()
+        if cls not in val.split():
+            val = f"{val} {cls}".strip()
+        return open_tag[:m.start()] + f' class="{val}"' + open_tag[m.end():]
+    return open_tag[:-1] + f' class="{cls}">'
+
+
+def _normalize_th_html(m: re.Match, wrap_two: bool = False) -> str:
+    open_tag, inner, close_tag = m.group(1), m.group(2), m.group(3)
+    if re.search(r"<(?:img|table|input|button)\b", inner, re.I):
+        return m.group(0)
+    # 四个角色列表页：纯文本表头按每 2 个字一行重排（保留标题全文）
+    pair_plain = wrap_two and not re.search(r"<(?!br\b)[a-zA-Z]", inner, re.I)
+    if pair_plain:
+        label = _th_segment_text(inner)
+        if not label:
+            return open_tag + inner + close_tag
+        chars = list(label.replace(" ", ""))
+        lines = ["".join(chars[i:i + 2]) for i in range(0, len(chars), 2)]
+        new_inner = "<br>".join(_html.escape(x, quote=False) for x in lines)
+        open_tag = _th_add_class(open_tag, "escah-th-pair")
+        line_based = True
+        line_texts = lines
+    elif bool(_BR_RE.search(inner)):
+        has_br = True
+        line_based = True
+        raw_segs = _BR_RE.split(inner)
+        segs: list[tuple[str, str]] = []
+        for raw in raw_segs:
+            html_seg = _norm_th_segment_html(raw)
+            text = _th_segment_text(html_seg)
+            if text:
+                segs.append((html_seg, text))
+        if not segs:
+            return m.group(0)
+        n = len(segs)
+        if n <= _HEADER_MAX_LINES:
+            groups = [[seg] for seg in segs]
+        else:
+            # 超过 3 段时合并为 3 行：按估算视觉宽度尝试所有相邻切分，选「最宽一行最窄」的方案。
+            # 例：快/速/扫/荡/券 → 快速 / 扫荡 / 券；攻击力/（魔力）/行动速度/必杀充能
+            # → 攻击力（魔力）/ 行动速度 / 必杀充能（合并相邻的短段，避免某行过长）。
+            weights = [_header_text_em(text) for _, text in segs]
+            prefix = [0.0]
+            for w in weights:
+                prefix.append(prefix[-1] + w)
+            best: tuple[float, int, int] | None = None
+            for a in range(1, n - 1):
+                for b in range(a + 1, n):
+                    m = max(prefix[a], prefix[b] - prefix[a], prefix[n] - prefix[b])
+                    if best is None or m < best[0]:
+                        best = (m, a, b)
+            assert best is not None
+            _, a, b = best
+            groups = [segs[:a], segs[a:b], segs[b:]]
+        lines_html: list[str] = []
+        for group in groups:
+            line = ""
+            prev_text = ""
+            for html_seg, text in group:
+                if prev_text and not (
+                    _HEADER_CJK_RE.match(prev_text[-1]) and _HEADER_CJK_RE.match(text[0])
+                ):
+                    line += " "
+                line += html_seg
+                prev_text = text
+            lines_html.append(line)
+        new_inner = "<br>".join(lines_html)
+        raw_texts = [text for _, text in segs]
+        # 单字竖排（快/速/…）合并时不留空格；已有语义词段之间用空格分隔，便于 title 阅读
+        if all(len(t) <= 1 for t in raw_texts):
+            label = "".join(raw_texts)
+        else:
+            label = " ".join(raw_texts)
+        line_texts = [_th_segment_text(x) for x in lines_html]
+    else:
+        new_inner = inner
+        label = _th_segment_text(inner)
+        line_texts = [label]
+        line_based = False
+
+    if not label:
+        return open_tag + new_inner + close_tag
+
+    open_tag = _th_add_attr(open_tag, "title", label)
+
+    # 防止窄列把表头挤成一字一行：
+    #   · 无 <br> 的普通表头：按「最多 3 行」反推最小列宽（同时至少容纳 2 个字符/行），
+    #     避免 wiki 内联 width:30px 之类的窄列让「部队补充数」变成每行 1 字；
+    #   · 已有 <br> 分组表头（含角色列表的每行 2 字）：按最长一行的宽度给最小列宽。
+    if line_based:
+        em = max(1, int(max((_header_text_em(t) for t in line_texts), default=0) + 0.999))
+    else:
+        total_em = _header_text_em(label)
+        plain_chars = len(re.sub(r"\s+", "", label))
+        if plain_chars <= 1:
+            em = 0
+        else:
+            em = max(2, int(total_em / _HEADER_MAX_LINES + 0.999))
+    if em > 0:
+        open_tag = _th_add_style(open_tag, f"min-width: calc({em}em + 20px)")
+    return open_tag + new_inner + close_tag
+
+
+def _normalize_table_headers_html(html_str: str, wrap_two: bool = False) -> str:
+    if "<th" not in html_str.lower():
+        return html_str
+    return _TH_RE.sub(lambda m: _normalize_th_html(m, wrap_two), html_str)
 
 
 def sync_site() -> None:

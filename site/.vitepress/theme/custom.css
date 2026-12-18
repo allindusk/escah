@@ -501,7 +501,8 @@
 }
 .mirror-content ul, .mirror-content ol { margin: 0.4em 0; padding-left: 1.6em; }
 .mirror-content li { margin: 0.1em 0; }
-.mirror-content img { max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in; }
+.mirror-content img { max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in; -webkit-user-drag: none; }
+.escah-tbl-fs img { -webkit-user-drag: none; }
 .mirror-content hr.full_hr { border: none; border-top: 1px solid var(--escah-border); margin: 1.0em 0; }
 
 /* PukiWiki 风格表格（镜像排版核心） */
@@ -583,6 +584,82 @@
 
 /* 评论区样式（页底网友留言） */
 .mirror-content .pcomment { margin-top: 1em; font-size: 14px; }
+/* 评论区默认折叠：SSR 首屏即隐藏，点击所属章节标题（.escah-cmt-heading）展开 */
+.mirror-content .pcomment:not(.escah-cmt-open) { display: none; }
+/* 评论标题（任何 h 级别，运行期会把误写/丢失的标题规整为 h2 并独立成卡片） */
+.mirror-content .escah-cmt-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s;
+}
+.mirror-content .escah-cmt-heading:hover {
+  color: var(--vp-c-brand-1);
+}
+.dark .mirror-content .escah-cmt-heading:hover {
+  color: #c4b8ff;
+}
+.mirror-content .escah-cmt-heading:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+/* 独立评论卡片：标题统一按卡片节标题样式（取消 h3/h4 的渐变小标题底） */
+.vp-doc .mirror-content > .escah-panel.escah-panel-comment > .escah-cmt-heading {
+  margin: 0 0 14px;
+  padding: 0 0 10px;
+  border: none;
+  border-bottom: 1px solid var(--escah-border);
+  border-left: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+}
+/* 侧栏合并项（SSR | SR | R）当前页高亮：锚点本身没有 .is-active 胶囊结构，
+   由 Layout 的 syncSidebarRoute() 给命中链接挂 .escah-sb-cur。 */
+.VPSidebar .VPSidebarItem .text a.escah-sb-cur {
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+  background: var(--vp-c-brand-soft);
+  border-radius: 5px;
+  padding: 1px 5px;
+  margin: 0 -5px;
+}
+/* 折叠时在标题后显示评论总数（用 ::before + attr，不写入 DOM 文本，
+   避免右侧大纲 cleanText 把数量读进目录；order 让数量排在标题文字之后） */
+.vp-doc .mirror-content > .escah-panel > h2.escah-cmt-heading[aria-expanded="false"]::before,
+.vp-doc .mirror-content > .escah-panel.escah-panel-comment > .escah-cmt-heading[aria-expanded="false"]::before,
+.mirror-content .escah-cmt-heading[aria-expanded="false"]::before {
+  content: attr(data-cmt-count-label);
+  order: 1;
+  flex: none;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--vp-c-text-2);
+}
+/* 箭头用 ::after 绘制（不写入 DOM 文本，避免被右侧大纲 cleanText 读成「评论表单 ▸」） */
+.mirror-content .escah-cmt-heading::after {
+  content: "▸";
+  order: 2;
+  flex: none;
+  margin-left: auto;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--vp-c-brand-1);
+  transition: transform 0.15s;
+}
+.dark .mirror-content .escah-cmt-heading::after {
+  color: #c4b8ff;
+}
+.mirror-content .escah-cmt-heading[aria-expanded="true"]::after {
+  transform: rotate(90deg);
+}
 /* 2026-12-15：评论里有人贴了整条 percent-encoded URL（没有空格、断不开），
    一个 <li> 被撑到 2000+px，直接把 .mirror-content 顶出横向滚动条。
    根因不是缺 overflow-wrap，而是链接标签 a.escah-ilink 自带 white-space:nowrap
@@ -667,7 +744,9 @@
    颜色/边框/圆角/阴影/字号突变。改这里请同步 CharHoverModal.vue 的 .char-hover 样式。 */
 .char-modal {
   position: fixed; z-index: 271;
+  /* 固定浮窗尺寸固定（不随角色内容变化），仅内容在 body 内滚动 */
   width: min(1500px, 92vw);
+  height: min(920px, 92vh);
   max-height: min(920px, 92vh);
   display: flex; flex-direction: column;
   background: var(--vp-c-bg, #fff);
@@ -686,7 +765,7 @@
 .char-modal-header {
   display: flex; align-items: center; gap: 8px;
   margin-bottom: 0;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
   border-bottom: 1px solid var(--vp-c-divider, #e2e2e3);
   color: var(--vp-c-text-1, #1b1b1f);
   user-select: none;
@@ -721,14 +800,16 @@
 }
 .char-modal-header button.close {
   padding: 4px 10px; font-size: 14px; font-weight: 600;
-  color: var(--vp-c-text-1, #1b1b1f); background: transparent;
+  color: var(--vp-c-text-1, #1b1b1f); background: var(--vp-c-bg-soft, #f6f6f7);
   border: 1px solid var(--vp-c-divider, #e2e2e3); border-radius: 6px;
-  cursor: pointer; transition: background 0.15s;
+  cursor: pointer; transition: filter 0.15s;
 }
 .char-modal-header a.fullpage:hover { filter: brightness(1.06); }
-.char-modal-header button.close:hover { background: var(--vp-c-bg-soft, #f6f6f7); }
+.char-modal-header button.close:hover { filter: brightness(1.06); }
 .char-modal-body {
-  padding: 0;
+  /* 4px 作为滚动容器内部的顶部内边距：滚动时内容会贴到标题栏横线下方，
+     不会在横线下面留一条 4px 的灰色空带（margin-top 在滚动容器外，会一直露灰） */
+  padding: 4px 0 0;
   overflow-y: auto; /* 内容超出一屏时出现滚轮，浮窗高度受 .char-modal max-height 限制 */
   overflow-x: hidden;
   overscroll-behavior: contain; /* 滚到边界不透传给背后页面 */
@@ -781,7 +862,8 @@
 }
 .char-modal-body .sections {
   display: grid;
-  grid-template-columns: 1.1fr 1fr 1.2fr;
+  /* 左/中列收紧（只保证档案/属性内容），右列优先给必杀技/固有效果 */
+  grid-template-columns: minmax(320px, 0.95fr) minmax(330px, 0.78fr) minmax(0, 1.45fr);
   gap: 14px;
   align-items: start;
 }
@@ -970,9 +1052,13 @@
   box-shadow: var(--escah-shadow-hover);
   border-color: var(--escah-pink-soft);
 }
+/* 键盘焦点（以及部分浏览器点击后残留的 :focus-visible）不再用外扩 outline：
+   卡片 hover 已经有边框变色 + 阴影，再叠 2px 偏移 outline 会出现两圈边框。
+   这里改为与 hover 同一边框 + 紧贴的柔和光晕，只呈现一圈。 */
 .latest-ssr-card:focus-visible {
-  outline: 2px solid var(--escah-pink);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--escah-pink);
+  box-shadow: 0 0 0 2px var(--vp-c-brand-soft), var(--escah-shadow-hover);
 }
 /* 头像可见部分 72px：72 + 3px×2 的渐变描边 = 78 盒 */
 .latest-ssr-avatar {
@@ -1073,8 +1159,9 @@
   border-color: var(--escah-pink-soft);
 }
 .latest-event-card:focus-visible {
-  outline: 2px solid var(--escah-pink);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--escah-pink);
+  box-shadow: 0 0 0 2px var(--vp-c-brand-soft), var(--escah-shadow-hover);
 }
 .latest-event-card[aria-disabled='true'] {
   cursor: default;
@@ -1274,6 +1361,9 @@
   background: transparent;
   cursor: zoom-out;
   animation: escah-fade 0.15s ease;
+  /* 连点/双击放大图时不要触发原生选区与图片拖拽（2026-12-19 反馈） */
+  user-select: none;
+  -webkit-user-select: none;
 }
 .lightbox-mask img {
   max-width: 92vw; max-height: 92vh;
@@ -1281,6 +1371,7 @@
   /* 亮色主题：透明立绘显示为白底（原有行为） */
   background: #fff;
   box-shadow: 0 24px 64px rgba(0,0,0,0.35);
+  -webkit-user-drag: none;
 }
 /* 暗色主题：整屏先压暗，再给图片矩形象素铺中深灰，
    避免从暗色页面一点开就突然整片纯白（用户 2026-12-08 反馈刺眼）。
@@ -1736,6 +1827,7 @@ select.escah-col-filter {
   min-width: 60px;
   box-sizing: border-box;
   padding: 3px 6px;
+  font-family: inherit;
   font-size: 14px;
   font-weight: 400;
   border: 1px solid var(--escah-border);
@@ -1749,62 +1841,275 @@ select.escah-col-filter:focus {
   border-color: var(--escah-pink);
   box-shadow: 0 0 0 2px var(--vp-c-brand-soft);
 }
-/* 增强表格：以真实表格布局渲染；列宽随内容、过宽时由容器横向滚动。
-   ⚠️ 终极防"一字一行"约定（2026-07-28）：
-   - table 必须 width:max-content（保持自然宽度，绝不被容器压缩挤扁列）；
-     宽表由 .table-scroll 横向滚动承接。
-   - 单元格绝不可用 overflow-wrap:anywhere / word-break:break-all——
-     它们会把列的最小宽度算成 1 字符，表格一被压缩就每个字/数字一行。
-     只用 break-word（不参与最小宽度计算，仅超 30vw 时断超长串）。 */
+/* ========== 增强表格（2026-12-18 重构：统一网格线 / 冻结 / 筛选样式） ==========
+   约定（后续改样式先看这里，别再叠补丁）：
+   1) JS 给每张增强表加 .escah-tbl-table；正文与页面内全屏移动的是同一个
+      .escah-tbl 容器，因此只写 table.escah-tbl-table 一套规则即可覆盖两者，
+      不再为「正文 / 全屏 / 暗色 / 不同容器」重复抄选择器。
+   2) 统一 border-collapse: separate + border-spacing: 0。网格线由
+      「每格 border-right/bottom + 首列 border-left + 首行 border-top」组成：
+      · collapsed border 属于 table 而不是 sticky 单元格，滚动时被冻结格跨过会透底成缝；
+      · collapsed 边框冲突时相邻格会吃掉一半边框，导致筛选高亮只剩右下两条边。
+      改成分离模型后每个格子的背景/边框都归自己，冻结、高亮、圆角都稳定。
+   3) 冻结区（表头 / 筛选行 / 身份列）一律不透明实色，颜色只走表级变量；
+      浅色/暗色只改 :root / .dark 里的 --escah-freeze-* 变量。
+   4) 不再使用 ::before 出血条、逐边 border-color 填色、overflow-clip-margin 等补丁；
+      冻结格背景默认 background-clip: border-box，自身边框盒即完全覆盖下层。 */
+
+/* 列宽总约定（2026-07-28）：
+   - table 保持自然宽度由 .table-scroll 横向滚动承接，绝不被容器挤扁列；
+   - 单元格只用 overflow-wrap: break-word，禁止 anywhere / break-all（防一字一行）。 */
 .escah-tbl .table-scroll { overflow-x: auto; overflow-y: hidden; }
-.escah-tbl .table-scroll > table {
+
+/* ---------- 表格本体：单一入口 ---------- */
+table.escah-tbl-table {
+  --tbl-grid: var(--escah-border);
+  --tbl-head-line: var(--escah-freeze-line);
+  --tbl-head-bg: var(--escah-freeze-head);
+  --tbl-filter-bg: var(--escah-freeze-filter);
+  --tbl-freeze-bg: var(--escah-freeze-bg);
+  --tbl-row-bg: var(--vp-c-bg);
+  --tbl-row-alt: var(--vp-c-bg-soft);
+
   display: table !important;
-  width: max-content !important;
-  min-width: 0;              /* 同正文：不强行拉满容器（超宽模式下会把列均分得很宽） */
-  max-width: none !important;
-  table-layout: auto !important;
-  border-collapse: collapse;
-  /* ⚠️ 2026-11-24 关键：table 自身绝不能 overflow:hidden（.mirror-content table 有这条，
-     本意是给圆角裁边）。table 一旦成为裁剪容器，它就成为单元格 position:sticky 的
-     「最近滚动/裁剪祖先」——sticky 偏移于是相对这张不滚动的表格计算，首列的 left:0
-     永远不生效（实测 scrollLeft=400 时首列被推到视口外 -56px，用户看到的就是
-     「左边头像和名字整列不见了」）。overflow:visible 后 sticky 才归还给 .table-scroll。 */
-  overflow: visible !important;
+  width: max-content;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  table-layout: auto;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border-radius: 0 !important;
+  overflow: visible !important; /* table 不能成为 sticky 的裁剪祖先，否则首列冻结失效 */
+  box-shadow: none !important;
+  background-color: var(--tbl-row-bg);
+  font-size: 14px;
 }
-.escah-tbl .table-scroll > table td,
-.escah-tbl .table-scroll > table th {
-  width: auto !important;
-  height: auto !important;
-  max-width: 30vw;             /* 列宽上限：任何一列不超过页面 30% */
-  white-space: normal;         /* 允许长文本在 30vw 内自然换行 */
-  overflow-wrap: break-word;   /* 仅超宽长串断行；不影响列最小宽度 */
+table.escah-tbl-table th,
+table.escah-tbl-table td {
+  box-sizing: border-box;
+  border: 0;
+  border-right: 1px solid var(--tbl-grid);
+  border-bottom: 1px solid var(--tbl-grid);
+  padding: 5px 9px;
+  text-align: left;
   vertical-align: top;
+  width: auto;
+  height: auto;
+  max-width: 30vw;
+  white-space: normal;
+  overflow-wrap: break-word;
+  background-clip: border-box;
 }
-.escah-tbl .table-scroll > table th {
-  background: var(--escah-grad-soft);
+/* 角色详情页：多张原始小节表合并成一张 6 列网格表 */
+table.escah-tbl-table.escah-tbl-char {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 0;
+  /* 宽屏模式下正文区会拉到 1200px；角色表格保持标准内容宽度，避免被拉成超宽表格 */
+  max-width: 688px;
+}
+table.escah-tbl-table.escah-tbl-char th,
+table.escah-tbl-table.escah-tbl-char td {
+  max-width: none;
+}
+table.escah-tbl-table.escah-tbl-char img {
+  max-width: 100%;
+  height: auto;
+}
+table.escah-tbl-table.escah-tbl-char td.escah-img-col {
+  min-width: 0 !important;
+  text-align: center;
+}
+table.escah-tbl-table.escah-tbl-char .escah-img-stack a {
+  justify-content: center;
+}
+
+/* 外框补齐：左边界由每行首格、上边界由首行格子提供，避免表格级 border 影响 fixed 列宽 */
+table.escah-tbl-table th:first-child,
+table.escah-tbl-table td:first-child { border-left: 1px solid var(--tbl-grid); }
+table.escah-tbl-table > :first-child > tr:first-child > * { border-top: 1px solid var(--tbl-grid); }
+table.escah-tbl-table th { font-weight: 600; background: var(--escah-grad-soft); }
+
+/* 可点击排序的表头：排序箭头固定在表头右下角/右侧 padding 走廊内，
+   不占列宽、不与两字一行的表头文字重叠（列宽测量里已给 CELL_PAD 留出右侧余量）。
+   ⇅ 未排序 / ▲ 升序 / ▼ 降序，点击 th 本身切换排序。 */
+table.escah-tbl-table th.escah-sortable {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+/* 排序图标用 SVG mask 画实心双三角/单箭头，比字体符号 ⇅ 更粗更明显；
+   mask 保留主题色（background-color），暗色/高亮都自动跟随。 */
+table.escah-tbl-table th.escah-sortable::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 6px;
+  height: 15px;
+  transform: translateY(-50%);
+  background-color: var(--escah-purple);
+  opacity: 0.65;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%206%2015%27%3E%3Cpath%20d%3D%27M3%201v13M0.5%203.5%203%201l2.5%202.5M0.5%2011.5%203%2014l2.5-2.5%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%206%2015%27%3E%3Cpath%20d%3D%27M3%201v13M0.5%203.5%203%201l2.5%202.5M0.5%2011.5%203%2014l2.5-2.5%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+table.escah-tbl-table th.escah-sortable:hover::after {
+  opacity: 0.95;
+}
+table.escah-tbl-table th.escah-sort-asc::after {
+  background-color: var(--escah-purple);
+  opacity: 0.95;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%206%2015%27%3E%3Cpath%20d%3D%27M3%2014V1M0.5%203.5%203%201l2.5%202.5%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%206%2015%27%3E%3Cpath%20d%3D%27M3%2014V1M0.5%203.5%203%201l2.5%202.5%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+table.escah-tbl-table th.escah-sort-desc::after {
+  background-color: var(--escah-purple);
+  opacity: 0.95;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%206%2015%27%3E%3Cpath%20d%3D%27M3%201v13M0.5%2011.5%203%2014l2.5-2.5%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%206%2015%27%3E%3Cpath%20d%3D%27M3%201v13M0.5%2011.5%203%2014l2.5-2.5%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+}
+
+/* 行底纹：直接铺在数据格上（不依赖 tr，避免 VitePress `.vp-doc tr:nth-child` 的
+   高特异性/硬编码底色在暗色或全屏下漏出来；同时每格自带底色，冻结/滚动都没有透底区）。 */
+table.escah-tbl-table tbody > tr > td,
+table.escah-tbl-table tbody > tr > th { background-color: var(--tbl-row-bg); }
+table.escah-tbl-table tbody > tr:nth-child(even) > td,
+table.escah-tbl-table tbody > tr:nth-child(even) > th { background-color: var(--tbl-row-alt); }
+/* 悬停行：保持原灰色网格边框不变；把悬停底色加深到 0.22 淡紫，
+   与浅灰边框拉开明度/色相差异，灰色网格线就不会再和淡紫背景糊在一起。
+   冻结格在下方有更高特异性规则，始终保持不透明实色。 */
+table.escah-tbl-table tbody > tr:hover > td {
+  background-color: var(--vp-c-bg-soft);
+  background-image: linear-gradient(135deg, rgba(90, 75, 214, 0.22), rgba(127, 106, 232, 0.22));
+}
+
+/* 表头 / 筛选行：不透明实色 + 明确的底部分隔线（border 而非 box-shadow，不会被裁剪） */
+table.escah-tbl-table thead th {
+  background-color: var(--tbl-head-bg);
+  background-image: none;
+  border-bottom-color: var(--tbl-head-line);
   font-weight: 600;
 }
-/* 页面级覆盖（2026-12-18 试调）：raid-recommended 表格列宽上限 30vw → 20vw；
-   仅桌面生效，手机端仍走 mobile.css 的 58vw（避免窄屏一字一竖排）。 */
-@media (min-width: 768px) {
-  .escah-tbl.escah-tbl-col20 .table-scroll > table td,
-  .escah-tbl.escah-tbl-col20 .table-scroll > table th {
-    max-width: 20vw !important;
-  }
+table.escah-tbl-table thead .escah-tbl-filter-row td {
+  background-color: var(--tbl-filter-bg);
+  background-image: none;
+  border-bottom-color: var(--tbl-head-line);
+  padding: 2px 4px !important; /* 手机/全屏通用：保持筛选行紧贴表头，不被通用 td padding 撑高 */
+  line-height: 1;
+  vertical-align: middle; /* 行高被日期筛选等撑高时，按钮/输入框仍居中 */
 }
-/* 可点击排序的表头 */
-.escah-sortable { cursor: pointer; user-select: none; }
-.escah-sortable::after {
-  content: "⇅";
-  margin-left: 4px;
-  font-size: 14px;
-  color: var(--escah-purple);
-  opacity: 0.5;
-}
-.escah-sort-asc::after { content: "▲"; color: var(--escah-pink); opacity: 1; }
-.escah-sort-desc::after { content: "▼"; color: var(--escah-pink); opacity: 1; }
 
-/* 页面内全屏（overlay，非屏幕全屏） */
+/* 冻结行（表头吸顶，仅 >20 行的表由 JS 加 .escah-sticky-head）：
+   top:-1px 多探 1px 盖住高 DPR / 分数滚动时表头上沿的亚像素透底线；
+   筛选行叠在表头下方，-1px 与表头重叠 1px 防止两行之间露底（表头 z-index 更高）。 */
+table.escah-tbl-table.escah-sticky-head thead th {
+  position: sticky;
+  top: -1px;
+  z-index: 7;
+}
+table.escah-tbl-table.escah-sticky-head thead .escah-tbl-filter-row td {
+  position: sticky;
+  top: calc(var(--escah-thead-h, 0px) - 1px);
+  z-index: 6;
+}
+
+/* 列宽按最长数据（仅角色一览类页面，JS 给表格加 .escah-tbl-shrink） */
+table.escah-tbl-table.escah-tbl-shrink {
+  table-layout: fixed;
+  width: 0;          /* fixed 下 width:0 让宽度收敛为 <col> 之和，否则 max-content 会摊派回各列 */
+  min-width: 0;
+  max-width: none;
+}
+table.escah-tbl-table.escah-tbl-shrink th,
+table.escah-tbl-table.escah-tbl-shrink td {
+  width: unset;
+  max-width: none !important;
+}
+table.escah-tbl-table.escah-tbl-shrink th {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  word-break: normal;
+}
+table.escah-tbl-table.escah-tbl-shrink td {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+table.escah-tbl-table.escah-tbl-shrink td.escah-img-col { min-width: auto; }
+table.escah-tbl-table.escah-tbl-shrink th:first-child,
+table.escah-tbl-table.escah-tbl-shrink td:first-child {
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+/* ---------- 冻结列（首列/身份块；仅横向溢出的宽表由 JS 打 .escah-frozen-1/-2） ---------- */
+table.escah-tbl-table.escah-frozen-1 th:first-child:not(.escah-nofreeze),
+table.escah-tbl-table.escah-frozen-1 td:first-child:not(.escah-nofreeze),
+table.escah-tbl-table.escah-frozen-2 th:first-child:not(.escah-nofreeze),
+table.escah-tbl-table.escah-frozen-2 td:first-child:not(.escah-nofreeze) {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background-color: var(--tbl-freeze-bg);
+  background-image: none;
+}
+table.escah-tbl-table.escah-frozen-2 th:nth-child(2):not(.escah-nofreeze),
+table.escah-tbl-table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze) {
+  position: sticky;
+  left: var(--escah-col1-w, 0px);
+  z-index: 3;
+  background-color: var(--tbl-freeze-bg);
+  background-image: none;
+}
+/* 角落（thead 内的身份列）：两轴同时冻结，层级最高，用表头色 */
+table.escah-tbl-table.escah-frozen-1 thead th:first-child:not(.escah-nofreeze),
+table.escah-tbl-table.escah-frozen-2 thead th:first-child:not(.escah-nofreeze),
+table.escah-tbl-table.escah-frozen-2 thead th:nth-child(2):not(.escah-nofreeze) {
+  z-index: 8;
+  background-color: var(--tbl-head-bg);
+}
+/* 筛选行的身份列也要冻结（否则筛选控件跟着横向滚走），层级压在角落表头之下 */
+table.escah-tbl-table.escah-frozen-1 .escah-tbl-filter-row td:first-child,
+table.escah-tbl-table.escah-frozen-2 .escah-tbl-filter-row td:first-child,
+table.escah-tbl-table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
+  position: sticky;
+  z-index: 8;
+  background-color: var(--tbl-filter-bg);
+}
+table.escah-tbl-table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
+  left: var(--escah-col1-w, 0px);
+}
+
+/* 已筛选状态：不描单元格边框、不整格铺底色，只把筛选控件本身做成激活态：
+   多选按钮→主色渐变 + 「筛选·N」计数；文本框/日期下拉→主色边框。视觉更轻，
+   也不会出现边框粗细/与网格线叠加的问题。 */
+table.escah-tbl-table thead .escah-tbl-filter-row td.escah-filter-active .escah-filter-btn {
+  background: var(--escah-grad);
+  color: #fff;
+  border-color: transparent;
+}
+table.escah-tbl-table thead .escah-tbl-filter-row td.escah-filter-active input.escah-col-filter {
+  border-color: var(--escah-pink);
+  box-shadow: 0 0 0 2px var(--vp-c-brand-soft);
+}
+table.escah-tbl-table thead .escah-tbl-filter-row td.escah-filter-active select.escah-date-sel {
+  border-color: var(--escah-pink);
+  background-color: var(--vp-c-brand-soft);
+}
+
+/* 筛选行压扁：图标按钮高度约 24px，收紧内边距贴住控件 */
+table.escah-tbl-table .escah-filter-btn { padding: 2px; line-height: 1; min-width: 26px; }
+/* shrink 表的筛选行：只需放得下 26px 图标按钮 + 单元格左右 padding/border */
+table.escah-tbl-table.escah-tbl-shrink .escah-tbl-filter-row td { min-width: 36px !important; }
+
+/* 正文链接层级：被卷进冻结区时自然被盖住，露在外面的照常可点 */
+table.escah-tbl-table td a,
+table.escah-tbl-table td .char-ref { position: relative; z-index: 1; }
+
+/* ---------- 页面内全屏（overlay，非屏幕全屏） ---------- */
 .escah-tbl-fs {
   position: fixed;
   inset: 0;
@@ -1831,9 +2136,15 @@ select.escah-col-filter:focus {
   align-items: center;
   gap: 12px;
   padding: 10px 16px;
-  /* 与角色浮窗头部一致的低饱和深靛紫，不再用刺眼的亮紫渐变 */
-  background: linear-gradient(135deg, #4a4576, #5b5490);
-  color: #fff;
+  background: #ccc6ff;
+  color: var(--vp-c-text-1);
+  border-bottom: 1px solid rgba(90, 75, 214, 0.28);
+}
+.dark .escah-tbl-fs-bar {
+  /* 同色相压暗版，保持与浅色一致的紫色基调 */
+  background: #3f3a73;
+  color: #ece9ff;
+  border-bottom: 1px solid #56508c;
 }
 .escah-tbl-fs-bar span { font-weight: 600; }
 .escah-tbl-fs-close { margin-left: auto; }
@@ -1841,87 +2152,11 @@ select.escah-col-filter:focus {
   flex: 1;
   overflow: auto;
   /* 不能有 padding：sticky 表头 top:0 / 首列 left:0 停在 padding 内边缘，
-     容器 padding 会在冻结区上方/左方留缝，滚动时底层内容从缝里透出。
-     单元格自身已有 padding:5px 9px，去掉容器 padding 不影响留白。 */
+     容器 padding 会在冻结区上方/左方留缝，滚动时底层内容从缝里透出。 */
   padding: 0;
 }
-.escah-tbl-fs-scroll table {
-  width: max-content;
-  border-collapse: collapse;
-  font-size: 14px;
-  overflow: visible !important; /* 同正文：table 不能是裁剪容器，否则单元格 sticky 失效 */
-}
-/* 全屏后表格脱离 .vp-doc，VitePress 的 `.vp-doc tr:nth-child(2n)` 隔行底色失效，
-   这里按同一套变量补回来，保证正文与全屏的条纹完全一致 */
-.escah-tbl-fs-scroll tbody tr {
-  background-color: var(--vp-c-bg);
-}
-.escah-tbl-fs-scroll tbody tr:nth-child(2n) {
-  background-color: var(--vp-c-bg-soft);
-}
-/* 全屏下若表格带 escah-tbl-shrink（与正文同一张表移入的），沿用 fixed 布局。
-   ⚠️ 这里只能设 table-layout:fixed（与正文一致），绝不能写 width:auto/min-width:0 的
-   !important —— 那是之前全屏错乱的根因：会盖过 openFullscreen 给 shrink 表加的内联
-   width:0（fixed 下表格宽度必须收敛为各 <col> 之和，否则 max-content 把多余宽摊派回各列、
-   <col> 失效）。内联 width:0 / min-width:0 已在 JS 里兜底，这里无需重复。 */
-.escah-tbl-fs-scroll table.escah-tbl-shrink {
-  table-layout: fixed !important;
-}
-/* 同正文 shrink：全屏下也必须撤掉单元格上的显式 width，否则首行 width 压过 <col>，
-   列宽回到内容最小宽（名称列被压到 81px）。 */
-.escah-tbl-fs-scroll table.escah-tbl-shrink th,
-.escah-tbl-fs-scroll table.escah-tbl-shrink td {
-  width: unset !important;
-  max-width: none !important;
-}
-.escah-tbl-fs-scroll table.escah-tbl-shrink th:first-child,
-.escah-tbl-fs-scroll table.escah-tbl-shrink td:first-child {
-  white-space: nowrap !important;
-  overflow-wrap: normal !important;
-  word-break: normal !important;
-}
-.escah-tbl-fs-scroll th,
-.escah-tbl-fs-scroll td {
-  border: 1px solid var(--escah-border);
-  padding: 5px 9px;
-  text-align: left;
-  vertical-align: top;
-  max-width: 30vw;             /* 全屏表格同样：任何一列不超过页面 30% */
-  white-space: normal;
-  overflow-wrap: break-word;   /* 同上：禁 anywhere，防一字一行 */
-}
-/* 全屏表头：常态用半透明（与原站风格一致），仅「滚动时」由 JS 切不透明实色，
-   避免半透明底色在 sticky 滚动时透出下方数据文字。浅色用淡粉紫半透明，暗色用深紫半透明。 */
-.escah-tbl-fs-scroll th {
-  background: rgba(90, 75, 214, 0.25);
-  font-weight: 600;
-  white-space: normal;
-}
-.dark .escah-tbl-fs-scroll th {
-  background: #423a78;
-  color: #e6e2ff;
-}
-/* enhanced 表格的冻结表头/筛选行默认是 background-color !important，
-   这里用多一层 .dark 提高特异性，把平涂色盖回去（表头不渐变） */
-.dark .escah-tbl .table-scroll > table thead th,
-.dark .escah-tbl-fs-scroll thead th {
-  background-color: #423a78 !important;
-  background-image: none !important;
-}
-.dark .escah-tbl .table-scroll > table thead td.escah-tbl-filter-row,
-.dark .escah-tbl .table-scroll > table thead .escah-tbl-filter-row td,
-.dark .escah-tbl-fs-scroll thead .escah-tbl-filter-row td {
-  background-color: #3f2240 !important;
-  background-image: none !important;
-}
-.dark .escah-tbl .table-scroll > table.escah-frozen-1 .escah-tbl-filter-row td:first-child,
-.dark .escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:first-child,
-.dark .escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
-  background-image: none !important;
-}
 
-/* 全屏表格脱离了 .mirror-content，需在此补回链接样式（否则 escah-ilink/char-ref
-   的正文前缀规则不匹配，链接掉回默认 <a> 外观）。 */
+/* 全屏表格脱离了 .mirror-content，需在此补回链接样式（否则掉回默认 <a> 外观） */
 .escah-tbl-fs-scroll a.escah-ilink {
   display: inline-block;
   margin-left: 2px;
@@ -1938,9 +2173,7 @@ select.escah-col-filter:focus {
 .escah-tbl-fs-scroll a.escah-ilink:hover { background: rgba(90, 75, 214, 0.22); text-decoration: none; }
 .dark .escah-tbl-fs-scroll a.escah-ilink { background: #34414b; color: #40a6ff; }
 .dark .escah-tbl-fs-scroll a.escah-ilink:hover { background: #3e4f5b; }
-/* 与正文 .mirror-content .char-ref 完全一致的「底部虚线」样式（2026-08-12 统一：
-   全屏前是底部虚线、全屏后被椭圆实线包住文字，用户要求统一样式为底部虚线）。
-   保留 position:relative;z-index:5 层级提升（防吸顶表头遮挡），但不改变外观。 */
+/* 与正文 .mirror-content .char-ref 一致的底部虚线样式 */
 .escah-tbl-fs-scroll .char-ref {
   display: inline;
   margin-left: 0;
@@ -1964,334 +2197,55 @@ select.escah-col-filter:focus {
   color: #fff;
   text-decoration: none;
 }
-.dark .escah-tbl-fs-scroll .char-ref {
-  color: #c4b8ff;
-  border-color: #c4b8ff;
-}
-.dark .escah-tbl-fs-scroll .char-ref:hover {
-  background: #c4b8ff;
-  color: #161722;
-}
-
-/* 2026-11-24：正文链接不再抬到表头之上。旧版给链接 z-index:5（高于吸顶表头 4），
-   结果是滚动时角色名/超链接文字直接飘在表头上面，看起来像错位故障。
-   现在冻结区层级统一抬高（角落 8 / 表头 7 / 筛选行 6 / 首列 3），正文链接保持 1，
-   被卷进冻结区时自然被盖住（本就滚到表头底下了），露在外面的照常可点。 */
-.escah-tbl td a,
-.escah-tbl td .char-ref,
+.dark .escah-tbl-fs-scroll .char-ref { color: #c4b8ff; border-color: #c4b8ff; }
+.dark .escah-tbl-fs-scroll .char-ref:hover { background: #c4b8ff; color: #161722; }
 .escah-tbl-fs-scroll td a,
-.escah-tbl-fs-scroll td .char-ref {
-  position: relative;
-  z-index: 1;
-}
+.escah-tbl-fs-scroll td .char-ref { position: relative; z-index: 1; }
 
-/* ========== 纯锚点链接隐藏（i18n build v2 标记 class=escah-anchor，2026-08-19）======
-   原站 TOC/文内锚点（href 以 # 开头）仅用于页内跳转，可见符号（▲/#）对中文读者无意义。
-   保留 <a> 元素以维持跳转锚点功能，但隐藏其可见文本与下划线。 */
-.mirror-content a.escah-anchor {
-  color: inherit;
-  text-decoration: none;
-  pointer-events: auto;
-}
+/* 纯锚点链接隐藏（i18n build v2 标记 class=escah-anchor） */
+.mirror-content a.escah-anchor { color: inherit; text-decoration: none; pointer-events: auto; }
 .mirror-content a.escah-anchor::before { content: ""; }
-.escah-tbl-fs-scroll a.escah-anchor {
-  color: inherit;
-  text-decoration: none;
-}
+.escah-tbl-fs-scroll a.escah-anchor { color: inherit; text-decoration: none; }
 .escah-tbl-fs-scroll a.escah-anchor::before { content: ""; }
-
-/* ========== 表格增强：表头吸顶 / 列宽按数据 / 多选筛选 ========== */
-/* ---------- 冻结方案（2026-11-24 重构） ----------
-   旧方案：冻结单元格常态半透明(--escah-grad-soft)，滚动时 JS 内联改成实色、150ms 后再改回。
-   实测的四个问题：① 一滚动颜色就闪，像页面出故障；② 半透明期间下层数据文字透上来糊成一片；
-   ③ 窄列里表头被 break-all 拆成一字一行（「体/力」竖排），表头涨到 200px+，吸顶后吃掉半个视口；
-   ④ 正文链接 z-index:5 高过吸顶表头(4)，滚动时角色名/链接直接飘在表头上。
-   新方案：冻结区一律用不透明实色（静止与滚动同色，不再闪烁），表头强制单行 + 省略号（完整文字进 title），
-   贴边加 1px 分隔线（看得出是「冻结」而不是「错位重叠」）。
-   层级：角落 8 > 表头 7 > 筛选行 6 > 首列 3 > 正文 1。 */
-
-/* 表头：吸顶 + 不透明。⚠️ 单行 + 省略号只给 shrink 表（角色一览这类超宽列表，见下方），
-   普通内容表的表头可能是一段需要换行的说明文字（如「※星级每提升1颗属性+50%…」），
-   统一 nowrap 会把说明截成一行省略号，那是丢内容。 */
-.escah-tbl .table-scroll > table thead th,
-.escah-tbl-fs-scroll thead th {
-  background-color: var(--escah-freeze-head) !important;
-  background-image: none !important;
-  box-shadow: inset 0 -1px 0 var(--escah-freeze-line);
-}
-/* 「冻结行」= 表头吸顶：只在数据行 **超过 20** 的表上启用（JS 打 table.escah-sticky-head，
-   见 tableEnhancer 的 enhanceTable；2026-11-26 用户要求按行数开，短表吸顶反而挡内容）。 */
-.escah-tbl .table-scroll > table.escah-sticky-head thead th,
-.escah-tbl-fs-scroll table.escah-sticky-head thead th {
-  position: sticky;
-  top: 0;
-  z-index: 7;
-}
-/* 筛选行：紧贴表头下方，同样是实色 + 单行 */
-.escah-tbl .table-scroll > table thead td.escah-tbl-filter-row,
-.escah-tbl .table-scroll > table thead .escah-tbl-filter-row td,
-.escah-tbl-fs-scroll thead .escah-tbl-filter-row td {
-  position: sticky;
-  top: var(--escah-thead-h, 0px);
-  z-index: 6;
-  background-color: var(--escah-freeze-filter) !important;
-  background-image: none !important;
-  box-shadow: inset 0 -1px 0 var(--escah-freeze-line);
-}
-
-/* 列宽按最长数据为准（仅角色一览类页面，JS 给表格加 .escah-tbl-shrink）。
-   shrink class 加在 table 上，故选择器用 table.escah-tbl-shrink。
-   覆盖默认 auto 布局：改用 fixed + <col> 宽度。 */
-.escah-tbl .table-scroll > table.escah-tbl-shrink {
-  table-layout: fixed !important;
-  /* ⚠️ 铁律（2026-08-02 实测定位）：这里必须显式写死 width/min-width，覆盖通用规则
-     `.escah-tbl .table-scroll > table { width: max-content !important; min-width:100% }`。
-     max-content 会让表格按「内容固有宽」撑开（实测 2336px），而各 <col> 之和只有 2037px；
-     fixed 布局随后把多出的 299px 按比例摊派回各列 —— 结果 <col> 形同虚设：
-     窄列 39px 被撑成 85px，名称列 217px 反被压成 81px（角色名折行）。
-     用 width:0 + min-width:0 让表格「不主动撑开」，fixed 下宽度即收敛为各 <col> 之和。 */
-  width: 0 !important;
-  min-width: 0 !important;
-  max-width: none !important;
-}
-/* shrink 模式下：列宽完全由 <col> 决定（JS 按数据最长像素宽 + 表头单行宽测量）。
-   ⚠️ 铁律：这里绝不能给 th/td 写任何 width（哪怕 width:auto / width:0）。
-   table-layout:fixed 下，浏览器取列宽的优先级是「首行单元格的显式 width > <col> 的 width」，
-   所以 .escah-tbl .table-scroll > table td/th 的 `width:auto!important`（见上方通用规则）
-   会整体压过 <col style="width:217px">，列被打回内容最小宽（名称列 81px、名字折行）。
-   解决：用 width:unset 撤掉那条继承来的 !important，把决定权彻底交还 <col>。 */
-.escah-tbl .table-scroll > table.escah-tbl-shrink th,
-.escah-tbl .table-scroll > table.escah-tbl-shrink td {
-  width: unset !important;
-  max-width: none !important;
-}
-/* 表头不再逐字折行（<col> 已按表头单行宽度算过，这里只兜底）：太长就省略号，完整文字在 title */
-.escah-tbl .table-scroll > table.escah-tbl-shrink th,
-.escah-tbl-fs-scroll table.escah-tbl-shrink th {
-  white-space: nowrap !important;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  word-break: normal !important;
-}
-.escah-tbl .table-scroll > table.escah-tbl-shrink td {
-  white-space: normal !important;
-  overflow-wrap: break-word;
-}
-/* shrink 模式下，图片列宽度由 JS 设的 <col> 决定，取消 markSpecialColumns 的 min-width 以免冲突撑宽 */
-.escah-tbl .table-scroll > table.escah-tbl-shrink td.escah-img-col {
-  min-width: auto !important;
-}
-/* 名称列（第一列）：按最长角色名适配列宽（<col> 已测得），且永不换行，避免长名折行难看 */
-.escah-tbl .table-scroll > table.escah-tbl-shrink th:first-child,
-.escah-tbl .table-scroll > table.escah-tbl-shrink td:first-child {
-  white-space: nowrap !important;
-  overflow-wrap: normal !important;
-  word-break: normal !important;
-}
-
-/* 首列冻结：只在表确实横向溢出时由 JS 打 .escah-frozen-1 / -2（见 markFrozenColumns）。
-   不溢出的普通表（详情页 2 列档案表）不再被冻住，避免无意义的层叠。 */
-.escah-tbl .table-scroll > table.escah-frozen-1 th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-1 td:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-2 th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-2 td:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-1 th:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-1 td:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-2 th:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-2 td:first-child:not(.escah-nofreeze) {
-  position: sticky;
-  left: 0;
-  z-index: 3;
-  background-color: var(--escah-freeze-bg) !important;
-  background-image: none !important;
-}
-/* 第二列（名称列）紧跟在首列右侧，偏移量由 JS 写入 --escah-col1-w */
-.escah-tbl .table-scroll > table.escah-frozen-2 th:nth-child(2):not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-2 th:nth-child(2):not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze) {
-  position: sticky;
-  left: var(--escah-col1-w, 0px);
-  z-index: 3;
-  background-color: var(--escah-freeze-bg) !important;
-  background-image: none !important;
-}
-/* 冻结身份块内部交界（画像/名称之间）不能有透明区域：
-   border-collapse:collapse 下相邻两格边框合并，若设 transparent 那条 1px 就没有
-   不透明内容覆盖，横向滚动时会透出底下的单元格（白行透白、深色行透深色）= 假缝。
-   正解：交界边框用冻结区自身底色填实，盖住下层；不加分隔线/投影。 */
-.escah-tbl .table-scroll > table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-1 td:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-1 td:first-child:not(.escah-nofreeze) {
-  box-shadow: none;
-}
-/* 首列（画像）右缘：数据行用首列底色，表头/筛选行用冻结表头色，填实不留透明 */
-.escah-tbl .table-scroll > table.escah-frozen-1 td:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-2 td:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-1 td:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-2 td:first-child:not(.escah-nofreeze) {
-  border-right-color: var(--escah-freeze-bg) !important;
-}
-.escah-tbl .table-scroll > table.escah-frozen-1 th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-2 th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:first-child,
-.escah-tbl-fs-scroll table.escah-frozen-1 th:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-2 th:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll thead.escah-tbl-filter-row td:first-child {
-  border-right-color: var(--escah-freeze-head) !important;
-}
-/* 第2列（名称）左缘同样填实 */
-.escah-tbl .table-scroll > table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-frozen-2 td:nth-child(2):not(.escah-nofreeze) {
-  border-left-color: var(--escah-freeze-bg) !important;
-}
-.escah-tbl .table-scroll > table.escah-frozen-2 th:nth-child(2):not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2),
-.escah-tbl-fs-scroll table.escah-frozen-2 th:nth-child(2):not(.escah-nofreeze),
-.escah-tbl-fs-scroll thead.escah-tbl-filter-row td:nth-child(2) {
-  border-left-color: var(--escah-freeze-head) !important;
-}
-/* 角落单元格（thead 内的身份列）：两轴同时冻结，层级最高，用表头色 */
-.escah-tbl .table-scroll > table.escah-frozen-1 th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-2 th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-frozen-2 th:nth-child(2):not(.escah-nofreeze) {
-  z-index: 8 !important;
-  background-color: var(--escah-freeze-head) !important;
-}
-/* 筛选行的身份列同样要冻结（否则筛选按钮跟着横向滚走） */
-.escah-tbl .table-scroll > table.escah-frozen-1 .escah-tbl-filter-row td:first-child,
-.escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:first-child,
-.escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
-  position: sticky;
-  z-index: 8;
-  background-color: var(--escah-freeze-filter) !important;
-  background-image: none !important;
-}
-.escah-tbl .table-scroll > table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
-  left: var(--escah-col1-w, 0px);
-}
-
-/* 冻结列右缘防缝（2026-12-17 用户反馈：画像/名称之间、名称与右侧数据列之间滚动时
-   透出 1px 底层内容）：
-   根因不是列宽算错——sticky 单元格各自按盒子做像素对齐，滚动容器/表格落在小数坐标
-   （如全屏面板 94vw → 39.406px）时，交界像素两边背景都可能没盖住，露出下层滚动列；
-   画像列的图片还略溢出列宽，缝隙显示成「图片竖条」。
-   做法：给冻结格加 2px 右侧同色出血条（background-color: inherit 自动跟随该格所属
-   行类型/主题的冻结底色，跨主题不用另配色）：
-   - 画像列出血条在名称列之下，补上列间缝并压住图片溢出；
-   - 名称列出血条伸出冻结块右缘，盖住紧随其后的滚动列。
-   用 ::before（::after 被表头排序箭头占用）；z-index:5 高于本格内链接/图片（1），
-   pointer-events:none 不影响交互。 */
-.escah-tbl .table-scroll > table.escah-frozen-1 > tbody > tr > td:first-child:not(.escah-nofreeze)::before,
-.escah-tbl .table-scroll > table.escah-frozen-2 > tbody > tr > td:first-child:not(.escah-nofreeze)::before,
-.escah-tbl .table-scroll > table.escah-frozen-2 > tbody > tr > td:nth-child(2):not(.escah-nofreeze)::before,
-.escah-tbl .table-scroll > table.escah-frozen-1 > tbody > tr > th:first-child:not(.escah-nofreeze)::before,
-.escah-tbl .table-scroll > table.escah-frozen-2 > tbody > tr > th:first-child:not(.escah-nofreeze)::before,
-.escah-tbl .table-scroll > table.escah-frozen-2 > tbody > tr > th:nth-child(2):not(.escah-nofreeze)::before,
-.escah-tbl .table-scroll > table.escah-frozen-1 > thead > tr > th:first-child:not(.escah-nofreeze)::before,
-.escah-tbl .table-scroll > table.escah-frozen-2 > thead > tr > th:first-child:not(.escah-nofreeze)::before,
-.escah-tbl .table-scroll > table.escah-frozen-2 > thead > tr > th:nth-child(2):not(.escah-nofreeze)::before,
-.escah-tbl-fs-scroll table.escah-frozen-1 tbody > tr > td:first-child:not(.escah-nofreeze)::before,
-.escah-tbl-fs-scroll table.escah-frozen-2 tbody > tr > td:first-child:not(.escah-nofreeze)::before,
-.escah-tbl-fs-scroll table.escah-frozen-2 tbody > tr > td:nth-child(2):not(.escah-nofreeze)::before,
-.escah-tbl-fs-scroll table.escah-frozen-1 tbody > tr > th:first-child:not(.escah-nofreeze)::before,
-.escah-tbl-fs-scroll table.escah-frozen-2 tbody > tr > th:first-child:not(.escah-nofreeze)::before,
-.escah-tbl-fs-scroll table.escah-frozen-2 tbody > tr > th:nth-child(2):not(.escah-nofreeze)::before,
-.escah-tbl-fs-scroll table.escah-frozen-1 thead > tr > th:first-child:not(.escah-nofreeze)::before,
-.escah-tbl-fs-scroll table.escah-frozen-2 thead > tr > th:first-child:not(.escah-nofreeze)::before,
-.escah-tbl-fs-scroll table.escah-frozen-2 thead > tr > th:nth-child(2):not(.escah-nofreeze)::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: -1px;
-  width: 2px;
-  background-color: inherit;
-  pointer-events: none;
-  z-index: 5;
-}
-/* 手机端筛选行已被 mobile.css 改为 position:static（不横向冻结），绝对定位伪元素
-   会失去定位祖先，故只在桌面端给筛选行身份列补出血条。 */
-@media (min-width: 960px) {
-  .escah-tbl .table-scroll > table.escah-frozen-1 > thead > tr.escah-tbl-filter-row > td:first-child:not(.escah-nofreeze)::before,
-  .escah-tbl .table-scroll > table.escah-frozen-2 > thead > tr.escah-tbl-filter-row > td:first-child:not(.escah-nofreeze)::before,
-  .escah-tbl .table-scroll > table.escah-frozen-2 > thead > tr.escah-tbl-filter-row > td:nth-child(2):not(.escah-nofreeze)::before,
-  .escah-tbl-fs-scroll table.escah-frozen-1 > thead > tr.escah-tbl-filter-row > td:first-child:not(.escah-nofreeze)::before,
-  .escah-tbl-fs-scroll table.escah-frozen-2 > thead > tr.escah-tbl-filter-row > td:first-child:not(.escah-nofreeze)::before,
-  .escah-tbl-fs-scroll table.escah-frozen-2 > thead > tr.escah-tbl-filter-row > td:nth-child(2):not(.escah-nofreeze)::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: -1px;
-    width: 2px;
-    background-color: inherit;
-    pointer-events: none;
-    z-index: 5;
-  }
-}
-/* shrink 表头原本 overflow:hidden 会把出血条裁掉；改成 clip + 2px 溢边后
-   文本省略号照旧生效，只放行右缘 1px 出血条。 */
-.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-1 > tbody > tr > th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-2 > tbody > tr > th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-2 > tbody > tr > th:nth-child(2):not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-1 > thead > tr > th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-2 > thead > tr > th:first-child:not(.escah-nofreeze),
-.escah-tbl .table-scroll > table.escah-tbl-shrink.escah-frozen-2 > thead > tr > th:nth-child(2):not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-1 tbody > tr > th:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-2 tbody > tr > th:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-2 tbody > tr > th:nth-child(2):not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-1 thead > tr > th:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-2 thead > tr > th:first-child:not(.escah-nofreeze),
-.escah-tbl-fs-scroll table.escah-tbl-shrink.escah-frozen-2 thead > tr > th:nth-child(2):not(.escah-nofreeze) {
-  overflow: clip;
-  overflow-clip-margin: 2px;
-}
-
-/* 筛选行压扁：它和吸顶表头一起构成冻结区，原来一行 64px（表头 33 + 筛选 64 ≈ 97px），
-   手机上一屏就剩不了几行数据。控件本身 27px 高，这里把单元格内边距收紧到贴近控件。 */
-.escah-tbl .table-scroll > table .escah-tbl-filter-row td,
-.escah-tbl-fs-scroll .escah-tbl-filter-row td {
-  padding: 2px 4px !important;
-  line-height: 1;
-}
-.escah-tbl .table-scroll > table .escah-tbl-filter-row .escah-filter-btn,
-.escah-tbl-fs-scroll .escah-tbl-filter-row .escah-filter-btn {
-  padding: 2px 8px;
-  line-height: 1.6;
-}
 
 /* 多选筛选下拉 */
 .escah-filter-multi { position: relative; display: inline-block; }
 .escah-filter-btn {
-  font-size: 14px; font-weight: 600; padding: 3px 10px; border-radius: 6px; cursor: pointer;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  font-size: 14px; font-weight: 600; padding: 2px; line-height: 1; border-radius: 6px; cursor: pointer;
   border: 1px solid var(--escah-border); background: var(--vp-c-bg-soft); color: var(--vp-c-text-1);
   white-space: nowrap;
 }
-/* shrink 表的筛选行：列宽下限必须容纳「筛选 ▾」按钮，否则窄数字列的筛选按钮会溢出、
-   与相邻列重叠（标签重合）。fixed 布局下 td 的 min-width 是硬下限，会盖过 <col> 的窄声明。 */
-.escah-tbl .table-scroll > table.escah-tbl-shrink .escah-tbl-filter-row td,
-.escah-tbl-fs-scroll table.escah-tbl-shrink .escah-tbl-filter-row td {
-  min-width: 76px !important;
-}
 .escah-filter-btn:hover { border-color: var(--escah-pink); }
-/* 已对某列做过筛选 → 整格高亮，让用户一眼看出操作了哪一列 */
-.escah-tbl-filter-row td.escah-filter-active {
-  background: var(--escah-grad-soft);
-  border: 1px solid var(--escah-pink);
-  box-shadow: inset 0 0 0 1px var(--escah-pink);
+.escah-filter-icon { display: block; width: 18px; height: 18px; flex: 0 0 auto; }
+/* 已选数量做成右上角小徽标：不改变按钮宽度，窄列高亮时也不会把列撑宽 */
+.escah-filter-count {
+  display: none;
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 13px;
+  height: 13px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+  color: var(--escah-pink);
+  box-shadow: 0 0 0 1px var(--escah-pink);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 13px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
-.escah-tbl-filter-row td.escah-filter-active .escah-filter-btn {
-  background: var(--escah-grad);
-  color: #fff;
-  border-color: transparent;
-}
+.escah-filter-btn.is-active .escah-filter-count { display: block; }
 /* 筛选下拉：打开时由 tableEnhancer 移到 <body> 并用 position:fixed 定位
-   （① 表格滚动容器 overflow 会裁剪 absolute；② 筛选行 td 是 sticky+z-index:3，
-   会自建层叠上下文把 fixed 下拉困住，被吸顶表头/相邻筛选格盖住）。
-   这里的 absolute/top 只是 JS 未接管前的兜底；z-index 要压过表头(4)、
-   导航(100) 与全屏遮罩(250)，故取 300。 */
+   （表格滚动容器 overflow 会裁剪 absolute；筛选行 td 是 sticky 会自建层叠上下文）。
+   这里的 absolute/top 只是 JS 未接管前的兜底；z-index 压过表头、导航与全屏遮罩。 */
 .escah-filter-pop {
   display: none; position: absolute; z-index: 300; top: 100%; left: 0;
   margin-top: 2px; padding: 6px 8px; max-height: 240px; overflow: auto;
@@ -2308,79 +2262,34 @@ select.escah-col-filter:focus {
 .escah-filter-opt input { vertical-align: middle; margin-right: 4px; }
 
 /* 日期列筛选：年 / 月两级下拉（tableEnhancer 为日期列生成） */
-.escah-date-filter {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
+.escah-date-filter { display: flex; flex-wrap: wrap; gap: 4px; }
 .escah-date-sel {
-  font-size: 14px;
-  font-weight: 600;
-  padding: 2px 4px;
-  max-width: 88px;
-  border-radius: 6px;
-  cursor: pointer;
-  border: 1px solid var(--escah-border);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
+  font-family: inherit;
+  font-size: 14px; font-weight: 400; padding: 2px 4px; max-width: 88px;
+  border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--escah-border); background: var(--vp-c-bg-soft); color: var(--vp-c-text-1);
 }
 .escah-date-sel:hover { border-color: var(--escah-pink); }
 .escah-date-sel:focus { outline: none; border-color: var(--escah-pink); }
 
-/* 图像列：固定最小宽度，保证图片以正常尺寸显示而不被压缩；图文混排时居中 */
+/* 图像列：固定最小宽度，保证图片正常显示；图文混排时居中 */
 .escah-img-col { min-width: 80px; text-align: center; vertical-align: middle; }
 .escah-img-col img { display: inline-block; vertical-align: middle; max-width: none; height: auto; }
 
-/* 纯图标列表单元格：
-   - 单图标（escah-img-stack）：竖向堆叠（每个图标独占一行），由 tableEnhancer 标记；
-   - 多图标（escah-img-row）：横向排列并换行，与原站点一致（如 getting-started 的资源图标）。
-   仅作用于 applyImageStack 标记的单元格（除图片链接外无其它文字）。 */
-.escah-img-stack a {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  line-height: 1.4;
-}
+/* 纯图标列表单元格（tableEnhancer 标记的 escah-img-stack / escah-img-row） */
+.escah-img-stack a { display: flex; align-items: center; gap: 6px; line-height: 1.4; }
 .escah-img-stack a + a { margin-top: 4px; }
-/* 多图标排列（与原站点一致）
-   2026-11-25：容器是单元格内的一层 div（不再直接作用于 td，见 tableEnhancer）。
-   用**普通块级流 + inline-block 图标**而不是 flex：原站就是靠 `<br class="spacer">` 强制
-   分行、再由单元格宽度自然折行；flex 会把整格按「所有图标排一行」算最小宽度，
-   列被撑得很宽、横向滚动变多，排布也不像原站。 */
-.escah-img-row {
-  display: block;
-  line-height: 0;
-}
-.escah-img-row a {
-  display: inline-block;
-  margin: 2px 3px;
-  line-height: 0;
-}
-/* 原站 <br class="spacer"> 的等价物：强制换行（保留原站的分行位置） */
-.escah-img-break {
-  display: block;
-  width: 100%;
-  height: 0;
-  margin: 0;
-  padding: 0;
-  line-height: 0;
-}
+.escah-img-row { display: block; line-height: 0; }
+.escah-img-row a { display: inline-block; margin: 2px 3px; line-height: 0; }
+.escah-img-break { display: block; width: 100%; height: 0; margin: 0; padding: 0; line-height: 0; }
 
 /* 超长文本列：换行并在内部滚动，避免单列过宽 / 整行被撑高 */
-.escah-tbl .table-scroll > table td.escah-long,
-.escah-tbl .table-scroll > table th.escah-long {
+table.escah-tbl-table td.escah-long,
+table.escah-tbl-table th.escah-long {
   white-space: normal;
   max-height: 9em;
   overflow: auto;
   min-width: 180px;
-}
-
-/* 移动端两处底部面板（全站页面 / 本页目录）的遮罩过渡统一到 0.28s：
-   VitePress 默认是 0.5s，和目录 sheet 的 0.22s 不一致，观感上像两套交互。 */
-@media (max-width: 959px) {
-  .VPBackdrop {
-    transition: opacity 0.28s ease !important;
-  }
 }
 
 /* 全屏内移动的是真实表格容器：取消内层滚动，由外层统一横向/纵向滚动 */
@@ -2472,7 +2381,7 @@ select.escah-col-filter:focus {
   padding: 0 !important;
   line-height: 1.4 !important;
 }
-.VPSidebar .VPSidebarItem.is-active > .link .text { color: inherit !important; font-weight: inherit !important; }
+.VPSidebar .VPSidebarItem.is-active > .item > .link .text { color: inherit !important; font-weight: inherit !important; }
 
 /* ========== 搜索冷加载提示（索引懒加载空窗期）[搜索功能已禁用] ========== */
 /* .VPLocalSearchBox.escah-search-loading .results::before {
@@ -2487,9 +2396,14 @@ select.escah-col-filter:focus {
 .escah-ol-item > a:hover,
 .escah-ol-item > a.active,
 .VPSidebar .VPSidebarItem .link:hover,
-.VPSidebar .VPSidebarItem.is-active > .link {
+.VPSidebar .VPSidebarItem.is-active > .item > .link {
   color: var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
+}
+/* 暗色选中底由 .dark .VPSidebarItem.is-active > .item 的渐变承担，link 不再叠一层 */
+.dark .VPSidebar .VPSidebarItem.is-active > .item > .link {
+  background: transparent;
+  color: var(--vp-c-text-1);
 }
 /* 当前项不加粗，仅靠浅紫胶囊 + 强调色区分 */
 

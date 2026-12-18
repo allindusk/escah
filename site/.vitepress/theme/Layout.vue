@@ -29,6 +29,43 @@ const route = useRoute()
 
 // 图片灯箱（镜像内容图片点击放大）
 const lbSrc = ref('')
+// 防误选：快速连点图片时浏览器会进入原生选区（整张图被蓝底选中），
+// 选中状态下再点图片会被当成拖拽图片，click 不触发，灯箱关不掉、选区也消不掉。
+// 这里统一：图片/灯箱内不允许起选区和拖拽，双击图片阻止默认选词/选图，开关灯箱时清空选区。
+function clearSelection() {
+  const sel = window.getSelection?.()
+  if (sel && sel.rangeCount) sel.removeAllRanges()
+}
+function isImagePreviewTarget(target: EventTarget | null) {
+  const el = target as Element | null
+  return !!el?.closest?.('.mirror-content img, .escah-tbl-fs img, .lightbox-mask')
+}
+function onDocSelectStart(e: Event) {
+  if (isImagePreviewTarget(e.target)) e.preventDefault()
+}
+function onDocDragStart(e: Event) {
+  if (isImagePreviewTarget(e.target)) e.preventDefault()
+}
+function onDocDblClick(e: MouseEvent) {
+  if (isImagePreviewTarget(e.target)) {
+    e.preventDefault()
+    clearSelection()
+  }
+}
+function onDocMouseDown(e: MouseEvent) {
+  if (e.button !== 0) return
+  const el = e.target as Element | null
+  const img = el?.closest?.('.mirror-content img, .escah-tbl-fs img') as HTMLImageElement | null
+  // 角色头像（data-char）由 CharHoverModal 接管，不拦；其余正文图片/灯箱按下时
+  // 阻止浏览器起选区、拖拽图片的默认行为（click 事件照常触发）。
+  if ((img && !img.closest('[data-char]')) || el?.closest?.('.lightbox-mask')) {
+    e.preventDefault()
+  }
+}
+function closeLightbox() {
+  lbSrc.value = ''
+  clearSelection()
+}
 function onDocClick(e: MouseEvent) {
   // 表格「全屏」是把表格克隆到 body 下的 .escah-tbl-fs 里，不在 .mirror-content 内，
   // 也要能点开动图/灯箱。
@@ -48,6 +85,7 @@ function onDocClick(e: MouseEvent) {
     if (playAnimImage(img)) return
   }
   // 灯箱放大用原图：动图取其原动图，srcset 图取 src（=原尺寸）
+  clearSelection()
   lbSrc.value = img.dataset.animSrc || img.src
 }
 
@@ -70,6 +108,10 @@ function onShiftWheel(e: WheelEvent) {
 onMounted(() => {
   document.addEventListener('click', onDocClick)
   document.addEventListener('click', onAppearanceClick)
+  document.addEventListener('mousedown', onDocMouseDown)
+  document.addEventListener('selectstart', onDocSelectStart)
+  document.addEventListener('dragstart', onDocDragStart)
+  document.addEventListener('dblclick', onDocDblClick)
   window.addEventListener('wheel', onShiftWheel, { passive: false })
   window.addEventListener('resize', stabilizeQQNav)
   window.addEventListener('resize', refreshOverlayScrollbars)
@@ -95,8 +137,9 @@ onMounted(() => {
     pinTitleLang()
     // SPA 切页后 aside / 目录是新建的 DOM，需要重新挂滑块
     initOverlayScrollbars()
+    syncSidebarRoute()
   })
-  window.setTimeout(() => { localizeThemeSwitch(); pinTitleLang(); initOverlayScrollbars() }, 300)
+  window.setTimeout(() => { localizeThemeSwitch(); pinTitleLang(); initOverlayScrollbars(); syncSidebarRoute() }, 300)
   // 主题切换后 VitePress 会重写 title；观察 html.dark 变化再改回中日文
   themeSwitchObserver = new MutationObserver(() => localizeThemeSwitch())
   themeSwitchObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
@@ -104,6 +147,10 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener('click', onDocClick)
   document.removeEventListener('click', onAppearanceClick)
+  document.removeEventListener('mousedown', onDocMouseDown)
+  document.removeEventListener('selectstart', onDocSelectStart)
+  document.removeEventListener('dragstart', onDocDragStart)
+  document.removeEventListener('dblclick', onDocDblClick)
   themeSwitchObserver?.disconnect()
   window.removeEventListener('wheel', onShiftWheel)
   window.removeEventListener('resize', stabilizeQQNav)
@@ -124,12 +171,75 @@ watch(
       restoreLangScroll(path)
       localizeThemeSwitch()
       pinTitleLang()
+      syncSidebarRoute()
+      window.setTimeout(syncSidebarRoute, 120)
     }),
 )
 
 const homeHref = () => {
   const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '')
   return `${base}/${lang.value.startsWith('zh') ? 'zh' : 'ja'}/`
+}
+
+// 侧栏「SSR | SR | R」这种合并项（text 里是裸 <a>，没有 VitePress 的 link 字段）
+// 不会被 VitePress 识别为当前页：直接打开 list-ssr/sr/r 时既没有选中样式，
+// 父分组也不会自动展开（各顶层分组默认 collapsed:true）。
+// 这里在路由变化后手动：
+//   · 给侧栏内指向当前路径的裸链接加 .escah-sb-cur 高亮；
+//   · 展开其所在的折叠分组；
+//   · 角色详情页没有对应侧栏项，也展开「角色」分组便于定位。
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '')
+function normSidePath(p: string): string {
+  let s = p || ''
+  try {
+    s = decodeURIComponent(s)
+  } catch {
+    /* keep raw */
+  }
+  if (BASE_PREFIX && s.startsWith(BASE_PREFIX)) s = s.slice(BASE_PREFIX.length)
+  return s.replace(/\/+$/, '')
+}
+
+function syncSidebarRoute() {
+  const sb = document.querySelector<HTMLElement>('.VPSidebar')
+  if (!sb) return
+  const cur = normSidePath(location.pathname)
+  sb.querySelectorAll<HTMLAnchorElement>('.VPSidebarItem .text a.escah-sb-cur').forEach((a) => {
+    a.classList.remove('escah-sb-cur')
+    a.removeAttribute('aria-current')
+  })
+  const nativeActive = sb.querySelector('.VPSidebarItem.is-active')
+  let anchor: HTMLAnchorElement | null = null
+  if (!nativeActive) {
+    const anchors = Array.from(sb.querySelectorAll<HTMLAnchorElement>('.VPSidebarItem .text a[href]'))
+    for (const a of anchors) {
+      if (normSidePath(a.getAttribute('href') || '') === cur) {
+        anchor = a
+        break
+      }
+    }
+  }
+  if (anchor) {
+    anchor.classList.add('escah-sb-cur')
+    anchor.setAttribute('aria-current', 'page')
+  }
+  let targetItem = anchor ? (anchor.closest('.VPSidebarItem') as HTMLElement | null) : null
+  if (!targetItem && /^\/(?:ja|zh)\/characters\/[^/]+$/.test(cur)) {
+    const listLink = Array.from(
+      sb.querySelectorAll<HTMLAnchorElement>('.VPSidebarItem a.link'),
+    ).find((a) => /^\/(?:ja|zh)\/characters\.html$/.test(normSidePath(a.getAttribute('href') || '')))
+    targetItem = (listLink?.closest('.VPSidebarItem') as HTMLElement | null) || null
+  }
+  if (targetItem) {
+    let p = targetItem.parentElement?.closest(
+      '.VPSidebarItem.collapsible.collapsed',
+    ) as HTMLElement | null
+    while (p) {
+      const toggler = p.querySelector<HTMLElement>(':scope > .item')
+      if (toggler) toggler.click()
+      p = p.parentElement?.closest('.VPSidebarItem.collapsible.collapsed') as HTMLElement | null
+    }
+  }
 }
 
 // GitHub 仓库地址（取自 themeConfig.socialLinks，交给 SiteAccessSwitch
@@ -311,8 +421,15 @@ function stabilizeQQNav() {
     <MobileToc />
   </div>
   <!-- 搜索功能已禁用 <SearchLoading /> -->
-  <div v-if="lbSrc" class="lightbox-mask" @click="lbSrc = ''">
-    <img :src="lbSrc" alt="" />
+  <div
+    v-if="lbSrc"
+    class="lightbox-mask"
+    @click="closeLightbox"
+    @mousedown.prevent="clearSelection"
+    @selectstart.prevent
+    @dragstart.prevent
+  >
+    <img :src="lbSrc" alt="" draggable="false" />
   </div>
 </template>
 

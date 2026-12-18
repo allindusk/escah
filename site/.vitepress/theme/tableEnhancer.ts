@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 /**
  * 表格增强：表头排序、列筛选（多选）、页面内全屏（居中留空）、图像/长文本列适配。
  * 由 MirrorContent.vue 在 v-html 注入后调用（enhanceTables）。
@@ -230,6 +231,22 @@ function multiValueTokensOf(cell: HTMLElement | undefined): string[] {
   return Array.from(new Set(parts))
 }
 
+/* 多选筛选按钮：图标化（漏斗）+ 右上角计数徽标。
+   原来按钮文案「筛选 ▾ / 筛选·N ▾」把窄数字列的列宽下限撑到 ~76px；
+   改成图标后按钮宽约 24px，列宽由表头/数据内容决定。完整说明放 aria-label/title。 */
+const FILTER_BTN_ICON =
+  '<svg class="escah-filter-icon" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">' +
+  '<path d="M2 3h12l-4.5 5.3v3.9l-3-1.5V8.3L2 3z" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linejoin="round"/>' +
+  '</svg><span class="escah-filter-count"></span>'
+function setFilterBtnState(btn: HTMLElement, n: number): void {
+  btn.classList.toggle('is-active', n > 0)
+  const count = btn.querySelector('.escah-filter-count') as HTMLElement | null
+  if (count) count.textContent = n > 0 ? String(n) : ''
+  const label = n > 0 ? `筛选（已选 ${n} 项）` : '筛选'
+  btn.setAttribute('aria-label', label)
+  btn.title = n > 0 ? `${label}，点击勾选要保留的值（可多选）` : '点击勾选要保留的值（可多选）'
+}
+
 // 行数徽标仅在数据行 ≥15 时显示，避免小表（如 13 行）也挂着「共 N 行」。
 const COUNT_MIN_ROWS = 15
 
@@ -249,8 +266,9 @@ function updateRowCount(table: HTMLTableElement): void {
   const cache = table as TblCache
   const rows = cache._escahRows || (dataRows(table) as HTMLTableRowElement[])
   const total = rows.length
-  // 数据行不足 15 不显示行数（按总行数判断，不随筛选变化，避免徽标忽隐忽现）
-  if (total < COUNT_MIN_ROWS) {
+  // 数据行不足 15 不显示行数（按总行数判断，不随筛选变化，避免徽标忽隐忽现）；
+  // 角色详情页合并表也不需要「共 N 行」工具栏。
+  if (table.classList.contains('escah-tbl-char') || total < COUNT_MIN_ROWS) {
     el.style.display = 'none'
     el.textContent = ''
     return
@@ -304,23 +322,11 @@ function applyColumnFilters(table: HTMLTableElement): void {
       active.push({ idx, mode: 'substr', vals: [inp.value.trim().toLowerCase()] })
     }
   })
-  // 切换大量行的 display 前先隐藏整表，抑制逐行中间重绘；下一帧一次性恢复，
-  // 浏览器只做一次完整布局/绘制，避免取消筛选（数百行宽表恢复）时的多次重绘卡顿。
-  const restoring = active.length === 0 || dataRowEls.some((r) => r.style.display === 'none')
-  if (restoring) table.style.visibility = 'hidden'
-  const finish = () => {
-    requestAnimationFrame(() => {
-      table.style.visibility = ''
-    })
-  }
-  if (!active.length) {
-    dataRowEls.forEach((r) => (r.style.display = ''))
-    updateRowCount(table)
-    finish()
-    return
-  }
-  dataRowEls.forEach((r, ri) => {
-    let show = true
+  // 先计算每行目标显隐，只有确实有行显隐变化时才隐藏整表做抑制重绘。
+  // 排序后也会调用本函数：若显隐没变就不该 brief 隐藏表格（隐藏会让鼠标命中的
+  // 元素瞬间变成页面背景，排序点击后 cursor:pointer 会短暂变成默认箭头）。
+  const nextShow = dataRowEls.map((r, ri) => {
+    if (!active.length) return true
     for (const f of active) {
       const txt =
         rowTexts && rowTexts[ri]
@@ -329,29 +335,39 @@ function applyColumnFilters(table: HTMLTableElement): void {
       if (f.mode === 'date') {
         // 日期列：年、月逐级比对（该列不是日期或为空 → 不命中）
         const d = dateStamp(txt)
-        if (!d) show = false
-        else if (f.year && String(d.y) !== f.year) show = false
-        else if (f.month && String(d.m) !== f.month) show = false
+        if (!d) return false
+        if (f.year && String(d.y) !== f.year) return false
+        if (f.month && String(d.m) !== f.month) return false
       } else if (f.mode === 'exact') {
         // 枚举列：该列值必须精确等于某个勾选项；
         // 多值列（特殊属性）按拆分后的单个属性匹配，命中任意一个即可。
         const multi = cache._escahMultiVals?.get(f.idx)
         if (multi) {
           const tokens = multi[ri] || []
-          if (!tokens.some((t) => f.vals.includes(t))) show = false
+          if (!tokens.some((t) => f.vals.includes(t))) return false
         } else if (!f.vals.includes(txt)) {
-          show = false
+          return false
         }
       } else {
         // 自由文本列：该列值包含关键字即命中
-        if (!f.vals.some((v) => txt.includes(v))) show = false
+        if (!f.vals.some((v) => txt.includes(v))) return false
       }
-      if (!show) break
     }
-    r.style.display = show ? '' : 'none'
+    return true
+  })
+  const changed = dataRowEls.some((r, ri) => (r.style.display !== 'none') !== nextShow[ri])
+  if (changed) table.style.visibility = 'hidden'
+  dataRowEls.forEach((r, ri) => {
+    if ((r.style.display !== 'none') !== nextShow[ri]) {
+      r.style.display = nextShow[ri] ? '' : 'none'
+    }
   })
   updateRowCount(table)
-  finish()
+  if (changed) {
+    requestAnimationFrame(() => {
+      table.style.visibility = ''
+    })
+  }
 }
 
 function resetTable(table: HTMLTableElement): void {
@@ -367,7 +383,7 @@ function resetTable(table: HTMLTableElement): void {
       ;(c as HTMLInputElement).checked = false
     })
     filterRow.querySelectorAll('.escah-filter-btn').forEach((b) => {
-      ;(b as HTMLElement).textContent = '筛选 ▾'
+      setFilterBtnState(b as HTMLElement, 0)
     })
     filterRow.querySelectorAll('input.escah-col-filter').forEach((i) => {
       ;(i as HTMLInputElement).value = ''
@@ -606,8 +622,8 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
       const btn = document.createElement('button')
       btn.type = 'button'
       btn.className = 'escah-filter-btn'
-      btn.textContent = '筛选 ▾'
-      btn.title = '点击勾选要保留的值（可多选）'
+      btn.innerHTML = FILTER_BTN_ICON
+      setFilterBtnState(btn, 0)
       const pop = document.createElement('div')
       pop.className = 'escah-filter-pop'
       const sorted = [...vals].sort((a, b) => a.localeCompare(b))
@@ -619,7 +635,7 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
         cb.value = v
         cb.addEventListener('change', () => {
           const n = pop.querySelectorAll('input[type="checkbox"]:checked').length
-          btn.textContent = n > 0 ? `筛选·${n} ▾` : '筛选 ▾'
+          setFilterBtnState(btn, n)
           // 操作后高亮整格（escah-filter-active），让用户一眼看到对哪列做了筛选
           cell.classList.toggle('escah-filter-active', n > 0)
           applyColumnFilters(table)
@@ -679,6 +695,8 @@ function makeSortable(table: HTMLTableElement): void {
     const idx = colOf.get(th)
     if (idx === undefined) return
     th.classList.add('escah-sortable')
+    if (!th.title) th.title = '点击排序'
+    else if (!th.title.includes('点击排序')) th.title += '（点击排序）'
     th.addEventListener('click', (e) => {
       e.stopPropagation()
       const cache = table as TblCache
@@ -708,6 +726,7 @@ function makeSortable(table: HTMLTableElement): void {
  * 标记图像单元格（固定最小宽度保证图片正常显示）与超长文本单元格（限高并加宽）。
  */
 function markSpecialColumns(table: HTMLTableElement): void {
+  const isCharTable = table.classList.contains('escah-tbl-char')
   for (const row of dataRows(table)) {
     for (const cell of Array.from(row.children) as HTMLElement[]) {
       const img = cell.querySelector('img')
@@ -715,7 +734,7 @@ function markSpecialColumns(table: HTMLTableElement): void {
         const w = parseInt(img.getAttribute('width') || '', 10)
         const mw = Math.max(64, Math.min(isNaN(w) || !w ? 120 : w, 280))
         cell.classList.add('escah-img-col')
-        cell.style.minWidth = mw + 'px'
+        if (!isCharTable) cell.style.minWidth = mw + 'px'
       }
       if ((cell.textContent || '').trim().length > 40) cell.classList.add('escah-long')
     }
@@ -982,6 +1001,12 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
   headerCells.forEach((th) => {
     th.style.removeProperty('width')
     th.removeAttribute('width')
+    // 源码层已按每行最多 2 字重排的表头（角色列表四页）：保留 <br> 换行，不执行下面的单行化合并
+    if (th.classList.contains('escah-th-pair')) {
+      const pairLabel = (th.textContent || '').replace(/\s+/g, ' ').trim()
+      if (pairLabel && !th.title) th.title = pairLabel
+      return
+    }
     // 表头单行化（2026-11-24）：原站部分表头用 <br> 把「攻击力」写成三行，吸顶后
     // 整个表头被撑成 141px 的竖条（截图里像一块紫色大横幅盖住半屏）。这里把表头内的
     // <br> 收成标记符，再按「中文对中文直接拼、整词之间留空格」的规则拼成一行，
@@ -1007,9 +1032,9 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
   const isImgCol = new Array(ncols).fill(false)
   let imgWidth = 110
 
-  // 筛选行的「筛选 ▾」按钮下限：fixed 布局下单元格的 min-width 不生效（列宽只认 <col>），
-  // 所以必须让 <col> 本身 ≥ 按钮宽，否则窄数字列的筛选按钮会溢出、与相邻列重叠（标签重合）。
-  const FILTER_BTN_MIN = 76
+  // 筛选行图标按钮下限：fixed 布局下列宽只认 <col>，必须保证 <col> 至少放得下图标按钮，
+  // 否则窄数字列的筛选按钮会溢出、与相邻列重叠（图标化后按钮约 24px，不再用「筛选 ▾」撑宽列）。
+  const FILTER_BTN_MIN = 34
   const CELL_PAD = 20 // 单元格 padding 左右之和（5px 10px → 10+10）
 
   // 图片列先扫一遍（纯 DOM 查询，不触发布局）：列宽取图片自身 width，跳过文本测量。
@@ -1087,7 +1112,8 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
     document.body.removeChild(box)
   }
   // 筛选行（thead 内 .escah-tbl-filter-row，enhanceTable 先于 shrink 创建）：
-  // 把每列筛选按钮的真实宽纳入列宽下限，保证按钮不被压窄。
+  // 把每列筛选按钮的真实宽纳入列宽下限，保证图标按钮不被压窄；
+  // 筛选行单元格 padding 是 2px 4px，只需加左右内边距+边框（10px），不能用数据格的 CELL_PAD(20)。
   const filterRow = table.querySelector('.escah-tbl-filter-row') as HTMLElement | null
   if (filterRow) {
     for (let c = 0; c < ncols; c++) {
@@ -1095,7 +1121,7 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
       if (!cell) continue
       const btn = cell.querySelector('.escah-filter-btn') as HTMLElement | null
       if (!btn) continue
-      const w = btn.getBoundingClientRect().width + CELL_PAD
+      const w = btn.getBoundingClientRect().width + 10
       if (w > maxPx[c]) maxPx[c] = w
     }
   }
@@ -1111,7 +1137,7 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
     headRows.forEach((r, ri) => {
       const occ = covered[ri] || (covered[ri] = [])
       let col = 0
-      for (const cell of Array.from(r.children) as HTMLElement[]) {
+      for (const cell of Array.from(r.children) as HTMLTableCellElement[]) {
         while (occ[col]) col++
         const colspan = cell.colSpan || 1
         const rowspan = cell.rowSpan || 1
@@ -1132,7 +1158,13 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
     const hbox = document.createElement('div')
     hbox.style.cssText = `position:absolute;left:-99999px;top:0;visibility:hidden;${measureFont}`
     hbox.innerHTML = headCells
-      .map(({ cell }) => `<span style="display:inline-block;white-space:nowrap">${cell.textContent || ''}</span>`)
+      .map(({ cell }) => {
+        // 每行 2 字的表头要保留 <br>：inline-block + nowrap 下量到的是「最宽一行」的宽度
+        const content = cell.classList.contains('escah-th-pair')
+          ? cell.innerHTML
+          : (cell.textContent || '')
+        return `<span style="display:inline-block;white-space:nowrap">${content}</span>`
+      })
       .join('')
     document.body.appendChild(hbox)
     const hspans = hbox.children
@@ -1303,7 +1335,9 @@ function markFrozenColumns(table: HTMLTableElement): void {
     return
   }
 
-  table.style.setProperty('--escah-col1-w', Math.round(w1) + 'px')
+  // 用精确值而不是 Math.round：第二列 sticky 的 left 若被向上取整，会与首列宽度拉开
+  // 最多 0.5px 的缝，横向滚动时从缝里透出下层数据（border-collapse 时代的老问题之一）。
+  table.style.setProperty('--escah-col1-w', `${w1}px`)
 
   const w2 = identW ? identW[1] : 0
   const rest = wrap.clientWidth - w1 - (identW ? w2 : 0)
@@ -1332,9 +1366,11 @@ function bindFrozenResize(): void {
 
 function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
   if (table.getAttribute('data-escah') === '1') return
+  table.classList.add('escah-tbl-table')
   normalizeTable(table)
   getOriginalRows(table)
-  const smallTable = dataRows(table).length < 20
+  const isCharTable = table.classList.contains('escah-tbl-char')
+  const smallTable = isCharTable || dataRows(table).length < 20
   // 「冻结行」= 表头吸顶：只在数据行 **超过 20** 时启用（2026-11-26 用户要求）。
   // 角色属性表（10 行）、装备表这类短表滚一下就过去，吸顶反而把内容挡住；
   // 样式见 custom.css 的 `table.escah-sticky-head thead th`。
@@ -1345,7 +1381,7 @@ function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
   }
   markSpecialColumns(table)
   applyImageStack(table)
-  const doShrink = shouldShrink(pageSlug)
+  const doShrink = shouldShrink(pageSlug) && !isCharTable
   if (import.meta.env.DEV) console.log('[escah-tbl] slug=', pageSlug, 'shrink=', doShrink)
   if (doShrink) {
     const capPx =
@@ -1375,7 +1411,12 @@ function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
   const btnFull = mkBtn('表格全屏', '页面内全屏查看（仅在表格超出可视宽度时出现）', () => toggleFullscreen(table))
   btnFull.classList.add('escah-tbl-full-btn')
   toolbar.appendChild(btnFull)
-  if (!smallTable) {
+  // 「表格重置」只在表确实具备可排序表头或列筛选行时才显示：
+  // 含合并单元格等结构会被 buildColumnFilterRow/makeSortable 整体跳过，
+  // 之前仅按行数判断，导致既不能排序也不能筛选的表也挂着无作用的「表格重置」。
+  const hasFilterRow = !!table.querySelector('.escah-tbl-filter-row')
+  const hasSortable = !!table.querySelector('th.escah-sortable')
+  if (!smallTable && (hasFilterRow || hasSortable)) {
     const btnReset = mkBtn('表格重置', '重置排序与筛选（清空多选）', () => resetTable(table))
     toolbar.appendChild(btnReset)
   }
@@ -1396,7 +1437,145 @@ function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
 // Vue 组件里手写的表（如更新记录）用 data-escah-enhance 显式开启——
 // 不能给 table 挂 .escah-tbl：那是**容器** class，table.closest('.escah-tbl') 会命中自己，
 // 导致工具栏/全屏/重置按钮查找全部落空。
+/* ---------- 角色详情页主表格合并（2026-12-19） ----------
+   原站一个角色由多张相邻 style_table 组成（立绘/档案、基础属性、详细属性、必杀技、固有效果）。
+   旧方案保留多表再硬拉同宽，出现表宽参差、详细属性标签被压成竖排等问题。
+   这里在增强前把这一组连续 div.ie5 表合并成一张 6 列表格：
+   各小节按原逻辑列数用 colspan 映射到 6 列网格（档案 4/1/1、6列属性 1×6、4列详细 1/2/1/2、
+   2列技能 1/5），列宽由 fixed 布局均分，图片随单元格自适应缩放。 */
+const CHAR_MERGE_COLS = 6
+
+function stripCellWidth(cell: HTMLElement): void {
+  cell.style.removeProperty('width')
+  cell.style.removeProperty('min-width')
+  cell.style.removeProperty('max-width')
+  cell.removeAttribute('width')
+  if (!cell.getAttribute('style')?.trim()) cell.removeAttribute('style')
+}
+
+function tableLogicalCols(table: HTMLTableElement): number {
+  const rows = Array.from(table.rows)
+  const occ: boolean[][] = []
+  let maxCols = 1
+  rows.forEach((tr, ri) => {
+    occ[ri] = occ[ri] || []
+    let col = 0
+    for (const cell of Array.from(tr.cells)) {
+      while (occ[ri][col]) col++
+      const cs = cell.colSpan || 1
+      const rs = cell.rowSpan || 1
+      for (let rr = ri; rr < ri + rs; rr++) {
+        occ[rr] = occ[rr] || []
+        for (let cc = col; cc < col + cs; cc++) occ[rr][cc] = true
+      }
+      col += cs
+      if (col > maxCols) maxCols = col
+    }
+  })
+  return maxCols
+}
+
+function distributeSpans(total: number, n: number): number[] {
+  const base = Math.floor(total / n)
+  const rem = total % n
+  return Array.from({ length: n }, (_, i) => base + (i < rem ? 1 : 0))
+}
+
+function charColSpans(maxCols: number, isProfile: boolean, gridCols: number): number[] {
+  if (isProfile && maxCols === 3 && gridCols === 6) return [4, 1, 1]
+  if (maxCols === gridCols) return Array.from({ length: maxCols }, () => 1)
+  if (gridCols === 6 && maxCols === 4) return [1, 2, 1, 2]
+  if (gridCols === 6 && maxCols === 2) return [1, 5]
+  return distributeSpans(gridCols, maxCols)
+}
+
+function mergeCharacterTables(root: HTMLElement): void {
+  if (!isCharDetailPath()) return
+  const blocks = Array.from(root.querySelectorAll<HTMLElement>('div.ie5'))
+  const byParent = new Map<HTMLElement, HTMLElement[]>()
+  for (const el of blocks) {
+    const p = el.parentElement
+    if (!p) continue
+    const arr = byParent.get(p)
+    if (arr) arr.push(el)
+    else byParent.set(p, [el])
+  }
+  let group: HTMLElement[] | null = null
+  for (const list of byParent.values()) {
+    let s = 0
+    while (s < list.length) {
+      let e = s + 1
+      while (e < list.length && list[e - 1].nextElementSibling === list[e]) e++
+      const grp = list.slice(s, e)
+      if (grp.length >= 1) {
+        const firstTable = grp[0].querySelector('table.style_table') as HTMLTableElement | null
+        if (firstTable && firstTable.querySelector('td[rowspan]')) {
+          group = grp
+          break
+        }
+      }
+      s = e
+    }
+    if (group) break
+  }
+  if (!group) return
+
+  const tables = group
+    .map((el) => el.querySelector('table.style_table') as HTMLTableElement | null)
+    .filter((t): t is HTMLTableElement => !!t)
+  if (!tables.length) return
+
+  const meta = tables.map((t) => ({ table: t, maxCols: tableLogicalCols(t) }))
+  const gridCols = Math.max(CHAR_MERGE_COLS, ...meta.map((m) => m.maxCols))
+
+  const merged = tables[0].cloneNode(false) as HTMLTableElement
+  merged.removeAttribute('style')
+  merged.removeAttribute('id')
+  merged.classList.add('escah-tbl-char')
+  const colgroup = document.createElement('colgroup')
+  for (let i = 0; i < gridCols; i++) colgroup.appendChild(document.createElement('col'))
+  const thead = document.createElement('thead')
+  const tbody = document.createElement('tbody')
+
+  meta.forEach(({ table, maxCols }, ti) => {
+    const spans = charColSpans(maxCols, ti === 0, gridCols)
+    const rows = Array.from(table.rows)
+    const occ: boolean[][] = []
+    rows.forEach((tr, ri) => {
+      occ[ri] = occ[ri] || []
+      const cells = Array.from(tr.cells)
+      if (!cells.length) return
+      const outRow = tr.cloneNode(false) as HTMLTableRowElement
+      let col = 0
+      for (const cell of cells) {
+        while (occ[ri][col]) col++
+        const cs = cell.colSpan || 1
+        const rs = cell.rowSpan || 1
+        for (let rr = ri; rr < ri + rs; rr++) {
+          occ[rr] = occ[rr] || []
+          for (let cc = col; cc < col + cs; cc++) occ[rr][cc] = true
+        }
+        const newSpan = spans.slice(col, col + cs).reduce((a, b) => a + b, 0) || 1
+        col += cs
+        const outCell = cell.cloneNode(true) as HTMLElement
+        stripCellWidth(outCell)
+        if (newSpan > 1) outCell.colSpan = newSpan
+        else outCell.removeAttribute('colspan')
+        outRow.appendChild(outCell)
+      }
+      if (ti === 0 && ri === 0) thead.appendChild(outRow)
+      else tbody.appendChild(outRow)
+    })
+  })
+  merged.appendChild(colgroup)
+  if (thead.childElementCount) merged.appendChild(thead)
+  merged.appendChild(tbody)
+  tables[0].parentNode?.replaceChild(merged, tables[0])
+  for (let i = 1; i < group.length; i++) group[i].remove()
+}
+
 export function enhanceTables(root: HTMLElement, pageSlug?: string): void {
+  mergeCharacterTables(root)
   for (const tbl of Array.from(
     root.querySelectorAll('table.style_table, table[data-escah-enhance]')
   )) {

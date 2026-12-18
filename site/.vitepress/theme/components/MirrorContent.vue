@@ -541,6 +541,125 @@ function wrapIntoPanels(el: HTMLElement) {
   el.dataset.panelized = '1'
 }
 
+/* ===== 评论区默认折叠 =====
+   原站 pcomment 评论列表直接铺在页底（动辄几十上百条），把正文页拉得很长。
+   全站统一：默认隐藏 .pcomment，直接让所属评论区标题（「评论表单」/「评论」等）
+   变成可点击的折叠开关（右侧箭头指示状态），点击展开/收起，不再在正文里额外插按钮。
+   同时兜底几种上游/解析造成的错位形态：
+     · 原标题是 h3（如 voice-actors 的评论表单写在 H2「英数」下）→ 提升为 h2 并独立成卡片；
+     · 解析时丢失评论表单标题（pcomment 被救出 #body 而标题留在外面）→ 补一个标题；
+     · 评论块被嵌套在列表/其他章节卡片里 → 连同标题整体抽成独立评论卡片。
+   显隐由 CSS `.mirror-content .pcomment:not(.escah-cmt-open){display:none}` 控制，
+   SSR 阶段即隐藏，避免首屏先铺开再收起造成跳动。 */
+function isCommentHeadingText(h: HTMLElement): boolean {
+  const t = (h.textContent || '').replace(/\s+/g, '')
+  return /^(评论表单|评论|コメントフォーム|コメント)$/.test(t)
+}
+
+function initCommentSections(el: HTMLElement) {
+  const ja = pageLocale.value === 'ja'
+  const byHeading = new Map<HTMLElement, HTMLElement[]>()
+  const blocks = Array.from(el.querySelectorAll<HTMLElement>('.pcomment'))
+  blocks.forEach((pc, idx) => {
+    if (pc.dataset.escahCmtInit === '1') return
+    pc.dataset.escahCmtInit = '1'
+    pc.classList.remove('escah-cmt-open')
+    if (!pc.id) pc.id = `escah-cmt-list-${idx}`
+    // 所属标题：按文档顺序取该评论区之前最近的一个标题
+    let heading: HTMLElement | null = null
+    const heads = Array.from(el.querySelectorAll<HTMLElement>('h1,h2,h3,h4,h5,h6'))
+    for (const h of heads) {
+      if (h.compareDocumentPosition(pc) & Node.DOCUMENT_POSITION_FOLLOWING) heading = h
+      else break
+    }
+    if (!heading || !isCommentHeadingText(heading)) {
+      // 评论表单标题缺失（如被原站/解析推到 #body 外丢掉）：补一个标准标题
+      const gen = document.createElement('h2')
+      gen.id = `escah-cmt-heading-${idx}`
+      gen.textContent = ja ? 'コメントフォーム' : '评论表单'
+      pc.parentNode?.insertBefore(gen, pc)
+      heading = gen
+    } else if (heading.tagName !== 'H2') {
+      // 评论标题误写成 h3/h4（如 voice-actors 的「评论表单」写在 H2「英数」下面）：
+      // 提升为 h2，内容与 id/锚点原样保留，右侧大纲也回到顶层。
+      const h2 = document.createElement('h2')
+      for (const a of Array.from(heading.attributes)) h2.setAttribute(a.name, a.value)
+      h2.innerHTML = heading.innerHTML
+      heading.replaceWith(h2)
+      heading = h2
+    }
+    // 让评论区脱离它被错收进去的普通章节卡片（如「英数」「杂谈」「攻略信息」），
+    // 单独包成一张评论卡片，放在原卡片之后。rgn-content 里的（如 map-list 被包含的
+    // 子页面评论区）保留在所属折叠块内，不抽出来破坏折叠结构。
+    if (!pc.closest('.rgn-content')) {
+      const panel = pc.closest('.escah-panel') as HTMLElement | null
+      const firstHead = panel?.querySelector<HTMLElement>(
+        ':scope > h1,:scope > h2,:scope > h3,:scope > h4,:scope > h5,:scope > h6',
+      ) || null
+      if (!panel || firstHead !== heading) {
+        const sec = document.createElement('section')
+        sec.className = 'escah-panel escah-panel-comment'
+        const toMove: HTMLElement[] = [heading]
+        // 标题与评论区同父时，把中间夹着的广告位/换行一并带走，保持原顺序
+        if (heading.parentElement === pc.parentElement) {
+          let n = heading.nextElementSibling
+          while (n && n !== pc) {
+            toMove.push(n as HTMLElement)
+            n = n.nextElementSibling
+          }
+        }
+        toMove.push(pc)
+        toMove.forEach((node) => sec.appendChild(node))
+        if (panel && panel.parentElement) {
+          panel.parentElement.insertBefore(sec, panel.nextSibling)
+        } else {
+          let top: HTMLElement = pc
+          while (top.parentElement && top.parentElement !== el) top = top.parentElement
+          if (top.parentElement === el) el.insertBefore(sec, top.nextSibling)
+          else el.appendChild(sec)
+        }
+      }
+    }
+    const list = byHeading.get(heading) || []
+    list.push(pc)
+    byHeading.set(heading, list)
+  })
+  byHeading.forEach((pcs, heading) => {
+    if (heading.dataset.escahCmtInit === '1') return
+    heading.dataset.escahCmtInit = '1'
+    heading.classList.add('escah-cmt-heading')
+    heading.setAttribute('role', 'button')
+    heading.setAttribute('tabindex', '0')
+    heading.setAttribute('aria-expanded', 'false')
+    heading.setAttribute('aria-controls', pcs.map((p) => p.id).join(' '))
+    const count = pcs.reduce((n, p) => n + p.querySelectorAll('.pcmt').length, 0)
+    heading.dataset.cmtCountLabel = ja
+      ? count ? `（${count} 件のコメント）` : '（コメントなし）'
+      : count ? `（${count} 条评论）` : '（暂无评论）'
+    const labelOf = (open: boolean) =>
+      ja
+        ? open ? 'クリックでコメントを閉じる' : 'クリックでコメントを表示'
+        : open ? '点击收起评论' : '点击展开评论'
+    heading.title = labelOf(false)
+    const toggle = () => {
+      const open = !pcs.some((p) => p.classList.contains('escah-cmt-open'))
+      pcs.forEach((p) => p.classList.toggle('escah-cmt-open', open))
+      heading.setAttribute('aria-expanded', open ? 'true' : 'false')
+      heading.title = labelOf(open)
+      if (!open) heading.scrollIntoView({ block: 'nearest' })
+    }
+    heading.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest?.('a')) return
+      toggle()
+    })
+    heading.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      e.preventDefault()
+      toggle()
+    })
+  })
+}
+
 function processEl(el: HTMLElement) {
   fixInternalLinks(el)
   stripPresetCharTags(el)
@@ -564,6 +683,8 @@ function processEl(el: HTMLElement) {
   })
   // 最后按 h2 分节包成 GF2 风格白卡（.panel）
   wrapIntoPanels(el)
+  // 评论区默认折叠（点击按钮展开），放在分卡之后，按钮与评论区落在同一张卡里
+  initCommentSections(el)
 }
 
 onMounted(() => {

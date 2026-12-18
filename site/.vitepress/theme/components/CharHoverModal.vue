@@ -215,7 +215,7 @@ const hoverY = ref(0)
 // 折行过多 → 行数暴涨；再叠加固定 84vh 高度，最后几行直接被 overflow:hidden 裁掉，
 // 看上去就是「信息展示不全」。
 const HOVER_MIN_SIDE = 460   // 侧边窄于这个宽度就不值得贴（会变成细长条）
-const HOVER_MAX_W = 1180     // 舒适上限：再宽只是把页面其它内容遮住，字数不会变少
+const HOVER_MAX_W = 950      // 小浮窗保持紧凑（原 1180 宽屏下留白太多），同时保证长文本排完不超高
 const hoverMaxW = ref(0)
 const hoverMaxH = ref(0)
 const hoverStyle = computed(() => {
@@ -227,6 +227,70 @@ const hoverStyle = computed(() => {
 
 function clamp(v: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, v))
+}
+
+// 必杀技/固有效果两表：按名称列实际最长文字测量统一宽度。
+// - 小浮窗（hover）：名称/效果两列都按最长文本行自适应，窗口随内容收缩；
+// - 固定浮窗（pinned）：名称列同样按内容自适应（不再固定 16.7%），效果列吃满剩余宽度。
+function fitSkillColumns(): void {
+  const hoverTables = Array.from(document.querySelectorAll<HTMLTableElement>('.char-hover .escah-skill-table'))
+  const modalTables = Array.from(document.querySelectorAll<HTMLTableElement>('.char-modal .escah-skill-table'))
+  const tables = [...hoverTables, ...modalTables]
+  if (!tables.length) return
+  const ctx = document.createElement('canvas').getContext('2d')
+  if (!ctx) return
+  let nameW = 0
+  let effectW = 0
+  for (const table of tables) {
+    for (const row of Array.from(table.querySelectorAll('tbody tr'))) {
+      const cells = Array.from(row.children) as HTMLElement[]
+      cells.forEach((cell, i) => {
+        const cs = getComputedStyle(cell)
+        ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+        const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2
+        let mw = 0
+        for (const line of (cell.textContent || '').split(/\r?\n/)) {
+          mw = Math.max(mw, ctx.measureText(line.trim()).width)
+        }
+        const w = mw + pad
+        if (i === 0) nameW = Math.max(nameW, w)
+        else if (i === 1) effectW = Math.max(effectW, w)
+      })
+    }
+  }
+  if (!nameW) return
+  const namePx = Math.round(Math.max(64, Math.min(nameW, 180)))
+  // 手机端固定浮窗（整屏 sheet）：名称列按详情页的 1/6 比例收紧，把宽度让给效果列；
+  // 桌面端固定浮窗才按实测最长名称 px 自适应。
+  if (window.matchMedia('(max-width: 767px)').matches) {
+    for (const table of modalTables) {
+      table.style.width = ''
+      const cols = table.querySelectorAll<HTMLElement>('colgroup col')
+      if (cols[0]) cols[0].style.width = ''
+      if (cols[1]) cols[1].style.width = ''
+    }
+    return
+  }
+  // 固定浮窗：只固定名称列 px，效果列保持 auto 吃满右列剩余宽度
+  for (const table of modalTables) {
+    table.style.width = ''
+    const cols = table.querySelectorAll<HTMLElement>('colgroup col')
+    if (cols[0]) cols[0].style.width = namePx + 'px'
+    if (cols[1]) cols[1].style.width = ''
+  }
+  // 小浮窗：两列都按内容 px 计算，窗口宽度随内容收缩
+  if (hoverTables.length && effectW) {
+    const maxHover = parseFloat(hoverEl.value?.style.maxWidth || '') || HOVER_MAX_W
+    const rightMax = Math.max(250, maxHover - 24 - 16 - 330)
+    const eff = Math.max(120, Math.min(effectW, rightMax - namePx))
+    const total = Math.round(namePx + eff)
+    for (const table of hoverTables) {
+      table.style.width = total + 'px'
+      const cols = table.querySelectorAll<HTMLElement>('colgroup col')
+      if (cols[0]) cols[0].style.width = namePx + 'px'
+      if (cols[1]) cols[1].style.width = Math.round(eff) + 'px'
+    }
+  }
 }
 
 async function placeHover() {
@@ -263,6 +327,8 @@ async function placeHover() {
     hoverMaxH.value = maxH
     await nextTick()   // 等 max-width / max-height 生效并重排后再测量
   }
+  fitSkillColumns()
+  await nextTick()
 
   // ⚠️ 测量前先把浮窗挪到左上角：浮窗是 shrink-to-fit，宽度会被「当前 left 到视口
   // 右缘」的可用空间卡住。若沿用上一次的 left 直接量，量到的宽度会偏窄；按这个偏
@@ -381,6 +447,7 @@ watch(
 
 function onHoverViewportChange() {
   if (store.visible && store.mode === 'hover') placeHover()
+  else if (store.visible && store.mode === 'pinned') fitSkillColumns()
 }
 
 /* 手机端固定窗头部要完整显示「译名 + 稀有度徽标」和「本名」：
@@ -443,6 +510,32 @@ function withReleaseRow(rows: Cell[][]): Cell[][] {
   return [...rows, row]
 }
 
+// 必杀技 / 固有效果：浮窗里按详情页表格样式展示（标题行放进表内、名称:效果 = 1:5）
+function isSkillSection(key: string): boolean {
+  return key === '必殺技' || key === '固有効果'
+}
+
+// 小浮窗 / 固定浮窗都不展示「SDキャラ / SD形象」整块：
+// 既过滤标题行，也过滤紧随其后的 SD 图片/报错行（直到下一个带 h 标题的行为止）。
+function withoutSDRow(rows: Cell[][]): Cell[][] {
+  const out: Cell[][] = []
+  let skipSDValue = false
+  for (const row of rows) {
+    const first = row && row[0]
+    const isHeader = !!(first && first.h)
+    if (isHeader) {
+      const label = (first.t || '').trim()
+      const labelZh = (first.zh || '').trim()
+      skipSDValue = /^SD(キャラ|形象)?$/i.test(label) || /^SD(キャラ|形象)?$/i.test(labelZh)
+      if (skipSDValue) continue
+    } else if (skipSDValue) {
+      continue
+    }
+    out.push(row)
+  }
+  return out
+}
+
 const allSections = computed(() => {
   if (!data.value) return []
   return SECTION_ORDER.filter((k) => data.value!.sections[k]).map((k) => {
@@ -450,7 +543,7 @@ const allSections = computed(() => {
     return {
       key: k,
       label: sec.label,
-      rows: k === 'プロフィール' ? withReleaseRow(sec.rows) : sec.rows,
+      rows: k === 'プロフィール' ? withReleaseRow(withoutSDRow(sec.rows)) : sec.rows,
     }
   })
 })
@@ -643,6 +736,7 @@ watch(
     if (!vis || mode !== 'pinned') return
     await nextTick()
     fitMobileNames()
+    fitSkillColumns()
   },
 )
 
@@ -784,7 +878,16 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
               <div v-for="(col, ci) in columns" :key="ci" class="column">
                 <div v-for="sec in col" :key="sec.key" class="section">
                   <h5>{{ charSectionZh(sec.label) }}</h5>
-                  <table>
+                  <table
+                    :class="{
+                      'escah-skill-table': isSkillSection(sec.key),
+                      'escah-label-table': sec.key === 'プロフィール' || sec.key === '詳細ステータス',
+                    }"
+                  >
+                    <colgroup v-if="isSkillSection(sec.key)">
+                      <col class="escah-skill-col-name" />
+                      <col class="escah-skill-col-effect" />
+                    </colgroup>
                     <tbody>
                       <tr v-for="(row, ri) in sec.rows" :key="ri">
                         <component
@@ -821,7 +924,16 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
               <div class="hover-col">
                 <section v-for="sec in hoverLeft" :key="sec.key" class="section">
                   <h5>{{ charSectionZh(sec.label) }}</h5>
-                  <table>
+                  <table
+                    :class="{
+                      'escah-skill-table': isSkillSection(sec.key),
+                      'escah-label-table': sec.key === 'プロフィール' || sec.key === '詳細ステータス',
+                    }"
+                  >
+                    <colgroup v-if="isSkillSection(sec.key)">
+                      <col class="escah-skill-col-name" />
+                      <col class="escah-skill-col-effect" />
+                    </colgroup>
                     <tbody>
                       <tr v-for="(row, ri) in sec.rows" :key="ri">
                         <component
@@ -841,7 +953,16 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
               <div class="hover-col">
                 <section v-for="sec in hoverRight" :key="sec.key" class="section">
                   <h5>{{ charSectionZh(sec.label) }}</h5>
-                  <table>
+                  <table
+                    :class="{
+                      'escah-skill-table': isSkillSection(sec.key),
+                      'escah-label-table': sec.key === 'プロフィール' || sec.key === '詳細ステータス',
+                    }"
+                  >
+                    <colgroup v-if="isSkillSection(sec.key)">
+                      <col class="escah-skill-col-name" />
+                      <col class="escah-skill-col-effect" />
+                    </colgroup>
                     <tbody>
                       <tr v-for="(row, ri) in sec.rows" :key="ri">
                         <component
@@ -896,7 +1017,7 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
 }
 .char-hover-header {
   display: flex; align-items: center; gap: 8px; margin-bottom: 0;
-  padding-bottom: 8px;
+  padding-bottom: 4px;
   border-bottom: 1px solid var(--vp-c-divider, #e2e2e3);
 }
 .char-hover-header .char-avatar {
@@ -911,8 +1032,10 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
 .char-hover-header .title .name-ja::after { content: '）'; }
 .char-hover-body {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* 左列（档案/获取/基础/详细）固定紧凑 330px；右列（必杀技/固有效果）按文字实际宽度自适应 */
+  grid-template-columns: 330px auto;
   gap: 16px;
+  padding-top: 4px;
   align-items: start;
 }
 .char-hover-body > .char-modal-loading,
@@ -951,6 +1074,29 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
 .char-hover-body td,
 .char-modal-body td { white-space: pre-line; }
 .char-hover-body td.long-text { white-space: pre-line; }
+/* 必杀技 / 固有效果：标题仍用各段统一的 h5 块；固定浮窗列宽按详情页 1:5，
+   小浮窗由 fitHoverSkillColumns 按字符实际宽度设置 col 宽度并自适应窗宽 */
+.escah-skill-table { table-layout: fixed; width: 100%; }
+.escah-skill-table .escah-skill-col-name { width: 16.6667%; }
+.char-hover-body .escah-skill-table { width: auto; }
+.char-hover-body .escah-skill-table th,
+.char-hover-body .escah-skill-table td,
+.char-modal-body .escah-skill-table th,
+.char-modal-body .escah-skill-table td { text-align: center; }
+.char-hover-body .escah-skill-table th,
+.char-modal-body .escah-skill-table th {
+  /* 名称/效果表头与第二行同为白底，形成 白(表头)/灰(首行)/白(次行) */
+  background: var(--vp-c-bg-soft);
+  font-weight: 600;
+}
+/* 数据行灰白交替：表头占第 1 行，第一条数据行是第 2 行（even）→ 灰；第二条（odd）→ 白 */
+.char-hover-body .escah-skill-table tbody td,
+.char-modal-body .escah-skill-table tbody td { background: var(--vp-c-bg-soft); }
+.char-hover-body .escah-skill-table tbody tr:nth-child(even) td,
+.char-modal-body .escah-skill-table tbody tr:nth-child(even) td { background: var(--vp-c-bg); }
+/* 个人档案 / 详细属性标签列按内容收紧（小浮窗与固定浮窗统一） */
+.escah-label-table th:first-child,
+.escah-label-table th:nth-child(3) { width: 1%; white-space: nowrap; }
 .char-hover-hint {
   margin-top: 8px; font-size: 14px; font-weight: 700;
   color: var(--vp-c-brand-1, #3451b2);
