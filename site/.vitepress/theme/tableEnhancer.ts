@@ -193,8 +193,41 @@ function sortByColumn(table: HTMLTableElement, col: number, dir: number): void {
 type TblCache = HTMLTableElement & {
   _escahRows?: HTMLTableRowElement[]
   _escahRowText?: string[][]
+  // 多值列（特殊属性）：每行拆成多个独立属性的小写 token，供勾选时按单个属性匹配
+  _escahMultiVals?: Map<number, string[][]>
   _escahSortCol?: number
   _escahSortDir?: number
+}
+
+/**
+ * 拆出单元格内的多个属性值：PukiWiki 的「特殊属性」列用 <br> 分隔多个属性
+ * （如「眼镜<br>超昂祭<br>九大神骑」），textContent 会把它们粘成一串，
+ * 只能按整串筛选；这里按 <br> 切分为原子属性。
+ */
+function multiValueTokensOf(cell: HTMLElement | undefined): string[] {
+  if (!cell) return []
+  const parts: string[] = []
+  let cur = ''
+  const flush = () => {
+    const t = cur.trim()
+    if (t) parts.push(t)
+    cur = ''
+  }
+  const walk = (node: Node) => {
+    if (node.nodeType === Node.TEXT_NODE) {
+      cur += node.textContent || ''
+    } else if (node.nodeType === Node.ELEMENT_NODE) {
+      const el = node as HTMLElement
+      if (el.tagName === 'BR') {
+        flush()
+        return
+      }
+      for (const child of Array.from(el.childNodes)) walk(child)
+    }
+  }
+  for (const child of Array.from(cell.childNodes)) walk(child)
+  flush()
+  return Array.from(new Set(parts))
 }
 
 // 行数徽标仅在数据行 ≥15 时显示，避免小表（如 13 行）也挂着「共 N 行」。
@@ -300,8 +333,15 @@ function applyColumnFilters(table: HTMLTableElement): void {
         else if (f.year && String(d.y) !== f.year) show = false
         else if (f.month && String(d.m) !== f.month) show = false
       } else if (f.mode === 'exact') {
-        // 枚举列：该列值必须精确等于某个勾选项
-        if (!f.vals.includes(txt)) show = false
+        // 枚举列：该列值必须精确等于某个勾选项；
+        // 多值列（特殊属性）按拆分后的单个属性匹配，命中任意一个即可。
+        const multi = cache._escahMultiVals?.get(f.idx)
+        if (multi) {
+          const tokens = multi[ri] || []
+          if (!tokens.some((t) => f.vals.includes(t))) show = false
+        } else if (!f.vals.includes(txt)) {
+          show = false
+        }
       } else {
         // 自由文本列：该列值包含关键字即命中
         if (!f.vals.some((v) => txt.includes(v))) show = false
@@ -504,12 +544,30 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
     const cell = document.createElement('td')
     cell.className = 'escah-col-filter-none'
     filterRow.appendChild(cell)
+    // 「特殊属性」列的单元格由 <br> 分隔多个属性，筛选选项与匹配都按单个属性处理
+    const isMultiCol = /特殊属性/.test(colHeaderTexts[c] || '')
     const vals = new Set<string>()
+    const rowTokens: string[][] = []
     for (const r of rows) {
       const dc = r.children[c] as HTMLElement | undefined
-      if (!dc) continue
-      const t = (dc.textContent || '').trim()
-      if (t) vals.add(t)
+      if (!dc) {
+        rowTokens.push([])
+        continue
+      }
+      if (isMultiCol) {
+        const tokens = multiValueTokensOf(dc)
+        rowTokens.push(tokens.map((t) => t.toLowerCase()))
+        tokens.forEach((t) => vals.add(t))
+      } else {
+        const t = (dc.textContent || '').trim()
+        rowTokens.push([t.toLowerCase()])
+        if (t) vals.add(t)
+      }
+    }
+    if (isMultiCol && vals.size > 0) {
+      const multiVals = (table as TblCache)._escahMultiVals || new Map<number, string[][]>()
+      multiVals.set(c, rowTokens)
+      ;(table as TblCache)._escahMultiVals = multiVals
     }
     if (vals.size === 0) continue
     hasAnyFilter = true

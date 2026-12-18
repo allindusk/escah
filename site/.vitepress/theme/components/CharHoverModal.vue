@@ -28,8 +28,8 @@ interface CharData {
 
 const SECTION_ORDER = ['プロフィール', '入手方法', '基本ステータス', '詳細ステータス', '必殺技', '固有効果']
 // hover 预览只展示轻量分段：头像(头部) + 以下分段；基本ステータス 精简为仅显示 100 级属性
-const HOVER_SECTIONS = ['プロフィール', '基本ステータス', '詳細ステータス', '必殺技', '固有効果']
-const HOVER_LEFT = ['プロフィール', '基本ステータス', '詳細ステータス']   // 人物档案 + 基础属性 + 详细属性
+const HOVER_SECTIONS = ['プロフィール', '入手方法', '基本ステータス', '詳細ステータス', '必殺技', '固有効果']
+const HOVER_LEFT = ['プロフィール', '入手方法', '基本ステータス', '詳細ステータス']   // 个人档案 + 获取途径 + 基础属性 + 详细属性
 const HOVER_RIGHT = ['必殺技', '固有効果']                                  // 必杀技 + 固有效果
 const { t, isZh } = useI18n()
 const { lang, page } = useData()
@@ -508,7 +508,7 @@ const hoverSections = computed(() =>
     })
 )
 
-// 左栏：人物档案 + 详细属性；右栏：基础属性 + 必杀技 + 固有效果
+// 左栏：个人档案 + 获取途径 + 基础属性 + 详细属性；右栏：必杀技 + 固有效果
 const hoverLeft = computed(() => hoverSections.value.filter((s) => HOVER_LEFT.includes(s.key)))
 const hoverRight = computed(() => hoverSections.value.filter((s) => HOVER_RIGHT.includes(s.key)))
 
