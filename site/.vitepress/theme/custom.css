@@ -51,7 +51,8 @@
   --escah-freeze-bg: #f7f6fd;      /* 首列数据格 */
   --escah-freeze-head: #eae7fb;    /* 表头 */
   --escah-freeze-filter: #eae7fb;  /* 筛选行（浅色主题与表头同色） */
-  --escah-freeze-line: rgba(90, 75, 214, 0.28); /* 冻结贴边细线 */
+  --escah-tbl-grid: #d3d5dd; /* 表格统一网格线：中性不透明灰，白底/紫底/深灰底线色完全一致 */
+  --escah-tbl-row-hover: #ece7ff; /* 表格悬停行底色：比网格线 #d3d5dd 更亮的浅薰衣草，边框仍清晰 */
 }
 /* ========== 暗色主题：照抄 CodeBuddy IDE「IDE Dark Plus」的令牌 ==========
    来源：resources/app/extensions/theme-genie/themes/dark_genie_modern.json
@@ -114,7 +115,8 @@
   --escah-freeze-bg: #232432;
   --escah-freeze-head: #423a78;
   --escah-freeze-filter: #332d5c;
-  --escah-freeze-line: rgba(170, 160, 240, 0.35);
+  --escah-tbl-grid: rgba(255, 255, 255, 0.14); /* 表格统一网格线：中性亮灰半透明 */
+  --escah-tbl-row-hover: #2d2b52; /* 表格悬停行底色（暗色） */
 
   --vp-code-block-bg: #1c1c1c; /* textCodeBlock.background */
   --vp-code-bg: #3c3c3c; /* textPreformat.background */
@@ -346,13 +348,16 @@
 }
 /* _sanitize_html 已把每个 <table> 包进 .table-scroll，这里让容器独立横向滚动，
    避免多列表格被内容区裁切（用户反馈表格一塌糊涂/显示不全） */
-.table-scroll { overflow-x: auto; margin: 0.8em 0; border-radius: 8px; }
+.table-scroll { overflow-x: auto; margin: 0.8em 0; border-radius: 0; }
+/* 容器圆角已取消：表宽常小于滚动容器（如角色表 max-width:688px、左对齐），
+   overflow 裁剪只会把贴容器左缘的表格左侧两角切圆，右侧两角在容器内部仍是直角 →
+   「左圆右直」。表格自身（.escah-tbl-table）明确 border-radius:0，统一四角直角。 */
 /* 表格宽度跟内容走（2026-11-24）：原先是 min-width:100%，超宽模式下容器 1200+，
    「难度」「消耗BP」这种两三个字的列也被均分出上百像素，满屏空白反而比标准宽度更难看。
    现在只保底「至少和内容一样宽」，比容器窄时左对齐留白，真超宽时照旧横向滚动。 */
 .table-scroll > table { width: max-content; min-width: 0; border-collapse: collapse; }
 .table-scroll > table th, .table-scroll > table td {
-  border: 1px solid var(--escah-border); padding: 5px 10px; text-align: left; vertical-align: top;
+  border: 1px solid var(--escah-tbl-grid); padding: 5px 10px; text-align: left; vertical-align: top;
 }
 .table-scroll > table th { background: var(--escah-grad-soft); font-weight: 600; white-space: nowrap; }
 /* H1 / H2：整行淡紫底块 + 左侧竖条（恢复上一版方案） */
@@ -555,7 +560,9 @@
 .dark .mirror-content h2 a:hover {
   text-decoration: underline;
 }
-.mirror-content tbody tr:hover td { background: var(--escah-grad-soft); }
+/* 仅普通（未增强）镜像表用旧梯度 hover；增强表统一走 table.escah-tbl-table 的悬停/选中底色。
+   否则触屏 tap 后残留 :hover 会让该梯度的 background 覆盖数据格底色，表现为「再点一次取消不掉」。 */
+.mirror-content table:not(.escah-tbl-table) tbody tr:hover td { background: var(--escah-grad-soft); }
 
 /* PukiWiki 折叠区域(region)：原站靠 JS(tglRgn) 切换展开/折叠。镜像站用
    MirrorContent 里的事件委托复刻该行为——rgn-container 默认折叠（只显示
@@ -879,7 +886,7 @@
 }
 .char-modal-body table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .char-modal-body th, .char-modal-body td {
-  border: 1px solid var(--vp-c-divider, #e2e2e3);
+  border: 1px solid var(--escah-tbl-grid);
   padding: 3px 7px;
   text-align: left;
   vertical-align: top;
@@ -1846,8 +1853,11 @@ select.escah-col-filter:focus {
    1) JS 给每张增强表加 .escah-tbl-table；正文与页面内全屏移动的是同一个
       .escah-tbl 容器，因此只写 table.escah-tbl-table 一套规则即可覆盖两者，
       不再为「正文 / 全屏 / 暗色 / 不同容器」重复抄选择器。
-   2) 统一 border-collapse: separate + border-spacing: 0。网格线由
-      「每格 border-right/bottom + 首列 border-left + 首行 border-top」组成：
+   2) 统一 border-collapse: separate + border-spacing: 0。全表所有边框（表头/筛选行/
+      数据格/冻结列）只用一条 --tbl-grid = --escah-tbl-grid（浅色不透明中性灰 #d3d5dd /
+      暗色亮灰半透明 0.14）。浅色用不透明灰：在白/紫底/内联深灰(darkgray)底上都是同一
+      条线，不会像半透明线那样叠在深灰底上变弱、看起来像对不齐；
+      且表头与数据区线色一致；不再给表头单独设 --tbl-head-line。
       · collapsed border 属于 table 而不是 sticky 单元格，滚动时被冻结格跨过会透底成缝；
       · collapsed 边框冲突时相邻格会吃掉一半边框，导致筛选高亮只剩右下两条边。
       改成分离模型后每个格子的背景/边框都归自己，冻结、高亮、圆角都稳定。
@@ -1863,13 +1873,13 @@ select.escah-col-filter:focus {
 
 /* ---------- 表格本体：单一入口 ---------- */
 table.escah-tbl-table {
-  --tbl-grid: var(--escah-border);
-  --tbl-head-line: var(--escah-freeze-line);
+  --tbl-grid: var(--escah-tbl-grid);
   --tbl-head-bg: var(--escah-freeze-head);
   --tbl-filter-bg: var(--escah-freeze-filter);
   --tbl-freeze-bg: var(--escah-freeze-bg);
   --tbl-row-bg: var(--vp-c-bg);
   --tbl-row-alt: var(--vp-c-bg-soft);
+  --tbl-row-hover: var(--escah-tbl-row-hover);
 
   display: table !important;
   width: max-content;
@@ -1925,10 +1935,15 @@ table.escah-tbl-table.escah-tbl-char .escah-img-stack a {
   justify-content: center;
 }
 
-/* 外框补齐：左边界由每行首格、上边界由首行格子提供，避免表格级 border 影响 fixed 列宽 */
-table.escah-tbl-table th:first-child,
-table.escah-tbl-table td:first-child { border-left: 1px solid var(--tbl-grid); }
-table.escah-tbl-table > :first-child > tr:first-child > * { border-top: 1px solid var(--tbl-grid); }
+/* 外框补齐：左边界由每行首格、上边界由首行格子提供，避免表格级 border 影响 fixed 列宽。
+   顶边不能写 `> :first-child`：shrink 表与角色页拼接表会把 <colgroup> 插到 table 最前
+   （tableEnhancer 1194 / 1695），:first-child 命中 colgroup、里面没有 tr → 整条规则落空、
+   表头丢顶边。改为按 thead / 无 thead 时的首个 tbody 显式定位，且不会给有表头的表格
+   的 tbody 首行也加顶边（避免与表头底边叠成 2px）。 */
+table.escah-tbl-table th.escah-left-col,
+table.escah-tbl-table td.escah-left-col { border-left: 1px solid var(--tbl-grid); }
+table.escah-tbl-table > thead > tr:first-child > *,
+table.escah-tbl-table:not(:has(> thead)) > tbody:first-of-type > tr:first-child > * { border-top: 1px solid var(--tbl-grid); }
 table.escah-tbl-table th { font-weight: 600; background: var(--escah-grad-soft); }
 
 /* 可点击排序的表头：排序箭头固定在表头右下角/右侧 padding 走廊内，
@@ -1977,29 +1992,42 @@ table.escah-tbl-table tbody > tr > td,
 table.escah-tbl-table tbody > tr > th { background-color: var(--tbl-row-bg); }
 table.escah-tbl-table tbody > tr:nth-child(even) > td,
 table.escah-tbl-table tbody > tr:nth-child(even) > th { background-color: var(--tbl-row-alt); }
-/* 悬停行：保持原灰色网格边框不变；把悬停底色加深到 0.22 淡紫，
-   与浅灰边框拉开明度/色相差异，灰色网格线就不会再和淡紫背景糊在一起。
-   冻结格在下方有更高特异性规则，始终保持不透明实色。 */
-table.escah-tbl-table tbody > tr:hover > td {
-  background-color: var(--vp-c-bg-soft);
-  background-image: linear-gradient(135deg, rgba(90, 75, 214, 0.22), rgba(127, 106, 232, 0.22));
+/* 悬停 / 选中行：只换底色、不动边框（网格线是全站统一的 --tbl-grid）。
+   底色必须比网格线亮，边框才看得清：原来叠 0.22 淡紫后底色 ≈#d5caf3，与线 #d3d5dd
+   明度几乎相同，线直接糊掉；现改用更亮的纯色淡紫 --escah-tbl-row-hover（浅色
+   #ece7ff / 暗色 #2d2b52），线色不变、对比度与普通行接近。
+   冻结格在下方有更高特异性规则，始终保持不透明实色。
+   移动端触屏没有 hover，选中统一走 JS 切换 .escah-row-selected（再次点击取消），
+   :hover 样式用 @media (hover: hover) 限定，避免触屏 tap 后「粘滞 hover」导致取消不掉。 */
+table.escah-tbl-table tbody > tr.escah-row-selected > td {
+  background-color: var(--tbl-row-hover);
+  background-image: none;
+}
+@media (hover: hover) {
+  /* html.escah-tap-mode 时关闭 :hover：触屏/窄屏选中完全由 .escah-row-selected 控制，
+     第二次点击移除类后底色才能真正恢复（避免残留 :hover 盖住） */
+  html:not(.escah-tap-mode) table.escah-tbl-table tbody > tr:hover > td {
+    background-color: var(--tbl-row-hover);
+    background-image: none;
+  }
 }
 
-/* 表头 / 筛选行：不透明实色 + 明确的底部分隔线（border 而非 box-shadow，不会被裁剪） */
+/* 表头 / 筛选行：不透明实色；边框沿用全表统一的 --tbl-grid，不再单独改色 */
 table.escah-tbl-table thead th {
   background-color: var(--tbl-head-bg);
   background-image: none;
-  border-bottom-color: var(--tbl-head-line);
   font-weight: 600;
 }
 table.escah-tbl-table thead .escah-tbl-filter-row td {
   background-color: var(--tbl-filter-bg);
   background-image: none;
-  border-bottom-color: var(--tbl-head-line);
   padding: 2px 4px !important; /* 手机/全屏通用：保持筛选行紧贴表头，不被通用 td padding 撑高 */
   line-height: 1;
   vertical-align: middle; /* 行高被日期筛选等撑高时，按钮/输入框仍居中 */
+  text-align: right;      /* 与表头右侧的排序箭头对齐：筛选控件靠右，列内形成同一条右对齐轴 */
 }
+/* 日期筛选是块级 flex，靠 td 的 text-align 管不到，需显式靠右 */
+table.escah-tbl-table thead .escah-tbl-filter-row td .escah-date-filter { justify-content: flex-end; }
 
 /* 冻结行（表头吸顶，仅 >20 行的表由 JS 加 .escah-sticky-head）：
    top:-1px 多探 1px 盖住高 DPR / 分数滚动时表头上沿的亚像素透底线；
@@ -2081,6 +2109,26 @@ table.escah-tbl-table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
 }
 table.escah-tbl-table.escah-frozen-2 .escah-tbl-filter-row td:nth-child(2) {
   left: var(--escah-col1-w, 0px);
+}
+/* ---------- 冻结第 2 列（名称列；skills / unique-effects 的「稀有度 | 名称 | …」表） ----------
+   全站不再冻两列：列表页只冻第 1 列头像（.escah-frozen-1），第 2 列是名称而第 1 列是稀有度
+   这类宽表只冻第 2 列名称。JS 给视觉第 2 列的单元格打 .escah-freeze-cell，sticky left:0 吸左缘。 */
+table.escah-tbl-table.escah-frozen-second .escah-freeze-cell {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background-color: var(--tbl-freeze-bg);
+  background-image: none;
+}
+/* 角落（表头里的第 2 列）：吸顶 + 吸左，层级最高，表头色 */
+table.escah-tbl-table.escah-frozen-second thead th.escah-freeze-cell {
+  z-index: 8;
+  background-color: var(--tbl-head-bg);
+}
+table.escah-tbl-table.escah-frozen-second .escah-tbl-filter-row td.escah-freeze-cell {
+  position: sticky;
+  z-index: 8;
+  background-color: var(--tbl-filter-bg);
 }
 
 /* 已筛选状态：不描单元格边框、不整格铺底色，只把筛选控件本身做成激活态：
@@ -2261,11 +2309,13 @@ table.escah-tbl-table td .char-ref { position: relative; z-index: 1; }
 .escah-filter-opt:hover { color: var(--escah-pink); }
 .escah-filter-opt input { vertical-align: middle; margin-right: 4px; }
 
-/* 日期列筛选：年 / 月两级下拉（tableEnhancer 为日期列生成） */
+/* 日期列筛选：年 / 月两级下拉（tableEnhancer 为日期列生成）
+   两个下拉用 flex 等分：年/月选项文字长度不同，width:auto 会让它们宽度不一致；窄列时换行各自撑满单元格也同宽。 */
 .escah-date-filter { display: flex; flex-wrap: wrap; gap: 4px; }
 .escah-date-sel {
+  flex: 1 1 62px; min-width: 0; width: auto; max-width: 88px;
   font-family: inherit;
-  font-size: 14px; font-weight: 400; padding: 2px 4px; max-width: 88px;
+  font-size: 14px; font-weight: 400; padding: 2px 4px;
   border-radius: 6px; cursor: pointer;
   border: 1px solid var(--escah-border); background: var(--vp-c-bg-soft); color: var(--vp-c-text-1);
 }

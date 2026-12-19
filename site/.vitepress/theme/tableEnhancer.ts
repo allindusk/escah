@@ -1296,7 +1296,7 @@ function tableCols(table: HTMLTableElement): number {
 }
 
 function markFrozenColumns(table: HTMLTableElement): void {
-  table.classList.remove('escah-frozen-1', 'escah-frozen-2')
+  table.classList.remove('escah-frozen-1', 'escah-frozen-2', 'escah-frozen-second')
   const wrap = table.parentElement
   if (!wrap || !wrap.classList.contains('table-scroll')) return
   // 用户规则（2026-11-26）：**列数 > 10 才冻结列**。
@@ -1312,38 +1312,49 @@ function markFrozenColumns(table: HTMLTableElement): void {
   const c1 = ths[0] ? (ths[0].textContent || '').replace(/\s+/g, '').trim() : ''
   const c2 = ths[1] ? (ths[1].textContent || '').replace(/\s+/g, '').trim() : ''
   if (ths.length < 2) return
-  const nameCol = IDENT_HEAD_RE.test(c2) && !IDENT_HEAD_RE.test(c1) // 首列本身就是名称列时不必再冻第二列
+  const nameCol = IDENT_HEAD_RE.test(c2) && !IDENT_HEAD_RE.test(c1) // 第 2 列是「名称/名前」身份列
+  // 首列是否「画像/头像」列（角色一览类）：这类表只冻第 1 列头像，不再连名称一起冻结
+  // （两列冻结占掉 190px / 309px，横向可用空间太少；名称跟着滚走即可）。
+  const firstDataCell = dataRows(table)[0]?.children[0] as HTMLElement | undefined
+  const imgCol =
+    /^(画像|图像|图片|立绘|头像|image|avatar)$/i.test(c1) || !!firstDataCell?.querySelector('img')
+  // 单列冻结目标：优先冻结「名称」列（skills / unique-effects 这类 稀有度|名称|… 的表，
+  // 冻第 1 列稀有度没有意义）；首列本身就是名称列或头像是第 1 列时冻第 1 列。全站不再冻两列。
+  const freezeSecond = !imgCol && nameCol
 
-  // 列宽先恢复/压窄再读（否则读到的是上一个断点的宽度）；只有「要冻两列的列表」在手机上才压窄
-  const identW = applyIdentityWidths(table, narrow && overflows && nameCol && table.classList.contains('escah-tbl-shrink'))
+  // 列宽先恢复/压窄再读（否则读到的是上一个断点的宽度）；角色一览类 shrink 表在手机上仍压窄身份列
+  const identW = applyIdentityWidths(table, narrow && overflows && table.classList.contains('escah-tbl-shrink'))
   if (!overflows) return // 不横向溢出，不需要冻结
 
-  // 首列宽（第二列 sticky 左偏移用）：shrink 表以 <col> 为准，普通表量真实单元格
-  let w1 = identW ? identW[0] : 0
-  if (!w1) {
-    const cell = (dataRows(table)[0]?.children[0] as HTMLElement | undefined) || ths[0]
-    w1 = cell ? cell.getBoundingClientRect().width : 0
+  // 冻结列宽：shrink 表第 1 列以 <col> 为准；冻结第 2 列量真实表头格（无 colgroup）
+  let targetW = freezeSecond ? 0 : identW ? identW[0] : 0
+  if (!targetW) {
+    const h = ths[freezeSecond ? 1 : 0]
+    const cell = freezeSecond
+      ? (dataRows(table)[0]?.children[1] as HTMLElement | undefined) || h
+      : (dataRows(table)[0]?.children[0] as HTMLElement | undefined) || h
+    targetW = cell ? cell.getBoundingClientRect().width : 0
   }
-  if (w1 <= 0) return
+  if (!(targetW > 0)) return
 
-  // 2026-11-26：首列宽到快占满整屏时**不要冻结**。
-  // 手机上角色详情页的「基本信息」表：首列「变身立绘」被压成视口宽（实测 343 / 容器 342），
-  // 一旦 sticky 就等于把整个屏幕盖住 —— 右侧「个人档案」横向滚到底也只露出 20 多像素，
-  // 用户反馈"怎么滑都看不到第二列"。这类表改为不冻结，让首列跟着一起横向滚走。
-  if (w1 > wrap.clientWidth * 0.7) {
+  // 2026-11-26：冻结列宽到快占满整屏时**不要冻结**（手机角色详情立绘表教训）。
+  if (targetW > wrap.clientWidth * 0.7) {
+    table.style.removeProperty('--escah-col1-w')
+    return
+  }
+
+  if (freezeSecond) {
+    markFreezeColumnCells(table, 1)
+    table.classList.add('escah-frozen-second')
     table.style.removeProperty('--escah-col1-w')
     return
   }
 
   // 用精确值而不是 Math.round：第二列 sticky 的 left 若被向上取整，会与首列宽度拉开
   // 最多 0.5px 的缝，横向滚动时从缝里透出下层数据（border-collapse 时代的老问题之一）。
-  table.style.setProperty('--escah-col1-w', `${w1}px`)
-
-  const w2 = identW ? identW[1] : 0
-  const rest = wrap.clientWidth - w1 - (identW ? w2 : 0)
-  const two = nameCol && rest >= (narrow ? 140 : 320) && (!narrow || !!identW)
-  table.classList.add(two ? 'escah-frozen-2' : 'escah-frozen-1')
-  markNoFreezeSpans(table, two ? 2 : 1)
+  table.style.setProperty('--escah-col1-w', `${targetW}px`)
+  markNoFreezeSpans(table, 1)
+  table.classList.add('escah-frozen-1')
 }
 
 // 视口宽度变化（跨 960 断点 / 侧栏收放）后重新判定列冻结，避免手机上残留桌面冻结状态
@@ -1364,6 +1375,122 @@ function bindFrozenResize(): void {
   })
 }
 
+/**
+ * 给「视觉上处于第 1 列」的单元格打 .escah-left-col（表格外框左边界用）。
+ *
+ * 不能直接用 CSS `td:first-child`：有 rowspan 跨行时（典型：角色详情页立绘
+ * `rowspan=9 colspan=4`），后续行 DOM 里的第一个格子其实从第 5 列开始，却仍匹配
+ * `:first-child` → 也画了一条 border-left，与立绘格的 border-right 紧贴成 2px 粗线。
+ * 按行展开 rowspan/colspan 网格，只给真正从视觉第 0 列起的格子打标记。
+ */
+function markLeftEdgeCells(table: HTMLTableElement): void {
+  table.querySelectorAll('.escah-left-col').forEach((c) => c.classList.remove('escah-left-col'))
+  let group: Element | null = null
+  let occ: boolean[][] = []
+  let r = 0
+  for (const row of Array.from(table.rows)) {
+    if (row.parentElement !== group) {
+      group = row.parentElement
+      occ = []
+      r = 0
+    }
+    const occRow = occ[r] || (occ[r] = [])
+    let col = 0
+    for (const cell of Array.from(row.cells)) {
+      while (occRow[col]) col++
+      if (col === 0) cell.classList.add('escah-left-col')
+      const rs = Math.max(1, cell.rowSpan || 1)
+      const cs = Math.max(1, cell.colSpan || 1)
+      for (let dr = 0; dr < rs; dr++) {
+        const rr = r + dr
+        if (!occ[rr]) occ[rr] = []
+        for (let dc = 0; dc < cs; dc++) occ[rr][col + dc] = true
+      }
+      col += cs
+    }
+    r++
+  }
+}
+
+/**
+ * 给「视觉上处于指定列」的单元格打 .escah-freeze-cell（冻结第 2 列名称用）。
+ * 和 markLeftEdgeCells 一样按 rowspan/colspan 展开视觉网格：只标记从该列起始、
+ * 且 colspan=1 的格子（跨列合并单元格无法安全做成单列 sticky）；先清掉旧标记，
+ * 排序/筛选重排或旋转屏幕后重算也不会残留。
+ */
+function markFreezeColumnCells(table: HTMLTableElement, targetCol: number): void {
+  table.querySelectorAll('.escah-freeze-cell').forEach((c) => c.classList.remove('escah-freeze-cell'))
+  if (targetCol < 0) return
+  let group: Element | null = null
+  let occ: boolean[][] = []
+  let r = 0
+  for (const row of Array.from(table.rows)) {
+    if (row.parentElement !== group) {
+      group = row.parentElement
+      occ = []
+      r = 0
+    }
+    const occRow = occ[r] || (occ[r] = [])
+    let col = 0
+    for (const cell of Array.from(row.cells)) {
+      while (occRow[col]) col++
+      const rs = Math.max(1, cell.rowSpan || 1)
+      const cs = Math.max(1, cell.colSpan || 1)
+      if (col === targetCol && cs === 1) cell.classList.add('escah-freeze-cell')
+      for (let dr = 0; dr < rs; dr++) {
+        const rr = r + dr
+        if (!occ[rr]) occ[rr] = []
+        for (let dc = 0; dc < cs; dc++) occ[rr][col + dc] = true
+      }
+      col += cs
+    }
+    r++
+  }
+}
+
+const ROW_SELECT_CLASS = 'escah-row-selected'
+// 触屏/移动端判定：与 mobile.css 的 767px 断点对齐，并兼容 pointer:coarse / hover:none
+const TAP_SELECT_MQ = '(hover: none), (pointer: coarse), (max-width: 767px)'
+
+let tapModeBound = false
+/**
+ * 给 <html> 挂 .escah-tap-mode：此时行高亮只由 .escah-row-selected 控制，
+ * CSS :hover 规则不生效。否则触屏浏览器 tap 后会残留「粘滞 :hover」，
+ * 即使 JS 移除了选中类，第二次点击看起来也恢复不了底色
+ * （DevTools 手机模拟带鼠标指针时同理，:hover 一直命中）。
+ */
+function bindTapModeClass(): void {
+  if (tapModeBound) return
+  tapModeBound = true
+  const mq = window.matchMedia(TAP_SELECT_MQ)
+  const sync = () => document.documentElement.classList.toggle('escah-tap-mode', mq.matches)
+  sync()
+  if (typeof mq.addEventListener === 'function') mq.addEventListener('change', sync)
+  else mq.addListener?.(sync)
+}
+
+/**
+ * 移动端没有鼠标悬停，PC 上移开鼠标即可取消高亮；触屏改为「点击数据行选中、
+ * 再次点击同一行取消」的单选逻辑（样式见 custom.css 的 .escah-row-selected）。
+ * 点击链接/按钮/输入框等交互控件时不做行选中，避免与角色浮窗、排序、筛选冲突。
+ */
+function bindRowTapSelection(table: HTMLTableElement): void {
+  bindTapModeClass()
+  if (table.getAttribute('data-escah-tap') === '1') return
+  table.setAttribute('data-escah-tap', '1')
+  table.addEventListener('click', (e) => {
+    if (!window.matchMedia(TAP_SELECT_MQ).matches) return
+    const target = e.target as HTMLElement | null
+    if (!target) return
+    if (target.closest('a, button, input, select, textarea, label, summary, [role="button"], [contenteditable="true"]')) return
+    const tr = target.closest('tr') as HTMLTableRowElement | null
+    if (!tr || tr.parentElement?.tagName !== 'TBODY' || !table.contains(tr)) return
+    const wasSelected = tr.classList.contains(ROW_SELECT_CLASS)
+    table.querySelectorAll('tbody > tr.' + ROW_SELECT_CLASS).forEach((r) => r.classList.remove(ROW_SELECT_CLASS))
+    if (!wasSelected) tr.classList.add(ROW_SELECT_CLASS)
+  })
+}
+
 function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
   if (table.getAttribute('data-escah') === '1') return
   table.classList.add('escah-tbl-table')
@@ -1379,6 +1506,9 @@ function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
     buildColumnFilterRow(table) // 多选筛选（含 OR 逻辑）
     makeSortable(table)
   }
+  // 必须在 buildColumnFilterRow 之后：筛选行是后建的，若提前标记会漏掉它的首格左边框
+  markLeftEdgeCells(table)
+  bindRowTapSelection(table)
   markSpecialColumns(table)
   applyImageStack(table)
   const doShrink = shouldShrink(pageSlug) && !isCharTable

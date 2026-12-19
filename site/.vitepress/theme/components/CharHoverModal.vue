@@ -80,6 +80,9 @@ function onCharOver(e: MouseEvent): void {
         let right = r.right
         if (tbl.classList.contains('escah-frozen-2') && tr.children[1]) {
           right = Math.max(right, (tr.children[1] as HTMLElement).getBoundingClientRect().right)
+        } else if (tbl.classList.contains('escah-frozen-second')) {
+          const fz = tr.querySelector('.escah-freeze-cell') as HTMLElement | null
+          if (fz) right = Math.max(right, fz.getBoundingClientRect().right)
         } else if (tbl.classList.contains('escah-frozen-1') && tr.children[0]) {
           right = Math.max(right, (tr.children[0] as HTMLElement).getBoundingClientRect().right)
         }
@@ -750,6 +753,16 @@ watch(
   },
 )
 
+/** 浮窗里的「详情」链接被点击时，在捕获阶段立刻关闭浮窗（不阻止默认导航）。
+ *  移动端上该链接会触发页面跳转，如果只靠 Vue 冒泡 @click / 路由 watcher 关闭，
+ *  会出现「底下页面已经跳走了、浮窗还盖在上面看不到」的情况；捕获阶段先关最稳。 */
+function onFullpageClickCapture(e: MouseEvent): void {
+  const t = e.target as HTMLElement | null
+  if (!t?.closest?.('.char-modal-actions a.fullpage')) return
+  store.close(true)
+  document.documentElement.classList.remove(SHEET_OPEN_CLASS)
+}
+
 function onMaskClick() {
   store.close()
 }
@@ -812,6 +825,7 @@ onMounted(() => {
   document.addEventListener('mouseover', onCharOver)
   document.addEventListener('mousemove', onCharMove)
   document.addEventListener('click', onCharClick)
+  window.addEventListener('click', onFullpageClickCapture, true)
   document.addEventListener('auxclick', onCharAuxClick)
   document.addEventListener('mousedown', onCharMiddleDown)
   document.addEventListener('mousedown', onDocMouseDown)
@@ -833,6 +847,7 @@ onUnmounted(() => {
   document.removeEventListener('mouseover', onCharOver)
   document.removeEventListener('mousemove', onCharMove)
   document.removeEventListener('click', onCharClick)
+  window.removeEventListener('click', onFullpageClickCapture, true)
   document.removeEventListener('auxclick', onCharAuxClick)
   document.removeEventListener('mousedown', onCharMiddleDown)
   document.removeEventListener('mousedown', onDocMouseDown)
@@ -1058,7 +1073,7 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
 }
 .char-hover-body th,
 .char-hover-body td {
-  border: 1px solid var(--vp-c-divider, #e2e2e3);
+  border: 1px solid var(--escah-tbl-grid);
   padding: 3px 7px;
   text-align: left;
   vertical-align: top;
@@ -1085,15 +1100,14 @@ const avatarSrc = computed(() => (data.value?.icon ? withBase(`/${data.value.ico
 .char-modal-body .escah-skill-table td { text-align: center; }
 .char-hover-body .escah-skill-table th,
 .char-modal-body .escah-skill-table th {
-  /* 名称/效果表头与第二行同为白底，形成 白(表头)/灰(首行)/白(次行) */
+  /* 表头白底；下方数据行统一灰底 → 白(表头)/灰(所有数据行) */
   background: var(--vp-c-bg-soft);
   font-weight: 600;
 }
-/* 数据行灰白交替：表头占第 1 行，第一条数据行是第 2 行（even）→ 灰；第二条（odd）→ 白 */
+/* 数据行统一灰底（不再白灰交替）：表头行在 tbody 里占第 1 行（th），
+   所有数据行 td 都铺 --vp-c-bg 的灰底 */
 .char-hover-body .escah-skill-table tbody td,
-.char-modal-body .escah-skill-table tbody td { background: var(--vp-c-bg-soft); }
-.char-hover-body .escah-skill-table tbody tr:nth-child(even) td,
-.char-modal-body .escah-skill-table tbody tr:nth-child(even) td { background: var(--vp-c-bg); }
+.char-modal-body .escah-skill-table tbody td { background: var(--vp-c-bg); }
 /* 个人档案 / 详细属性标签列按内容收紧（小浮窗与固定浮窗统一） */
 .escah-label-table th:first-child,
 .escah-label-table th:nth-child(3) { width: 1%; white-space: nowrap; }
