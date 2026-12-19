@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-12-18T10:07:33+00:00　|　磁盘 3201 张 / 1 MB　|　对照 2877 条（其中 1283 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-19T10:05:43+00:00　|　磁盘 3201 张 / 0 MB　|　对照 2877 条（其中 1283 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -2580,7 +2580,7 @@
 | 閃忍クサリ_閃忍クサリ強化 | [253b9e59353234e1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/253b9e59353234e1.webp) | 0 KB | - |
 | 閃忍クサリ_閃忍クサリ私服 | [fa8c166595b034d1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fa8c166595b034d1.webp) | 0 KB | - |
 | 閃忍ゲッカ_閃忍ゲッカ | [43015f0a7df02e71.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/43015f0a7df02e71.webp) | 0 KB | - |
-| 閃忍ゲッカ_閃忍ゲッカ_sd | [e0fba6fed7cc513c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e0fba6fed7cc513c.webp) | 219 KB | - |
+| 閃忍ゲッカ_閃忍ゲッカ_sd | [e0fba6fed7cc513c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e0fba6fed7cc513c.webp) | 0 KB | - |
 | 閃忍ゲッカ_閃忍ゲッカ強化 | [2195eecc6a7ef9b9.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2195eecc6a7ef9b9.webp) | 0 KB | - |
 | 閃忍ゲッカ_閃忍ゲッカ私服 | [29f1583e827ac7c8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/29f1583e827ac7c8.webp) | 0 KB | - |
 | 閃忍コイヌ_閃忍コイヌ | [e5355bd95ca16047.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e5355bd95ca16047.webp) | 0 KB | - |

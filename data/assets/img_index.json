@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-18T10:07:33+00:00",
+ "generated_at": "2026-12-19T10:05:43+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
   "pending": 2877,
   "on_disk": 3201,
   "mapped": 2877,
   "orphan": 324,
-  "total_bytes": 639567,
+  "total_bytes": 415710,
   "with_page_refs": 1283
  },
  "entries": [
@@ -30247,7 +30247,7 @@
    "file": "e0fba6fed7cc513c.webp",
    "name": "閃忍ゲッカ_閃忍ゲッカ_sd",
    "url": "https://escalationheroines.wikiru.jp/attach2/E99683E5BF8DE382B2E38383E382AB_E99683E5BF8DE382B2E38383E382AB5F73642E676966.gif",
-   "bytes": 223988,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e0fba6fed7cc513c.webp"
