@@ -160,6 +160,40 @@ export function resolveAnchorEl(id: string): HTMLElement | null {
   return null
 }
 
+/** 若锚点指向评论区标题或评论内部，先展开被折叠的 .pcomment。 */
+export function expandCommentTarget(target: HTMLElement): boolean {
+  const headings = Array.from(
+    document.querySelectorAll<HTMLElement>('.escah-cmt-heading[aria-controls]'),
+  )
+  let heading: HTMLElement | null = target.closest('.escah-cmt-heading') as HTMLElement | null
+  if (!heading) {
+    const pc = target.closest('.pcomment') as HTMLElement | null
+    if (pc && pc.id) {
+      heading =
+        headings.find((h) =>
+          (h.getAttribute('aria-controls') || '').split(/\s+/).includes(pc.id),
+        ) || null
+    }
+  }
+  if (!heading) return false
+  const ids = (heading.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean)
+  let opened = false
+  for (const id of ids) {
+    const pc = document.getElementById(id)
+    if (pc && pc.classList.contains('pcomment') && !pc.classList.contains('escah-cmt-open')) {
+      pc.classList.add('escah-cmt-open')
+      opened = true
+    }
+  }
+  if (opened) {
+    heading.setAttribute('aria-expanded', 'true')
+    heading.title = (heading.title || '')
+      .replace('点击展开评论', '点击收起评论')
+      .replace('クリックでコメントを表示', 'クリックでコメントを閉じる')
+  }
+  return opened
+}
+
 /** 滚动到指定 id 的标题（必要时先展开折叠块）。返回目标是否存在。 */
 export function scrollToAnchor(id: string): boolean {
   if (!id) return false
@@ -171,6 +205,7 @@ export function scrollToAnchor(id: string): boolean {
     return false
   }
 
+  expandCommentTarget(target)
   const expanded = expandRgnAncestors(target)
   settleTables(expanded)
   pinTo(target)
@@ -207,6 +242,7 @@ export function scrollToCurrentHash(): void {
       if (tries++ < 20) window.setTimeout(attempt, 100)
       return
     }
+    expandCommentTarget(target)
     settleTables(expandRgnAncestors(target))
     pinTo(target)
   }

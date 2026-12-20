@@ -919,6 +919,19 @@ def _normalize_table_headers_html(html_str: str, wrap_two: bool = False) -> str:
     return _TH_RE.sub(lambda m: _normalize_th_html(m, wrap_two), html_str)
 
 
+def _official_help_tips_fragment(locale: str) -> str | None:
+    """Tips 一览页直接引用官方帮助中心的 Tips 区块，避免两页内容不同步。"""
+    src = i18n.render_locale("official-help", locale)
+    if not src:
+        return None
+    m = re.search(r"<h2[^>]*>\s*(?:Tips一覧|Tips一览)\s*</h2>", src)
+    if not m:
+        return None
+    nxt = re.search(r"<h2\b", src[m.end():])
+    end = m.end() + nxt.start() if nxt else len(src)
+    return src[m.start():end].strip()
+
+
 def sync_site() -> None:
     config.ensure_dirs()
     # 渲染前先刷新角色名表：下面写 md 时 i18n 会加载专名表（进程内常驻），
@@ -953,8 +966,11 @@ def sync_site() -> None:
         for locale, site_dir in (("ja", config.SITE_JA_DIR), ("zh", config.SITE_ZH_DIR)):
             if use_i18n:
                 # key 化 i18n：模板 {{keyN}} → 语言文本（查表，零正则），已预净化
-                fragment = i18n.render_locale(slug, locale)
-                translated = locale == "zh" and i18n.zh_ratio(slug) > 0
+                if slug == "tips":
+                    fragment = _official_help_tips_fragment(locale)
+                else:
+                    fragment = i18n.render_locale(slug, locale)
+                translated = locale == "zh" and i18n.zh_ratio("official-help" if slug == "tips" else slug) > 0
                 reviewed = False
             else:
                 fragment, translated, reviewed = _read_fragment(slug, locale, name)
