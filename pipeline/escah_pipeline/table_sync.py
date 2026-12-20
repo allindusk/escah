@@ -93,12 +93,28 @@ def provider_name(tid: str) -> "str | None":
     规则（2026-11-13）：① 排除聚合页（它的表格本来就是拼来的）；
     ② 其余成员中取**行数最多**者（wiki 表格只会增行，最多通常即最新）；
     ③ 并列/无 parsed 产物时按 registry 顺序取第一个。
+
+    2026-12-20：候选顺序必须显式按**宿主页名的 Unicode 码点序**排序，且跳过
+    没有 slug 的页面。此前直接沿用 `scan_hosts()` 的宿主列表顺序（来自
+    `raw.glob()` 的文件系统枚举顺序），同一张表在行数并列时会在不同机器 /
+    不同 checkout 上选出不同 provider；而 `data/parsed/i18n/*.template.html`
+    里被挖空的宿主页是按旧 provider 写死的，于是 CI 上会把「真正的 provider
+    页自己」也挖空，渲染时 `provider_slug == slug`，报「无可用 provider」
+    并整张表消失（如 map-list 的教程表、raid 的两张表）。
+    采用页名码点序（而不是 registry 顺序）：现有所有并列组在提交的 i18n
+    模板里的权威页恰好都是该顺序的第一个（如 イベント32… / イベント22… /
+    広域戦マップ/チュートリアル），这样无需重建任何模板即可保持一致。
     """
     names = groups().get(tid) or []
     if not names:
         return None
     slugs = _slug_by_name()
-    cands = [n for n in names if slugs.get(n) not in AGGREGATORS] or list(names)
+    # 只有已登记、有 slug 的页面才能被渲染；未登记的候选绝不能当 provider。
+    registered = [n for n in names if slugs.get(n)]
+    cands = [n for n in registered if slugs.get(n) not in AGGREGATORS] or registered
+    if not cands:
+        return None
+    cands.sort()
     best, best_rows = cands[0], -1
     for n in cands:
         rows = _rows_in_parsed(n, tid)
@@ -538,7 +554,9 @@ def render_table(slug: str, tid: str, locale: str) -> "str | None":
         return None
     _guard.add(slug)
     try:
-        page = i18n.render_locale(slug, locale)
+        # 只提取该 provider 页面里真实存在的目标表；不要递归填充该页自己的
+        # 嵌入占位（不同表可能互为 provider，递归会触发循环/找不到表）。
+        page = i18n.render_locale(slug, locale, fill_embeds=False)
     finally:
         _guard.discard(slug)
     if not page:

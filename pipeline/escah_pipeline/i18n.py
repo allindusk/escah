@@ -4979,8 +4979,13 @@ def _render_mirror_block_links(raw_text: str, final_text: str, spans) -> str:
     return "".join(pieces)
 
 
-def render_locale(slug: str, locale: str) -> str | None:
-    """模板 → 最终 HTML。节点级查表替换；zh 局部缺译时块级整句回退。"""
+def render_locale(slug: str, locale: str, *, fill_embeds: bool = True) -> str | None:
+    """模板 → 最终 HTML。节点级查表替换；zh 局部缺译时块级整句回退。
+
+    fill_embeds=False 仅供 table_sync.render_table() 提取 provider 表格时使用：
+    只渲染 provider 页面上真实存在的表，不再递归展开该页其他嵌入表占位，
+    避免「A 页的表来自 B、B 页的另一张表来自 A」时互相递归导致整页失败。
+    """
     if not has_i18n(slug):
         return None
     tpl = _tpl_path(slug).read_text(encoding="utf-8")
@@ -5448,7 +5453,7 @@ def render_locale(slug: str, locale: str) -> str | None:
                 html = html.replace(old, new)
     # 同源表格回填（聚合页）：build 期挖掉的表格，用 provider 页（list-ssr 等）渲染出的
     # 同一张表塞回。译文因此只有子页那一份 —— 改一处，两处同步（2026-11-13）。
-    if _EMBED_CLASS in html:
+    if _EMBED_CLASS in html and fill_embeds:
         from . import table_sync
 
         html = table_sync.inject_embeds(html, slug, locale)
