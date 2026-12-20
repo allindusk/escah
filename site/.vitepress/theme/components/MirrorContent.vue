@@ -160,23 +160,46 @@ const nameRegexTest = new RegExp(plainDisplays.map(escapeRegExp).join('|'))
 
 const root = ref<HTMLElement | null>(null)
 
+function charNameFromHref(href: string): string | null {
+  if (!href) return null
+  let path = href.split('#')[0].split('?')[0]
+  if (/^https?:\/\//i.test(path)) {
+    try {
+      path = new URL(path).pathname
+    } catch {
+      return null
+    }
+  }
+  try {
+    path = decodeURIComponent(path)
+  } catch {
+    // 非法转义按原文继续匹配
+  }
+  let m = path.match(/(?:^|\/)characters\/(.+)\.html$/)
+  // 角色详情页里的站内相对链接（如「閃忍ニャンコ.html」）相对于当前 /characters/ 目录。
+  if (!m && !path.includes('/') && path.endsWith('.html') && pageSlug.value.startsWith('characters/')) {
+    m = [path, path.slice(0, -5)] as unknown as RegExpMatchArray
+  }
+  if (!m) return null
+  const name = m[1]
+  return nameSet.has(name) ? name : null
+}
+
 function tagCharLinks(el: HTMLElement) {
   // 角色名是「单独处理逻辑」：原文本里指向角色详情页的 <a> 跳转链接降级为「不跳转」，
   // 去掉 href 仅保留原文显示，浮窗触发统一转移到块末的【角色名】标签（见 collectBlockCharTags）。
   //
-  // ⚠️ 2026-10-19 修复：此前无条件跳过 class=escah-ilink（认为它是「句末【】可跳转标签」），
-  // 但 i18n 流水线对**块外**角色链接（典型是表格单元格里的角色名，如 unique-effects /
-  // skills / gacha 整列名字）也打了 escah-ilink 并保留 href，于是这些名字仍会跳走，
-  // 与「角色一览」等页（点名字弹固定浮窗）行为不一致——hover 小窗还提示「点击固定」，
-  // 点了却跳页。
-  // 判定标准改为「href 是否指向角色详情页」，而非 class：只要是角色链接就降级为浮窗标签。
-  // 普通站内跳转链接（每日任务 / 术语等）href 不含 characters/，完全不受影响。
+  // 2026-12-20：只有原站 href 真的指向角色详情页才进入浮窗机制。
+  // 若角色名被包在活动页 / 其他非角色链接里（如活动「怒之ヴィーカ・ガオンヌ！」），
+  // 保留普通超链接、不注入 data-char、不触发浮窗；并把 data-char-off 打在 <a> 上，
+  // 防止它恰好落在某个角色卡片容器里时继承外层浮窗。
   el.querySelectorAll('a').forEach((a) => {
     const href = a.getAttribute('href') || ''
-    const m = href.match(/characters\/(.+)\.html$/)
-    if (!m) return
-    const name = decodeURIComponent(m[1])
-    if (!nameSet.has(name)) return
+    const name = charNameFromHref(href)
+    if (!name) {
+      if (href && nameRegexTest.test(a.textContent || '')) a.setAttribute('data-char-off', '')
+      return
+    }
     // 支援者/NPC：保留原跳转链接（点击进角色页），不降级为浮窗标签。
     // 再打 data-char-off 隔断：万一它被塞进某个抽卡角色的 [data-char] 容器里
     // （同名/名字互为前缀的漏网之鱼），也不能继承那张卡——悬停不弹、点击照常跳自己的页。
@@ -270,8 +293,9 @@ function collectBlockCharTags(el: HTMLElement) {
       if (!p) return NodeFilter.FILTER_REJECT
       // 已生成的 .char-ref 标签内部、脚本/样式内不再处理（避免二次包裹）。
       // 已原位升级为 char-ref 的原站 plugin-tooltip 也跳过（upgradeTooltipCharNames 已处理）。
-      // 注：<a> 内的角色名「允许」被包裹（tagCharLinks 已去掉 href 降级为浮窗，
-      // 此处原位包成 char-ref 即可，不再 reject 'a'）。
+      // 仍带 href 的普通超链接（活动页 / 站内页 / 外链等）里的角色名不包裹：
+      // 只有指向角色详情页的链接才由 tagCharLinks 降级为 char-ref（其 href 已去掉）。
+      if (p.closest('a[href]')) return NodeFilter.FILTER_REJECT
       if (p.closest('[data-char], .char-ref, script, style')) return NodeFilter.FILTER_REJECT
       if (p.closest('.plugin-tooltip[data-char-upgraded]')) return NodeFilter.FILTER_REJECT
       return NodeFilter.FILTER_ACCEPT

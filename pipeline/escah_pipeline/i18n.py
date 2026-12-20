@@ -54,6 +54,7 @@ from __future__ import annotations
 import html as _html
 import json
 import re
+import difflib
 import unicodedata
 import urllib.parse
 import yaml
@@ -333,8 +334,8 @@ _TERM_SUB_MAP: "dict[str, str] | None" = None
 # ja / 整句上下文仅作 LLM 理解/审计用，不参与渲染匹配。详见该 yaml 头部注释。
 _LINK_TERMS_FILE = config.ROOT / "glossary" / "link_terms.yaml"
 _LINK_TERMS: "dict[str, list[dict]] | None" = None  # slug -> [ {zh, href}, ... ]
-# 全局 ja 原文 → zh 译文 索引（所有 slug 合并），供 _wrap_block_links 做 O(1) 查找，
-# 避免原实现遍历 _LINK_TERMS.values() 全站条目（大页 N块×M链接×全站条目 = 灾难级耗时）。
+# 全局 ja 原文 → zh 译文 索引（所有 slug 合并），供链接显示名/链接术语查找做 O(1) 查询，
+# 避免遍历 _LINK_TERMS.values() 全站条目（大页 N块×M链接×全站条目 = 灾难级耗时）。
 _LINK_JA_ZH: "dict[str, str] | None" = None
 # 全局 href 基名 → 中文显示名 索引（所有 slug 合并）。用于「句末【】链接标签」的
 # 显示名兜底：当 ja_text 在 names/terms/high_freq 都查不到中文时，按链接 href 反查
@@ -933,66 +934,6 @@ def _strip_tag_pairs(text: str) -> str:
         prev = cur
         cur = re.sub(r"<[A-Za-z][^>]*>.*?</[A-Za-z][^>]*>", "", cur, flags=re.S)
     return cur
-
-
-def _count_outside_tags(text: str, sub: str, boundary: bool = False) -> int:
-    """统计 sub 在标签外纯文本中的出现次数（标签及其中文本不计）。
-
-    boundary=True 时仅在 sub 前后非 ASCII 字母/数字处计（用于 ASCII 缩写
-    互为子串的场景，如 SSR/SR/R，避免 `R` 被 `SSR`/`SR` 内部的 R 误算）。"""
-    if not sub:
-        return 0
-    plain = _strip_tag_pairs(text)
-    if not boundary:
-        return plain.count(sub)
-    cnt = 0
-    start = 0
-    while True:
-        i = plain.find(sub, start)
-        if i < 0:
-            break
-        end = i + len(sub)
-        before_ok = i == 0 or not plain[i - 1].isascii() or not plain[i - 1].isalnum()
-        after_ok = end >= len(plain) or not plain[end].isascii() or not plain[end].isalnum()
-        if before_ok and after_ok:
-            cnt += 1
-        start = end
-    return cnt
-
-
-def _wrap_needles_outside_tags(text: str, pairs: "list[tuple[str, str]]",
-                               boundaries: "set[str] | None" = None) -> str:
-    """在标签外纯文本中，按 pairs（已按 needle 长度降序）逐词原地包裹。
-
-    每个标签外文本段独立处理：长词优先替换（replace(needle, repl, 1)），
-    替换产生的新 <a> 标签在段内不再被短词命中（短词只在段剩余文本查找），
-    从而 SR 不会钻进已包裹的 SSR 内部造成嵌套坏链。标签整体原样保留。
-    boundaries 集合中的 needle 启用边界匹配（ASCII 缩写防子串误伤）。"""
-    if not pairs:
-        return text
-    boundaries = boundaries or set()
-
-    def _seg_wrap(seg: str) -> str:
-        for needle, repl in pairs:
-            if not needle or needle not in seg:
-                continue
-            if needle in boundaries:
-                # 边界匹配：仅替换前后非 ASCII 字母数字的首次出现
-                m = re.search(r"(?<![A-Za-z0-9])" + re.escape(needle) + r"(?![A-Za-z0-9])", seg)
-                if m:
-                    seg = seg[:m.start()] + repl + seg[m.end():]
-            else:
-                seg = seg.replace(needle, repl, 1)
-        return seg
-
-    out = []
-    last = 0
-    for m in _TAG_RE.finditer(text):
-        out.append(_seg_wrap(text[last:m.start()]))
-        out.append(m.group(0))
-        last = m.end()
-    out.append(_seg_wrap(text[last:]))
-    return "".join(out)
 
 
 def _load_char_terms() -> None:
@@ -4914,282 +4855,6 @@ def _set_block_html(el: "_Element", html_str: str, fmt_runs=None, fmt_zh: str = 
             log.warning("[i18n render] 行内排版还原失败")
 
 
-def _wrap_block_links(blk_zh: str, src_links: "list[tuple[str, str]]") -> str:
-    """块级锚定套链接：在 blk_zh 纯文本里，仅为「原块内真实存在的 <a>」补回链接。
-
-    src_links: 原块内每个内链 <a> 的 (href, 日文链接文本)。对每个：
-      1. 用 link_terms / glossary 把 ja_text 翻成中文 zh_text（查不到则用 ja_text 本身）；
-      2. 在 blk_zh 中把首次出现的 zh_text 包成 <a href>。
-    每个原 <a> 只包一次，长词优先避免嵌套。绝不给原块没有链接的位置强加链接
-    （位置一一对应原文 <a>，满足「原日文无超链接的中文位置不加链接」原则）。
-    返回包裹后的 HTML 片段字符串。
-    """
-    if not blk_zh or not src_links:
-        return blk_zh
-    _load_link_terms()
-    # 构造 (zh_text, href) 候选，长词优先
-    cands = []
-    for href, ja_text in src_links:
-        zh_text = None
-        # 2026-12-08（用户报 list-r「SR角色一览」顶替「SR」）：链接文字本身就是
-        # 无语义的短拉丁标签（SSR / SR / R / NPC / UR …）时，一律照抄原文，
-        # 不查 link_terms，避免被目标页标题（SR角色一览）替换掉。
-        if re.fullmatch(r"[A-Za-z0-9]{1,4}", (ja_text or "").strip()):
-            cands.append((ja_text.strip(), href))
-            continue
-        # link_terms 配置：ja 精确命中（用全局 ja→zh 索引 O(1) 查找，避免遍历全站）
-        if _LINK_JA_ZH and ja_text in _LINK_JA_ZH:
-            cand = _LINK_JA_ZH[ja_text]
-            # 鲁棒性：索引里的中文在 blk_zh 里找不到（如某 slug 段有损坏/字形漂移
-            # 的重复条目覆盖了全局索引）→ 不能盲目采用，回退再试别的中文来源，
-            # 避免单条坏数据毁掉整页链接。
-            if cand and cand in blk_zh:
-                zh_text = cand
-        # glossary 专名/术语覆盖（也能跳过坏索引）
-        if zh_text is None:
-            ov = _name_override(ja_text) or _term_override(ja_text)
-            if ov:
-                zh_text = ov
-        if zh_text is None:
-            zh_text = ja_text  # 中日同形或查不到：用原文（专名保留）
-        cands.append((zh_text, href))
-    cands.sort(key=lambda c: len(c[0]), reverse=True)
-    # 按候选在 blk_zh 中的位置切分包裹；每个候选只包一次
-    used = [False] * len(cands)
-    # 收集所有匹配区间
-    segs = []  # (start, end, idx)
-    for i, (zt, _h) in enumerate(cands):
-        if not zt:
-            continue
-        start = 0
-        while True:
-            idx = blk_zh.find(zt, start)
-            if idx < 0:
-                break
-            segs.append((idx, idx + len(zt), i))
-            start = idx + len(zt)
-    if not segs:
-        return blk_zh
-    segs.sort()
-    out = []
-    pos = 0
-    for s, e, i in segs:
-        if used[i]:
-            continue  # 同一原 <a> 只包一次（取首个匹配）
-        if s < pos:
-            continue  # 与已包区间重叠，跳过（长词优先已排序，短词让位）
-        out.append(_html.escape(blk_zh[pos:s], quote=False))
-        zt, href = cands[i]
-        attrib = {"href": href}
-        a = lxml_html.Element("a", attrib=attrib)
-        a.text = zt
-        out.append(lxml_html.tostring(a, encoding="unicode"))
-        used[i] = True
-        pos = e
-    out.append(_html.escape(blk_zh[pos:], quote=False))
-    result = "".join(out)
-    # 兜底：原块内真实存在、但 blk_zh 文本中无法匹配重建的链接（如 blk.zh 回退日文、
-    # 或显示名在 blk_zh 里被拆分）→ 在块末强制追加【显示名】跳转链接（class=escah-ilink），
-    # 保证「zh 链接数量/结构须与 ja 一一对应」铁律（绝不因回退而丢链接）。
-    lost = [cands[i] for i in range(len(cands)) if not used[i] and cands[i][0]]
-    if lost:
-        tail = "".join(
-            f'<a class="escah-ilink" href="{_html.escape(h, quote=True)}">【{_html.escape(zt, quote=False)}】</a>'
-            for zt, h in lost
-        )
-        result = result + tail
-    # inline_terms 含假名子串覆盖（如正文内嵌「Bユニバース」→「B宇宙」）。
-    # 仅替换文本节点里的子串，标签（<a href=...>）不受波及。
-    return _term_sub_override(result)
-
-
-def _fill_block_keep_links(el, blk: dict, keys: dict, blk_zh: str, locale: str, sub, slug: str = "") -> None:
-    """含链接(<a>)且块级译文完整、但部分子 key 节点级缺译（zh 为空）的块。
-
-    两条铁律（用户 2026-08-04 明确）：
-    - 节点级 key 有译文 → 必须显示译文，绝不可回退日文。
-    - 节点级 key 无译文（空 zh）但有块级译文 blk_zh → 用块级译文，绝不露日文；
-      若原块含 <a> 跳转，尽量保留链接（单 <a> 时把 blk_zh 放进 <a>；多 <a>/复杂
-      时整块纯文本 blk_zh，链接丢失但显示中文，待 link_terms 精修）。
-
-    实现：
-    1. 收集块内所有文本节点中的 {{keyN}}，判断节点级译文是否齐备。
-    2. 齐备 → 逐节点用 sub 替换（保留 <a> 内各自译文 + href）。
-    3. 不齐备 → 用 blk_zh：
-       - 块内恰好单个 <a>：保留 <a> 壳，blk_zh 进 <a>.text（链接零丢失）。
-       - 否则：整块纯文本 blk_zh（链接丢失但显示译文，不露日文）。
-    """
-    if not blk_zh:
-        # 块级译文缺失的极端情况：退而逐 key 回退日文原文（不制造错乱，但会露日文）。
-        # 理论上不会发生（调用方已保证 blk_zh 存在），仅作防御。
-        return
-    # 收集块内文本节点（el.text + 各子元素 text/tail）里的所有 {{keyN}}
-    node_texts = [el.text]
-    for child in el.iter():
-        node_texts.append(child.text)
-        node_texts.append(child.tail)
-    blob = " ".join(t for t in node_texts if t)
-    key_nums = set(_KEY_RE.findall(blob))
-    missing = [n for n in key_nums if not keys.get(f"key{n}", {}).get("zh")]
-    if blk.get("keys"):
-        # 块有节点级 keys：blk_zh 是权威中文整句译文。
-        # 块级锚定套链接：先收集原块内真实存在的 <a>（仅内链，外链走特例），
-        # 整块纯文本化为 blk_zh 后，仅对「原块有链接的位置」用 _wrap_block_links
-        # 精确补回 <a>。绝不跨位置强加（满足「原日文无链接的中文位置不加链接」）。
-        # 不逐节点（缺译 key 会回退日文碎片，导致「日文混中文」）。
-        # 特例：块内含外链 <a>（href 以 http 开头）→ 保留外链壳（内文日文，专名/站名），
-        # 否则纯文本化会丢失外链。块其余文本仍用 blk_zh 中文（含内链锚定补回）。
-        ext_links = [a for a in el.iter() if a.tag == "a"
-                     and str(a.get("href") or "").lower().startswith("http")]
-        if ext_links:
-            for child in list(el):
-                el.remove(child)
-            el.text = blk_zh
-            for a in ext_links:
-                na = lxml_html.Element("a", attrib={"href": a.get("href")})
-                na.text = (a.text or "").strip() or (a.get("title") or "")
-                el.append(na)
-            return
-        # 收集块内内链 <a> 的 (href, 日文链接文本)，用于块级锚定补回
-        src_links = []
-        for a in el.iter("a"):
-            href = (a.get("href") or "").strip()
-            if href.lower().startswith("http"):
-                continue
-            ja_text = (a.text_content() or "").strip()
-            m = _KEY_RE.search(ja_text)
-            if m:
-                k = "key" + m.group(1)
-                ja_text = keys.get(k, {}).get("ja", ja_text) or ja_text
-            if ja_text and href:
-                src_links.append((href, ja_text))
-        # 回退：块内 <a> 壳在 i18n 提取时可能丢失（仅留纯文本），
-        # 此时改从「日文原页真实内链」补回锚点——link_terms 只含原文有链接的词，
-        # 不会给原文无链接的位置强加链接。
-        if not src_links and slug:
-            src_links = [(h, t) for (t, h) in _ja_link_pairs_for_slug(slug)]
-        for child in list(el):
-            el.remove(child)
-        _set_block_html(el, _wrap_block_links(blk_zh, src_links))
-        return
-    # 块无 keys（纯整块块）：节点级有缺译 → 用块级译文 blk_zh。
-    links = [a for a in el.iter() if a.tag == "a"]
-    if len(links) == 1:        # 单链接：保留 <a> 壳及其祖先结构（<strong> 等），blk_zh 整体进 <a>。
-        # 注意：<a> 通常不是 el 的直接子节点（可能嵌套在 <strong> 内），
-        # 故只改 <a> 自身文本、清掉 <a> 尾部兄弟文本，不移除 el 的子节点。
-        a = links[0]
-        for c in list(a):
-            a.remove(c)
-        a.text = _term_sub_override(blk_zh)
-        a.tail = None  # 清掉 <a> 后的兄弟文本（如 </a>{{key58}}）
-    else:
-        # 多链接/复杂结构：同样用块级锚定套链接保留 <a> 壳（绝纯文本化丢失链接），
-        # 满足铁律「zh 链接数量/结构须与 ja 一一对应」。
-        src_links = []
-        for a in el.iter("a"):
-            href = (a.get("href") or "").strip()
-            if href.lower().startswith("http"):
-                continue
-            ja_text = (a.text_content() or "").strip()
-            m = _KEY_RE.search(ja_text)
-            if m:
-                k = "key" + m.group(1)
-                ja_text = keys.get(k, {}).get("ja", ja_text) or ja_text
-            if ja_text and href:
-                src_links.append((href, ja_text))
-        if not src_links and slug:
-            src_links = [(h, t) for (t, h) in _ja_link_pairs_for_slug(slug)]
-        for c in list(el):
-            el.remove(c)
-        _set_block_html(el, _wrap_block_links(blk_zh, src_links))
-
-
-def _fill_block_ja_links(el, blk: dict, locale: str) -> None:
-    """例外页（artists / voice-actors）专用：带超链接的文本块回退日文原文。
-
-    项目规则（用户 2026-08-04）：原画索引 / 声优一览两个页面的带超链接文本块
-    不需要翻译，直接用日文原文即可。本函数保留 <a> 链接壳与 href，仅把链接
-    内文与块级文本替换为日文（blk['ja']），不套任何 glossary / 译文覆盖。
-    无论当前块是否齐备译文都走此分支，保证「带链接块恒为日文原文」。
-
-    关键：清空块容器 el 的非链接文本残留（el.text / 各 <a> 的 tail），否则块级
-    分支之后顶层 _KEY_RE.sub(_sub) 会把残留的 {{keyN}} 翻译，破坏「恒为日文」。
-    """
-    blk_ja = blk.get("ja") or ""
-    if not blk_ja:
-        return
-    links = [a for a in el.iter() if a.tag == "a"]
-    if len(links) == 1:
-        # 单链接：保留 <a> 壳（含祖先 <strong> 等结构），日文整体进 <a>；
-        # 同时清掉块容器 el 的 el.text 与 <a>.tail，避免残留 {{keyN}} 被顶层 _sub 翻译。
-        el.text = None
-        a = links[0]
-        for c in list(a):
-            a.remove(c)
-        a.text = blk_ja
-        a.tail = None
-    else:
-        # 多链接/复杂结构：保留每个 <a> 壳（href 不动、内文设为日文），
-        # 清空块容器 <a> 之外的所有文本与子节点（外层纯文本回退日文，避免残留 {{keyN}}）。
-        el.text = None
-        for a in links:
-            for c in list(a):
-                a.remove(c)
-            a.text = blk_ja
-            a.tail = None
-        # 移除非 <a> 的直接子节点（保留嵌套在 <a> 内的结构）
-        for child in list(el):
-            if child.tag != "a":
-                el.remove(child)
-
-
-def _wrap_ph_in_element(el, ph: str, html_str: str) -> bool:
-    """在 el 子树里把**第一次出现的占位符文本** `ph` 原地包成 `html_str`（含 ph）。
-
-    用于「块内链接壳被 drop 后、块级回退又没走」的补救：把 `{{keyN}}` 包成
-    `<a class="escah-ilink">…</a>` 或 `<span class="char-ref">…</span>`，
-    随后的节点级渲染会把占位符替换成中文显示名，于是链接/浮窗在原位恢复。
-    返回是否包裹成功。
-    """
-    for node in el.iter():
-        if node.text and ph in (node.text or ""):
-            head, _, tail = node.text.partition(ph)
-            node.text = head
-            new = lxml_html.fragment_fromstring(html_str)
-            node.insert(0, new)
-            if tail:
-                new.tail = tail
-            return True
-    return False
-
-
-def _rewrap_block_links(el, links: "list[tuple[str, str, bool, str]]") -> int:
-    """把「块内被 drop 的链接」按原占位符位置补回链接壳（无块级回退时的兜底）。
-
-    为什么需要（实测事故）：zh 分支会把块内 `<a>` 壳 drop 掉，收集到 `block_links[bid]`，
-    指望块级回退阶段（句末【】/单元格特例）重建。但**没有 blk.zh 的块**（内容靠词表覆盖
-    而非块级整句译文）在 `if not blk.get("zh"): continue` 处直接跳过 → 收集到的链接
-    再也没人处理，被静默吞掉。实测 unique-effects 整页 537 个链接（含全部角色跳转）
-    在 zh 侧全部消失，而 glossary 等同结构页正常（它有 blk.zh）→ 属漏路径而非设计。
-    返回补回的链接数。
-    """
-    n = 0
-    for href, ja_text, is_char, ph in links:
-        if not ph:
-            continue
-        if is_char:
-            html_str = (f'<span class="char-ref" data-char="'
-                        f'{_html.escape(ja_text, quote=True)}">{ph}</span>')
-        else:
-            href2, target = _normalize_link_href(href)
-            html_str = (f'<a href="{_html.escape(href2, quote=True)}"{target}'
-                        f' class="escah-ilink">{ph}</a>')
-        if _wrap_ph_in_element(el, ph, html_str):
-            n += 1
-    return n
-
-
-# 「值保留日文」行值格的渲染期标记（渲染结束前剥掉，不进入产物）
 _RETAIN_ATTR = "data-retain-jp"
 
 
@@ -5241,6 +4906,77 @@ def _apply_retain_ja(slug: str, tpl: str, keys: dict) -> "tuple[str, frozenset[s
     except Exception as err:  # noqa: BLE001 —— 规则失败不应阻断整页渲染
         log.warning("[i18n retain] %s 保留日文标记失败（按全译处理）：%s", slug, err)
         return tpl, frozenset()
+
+
+
+def _remap_link_spans(raw_text: str, final_text: str, spans) -> list:
+    """把基于 blk.zh 原文算好的链接偏移，映射到最终渲染文本（名称覆盖/纠错后）。"""
+    if raw_text == final_text:
+        return [tuple(x) for x in spans]
+    ops = difflib.SequenceMatcher(None, raw_text, final_text, autojunk=False).get_opcodes()
+
+    def _map_pos(p: int, is_end: bool = False) -> int:
+        if p <= 0:
+            return 0
+        if p >= len(raw_text):
+            return len(final_text)
+        for tag, i1, i2, j1, j2 in ops:
+            if i1 <= p < i2:
+                if tag == "equal":
+                    return j1 + (p - i1)
+                if tag == "replace":
+                    if i2 == i1 or j2 == j1:
+                        return j1
+                    # 替换段长度可能略有差异：按比例映射，避免整段吞掉/丢失。
+                    return j1 + int(round((p - i1) * (j2 - j1) / (i2 - i1)))
+                return j2 if is_end else j1
+            if p == i2 and i1 != i2:
+                continue
+        return len(final_text)
+
+    out = []
+    for sp in spans:
+        start, end, href, is_char, ja = sp[:5]
+        ns = _map_pos(int(start), False)
+        ne = _map_pos(int(end), True)
+        ns = max(0, min(ns, len(final_text)))
+        ne = max(ns, min(ne, len(final_text)))
+        out.append([ns, ne, href, is_char, ja])
+    return out
+
+
+def _render_mirror_block_links(raw_text: str, final_text: str, spans) -> str:
+    """按逐句镜像映射的 links_zh，在原词中文译文位置原位输出超链接/角色浮窗。"""
+    mapped = _remap_link_spans(raw_text, final_text, spans)
+    mapped.sort(key=lambda x: (x[0], x[1]))
+    pieces = []
+    pos = 0
+
+    def _esc_text(t: str) -> str:
+        return _html.escape(t, quote=False).replace("\x01", "<br>")
+
+    for start, end, href, is_char, ja in mapped:
+        start = max(pos, min(start, len(final_text)))
+        end = max(start, min(end, len(final_text)))
+        if start > pos:
+            pieces.append(_esc_text(final_text[pos:start]))
+        label = _esc_text(final_text[start:end])
+        if is_char:
+            pieces.append(
+                f'<span class="char-ref" data-char="'
+                f'{_html.escape(str(ja or ""), quote=True)}">'
+                f'{label}</span>'
+            )
+        else:
+            href2, target = _normalize_link_href(str(href))
+            pieces.append(
+                f'<a href="{_html.escape(href2, quote=True)}"{target}'
+                f' class="escah-ilink">{label}</a>'
+            )
+        pos = end
+    if pos < len(final_text):
+        pieces.append(_esc_text(final_text[pos:]))
+    return "".join(pieces)
 
 
 def render_locale(slug: str, locale: str) -> str | None:
@@ -5317,14 +5053,12 @@ def render_locale(slug: str, locale: str) -> str | None:
             return base
         return _html.escape(ent.get("ja", ""), quote=False)
 
-    # —— 新链接方案（句末【】标签，替代旧「句中切割注入」）——
-    # 收集模板内所有正文 <a>（规范化 href + 日文链接文本），按所属块(_BLK_ATTR) 归属记录；
-    # 随后 drop 掉 <a> 壳（链接不再在句中注入，改到句末【】标签）。
-    # 链接绑定原日文 href（不依赖中文名匹配 → 译名不准也不丢跳转）。
-    # 显示名取 glossary 中文译名（优先 names→terms→high_freq，兜底日文原文）。
-    # 角色链接（href 指向 characters/，或 <span data-char> 角色名）为「独立处理逻辑」：
-    # 生成【角色名】浮窗标签（class=char-ref，无 href，不跳转），与正常跳转超链接
-    # （class=escah-ilink，点击跳转）严格区分。
+    # —— 逐句镜像超链接（links_zh）——
+    # 每个带链接块的 i18n JSON 存 links_zh：[[start, end, href, is_char, ja], ...]，
+    # 偏移基于 blk.zh 原文，由逐句语义分析生成；渲染时在原词中文译文位置原位输出
+    # <a class="escah-ilink"> 或角色浮窗 <span class="char-ref" data-char="...">。
+    # 旧方案（块内删 <a> 壳、句末追加【】、按译名子串猜词包裹）已删除。
+    # 例外页 artists / voice-actors 仍保留原站日文与链接。
     from collections import defaultdict
     block_links: "dict[str, list[tuple[str, str, bool, str]]]" = defaultdict(list)
     # 链接源：①正文 <a>（站内跳转/外链）；②角色名 <span data-char="日文名">
@@ -5433,9 +5167,11 @@ def render_locale(slug: str, locale: str) -> str | None:
                         return
                     _seen_per_block[bid].add((disp, is_char))
                 if bid:
-                    # 块内链接：drop 句中壳，统一到块级回退阶段处理（句末【】/原地包裹）。
-                    # 第 4 项 `ph` 记录**模板占位符原文**（如 `{{key59}}`）：无 blk.zh 的块
-                    # 走不到块级回退，必须靠它在原地把链接壳补回来（见 _rewrap_block_links）。
+                    # 块内链接若已有逐句镜像标注（links_zh）：保留模板 <a> 壳不动，
+                    # 后续块级替换会按 spans 在原词位置重建链接；这样短译安全阀触发时
+                    # 退回节点级渲染仍能保留原站链接。仅未标注的例外汇总页走旧收集。
+                    if blocks.get(bid, {}).get("links_zh"):
+                        return
                     block_links[bid].append((href, ja_text, is_char, ph))
                     el.drop_tag()
                 else:
@@ -5651,273 +5387,47 @@ def render_locale(slug: str, locale: str) -> str | None:
                         _set_block_html(el, blk_ja)
                     continue
                 if not blk.get("zh"):
-                    # ⚠️ 不能直接 continue：块内链接壳已被 drop 进 block_links[bid]（见
-                    # _collect_link 的 `if bid:` 分支），此处是**没有 blk.zh 的块**唯一的
-                    # 收尾机会。原地补回链接/浮窗，否则链接被静默吞掉
-                    # （实测 unique-effects 整页 537 个链接全丢；glossary 因有 blk.zh 而正常）。
-                    _rewrap_block_links(el, block_links.get(bid, []))
+                    # 无块级译文：保留节点级渲染（已标注 links_zh 的块链接壳未被删除）。
                     continue
-                # 节点级全有译文也走整块 blk_zh 替换（blk_zh 是完整中文整句）；
-                # 链接统一在句末追加（block_links[bid]），不再保留行内 <a> 壳。
-                blk_zh = blk["zh"]
-                # 安全阀：blk.zh 明显短于 blk.ja（且 ja 含多行/多句）时，判定为
-                # 「短词冒充整句」的损坏数据（fill 错位所致）。此时绝不整块替换清空正文，
-                # 退回「保留日文节点级渲染 + 仅句末追加链接」（句尾链接本质属插件，
-                # 不影响译文与排版）。原文正文原样保留，仅丢链接，符合铁律。
+                blk_zh_raw = blk["zh"]
+                # 安全阀：blk.zh 明显短于 blk.ja（多行/多句）时，判定为损坏数据。
+                # 保留模板节点级渲染（不整块替换）：对已标注 links_zh 的块，原 <a> 壳
+                # 在上面的收集阶段已保留，因此不会丢链接。
                 blk_ja_safe = blk.get("ja", "")
-                # ⚠️ 比长度时必须先剥掉评论签名与残留的 [ID]：那些是纯 ASCII，会把日文串
-                #    撑长 20～40 字，短评的合法中文译文（中文普遍只有日文的 4～6 成）
-                #    就会被下面这道「短词冒充整句」安全阀误判，整块回退日文
-                #    （实测 raid-buff-debuff 评论区一条两行短评长期露日文：ja 46 字 /
-                #     zh 22 字 = 0.48，恰好被 0.5 门槛拦住）。
-                #    阈值同时放宽到 0.35 且要求 ja 有足够长度 —— 该阀只该拦
-                #    「一个短词冒充整段」那种明显损坏，不该拦正常的中文缩写。
                 _ja_len_ref = _strip_comment_sig(blk_ja_safe)
                 _ja_len_ref = re.sub(r"[\[［][A-Za-z0-9._/]{6,}[\]］]", "", _ja_len_ref)
                 _ja_len_ref = _ja_len_ref.strip()
                 if (blk_ja_safe.count("\n") + blk_ja_safe.count(_BR_PH)
                         and len(_ja_len_ref) >= 30
-                        and len(blk_zh) < len(_ja_len_ref) * 0.35):
-                    extra_safe = ""
-                    for href, ja_text, is_char, *_ in src_links:
-                        disp = _disp_name(ja_text, href, is_char, locale)
-                        if is_char:
-                            extra_safe += (
-                                f'<span class="char-ref" data-char="'
-                                f'{_html.escape(ja_text, quote=True)}">'
-                                f'【{_html.escape(disp, quote=False)}】</span>'
-                            )
-                        else:
-                            href2, target = _normalize_link_href(href)
-                            extra_safe += (
-                                f'<a href="{_html.escape(href2, quote=True)}"{target}'
-                                f' class="escah-ilink">【{_html.escape(disp, quote=False)}】</a>'
-                            )
-                    _set_block_html(el, _insert_tail_before_tag(blk_ja_safe, extra_safe))
+                        and len(blk_zh_raw) < len(_ja_len_ref) * 0.35):
                     continue
                 ov = _name_override(blk.get("ja", ""))
                 if ov is not None:
                     blk_zh = ov
                 else:
-                    blk_zh = _enforce_block_names(blk.get("ja", ""), _correct_text(blk["zh"]))
-                # 评论发送签名（-- [ID]YYYY-MM-DD(周X)HH:MM:SS）兜底剥离：
-                # 节点级路径(2514)已剥离，但无链接块级整块替换路径此前漏剥离，
-                # 导致正文/角色名后拼接评论复发。此处统一兜底。
+                    blk_zh = _enforce_block_names(
+                        blk.get("ja", ""), _correct_text(blk_zh_raw)
+                    )
+                # 评论发送签名（-- [ID]YYYY-MM-DD(周X)HH:MM:SS）兜底剥离。
                 blk_zh = _strip_comment_sig(blk_zh)
-                if not src_links:
-                    _set_block_html(el, blk_zh, fmt_runs, blk_zh)  # 无链接：整块纯文本替换（清空内部残留占位）
+                spans = blk.get("links_zh")
+                if not spans:
+                    _set_block_html(el, blk_zh, fmt_runs, blk_zh)
                     continue
-                # 表格单元格特例：单元格纯文本恰为该单链接词（原文就只有这个词）
-                # → 直接【中文名】，不显示括号外译文（单元格文本本身就是译文）。
-                blk_ja = blk.get("ja", "")
-                if len(src_links) == 1 and _norm_ns(blk_ja) == _norm_ns(src_links[0][1]):
-                    href, ja_text, is_char, *_ = src_links[0]
-                    name = _disp_name(ja_text, href, is_char, locale)
-                    if is_char:
-                        # 单元格纯文本恰为角色名 → 无括号「角色名」浮窗标签（隐藏原位，只显示浮窗名）
-                        _set_block_html(
-                            el,
-                            f'<span class="char-ref" data-char="'
-                            f'{_html.escape(ja_text, quote=True)}">'
-                            f'{_html.escape(name, quote=False)}</span>',
-                        )
-                    else:
-                        href2, target = _normalize_link_href(href)
-                        _set_block_html(
-                            el,
-                            f'<a href="{_html.escape(href2, quote=True)}"{target}'
-                            f' class="escah-ilink">【{_html.escape(name, quote=False)}】</a>',
-                        )
-                    continue
-                # 普通句子：翻译文本 + 链接
-                # 规则（照搬日文、不重复、不丢失）：
-                #  - 角色名(is_char) 恒为句末【角色名】浮窗（不跳转），原位保留不替换。
-                #  - 普通链接：若正文 blk_zh 已含该链接的「日文原词」或「中文显示名」，
-                #    则原地包成可点击 <a>（日文词中文化 / 中文词加壳），不句末追加，防重复；
-                #    否则句末追加【中文名】（忠实照搬日文：日文句末才有的链接，中文也句末出现）。
-                extra = ""
-                seen_links = set()
-                # 评论发送签名（-- [ID]时间）兜底剥离，避免拼进正文/角色名。
-                blk_zh_out = _strip_comment_sig(blk_zh)
-                # 原地包裹对：(needle, 替换后<a>串)；needle 优先日文原词(ja_text)，
-                # 其次中文显示名(disp)，且要求该针在「初始」正文标签外纯文本中仅出现一次
-                # （避免短词误伤）。所有对收集后按 needle 长度降序一次性包裹，
-                # 长词优先可避免 SR/R 钻进已包裹的 SSR 内部造成嵌套坏链。
-                wrap_pairs: "list[tuple[str, str]]" = []
-                wrap_boundaries: "set[str]" = set()
-                for href, ja_text, is_char, ph, *_ in src_links:
-                    disp = _disp_name(ja_text, href, is_char, locale)
-                    # 去重只对块内角色链接生效（同句同角色重复出现时只留一个浮窗）；
-                    # 普通内链按原文出现次数保留（如 equip-124 同句两处「风火二轮·B」）。
-                    if is_char:
-                        if (disp, is_char) in seen_links:
-                            continue
-                        seen_links.add((disp, is_char))
-                    # 2026-12-18（用户报角色页顶栏「SSR角色一览 | SR角色一览 | R角色一览」断链并重复）：
-                    # 原块内链接由 {{keyN}} 承载时，优先用该 key 的节点级中文译文作为锚定文本与显示名。
-                    # 角色页 key 译作「SSR角色一览」，而 _disp_name 走 link_terms 只给「SSR角色」，
-                    # 后者是前者的前缀，先包走「SSR角色」导致「一览」裸露；且「SR角色」又在
-                    # 「SSR角色」里子串命中，最终未包上的链接以【SR角色】【R角色】兜底追加到行尾。
-                    key_zh = ""
-                    if not is_char:
-                        _km = _KEY_RE.search(ph or "")
-                        if _km:
-                            key_zh = (keys.get("key" + _km.group(1), {}).get("zh") or "").strip()
-                    if is_char:
-                        # 2026-12-08（用户报「圣剑科斯莫斯【幻境】」）：
-                        #   ① 名字在正文里只出现一次 → 原位包成浮窗，不另挂徽标；
-                        #   ② 出现多次 → 什么也不加（句末堆两三个【名】比不加更吵）；
-                        #   ③ 正文没提到这名角色 → 仍按旧行为句末补【名】徽标，
-                        #      保留浮窗入口（这是徽标原本的唯一用途）。
-                        cnt_disp = _count_outside_tags(blk_zh, disp) if disp else 0
-                        cnt_ja = _count_outside_tags(blk_zh, ja_text) if ja_text else 0
-                        needle = None
-                        if cnt_disp == 1:
-                            needle = disp
-                        elif cnt_ja == 1:
-                            needle = ja_text
-                        if needle:
-                            wrap_pairs.append((
-                                needle,
-                                f'<span class="char-ref" data-char="'
-                                f'{_html.escape(ja_text, quote=True)}">'
-                                f'{_html.escape(disp, quote=False)}</span>',
-                            ))
-                        elif cnt_disp == 0 and cnt_ja == 0:
-                            extra += (
-                                f'<span class="char-ref" data-char="'
-                                f'{_html.escape(ja_text, quote=True)}">'
-                                f'【{_html.escape(disp, quote=False)}】</span>'
-                            )
-                        continue
-                    needle = None
-                    for cand in ((key_zh, ja_text, disp) if key_zh else (ja_text, disp)):
-                        # 以 ASCII 字母/数字开头的锚定文本（如 SSR/SR/R、SSR角色一览）
-                        # 启用左边界匹配，避免「SR角色一览」被算进「SSR角色一览」内部、
-                        # 「R角色一览」被算进「SR角色一览」内部而导致计数 >1 或错包。
-                        need_boundary = bool(cand and cand[0].isascii() and cand[0].isalnum())
-                        cnt = (_count_outside_tags(blk_zh, cand, boundary=True) if need_boundary
-                               else _count_outside_tags(blk_zh, cand))
-                        if cand and cnt == 1:
-                            needle = cand
-                            if need_boundary:
-                                wrap_boundaries.add(cand)
-                            break
-                    if needle:
-                        # 锚定文本若是 key 的完整中文译文（如「SSR角色一览」），
-                        # 链接内文也用它，不能只写短名「SSR角色」而吞掉后面的「一览」。
-                        anchor_label = key_zh if key_zh and needle == key_zh else disp
-                        wrap_pairs.append((
-                            needle,
-                            f'<a href="{_html.escape(_normalize_link_href(href)[0], quote=True)}"'
-                            f'{_normalize_link_href(href)[1]}'
-                            f' class="escah-ilink">{_html.escape(anchor_label, quote=False)}</a>',
-                        ))
-                    else:
-                        href2, target = _normalize_link_href(href)
-                        label = key_zh or disp
-                        extra += (
-                            f'<a href="{_html.escape(href2, quote=True)}"{target}'
-                            f' class="escah-ilink">【{_html.escape(label, quote=False)}】</a>'
-                        )
-                if wrap_pairs:
-                    wrap_pairs.sort(key=lambda p: -len(p[0]))
-                    blk_zh_out = _wrap_needles_outside_tags(blk_zh_out, wrap_pairs, wrap_boundaries)
-                _set_block_html(el, _insert_tail_before_tag(blk_zh_out, extra), fmt_runs, blk_zh_out)
+                # 逐句镜像超链接：按 links_zh 在中文译文的对应原词位置原位生成
+                # <a>/char-ref；旧「句中删壳 + 句尾【】/子串猜词」方案已废弃。
+                mirrored = _render_mirror_block_links(blk_zh_raw, blk_zh, spans)
+                _set_block_html(el, mirrored, fmt_runs, blk_zh)
             tpl = lxml_html.tostring(frag, method="html", encoding="unicode")
             if tpl.startswith("<div>") and tpl.rstrip().endswith("</div>"):
                 tpl = tpl[len("<div>"):-len("</div>")]
         except Exception:
             log.warning("[i18n render] %s 块级回退失败，退回节点级渲染", slug)
 
-    def _apply_config_links(html: str, ja_link_words: "set[str]") -> str:
-        """zh 镜像页：按 glossary/link_terms.yaml 配置，把指定中文词包裹成 <a>。
-
-        与已废弃的整句链接方案不同，本函数做「词级精确子串匹配」：
-        对当前 slug 的配置条目，在生成的 zh HTML 文本里找到 links[].zh 词，
-        用 <a href=...> 包裹（外链用原 href，站内 'xxx.html' 归一化为 /zh/xxx.html）。
-        安全约束：已处于某 <a> 内部的词不再重复包裹；不误改标签属性值里的相同字串；
-        同一 slug 内相互包含的 zh 词按长词优先，避免嵌套坏链。找不到匹配词静默跳过。
-
-        每页独立判断：link_terms 的 ja 词仅当在当页日文原文里本身是 <a> 链接时，
-        中文译文才包裹超链接（ja_link_words 为该页 ja 原文所有链接文本集合）。
-        这保留了「同词跨页复用配置」的便利，又避免中文页出现原页没有的强加链接。
-        """
-        _load_link_terms()
-        if not _LINK_TERMS:
-            return html
-        # 当前页 slug 条目 + 全局 "*" 条目合并（全局条目对所有页面生效，
-        # 用于「同一个词跨多页出现、只精修一次」的场景）。
-        entries = list(_LINK_TERMS.get(slug, [])) + list(_LINK_TERMS.get("*", []))
-        if not entries:
-            return html
-        # 每页独立判断：仅保留「当页日文原文该 ja 词本身是链接」的条目。
-        # ja 为空的兼容条目（无 ja 溯源）一律保留，向后兼容。
-        if ja_link_words:
-            entries = [
-                e for e in entries
-                if not e.get("ja") or e["ja"] in ja_link_words
-            ]
-            if not entries:
-                return html
-        # 长词优先（避免「问题」被先包、再包「常见问题」导致嵌套）
-        entries = sorted(entries, key=lambda e: len(e["zh"]), reverse=True)
-        try:
-            frag = lxml_html.fragment_fromstring(html, create_parent="div")
-        except Exception:
-            return html
-
-        def wrap_text(node, word, href, target):
-            """在 node 的文本节点里，把 word 出现的首次位置包成 <a>（已含 <a> 则跳过）。"""
-            if node.text and word in node.text:
-                # 若本节点自身已在 <a> 内则不动
-                if node.tag == "a":
-                    return False
-                idx = node.text.index(word)
-                before = node.text[:idx]
-                after = node.text[idx + len(word):]
-                attrib = {"href": href}
-                a = lxml_html.Element("a", attrib=attrib)
-                a.text = word
-                # 把 node 的文本切分：before 保留，a 插入，after 成为 a.tail
-                node.text = before
-                node.insert(0, a)
-                a.tail = after
-                return True
-            return False
-
-        def walk(el):
-            changed_any = False
-            # 标题标签（h1-h6）内不包 link_terms 链接：原站标题通常是纯文本 + 锚点，
-            # 正文中同名词的业务链接会被「每页独立判断」误判，导致标题被强加跨页链接
-            # （如 faq 各 h3「宝箱/限界突破」、gacha h2「常见问题」）。镜像忠实性原则下
-            # 标题不加业务链接。标题内的 <a>（如 † 锚点）子节点仍递归但不在此处理。
-            is_heading = el.tag in ("h1", "h2", "h3", "h4", "h5", "h6")
-            # 先处理自身文本（标题跳过）
-            if not is_heading:
-                for e in entries:
-                    href, target = _normalize_link_href(e["href"])
-                    if wrap_text(el, e["zh"], href, target):
-                        changed_any = True
-                        break  # 一个文本节点只处理一次（长词优先已排序）
-            # 递归子节点（跳过已包好的 <a> 内部，避免嵌套）
-            if el.tag != "a":
-                for child in list(el):
-                    walk(child)
-            return changed_any
-
-        walk(frag)
-        out = lxml_html.tostring(frag, method="html", encoding="unicode")
-        if out.startswith("<div>") and out.rstrip().endswith("</div>"):
-            out = out[len("<div>"):-len("</div>")]
-        return out
-
     html = _KEY_RE.sub(_sub, tpl)
-    # zh 镜像页链接补回：已由块级 _wrap_block_links（在 _fill_block_keep_links 内）接管，
-    # 仅对「原块内真实存在的 <a>」做块级锚定包裹，绝不跨位置强加（满足「原日文无链接
-    # 的中文位置不加链接」原则）。整页级 _apply_config_links 已废弃（其全文词级匹配会
-    # 在同词多处时强加链接，违背锚定原则），保留函数定义仅作参考、不再调用。
-    # 例外页（artists / voice-actors）：带链接块恒为日文原文，不套中文链接包裹（见上分支）。
+    # zh 镜像页正文链接已在块级由 links_zh 逐句镜像原位生成：原站 <a> 包哪个源词，
+    # 中文译文就在对应词上包同一个链接；不再做句末【】追加或整页子串猜测。
+    # 例外页（artists / voice-actors）：带链接块恒为日文原文，保持原链接（见上分支）。
     # 站内跨页面跳转（internal-link 且非页内锚点）一律新标签页打开，避免打断阅读。
     # 例外：跳到「当前页」（同名文件，含带 #anchor 的同页锚点）则不新开，原地跳转。
     if _INTLINK_RE is not None:

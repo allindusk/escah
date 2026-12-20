@@ -489,31 +489,51 @@ def _auto_link_targets() -> "dict[str, list[tuple[str, str]]]":
         return {}
 
 
-def _rewrite_alias_links(html: str, locale: str, from_slug: str = "") -> str:
-    """把指向原站「テーブル/…」等来源页的外链改成本站对应页面的锚点。
+_PAGE_SLUG_BY_NAME: "dict[str, str] | None" = None
 
-    两类落点：
+
+def _page_slug_by_name() -> "dict[str, str]":
+    """日文页名 → 镜像页 slug（registry 全量，按需缓存）。"""
+    global _PAGE_SLUG_BY_NAME
+    if _PAGE_SLUG_BY_NAME is None:
+        _PAGE_SLUG_BY_NAME = {
+            e["name"]: e["slug"]
+            for e in load_registry()
+            if e.get("name") and e.get("slug")
+        }
+    return _PAGE_SLUG_BY_NAME
+
+
+def _rewrite_alias_links(html: str, locale: str, from_slug: str = "") -> str:
+    """把指向原站的来源页外链改成本站对应页面的锚点。
+
+    三类落点：
       ① 手写 `glossary/link_aliases.yaml`（可指定任意目标页/小节，优先）；
       ② 自动 `table_sync.link_targets()`：表已镜像进某个宿主页 → 该表所在小节。
-         **本页优先**（留在当前页），否则取 provider（内容权威）。
-    任一路径找不到可靠锚点时保持外链，不生成死链。
+         **本页优先**（留在当前页），否则取 provider（内容权威）；
+      ③ registry 中已镜像的普通页面（活动页 / 角色页 / 其他）：直接指向镜像页。
+    任一路径找不到可靠落点时保持原站外链，不生成死链。
     """
     if not html or "wikiru.jp/?" not in html:
         return html
     aliases = _load_link_aliases()
     auto = _auto_link_targets()
-    if not aliases and not auto:
+    page_slugs = _page_slug_by_name()
+    if not aliases and not auto and not page_slugs:
         return html
 
     def repl(m: "re.Match") -> str:
         tag = m.group(0)
         href = m.group(1).replace("&amp;", "&")
-        name = unquote_plus(href.split("?", 1)[1]) if "?" in href else ""
+        rest = href.split("?", 1)[1] if "?" in href else ""
+        page_part, sep, frag = rest.partition("#")
+        name = unquote_plus(page_part)
         target_slug = ""
-        anchor = ""
+        anchor = ("#" + frag) if sep else ""
         conf = aliases.get(name)
         if conf:
             target_slug = conf["slug"]
+            anchor = ""
             heading = conf.get("heading") or ""
             if heading:
                 hid = _heading_ids(target_slug).get(_plain_heading(heading))
@@ -522,12 +542,15 @@ def _rewrite_alias_links(html: str, locale: str, from_slug: str = "") -> str:
                 anchor = "#" + hid
         else:
             cands = auto.get(name) or []
-            if not cands:
-                return tag
-            pick = next((c for c in cands if c[0] == from_slug), cands[0])
-            target_slug, hid = pick
-            if hid:
-                anchor = "#" + hid
+            if cands:
+                pick = next((c for c in cands if c[0] == from_slug), cands[0])
+                target_slug, hid = pick
+                anchor = ("#" + hid) if hid else ""
+            else:
+                # 活动页等已登记镜像页：原站链接 → 本站对应语言页面（保留 #锚点）。
+                target_slug = page_slugs.get(name, "")
+                if not target_slug:
+                    return tag
         if not target_slug:
             return tag
         target = (
