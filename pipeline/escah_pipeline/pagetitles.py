@@ -33,7 +33,7 @@ _SLUG_FALLBACK: dict[str, str] = {
     "battle": "战斗",
     "equipment": "装备一览",
     "awakening": "觉醒强化",
-    "main-quest": "主线任务",
+    "main-quest": "主线关卡",
     "b-universe": "B宇宙",
     "shop": "商店",
     "item": "道具一览",
@@ -77,9 +77,9 @@ def title_for(name: str) -> "str | None":
     t = titles().get(name)
     if t:
         return t
-    # 主线关卡页：WIKI 用「メインクエスト/…」，中文统一「主线任务/…」（sitegen 历史规则）
+    # 主线关卡页：WIKI 用「メインクエスト/…」，中文统一「主线关卡/…」（sitegen 历史规则）
     if name.startswith("メインクエスト/"):
-        return "主线任务/" + name[len("メインクエスト/"):]
+        return "主线关卡/" + name[len("メインクエスト/"):]
     return None
 
 

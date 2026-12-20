@@ -47,7 +47,7 @@
     zh: 交换所内的B宇宙
     href: exchange.html#m745b289
   - ja: こちら
-    zh: 这里
+    zh: 此处
     href: exchange.html#m745b289
   - ja: レールフラスト（Bユニバース）
     zh: 轨道弗拉斯托（B宇宙）
@@ -112,7 +112,7 @@
     zh: 必杀技已觉醒
     href: awakening.html#idf7c8bd
   - ja: レイドバトル
-    zh: 讨伐战
+    zh: Raid
     href: raid.html
   - ja: キャラクターの役割分け
     zh: 角色的职责划分
@@ -135,7 +135,7 @@
     zh: bugbugCG示例页面
     href: https://www.bugbug.news/b_game/115441/
   - ja: 公式CGサンプル
-    zh: 官方CG范例子
+    zh: 官方CG示例
     href: https://www.alicesoft.com/escalationheroines/#event
   - ja: bugbugCG示例页面
     zh: bugbugCG示例页面
@@ -388,9 +388,6 @@
   - ja: ディストバーンHARD
     zh: 迪斯特巴恩HARD
     href: buniv-006.html
-  - ja: ディストバーンHARD
-    zh: 迪斯特巴恩HARD
-    href: buniv-006.html
 - slug: buniv-002
   links:
   - ja: サイエンフラスト
@@ -541,13 +538,10 @@
 - slug: daily-quest
   links:
   - ja: 交換所
-    zh: 兑换所
+    zh: 交换所
     href: exchange.html#m745b289
 - slug: equip-007
   links:
-  - ja: 物理攻撃タイプ
-    zh: 物理攻击类型
-    href: equip-051.html
   - ja: 物理攻撃タイプ
     zh: 物理攻击类型
     href: equip-051.html
@@ -561,9 +555,6 @@
   - ja: 殲忍カゲリ戦
     zh: 歼忍影战
     href: buniv-009.html
-  - ja: サイエンフラスト戦
-    zh: 科学弗拉斯托战
-    href: buniv-005.html
   - ja: サイエンフラスト戦
     zh: 科学弗拉斯托战
     href: buniv-005.html
@@ -589,10 +580,7 @@
 - slug: equip-020
   links:
   - ja: ひまわらない
-    zh: 向日葵
-    href: equip-014.html
-  - ja: ひまわらない
-    zh: 向日葵
+    zh: 永动向日葵
     href: equip-014.html
 - slug: equip-026
   links:
@@ -705,13 +693,13 @@
 - slug: equip-088
   links:
   - ja: 超昂金 滴－シズク－(スタミナ)
-    zh: 超昂金 滴－雫－(体力)
+    zh: 超昂金 滴－雫－（体力）
     href: equip-090.html
   - ja: 超昂金 ソル・クラウン(スタミナ)
     zh: 超昂金 索尔王冠(体力)
     href: equip-086.html
   - ja: 超昂金 紫竜－シリュウ－(スタミナ)
-    zh: 超昂金 紫龙－紫龙－(体力)
+    zh: 超昂金 紫龙（体力）
     href: equip-092.html
 - slug: equip-089
   links:
@@ -725,41 +713,26 @@
     zh: 超昂金索尔王冠（攻击）
     href: equip-087.html
   - ja: 超昂金紫竜-シリュウ-（攻撃）
-    zh: 超昂金紫龙-紫龙-（攻击）
+    zh: 超昂金 紫龙（攻击）
     href: equip-093.html
   - ja: 超昂金パルシオン（防御）
     zh: 超昂金帕尔西翁（防御）
     href: equip-095.html
-  - ja: 超昂金滴-シズク-（攻撃）
-    zh: 超昂金滴-雫-（攻击）
-    href: equip-091.html
-  - ja: 超昂金ソル・クラウン（攻撃）
-    zh: 超昂金索尔王冠（攻击）
-    href: equip-087.html
   - ja: 超昂金紫竜-シリュウ-（攻撃）
-    zh: 超昂金 紫龙－紫龙－(攻击)
+    zh: 超昂金 紫龙（攻击）
     href: equip-093.html
-  - ja: 超昂金パルシオン（防御）
-    zh: 超昂金帕尔西翁（防御）
-    href: equip-095.html
 - slug: equip-095
   links:
   - ja: 超昂金ソル・クラウン（防御）
-    zh: 超昂金索尔王冠（防御）
+    zh: 超昂金 索尔王冠（防御）
     href: equip-094.html
   - ja: 超昂金紫竜-シリュウ-（防御）
-    zh: 超昂金紫龙-紫龙-（防御）
-    href: equip-097.html
-  - ja: 超昂金ソル・クラウン（防御）
-    zh: 超昂金索尔王冠（防御）
-    href: equip-094.html
-  - ja: 超昂金紫竜-シリュウ-（防御）
-    zh: 超昂金紫龙-紫龙-（防御）
+    zh: 超昂金 紫龙（防御）
     href: equip-097.html
 - slug: equip-105
   links:
   - ja: 縛りせっかち
-    zh: 束缚急躁者
+    zh: 束缚急躁
     href: equip-075.html
 - slug: equip-106
   links:
@@ -794,9 +767,6 @@
   - ja: 钢之精神
     zh: 钢之精神
     href: buniv-010.html
-  - ja: フェス限定キャラ
-    zh: 超昂祭限定角色
-    href: special-attributes.html#v1c6d343
 - slug: equipment
   links:
   - ja: https://www.alicesoft.com/information/2021/entry002741.html
@@ -838,8 +808,8 @@
   - ja: 超昂金 索尔王冠(攻击)
     zh: 超昂金 索尔王冠(攻击)
     href: equip-087.html
-  - ja: 超昂金 紫龙－紫龙－(攻击)
-    zh: 超昂金 紫龙－紫龙－(攻击)
+  - ja: 超昂金 紫龙（攻击）
+    zh: 超昂金 紫龙（攻击）
     href: equip-093.html
   - ja: 替身襦袢
     zh: 替身襦袢
@@ -1208,7 +1178,7 @@
     zh: 活动计划和更新信息会在官网的“超昂大战月度博客”中进行公布。
     href: https://www.alicesoft.com/information/game/cat377/
   - ja: 月間ブログ（26年5月20日分）
-    zh: 月度博客（26年5月20日分）
+    zh: 月度博客（26年5月20日）
     href: https://www.alicesoft.com/information/2026/entry003948.html
   - ja: 多用于众多游戏的有名字体服务「LETS」的“迷走”，母公司经营状况也是原因？动摇的字体巨头的“权宜之计”
     zh: 多用于众多游戏的有名字体服务「LETS」的“迷走”，母公司经营状况也是原因？动摇的字体巨头的“权宜之计”
@@ -1226,7 +1196,7 @@
     zh: 觉醒之树
     href: awakening.html
   - ja: クエスト
-    zh: 任务
+    zh: 关卡
     href: main-quest.html
   - ja: 元気の原液
     zh: 活力原液
@@ -1238,7 +1208,7 @@
     zh: 情色指挥官出现时间表从这里
     href: awakening.html#oda031e3
   - ja: Dチャージ+
-    zh: D充能+
+    zh: D充能＋
     href: awakening.html#m95366fa
   - ja: 觉醒强化
     zh: 觉醒强化
@@ -1280,7 +1250,7 @@
     zh: 详情请看“觉醒强化”。
     href: awakening.html
   - ja: Dチャージ+について
-    zh: 关于D充能+
+    zh: 关于D充能＋
     href: awakening.html#m95366fa
   - ja: 歼灭战
     zh: 歼灭战
@@ -1337,7 +1307,7 @@
     zh: 详情请查看链接中“支援者”的项目。
     href: list-supporter.html
   - ja: ユーノ
-    zh: 优诺
+    zh: 尤诺
     href: list-supporter.html#y6b37389
   - ja: Bユニバース（VERY HARD）
     zh: B宇宙（VERY HARD）
@@ -1425,7 +1395,7 @@
     zh: 常见问题
     href: faq.html
   - ja: デイリーミッション
-    zh: 每日任务任务
+    zh: 每日任务
     href: missions.html#q858faf9
   - ja: よくある質問
     zh: 常见问题
@@ -1461,10 +1431,10 @@
     zh: 军费高级禽鸟(資金化用)
     href: items.html#r0c3ef44
   - ja: 耐性宝冠(スタミナ)
-    zh: 抗性宝冠(体力)
+    zh: 抗性宝冠（体力）
     href: items.html#r0c3ef44
   - ja: 純金ベアー(攻撃力)
-    zh: 纯金小熊(攻击力)
+    zh: 纯金小熊（攻击力）
     href: items.html#r0c3ef44
   - ja: 影像弗拉斯托
     zh: 影像弗拉斯托
@@ -1473,16 +1443,16 @@
     zh: 培养的参考
     href: limit-break.html#zc214d8f
   - ja: 誰を限界突破すべきか？
-    zh: 该对谁进行界限突破？
+    zh: 该对谁界限突破？
     href: limit-break.html#odf35463
   - ja: こちら
-    zh: 这里
+    zh: 此处
     href: faq.html#z1df91fc
   - ja: 觉醒强化
     zh: 觉醒强化
     href: awakening.html#oda031e3
   - ja: こちら
-    zh: 这里
+    zh: 此处
     href: faq.html#wdd436e1
 - slug: glossary
   links:
@@ -1493,10 +1463,10 @@
     zh: 道具抽卡
     href: gacha.html#w170f797
   - ja: スタッフ日記：第471回
-    zh: 制作人员日记：第471回
+    zh: 员工日记：第471回
     href: https://www.alicesoft.com/information/2022/entry002934.html
   - ja: 523回スタッフ日記
-    zh: 523回制作人员日记
+    zh: 523回 员工日记
     href: https://www.alicesoft.com/information/2023/entry003184.html
   - ja: 极限突破
     zh: 极限突破
@@ -1505,7 +1475,7 @@
     zh: 商店
     href: shop.html
   - ja: スタッフ日記：第425回
-    zh: 制作人员日记：第425回
+    zh: 员工日记：第425回
     href: https://www.alicesoft.com/information/2021/entry002727.html
   - ja: 2017年的超昂博客
     zh: 2017年的超昂博客
@@ -1522,7 +1492,7 @@
     zh: 关于扭蛋券
     href: faq.html#i31b8766
   - ja: SSRキャラ一覧
-    zh: SSR角色一覧
+    zh: SSR角色一览
     href: list-ssr.html
   - ja: SSRキャラ
     zh: SSR角色
@@ -1552,7 +1522,7 @@
     zh: 固有效果
     href: battle.html#i630b518
   - ja: SRキャラ一覧
-    zh: SR角色一覧
+    zh: SR角色一览
     href: list-sr.html
   - ja: SRキャラ
     zh: SR角色
@@ -1564,7 +1534,7 @@
     zh: 觉醒强化
     href: awakening.html#
   - ja: 寝室シーン
-    zh: 卧室场景
+    zh: 寝室场景
     href: bedroom-scenes.html
   - ja: トークンとは何ですか？
     zh: 什么是代币？
@@ -1646,21 +1616,18 @@
     zh: 超昂大战月間博客人2023年12月号
     href: https://www.alicesoft.com/information/2023/entry003307.html
   - ja: 交換
-    zh: 兑换
+    zh: 交换
     href: exchange.html#m745b289
   - ja: レベルアップ や 限界突破 等に応じて成長するステータス
     zh: 画面左侧：根据等级提升和界限突破等成长的属性
     href: battle.html#s60c38ee
   - ja: レイドにおけるキャラステータスの働き
-    zh: 团战中角色属性的作用机制
+    zh: Raid中角色属性的作用机制
     href: raid.html#wae122c6
-  - ja: ボックス系の敵
-    zh: 盒子系敌人
-    href: main-quest.html#a9a3c03e
 - slug: limit-break
   links:
   - ja: ステータス
-    zh: 属性
+    zh: 状态
     href: battle.html#ed5f3d74
   - ja: 装備スロット
     zh: 装备栏
@@ -1708,7 +1675,7 @@
     zh: 角色职责的辨别方法
     href: faq.html#i140a236
   - ja: レイド用主力編成
-    zh: Raid用主力编队
+    zh: Raid用主力编成
     href: raid-formations.html
   - ja: 関連リンク：レイド用編成例
     zh: 相关链接：Raid编成示例
@@ -1744,9 +1711,6 @@
   - ja: 眼鏡キャラクター
     zh: 眼睛镜角色
     href: special-attributes.html#l5b20d6c
-  - ja: サポーター強化アイテム交換所
-    zh: 支援者强化道具交换所
-    href: exchange.html#i4ea48f3
 - slug: main-quest
   links:
   - ja: メインクエストの HARD や EXTRA はやったほうがいいですか？
@@ -2118,13 +2082,7 @@
     zh: 各活动页面
     href: events.html
   - ja: Ｄチャージ＋
-    zh: Ｄ充能＋
-    href: awakening.html#m95366fa
-  - ja: スキン交換所
-    zh: 皮肤交换所
-    href: exchange.html
-  - ja: Ｄチャージ＋
-    zh: 关于D充能+
+    zh: D充能＋
     href: awakening.html#m95366fa
   - ja: スキン交換所
     zh: 皮肤交换所
@@ -2283,11 +2241,11 @@
     href: mq-075.html
 - slug: mq-076
   links:
-  - ja: 无评论。评论/主线任务/第二部分/区域16
-    zh: 无评论。评论/主线任务/第二部分/区域16
+  - ja: 无评论。评论/主线关卡/第二部分/区域16
+    zh: 无评论。评论/主线关卡/第二部分/区域16
     href: main-quest.html
-  - ja: 主线任务
-    zh: 主线任务
+  - ja: 主线关卡
+    zh: 主线关卡
     href: mq-074.html
   - ja: 第 2 部分 / 区域 15
     zh: 第 2 部分 / 区域 15
@@ -2297,11 +2255,11 @@
   - ja: 详情请参见“突袭”。您可以借用三名特殊助手：“超能闪光忍者遥”、“超能闪光忍者昴”和“超能闪光忍者成香”（与玩家等级相同的三星角色）。他们装备有超级钻头LV.3、冲击腰带LV.3、束缚龟壳和蜂蜜打火机，并且额外奖励是，他们在战斗中失去战斗力时会完全恢复。
     zh: 详情请参见“突袭”。您可以借用三名特殊助手：“超能闪光忍者遥”、“超能闪光忍者昴”和“超能闪光忍者成香”（与玩家等级相同的三星角色）。他们装备有超级钻头LV.3、冲击腰带LV.3、束缚龟壳和蜂蜜打火机，并且额外奖励是，他们在战斗中失去战斗力时会完全恢复。
     href: main-quest.html
-  - ja: 无评论。评论/主线任务/第二部分/区域18
-    zh: 无评论。评论/主线任务/第二部分/区域18
+  - ja: 无评论。评论/主线关卡/第二部分/区域18
+    zh: 无评论。评论/主线关卡/第二部分/区域18
     href: mq-075.html
-  - ja: 主线任务
-    zh: 主线任务
+  - ja: 主线关卡
+    zh: 主线关卡
     href: mq-079.html
 - slug: mq-080
   links:
@@ -2413,11 +2371,11 @@
   - ja: 详情请参见“突袭”。您可以借用“超能闪光忍者祈”（☆3）作为特殊助手。她装备有超级钻头LV.5、冲击腰带LV.5、火箭腰带LV.5、束缚龟壳和蜂蜜打火机，并且如果她在战斗中失去行动能力，将会完全恢复生命值。通关赤月最终战后，您将进入主线剧情第二部分“最终章第10集”的重播。
     zh: 详情请参见“突袭”。您可以借用“超能闪光忍者祈”（★3）作为特殊助手。她装备有超级钻头LV.5、冲击腰带LV.5、火箭腰带LV.5、束缚龟壳和蜂蜜打火机，并且如果她在战斗中失去行动能力，将会完全恢复生命值。通关赤月最终战后，您将进入主线剧情第二部分“最终章第10集”的重播。
     href: main-quest.html
-  - ja: 无评论。评论/主线任务/第二部分/区域36
-    zh: 无评论。评论/主线任务/第二部分/区域36
+  - ja: 无评论。评论/主线关卡/第二部分/区域36
+    zh: 无评论。评论/主线关卡/第二部分/区域36
     href: mq-105.html
-  - ja: 主线任务
-    zh: 主线任务
+  - ja: 主线关卡
+    zh: 主线关卡
     href: mq-107.html
 - slug: mq-108
   links:
@@ -2517,10 +2475,10 @@
     zh: 超昂金帕尔西翁（攻击）
     href: equip-089.html
   - ja: 超昂金シズク
-    zh: 超昂金滴-雫-（攻击）
+    zh: 超昂金雫
     href: equip-091.html
   - ja: タイガーベルト
-    zh: 老虎腰带
+    zh: 猛虎腰带
     href: equip-080.html
   - ja: 超昂金ソルクラウン
     zh: 超昂金索尔王冠（攻击）
@@ -2542,8 +2500,8 @@
     href: raid-formations.html
 - slug: raid
   links:
-  - ja: 参考链接：什么是团战？
-    zh: 参考链接：什么是团战？
+  - ja: 参考链接：什么是Raid？
+    zh: 参考链接：什么是Raid？
     href: faq.html#yf2fe8bd
   - ja: 黄金哈尼
     zh: 黄金哈尼
@@ -2584,11 +2542,11 @@
   - ja: 通常のクエスト
     zh: 普通关卡
     href: battle.html#q5bef4f0
-  - ja: 参考链接：团战配队范例
-    zh: 参考链接：团战配队范例
+  - ja: 参考链接：Raid配队范例
+    zh: 参考链接：Raid配队范例
     href: raid-formations.html
-  - ja: 参考链接：团战推荐角色
-    zh: 参考链接：团战推荐角色
+  - ja: 参考链接：Raid推荐角色
+    zh: 参考链接：Raid推荐角色
     href: raid-recommended.html
   - ja: 汎用的な編成
     zh: 通用编成
@@ -2833,7 +2791,7 @@
     zh: 第5届乌尔塔尔
     href: raid-003.html
   - ja: 夜が来る！
-    zh: 夜来了！
+    zh: 夜将来临
     href: https://www.alicesoft.com/yorugakurur/
   - ja: 第5届广域战
     zh: 第5届广域战
@@ -2916,10 +2874,10 @@
     zh: 开局冲刺10连扭蛋
     href: getting-started.html#b5aba069
   - ja: 交換所
-    zh: 兑换所
+    zh: 交换所
     href: exchange.html#gd5b4f5d
   - ja: 交換所
-    zh: 兑换所
+    zh: 交换所
     href: exchange.html#i4ea48f3
   - ja: 序盤の手引き
     zh: 新手指南
@@ -2930,7 +2888,7 @@
 - slug: slang
   links:
   - ja: 用語集
-    zh: 术语集
+    zh: 用语集
     href: glossary.html
   - ja: 猫咪铃铛
     zh: 猫咪铃铛
@@ -3239,7 +3197,7 @@
     zh: 相关链接：关于「宝箱」及「潘多拉盒」
     href: main-quest.html#a9a3c03e
   - ja: 報酬
-    zh: 报酬
+    zh: 奖励
     href: faq.html#h0224273
   - ja: VIPランク
     zh: VIP等级
@@ -3315,7 +3273,7 @@
     zh: Area10
     href: mq-010.html
   - ja: トークン黒
-    zh: 代币黒
+    zh: 代币黑
     href: exchange.html#x709fc5b
   - ja: 第3部分/区域2
     zh: 第3部分/区域2
@@ -3390,7 +3348,7 @@
     zh: 裸身汤锅
     href: equip-008.html
   - ja: ヘビースターメン
-    zh: 重型星面
+    zh: 星辰面
     href: equip-049.html
   - ja: 月兔
     zh: 月兔
@@ -3438,7 +3396,7 @@
     zh: 眩晕帽
     href: equip-032.html
   - ja: 閂市防衛戦
-    zh: 閂市防卫战
+    zh: 闩市防卫战
     href: mq-036.html#j011e259
   - ja: 殲滅戦
     zh: 歼灭战
@@ -3516,7 +3474,7 @@
     zh: 奥尔特纳四天王
     href: buniv-003.html
   - ja: 電光せっかち
-    zh: 电光急躁者
+    zh: 电光急躁
     href: equip-103.html
   - ja: 光亮急躁者
     zh: 光亮急躁者
@@ -3545,8 +3503,8 @@
   - ja: 第 2 部分/区域 22
     zh: 第 2 部分/区域 22
     href: mq-089.html
-  - ja: 主线任务
-    zh: 主线任务
+  - ja: 主线关卡
+    zh: 主线关卡
     href: main-quest.html
   - ja: 第 2 部分 / 区域 13
     zh: 第 2 部分 / 区域 13
@@ -3570,7 +3528,7 @@
     zh: 茶会套装
     href: equip-005.html
   - ja: 交換所
-    zh: 兑换所
+    zh: 交换所
     href: exchange.html#lfc68eb3
   - ja: 团本编队示例
     zh: 团本编队示例
@@ -3816,7 +3774,7 @@
     zh: Area38
     href: mq-038.html
   - ja: 超昂金 パルシオン(スタミナ)
-    zh: 超昂金 帕尔西翁(体力)
+    zh: 超昂金 帕尔西翁（体力）
     href: equip-088.html
   - ja: Area30
     zh: Area30
@@ -3870,7 +3828,7 @@
     zh: 支援者
     href: list-supporter.html
   - ja: 討伐パーティーの編成
-    zh: 讨伐队编成
+    zh: Raid队伍的编成
     href: raid-formations.html
   - ja: 覚醒強化
     zh: 觉醒强化
@@ -3894,7 +3852,7 @@
     zh: 沙贝利虎
     href: equip-007.html
   - ja: 報酬
-    zh: 报酬
+    zh: 奖励
     href: raid.html#b40c88e0
   - ja: 第 2 部分/区域 27
     zh: 第 2 部分/区域 27
@@ -3927,7 +3885,7 @@
     zh: 古纳冈（第6期）
     href: raid-002.html
   - ja: 全キャラクター一覧
-    zh: 全角色一览
+    zh: 全部角色一览
     href: characters.html
   - ja: Area14
     zh: Area14
@@ -4026,7 +3984,7 @@
     zh: 第二部分/第五区
     href: mq-055.html
   - ja: 超昂金滴-シズク-（防御）
-    zh: 超昂金滴-雫-（防御）
+    zh: 超昂金 滴－雫－（防御）
     href: equip-096.html
   - ja: 装備
     zh: 装备
@@ -4059,7 +4017,7 @@
     zh: 宝箱
     href: treasure-box.html
   - ja: メインクエスト
-    zh: 主线任务
+    zh: 主线关卡
     href: main-quest.html
   - ja: Area22
     zh: Area22
@@ -4155,10 +4113,10 @@
     zh: Area6
     href: mq-006.html
   - ja: レイドイベント
-    zh: 讨伐活动
+    zh: Raid活动
     href: raid.html
   - ja: フンバル三兄弟
-    zh: 哼巴尔三兄弟
+    zh: 芬巴鲁三兄弟
     href: equip-046.html
   - ja: スーパードリル
     zh: 超级钻头
@@ -4188,13 +4146,13 @@
     zh: 第3部分/第11区
     href: mq-068.html
   - ja: こちら
-    zh: 这里
+    zh: 此处
     href: raid.html#b40c88e0
   - ja: メインシナリオ・イベントシナリオ時系列まとめ
     zh: 表格/全剧情实装顺序
     href: scenario-order.html
   - ja: 交換所
-    zh: 兑换所
+    zh: 交换所
     href: exchange.html
   - ja: Area40
     zh: Area40
@@ -4211,202 +4169,16 @@
   - ja: 招募（抽卡）
     zh: 招募（抽卡）
     href: gacha.html
-- slug: awakening
-  links:
-  - ja: レベル上限UP
-    zh: 等级上限提升
-    href: level-cap.html#j5a49fff
-  - ja: ソウシンチュウ
-    zh: 相思虫
-    href: items.html#ib634de4
 - slug: battle
   links:
-  - ja: レイドバトル
-    zh: 讨伐战
-    href: raid.html
-  - ja: レイド
-    zh: Raid
-    href: raid.html#q40a23f2
-  - ja: 戦闘に勝てない時は？
-    zh: 打不过战斗时怎么办？
-    href: faq.html#x194a186
   - ja: 助っ人として呼ぶのに適切なキャラクターを教えて
     zh: 请告诉我适合挂出来当助战的角色
     href: faq.html#j94259ea
-  - ja: VIPランク
-    zh: VIP等级
-    href: faq.html#t551f5f1
-  - ja: 顔アイコンの上に並ぶ☆の数
-    zh: 头像上方排列的★数
-    href: limit-break.html
-  - ja: 必殺技が覚醒
-    zh: 必杀技已觉醒
-    href: awakening.html#idf7c8bd
-  - ja: キャラクターの役割分け
-    zh: 角色的职责划分
-    href: faq.html#i140a236
-- slug: buniv-002
-  links:
-  - ja: サイエンフラスト
-    zh: 科学弗拉斯托
-    href: buniv-005.html
-- slug: buniv-003
-  links:
-  - ja: トキサダ手作りチョコ
-    zh: 时贞手工巧克力
-    href: equip-038.html
-  - ja: スタンダードスクみず
-    zh: 标准校园泳装
-    href: equip-031.html
-- slug: buniv-004
-  links:
-  - ja: 超昂金 ソル・クラウン(攻撃)
-    zh: 超昂金 索尔王冠(攻击)
-    href: equip-087.html
-  - ja: 仁王ドリル
-    zh: 仁王钻头
-    href: equip-058.html
-  - ja: ドリル掃除機
-    zh: 钻头吸尘器
-    href: equip-041.html
-- slug: buniv-005
-  links:
-  - ja: 白ヒゲここ一発
-    zh: 白胡子全力一击
-    href: equip-070.html
-  - ja: 関連リンク：効果時間の維持に必要なステータスの目安
-    zh: 相关链接：维持效果时间所需属性的参考值
-    href: awakening.html#b79c57e9
-- slug: buniv-006
-  links:
-  - ja: 超昂金 滴－シズク－(攻撃)
-    zh: 超昂金 滴－雫－(攻击)
-    href: equip-091.html
-- slug: buniv-009
-  links:
-  - ja: 太陽のトウ
-    zh: 太阳藤
-    href: equip-062.html
-  - ja: 月のウサギ
-    zh: 月兔
-    href: equip-066.html
-  - ja: 星のカーフィー
-    zh: 星之卡菲
-    href: equip-065.html
-- slug: buniv-010
-  links:
-  - ja: チョコットGPT
-    zh: 巧克力GPT
-    href: equip-037.html
-  - ja: 謙信の兜
-    zh: 谦信头盔
-    href: equip-084.html
-  - ja: 純白スクみず
-    zh: 纯白校园泳装
-    href: equip-073.html
-- slug: buniv-011
-  links:
-  - ja: ヌンジャスプレー
-    zh: 忍者喷雾
-    href: equip-042.html
 - slug: character-exchange
   links:
-  - ja: 序盤の手引き
-    zh: 开局指南
-    href: getting-started.html#hf403d76
-  - ja: イベントバトル
-    zh: 活动战斗
-    href: events.html
-  - ja: ☆4以上に限界突破するには
-    zh: 如何对★4以上进行界限突破
-    href: limit-break.html#c1f28958
-  - ja: 「必殺技」と「固有効果」の双方とも覚醒強化
-    zh: 「必杀技」与「固有效果」双方都觉醒强化
-    href: awakening.html
-  - ja: Bユニバース：ムービーフラスト
-    zh: 影像弗拉斯托（B宇宙）
-    href: buniv-007.html
-  - ja: Bユニバース：滅忍キクリ＆コテツ
-    zh: 灭忍菊理&虎彻（B宇宙）
-    href: buniv-011.html
-  - ja: Bユニバース：殲忍カゲリ
-    zh: 歼忍影（B宇宙）
-    href: buniv-009.html
   - ja: ブレイクランプ点灯役
     zh: 破灯点亮担当
     href: raid.html#qcfc1c22
-- slug: equip-018
-  links:
-  - ja: しいたて
-    zh: 新造甲胄
-    href: equip-006.html
-  - ja: 金（スタミナ）
-    zh: 金（体力）
-    href: equip-088.html
-  - ja: スタミナ100％ダメージ
-    zh: 体力100%伤害
-    href: buniv-006.html
-- slug: equip-030
-  links:
-  - ja: ムービーフラスト
-    zh: 影像弗拉斯托
-    href: buniv-007.html
-- slug: equip-068
-  links:
-  - ja: 長髪まねきドリル
-    zh: 长发招财钻头
-    href: equip-101.html
-  - ja: １ダースまねき猫
-    zh: 一打招财猫
-    href: equip-109.html
-- slug: equip-069
-  links:
-  - ja: ロケット
-    zh: 火箭
-    href: equip-051.html
-  - ja: タイガー
-    zh: 猛虎
-    href: equip-007.html
-  - ja: ガッツ
-    zh: 斗志
-    href: equip-024.html
-- slug: equip-082
-  links:
-  - ja: 昂る種
-    zh: 昂扬种子
-    href: items.html#ib634de4
-  - ja: キャラクター交換
-    zh: 角色兑换
-    href: exchange.html#idec197f
-- slug: equip-088
-  links:
-  - ja: 超昂金 滴－シズク－(スタミナ)
-    zh: 超昂金 滴－雫－(体力)
-    href: equip-090.html
-  - ja: 超昂金 ソル・クラウン(スタミナ)
-    zh: 超昂金 索尔王冠(体力)
-    href: equip-086.html
-  - ja: 超昂金 紫竜－シリュウ－(スタミナ)
-    zh: 超昂金 紫龙－紫龙－(体力)
-    href: equip-092.html
-- slug: equip-105
-  links:
-  - ja: 縛りせっかち
-    zh: 束缚急躁者
-    href: equip-075.html
-- slug: equip-107
-  links:
-  - ja: クリア・ゲタスキー
-    zh: 透明木屐滑雪板
-    href: equip-026.html
-- slug: events
-  links:
-  - ja: コレクション
-    zh: 图鉴收藏
-    href: collection.html
-  - ja: フェスキャラ
-    zh: 庆典限定角色
-    href: special-attributes.html#v1c6d343
 - slug: exchange
   links:
   - ja: ミッション一覧
@@ -4535,60 +4307,21 @@
   - ja: 奥尔巴
     zh: 奥尔巴
     href: buniv-004.html
-  - ja: DMM公式サイト
-    zh: DMM官方网站
-    href: https://www.dmm.com/netgame/app/appstore/download.html
   - ja: イベントページ
     zh: 活动页面一览
     href: events.html
-  - ja: 月間ブログ（26年5月20日分）
-    zh: 月度博客（26年5月20日分）
-    href: https://www.alicesoft.com/information/2026/entry003948.html
   - ja: Dチャージ+
-    zh: 关于D充能+
+    zh: 关于D充能＋
     href: awakening.html#m95366fa
   - ja: スタートダッシュセット
     zh: 冲刺礼包
     href: shop.html#a7ce20be
-  - ja: DMMプリペイドカード
-    zh: DMM预付卡
-    href: https://guidance.payment.dmm.com/common/prepaidcard/index.html
-  - ja: DMMポイントチャージ
-    zh: DMM点数充值
-    href: https://point.dmm.com/choice/pay?basket_service_type=my
-  - ja: 「キャラクター交換所」より無料でキャラクターを取得
-    zh: 从「角色兑换所」免费获取角色
-    href: character-exchange.html
-  - ja: 「昂る種」を稼げば確実に交換できるキャラ
-    zh: 攒「昂扬种子」即可稳定换到的角色
-    href: limit-break.html#l085bcc2
-  - ja: Dチャージ+について
-    zh: 关于D充能＋
-    href: awakening.html#m95366fa
   - ja: レイドにおけるキャラ性能について
-    zh: 团战角色性能说明
+    zh: Raid角色性能说明
     href: raid.html#i2d9db88
-  - ja: ノーマルミッション
-    zh: 普通任务
-    href: missions.html
-  - ja: '[戦闘] 出撃パーティーを固定する方法'
-    zh: '［战斗］出击队伍的固定方法'
-    href: battle.html#zcacc4cb
-  - ja: '[戦闘] 所属勢力について'
-    zh: '［战斗］关于所属势力'
-    href: battle.html#i581bc26
-  - ja: Bユニバース（VERY HARD）
-    zh: B宇宙（VERY HARD）
-    href: b-universe.html
   - ja: ユーノさん
     zh: 每次触发会弹出优野立绘，附带观赏效果。
     href: list-supporter.html#y6b37389
-  - ja: 通称テトリス
-    zh: 通称俄罗斯方块
-    href: treasure-box.html
-  - ja: 「自動配置について」の中にある「AUTO設定例」の項目
-    zh: 「关于自动配置」中的「AUTO设置示例」条目
-    href: treasure-box.html#zdda113c
 - slug: faq
   links:
   - ja: 观看H场景
@@ -4643,7 +4376,7 @@
     zh: 活动计划和更新信息会在官网的“超昂大战月度博客”中进行公布。
     href: https://www.alicesoft.com/information/game/cat377/
   - ja: 月間ブログ（26年5月20日分）
-    zh: 月度博客（26年5月20日分）
+    zh: 月度博客（26年5月20日）
     href: https://www.alicesoft.com/information/2026/entry003948.html
   - ja: 多用于众多游戏的有名字体服务「LETS」的“迷走”，母公司经营状况也是原因？动摇的字体巨头的“权宜之计”
     zh: 多用于众多游戏的有名字体服务「LETS」的“迷走”，母公司经营状况也是原因？动摇的字体巨头的“权宜之计”
@@ -4661,7 +4394,7 @@
     zh: 觉醒之树
     href: awakening.html
   - ja: クエスト
-    zh: 任务
+    zh: 关卡
     href: main-quest.html
   - ja: 元気の原液
     zh: 活力原液
@@ -4673,7 +4406,7 @@
     zh: 情色指挥官出现时间表从这里
     href: awakening.html#oda031e3
   - ja: Dチャージ+
-    zh: D充能+
+    zh: D充能＋
     href: awakening.html#m95366fa
   - ja: 觉醒强化
     zh: 觉醒强化
@@ -4715,7 +4448,7 @@
     zh: 详情请看“觉醒强化”。
     href: awakening.html
   - ja: Dチャージ+について
-    zh: 关于D充能+
+    zh: 关于D充能＋
     href: awakening.html#m95366fa
   - ja: 歼灭战
     zh: 歼灭战
@@ -4797,188 +4530,48 @@
     href: items.html#ib634de4
 - slug: getting-started
   links:
-  - ja: よくある質問
-    zh: 常见问题
-    href: faq.html#kd038537
-  - ja: キャラクター交換所
-    zh: 角色兑换所
-    href: character-exchange.html#d51a596d
-  - ja: デイリーミッション
-    zh: 每日任务／签到奖励的重置时间是什么时候？
-    href: missions.html#q858faf9
   - ja: 初心者向け交換キャラクターの案内
     zh: 面向新手的推荐兑换角色指南
     href: character-exchange.html#a7bc1f46
-  - ja: 戦闘の基本的な考え
-    zh: 战斗的基本思路
-    href: battle.html#u3f3655b
-  - ja: 耐性宝冠(スタミナ)
-    zh: 耐性宝冠（体力）
-    href: items.html#r0c3ef44
   - ja: 純金ベアー(攻撃力)
-    zh: 纯金小熊(攻撃力)
+    zh: 纯金小熊（攻击力）
     href: items.html#r0c3ef44
-  - ja: 育成の目安
-    zh: 养成优先级参考
-    href: limit-break.html#zc214d8f
-  - ja: 誰を限界突破すべきか？
-    zh: 该给谁突破上限？
-    href: limit-break.html#odf35463
-  - ja: こちら
-    zh: 这里
-    href: faq.html#z1df91fc
-  - ja: こちら
-    zh: 这里
-    href: faq.html#wdd436e1
 - slug: item-value-guide
   links:
-  - ja: アイテム一覧
-    zh: 道具一览
-    href: items.html
-  - ja: サポーターとは？
-    zh: 什么是支援者？
-    href: faq.html#m19c29d0
-  - ja: ガチャチケットについて
-    zh: 关于扭蛋券
-    href: faq.html#i31b8766
-  - ja: SSRキャラ一覧
-    zh: SSR角色一览
-    href: list-ssr.html
-  - ja: SSRキャラ
-    zh: 因无需太大火力，不必执着于SSR角色
-    href: faq.html#w24e7485
-  - ja: 必殺技と固有効果を強化
-    zh: 强化必杀技与固有效果
-    href: awakening.html#idf7c8bd
   - ja: 宝箱の入手方法
     zh: 宝箱的获取途径
     href: treasure-box.html#n14d146d
-  - ja: キャラクターのレアリティは？
-    zh: 角色的稀有度是什么？
-    href: faq.html#w24e7485
-  - ja: 必殺技と固有効果
-    zh: 必杀技与固有效果
-    href: battle.html#i630b518
-  - ja: 必殺技と固有効果の強化
-    zh: 必杀技与固有效果的强化
-    href: awakening.html#idf7c8bd
-  - ja: SRキャラ一覧
-    zh: SR角色一览
-    href: list-sr.html
-  - ja: 好感度にはどのような意味が？
-    zh: 好感度有什么意义？
-    href: faq.html#z512c716
-  - ja: 寝室シーン
-    zh: 寝室列表
-    href: bedroom-scenes.html
   - ja: トークンとは何ですか？
     zh: 代币（Token）是什么？应该怎么用？
     href: faq.html#s7664c87
   - ja: 属性とは？
     zh: 属性是什么？
     href: battle.html#mfefa30d
-  - ja: '[レイド] 周回数について'
-    zh: '［Raid］关于刷关次数'
-    href: raid.html#nf0d0584
-  - ja: 公式動画：ソウシンチュウについて
-    zh: 官方视频：关于相思虫
-    href: https://www.youtube.com/shorts/atp0Gjd8rlQ
-  - ja: サブ装備スロット
-    zh: 副装备栏
-    href: faq.html#x3a2a31a
-  - ja: D2Pガチャとは？
-    zh: 什么是D2P扭蛋？
-    href: faq.html#k12997a0
   - ja: D2Pガチャ
     zh: 进行D2P扭蛋吧
     href: gacha.html#m3a22b54
-  - ja: 特別な装備（逸品装備）
-    zh: 特殊装备（逸品装备）
-    href: equipment.html#tffa40da
-  - ja: キャラクター交換
-    zh: 角色兑换道具
-    href: character-exchange.html
-  - ja: サポーターとは何ですか？
-    zh: 支援者是什么？
-    href: faq.html#l7a12371
 - slug: limit-break
   links:
-  - ja: ステータス
-    zh: 属性
-    href: battle.html#ed5f3d74
-  - ja: 昂るつぼみ
-    zh: 昂扬花苞
-    href: faq.html#k5e5d9d4
-  - ja: 装備スロット
-    zh: 装备栏
-    href: equipment.html
-  - ja: Rキャラ
-    zh: R角色突破方式
-    href: faq.html#w24e7485
   - ja: 各種アイテム
     zh: 各类道具的消耗
     href: items.html#v3dcbf2f
-  - ja: トークンとはなんですか？
-    zh: 代币是什么？
-    href: faq.html#s7664c87
-  - ja: イベント配布キャラ
-    zh: 方法1：活动赠送角色
-    href: events.html
   - ja: 昂ぶる種
     zh: 活动举办时，想积极收集绽放的种子。
     href: faq.html#j660425d
-  - ja: キャラの役割の見分け方
-    zh: 角色职责的辨别方法
-    href: faq.html#i140a236
   - ja: レイド用主力編成
-    zh: Raid 主力编成
-    href: raid-formations.html
-  - ja: 関連リンク：レイド用編成例
-    zh: 相关链接：Raid编成示例
+    zh: Raid主力编成
     href: raid-formations.html
   - ja: レイドやエンドコンテンツを意識した育成を行いたい時は？
-    zh: 想以讨伐战（Raid）或高难终局内容为目标进行培养时？
+    zh: 想以Raid或高难终局内容为目标进行培养时？
     href: faq.html#w5776c1c
-  - ja: 昂るつぼみ・束縛（束縛つぼみ／縛りつぼみ）
-    zh: 昂扬花苞·束缚（束缚花苞／缚花苞）
-    href: items.html#u21c20f5
   - ja: イベントの復刻開催はあるの？
     zh: 活动会复刻举办吗？
     href: faq.html#cea8101a
-- slug: raid-buff-debuff
-  links:
-  - ja: グナガン
-    zh: 古纳冈
-    href: raid.html#j02e0c13
-  - ja: 超昂金（防御）シリーズ
-    zh: 超昂金（防御）系列
-    href: equip-095.html
 - slug: raid-formations
   links:
-  - ja: ヴリトラ
-    zh: 弗栗多
-    href: raid.html#k921e48a
-  - ja: グナガン
-    zh: 古纳冈
-    href: raid.html#q40a23f1
-  - ja: 昂る種
-    zh: 昂扬种子
-    href: character-exchange.html#v410cd20
-  - ja: レイド：初心者向け解説
-    zh: Raid：面向新手的解说
-    href: raid.html#q40a23f4
-  - ja: レイド：スコアの稼ぎ方について
-    zh: Raid：如何刷分
-    href: raid.html#zef35421
   - ja: レイドにおけるバフ・デバフ効果
-    zh: 团战中的增益、减益效果
+    zh: Raid中的增益、减益效果
     href: raid.html#q40a23f2
-  - ja: 低レアキャラ
-    zh: 低稀有度角色
-    href: faq.html#w24e7485
-  - ja: コスパの問題
-    zh: 性价比问题
-    href: limit-break.html#za98b428
   - ja: 回避30%ダウン
     zh: 闪避-30%
     href: raid.html#q40a23f2
@@ -4988,313 +4581,33 @@
   - ja: 「カクセイの木」の使い方
     zh: “觉醒之树”的使用方法
     href: awakening.html#t241c77d
-  - ja: 必殺技充填量の覚醒
-    zh: 必杀充能量觉醒
-    href: awakening.html
-- slug: raid-recommended
-  links:
-  - ja: レイド用編成例
-    zh: Raid编成示例
-    href: raid-formations.html
-  - ja: ガッツベルト
-    zh: 斗志腰带
-    href: equip-022.html
-  - ja: 超昂金パルシオン
-    zh: 超昂金帕尔西翁（攻击）
-    href: equip-089.html
-  - ja: 超昂金シズク
-    zh: 超昂金滴-雫-（攻击）
-    href: equip-091.html
-  - ja: タイガーベルト
-    zh: 老虎腰带
-    href: equip-080.html
-  - ja: 超昂金ソルクラウン
-    zh: 超昂金索尔王冠（攻击）
-    href: equip-087.html
-  - ja: 納豆ベルト
-    zh: 纳豆腰带
-    href: equip-083.html
-  - ja: 超昂金シリュウ
-    zh: 超昂金紫龙
-    href: equip-093.html
-  - ja: 超昂金(スタミナ)
-    zh: 超昂金(体力)
-    href: equip-086.html
 - slug: shop
   links:
-  - ja: 序盤の手引き
-    zh: 开局指南
-    href: getting-started.html
   - ja: スタートダッシュ10連ガチャ
     zh: 冲刺十连抽卡
     href: getting-started.html#b5aba069
   - ja: 通常のガチャチケットとプレミアムガチャチケットの違いは？
     zh: 普通扭蛋券和高级扭蛋券的区别是？
     href: faq.html#m3e92142
-- slug: treasure-box
-  links:
-  - ja: ミッション一覧
-    zh: 任务一览
-    href: missions.html
-  - ja: レイド
-    zh: Raid
-    href: faq.html#yf2fe8bd
-  - ja: VIPランク
-    zh: VIP等级
-    href: shop.html#pd72b286
-  - ja: D2Pガチャ
-    zh: D2P扭蛋
-    href: faq.html#k12997a0
-  - ja: メインクエストの箱掘り
-    zh: 主线关卡的刷箱
-    href: main-quest.html#a9a3c03e
 - slug: wide-battle
   links:
-  - ja: 昂る種
-    zh: 昂扬种子
-    href: character-exchange.html
   - ja: '[初心者用]アイテム価値早見表'
     zh: '［新手用］道具价值速查表'
     href: item-value-guide.html
 - slug: '*'
   links:
-  - ja: チェーイングガム
-    zh: 嚼嚼口香糖
-    href: items.html#ib634de4
-  - ja: しゃーべりタイガー
-    zh: 沙贝利虎
-    href: equip-007.html
-  - ja: 命中の刃
-    zh: 命中之刃
-    href: equip-061.html
-  - ja: デイリークエスト
-    zh: 每日任务
-    href: daily-quest.html
-  - ja: 電光せっかち
-    zh: 电光急躁者
-    href: equip-103.html
-  - ja: 超昂金 パルシオン(攻撃)
-    zh: 超昂金 帕尔西翁(攻击)
-    href: equip-089.html
-  - ja: 電光べべたー
-    zh: 电光贝贝塔
-    href: equip-104.html
-  - ja: すっぽんぽん鍋
-    zh: 裸身汤锅
-    href: equip-008.html
-  - ja: 全知全能の白鯨
-    zh: 全知全能白鲸
-    href: items.html#v3dcbf2f
-  - ja: うなぎの鞄焼き
-    zh: 鳗鱼蒲烧包
-    href: equip-003.html
-  - ja: 小得の掃除機
-    zh: 实惠吸尘器
-    href: equip-064.html
-  - ja: 一斬の剣
-    zh: 一斩之剑
-    href: equip-055.html
-  - ja: 鬼霧の剣
-    zh: 鬼雾之剑
-    href: equip-108.html
-  - ja: 超昂金 パルシオン(防御)
-    zh: 超昂金 帕尔西翁(防御)
-    href: equip-095.html
-  - ja: ミッション
-    zh: 任务
-    href: missions.html
-  - ja: コンボの謎
-    zh: 连击之谜
-    href: equip-028.html
-  - ja: ロケットエンジン
-    zh: 火箭引擎
-    href: equip-051.html
-  - ja: 衝撃のあるタイガー
-    zh: 冲击猛虎
-    href: equip-080.html
-  - ja: レイドイベント
-    zh: 讨伐活动
-    href: raid.html
-  - ja: 超昂金 パルシオン(スタミナ)
-    zh: 超昂金 帕尔西翁(体力)
-    href: equip-088.html
-  - ja: キャラクター交換所
-    zh: 角色兑换所
-    href: character-exchange.html
-  - ja: ガッツのあるベルト
-    zh: 斗志腰带
-    href: equip-022.html
-  - ja: スーパードリル
-    zh: 超级钻头
-    href: equip-035.html
-  - ja: 1ダースべべたー
-    zh: 一打贝贝塔
-    href: equip-001.html
-  - ja: レイドおすすめキャラ
-    zh: Raid 推荐角色
-    href: raid-recommended.html
-  - ja: ガチャ
-    zh: 扭蛋
-    href: gacha.html
-  - ja: のーこんぶるま
-    zh: 无控运动短裤
-    href: equip-013.html
-  - ja: よくある質問
-    zh: 常见问题
-    href: faq.html
-  - ja: レベル上限UP
-    zh: 等级上限提升
-    href: level-cap.html
-  - ja: メインストーリー
-    zh: 主线剧情
-    href: main-story.html
-  - ja: エンジんスパッツ
-    zh: 引擎紧身裤
-    href: equip-018.html
-  - ja: カット調味料・和
-    zh: 切断调味料·和风
-    href: equip-020.html
-  - ja: スーパーカー
-    zh: 超级跑车
-    href: equip-033.html
-  - ja: ガッツ十姉妹
-    zh: 斗志十姐妹
-    href: equip-024.html
-  - ja: 4回転エテ公
-    zh: 四回转猿公
-    href: items.html#ib634de4
-  - ja: ショップ
-    zh: 商店
-    href: shop.html#h575c472
-  - ja: スタン帽子
-    zh: 眩晕帽
-    href: equip-032.html
-  - ja: あの日の決意
-    zh: 那日的决心
-    href: equip-002.html
-  - ja: 縛り亀甲
-    zh: 束缚龟甲
-    href: equip-077.html
-  - ja: てかる栗
-    zh: 光亮栗子
-    href: equip-012.html
-  - ja: 衝撃のあるベルト
-    zh: 冲击腰带
-    href: equip-082.html
-  - ja: コンボ納豆
-    zh: 连击纳豆
-    href: equip-029.html
-  - ja: 身代わりの樹Ⅱ
-    zh: 替身之树Ⅱ
-    href: equip-098.html
-  - ja: イベント一覧
-    zh: 活动一览
-    href: events.html
-  - ja: スキン
-    zh: 皮肤
-    href: exchange.html#i6d20aa7
-  - ja: 長髪まねき猫
-    zh: 长发招财猫
-    href: equip-102.html
-  - ja: ひまわらない・赤
-    zh: 永动向日葵·红
-    href: equip-014.html
-  - ja: ロケットベルト
-    zh: 火箭腰带
-    href: equip-052.html
-  - ja: メインクエスト
-    zh: 主线关卡
-    href: main-quest.html
-  - ja: スキン交換所
-    zh: 皮肤交换所
-    href: exchange.html#i6d20aa7
-  - ja: トークン黒
-    zh: 黑代币×15
-    href: exchange.html#x709fc5b
   - ja: スコアの目安
     zh: 讨伐战分数参考标准
     href: raid.html#a7185790
-  - ja: キャラ交換所
-    zh: 角色兑换所
-    href: character-exchange.html
-  - ja: 開発ラボ
-    zh: 选择打开的菜单中显示的「交换所 开发实验室」。
-    href: exchange.html#wd6619ea
-  - ja: 交換キャラ
-    zh: 兑换角色一览
-    href: character-exchange.html
-  - ja: 滅忍キクリ＆コテツ（Bユニバース）
-    zh: 灭忍菊理＆铁（B宇宙）
-    href: buniv-011.html
-  - ja: 期間限定ガチャの開催履歴
-    zh: 扭蛋
-    href: gacha.html#m4a34baf
-  - ja: 突破ポイント
-    zh: 突破点数
-    href: limit-break.html
-  - ja: 殲忍カゲリ（Bユニバース）
-    zh: 歼忍影（B宇宙）/' 下没有子页面。
-    href: buniv-009.html
-  - ja: 絵馬系アイテム
-    zh: 获取优先级以各类绘马系道具为最优先。
-    href: items.html#jb62e469
-  - ja: 高い壁
-    zh: 高墙
-    href: raid.html#i650c2b6
-  - ja: 覚醒ポイント
-    zh: 觉醒点数的获取方法
-    href: awakening.html
-  - ja: D2Pを効率よく稼ぐには？
-    zh: 如何高效赚取D2P？
-    href: faq.html#z101367e
-  - ja: 討伐パーティーの編成
-    zh: 讨伐队编成
-    href: raid-formations.html
-  - ja: 全キャラクター一覧
-    zh: 全角色一览
-    href: characters.html
-  - ja: レイド戦
-    zh: Raid战
-    href: raid.html
-  - ja: 宝箱の開封
-    zh: 宝箱开启
-    href: treasure-box.html
   - ja: イベント報酬は何を優先してとればいいですか？
     zh: 活动奖励应该优先拿什么？
     href: faq.html#ae018570
-  - ja: 超昂金滴-シズク-（防御）
-    zh: 超昂金 滴-雫-(防御)
-    href: equip-096.html
-  - ja: レイドについて
-    zh: 关于Raid
-    href: faq.html#yf2fe8bd
-  - ja: アイテム価値早見表
-    zh: 道具价值速查表
-    href: item-value-guide.html
   - ja: 関連リンク：宝箱の稼ぎかた
     zh: 相关链接：宝箱高效获取方法
     href: raid.html#j44de1d8
   - ja: 『トレジャーボックス』および『パンドラボックス』について
     zh: 关于宝藏箱与潘多拉盒
     href: main-quest.html#a9a3c03e
-  - ja: 開発ラボ
-    zh: 选择打开的菜单中显示的「交换所 开发实验室」。
-    href: exchange.html
-  - ja: バフ・デバフの基本仕様
-    zh: 增益／减益的基本机制
-    href: faq.html#yb96f4a9
-  - ja: フンバル三兄弟
-    zh: 胡姆巴尔三兄弟中的第三个儿子
-    href: equip-046.html
   - ja: 低コストで☆5キャラを入手する
     zh: 详情请参考“低成本获取★5角色”。
     href: limit-break.html#l085bcc2
-  - ja: こちら
-    zh: 这里
-    href: raid.html#b40c88e0
-  - ja: メインシナリオ・イベントシナリオ時系列まとめ
-    zh: 表格/全剧情实装顺序
-    href: scenario-order.html
-  - ja: レイドとは何ですか？
-    zh: 讨伐战（Raid）是什么？
-    href: faq.html#yf2fe8bd
