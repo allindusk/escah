@@ -2,7 +2,7 @@
 """名字体系审计：词表结构 / 生成器边界 / 引擎副作用 / 性能。
 
 只读。用法：python tools/audit_name_system.py
-注意：characters.yaml 是多段文件（base/prefix/suffix/alias），同名 key 出现在不同段是合法的，
+注意：characters.yaml 是多段文件（base/prefix/suffix/alias/surname/given/real），同名 key 出现在不同段是合法的，
       因此重复 key 检测按「段」进行，不做全文件扫描。
 """
 import json, re, sys, time, collections, yaml
@@ -38,7 +38,7 @@ def dup_keys_by_section(path):
 
 print('=== 1. 词表结构 ===')
 cfg = load('glossary/characters.yaml')
-for sec in ('base', 'prefix', 'suffix', 'alias'):
+for sec in ('base', 'prefix', 'suffix', 'alias', 'surname', 'given', 'real'):
     d = cfg.get(sec) or {}
     bad = [k for k in d if not isinstance(k, str) or not k.strip()]
     print(f'  {sec}: {len(d)} 条' + (f'  ⚠ 非法 key {bad[:3]}' if bad else ''))

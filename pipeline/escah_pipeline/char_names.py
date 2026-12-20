@@ -49,6 +49,10 @@ def build_table() -> "dict | None":
     pre = {k: v for k, v in (cfg.get("prefix") or {}).items() if len(k) <= 8}
     suf = cfg.get("suffix") or {}
     alias = cfg.get("alias") or {}
+    # 短称呼补全：本名姓氏 / 名字 / 本名全名（供评论与 WIKI 非全名引用）
+    surname = cfg.get("surname") or {}
+    given = cfg.get("given") or {}
+    real = cfg.get("real") or {}
     if not base:
         return None
     pre_sorted = sorted(pre, key=len, reverse=True)
@@ -89,6 +93,19 @@ def build_table() -> "dict | None":
                 out[ja] = cur
             missing.append((ja, rest, cur))
             rows.append((ja, rest, cur, "fallback"))
+
+    # 将 base 中未出现在角色页的短名（如变身基名/核心名）以及姓氏、名字、
+    # 本名全名也并入替换表；保持角色页结果优先，不覆盖已拼出的形态名。
+    for sec in (base, surname, given, real):
+        for k, v in sec.items():
+            if not k or not v or len(k) < 2:
+                continue
+            out.setdefault(k, v)
+    # 形态前缀/后缀也进入专名替换表（供非全名的变身称呼与残留日文前缀还原）
+    for k, v in {**pre, **suf}.items():
+        if not k or not v or len(k) < 2:
+            continue
+        out.setdefault(k, v)
 
     # 一致性校验：同一基名的所有形态，译名里必须含基名译法
     groups: "dict[str, list[tuple[str, str]]]" = {}
