@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-12-21T10:05:47+00:00　|　磁盘 3201 张 / 0 MB　|　对照 2877 条（其中 1283 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-22T10:08:07+00:00　|　磁盘 3202 张 / 0 MB　|　对照 2878 条（其中 1284 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -658,6 +658,7 @@
 | img_聖夜ブロクミエル_icon | [c6f50381cead61d7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c6f50381cead61d7.webp) | 0 KB | CV一覧、SSR 等 13 页 |
 | img_聖夜メイファール_icon | [68e57a757ef75474.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/68e57a757ef75474.webp) | 0 KB | CV一覧、SSR 等 13 页 |
 | img_聖夜ヴィアール_icon | [4d4bbe18e3805e7f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4d4bbe18e3805e7f.webp) | 0 KB | CV一覧、SSR 等 8 页 |
+| img_自由枠 | [c8223f595342460e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c8223f595342460e.webp) | 2 KB | レイド、レイド用編成例 |
 | img_自由枠2 | [0784fbcabad120fc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0784fbcabad120fc.webp) | 0 KB | イベント86_殲滅戦、レイド 等 3 页 |
 | img_花のチルカ2_icon | [e76ea3ae1039aae9.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e76ea3ae1039aae9.webp) | 0 KB | CV一覧、SSR 等 6 页 |
 | img_花のチルカ_icon | [f5e66528225fecf8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f5e66528225fecf8.webp) | 0 KB | イベント86_殲滅戦、テーブル/全ストーリー実装順 等 4 页 |
@@ -1153,7 +1154,7 @@
 | トレーニングＢＢ・ミーナ_トレーニングＢＢ・ミーナ | [d6064de8420baef1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d6064de8420baef1.webp) | 0 KB | - |
 | トレーニングＢＢ・ミーナ_トレーニングＢＢ・ミーナ_sd | [bd41d9042e95bbbf.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bd41d9042e95bbbf.webp) | 0 KB | - |
 | トレーニングＢＢ・ミーナ_トレーニングＢＢ・ミーナ強化 | [0f6772f5d00372e7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0f6772f5d00372e7.webp) | 0 KB | - |
-| ドリル十姉妹_ドリル十姉妹 | [ff0a063ce40bde71.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ff0a063ce40bde71.webp) | 0 KB | ドリル十姉妹、装備リスト 等 3 页 |
+| ドリル十姉妹_ドリル十姉妹 | [ff0a063ce40bde71.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ff0a063ce40bde71.webp) | 0 KB | ドリル十姉妹、レイド 等 5 页 |
 | ナイトドレス・レグルス_ナイトドレス・レグルス | [3ce7d0f8c5ce1682.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3ce7d0f8c5ce1682.webp) | 0 KB | - |
 | ナイトドレス・レグルス_ナイトドレス・レグルス_sd | [4978114a7082fb7c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4978114a7082fb7c.webp) | 0 KB | - |
 | ナイトドレス・レグルス_ナイトドレス・レグルス強化 | [0eb3213b8bfe737e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0eb3213b8bfe737e.webp) | 0 KB | - |
@@ -1632,7 +1633,7 @@
 | レースクイーン・リゲル_レースクイーン・リゲル_sd | [d866f8f62298c1ce.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d866f8f62298c1ce.webp) | 0 KB | - |
 | レースクイーン・リゲル_レースクイーン・リゲル強化 | [27e3d84c76bb7f1a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/27e3d84c76bb7f1a.webp) | 0 KB | - |
 | ロケットベルト_ロケットベルト | [e40bd9e34e597b38.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e40bd9e34e597b38.webp) | 0 KB | ロケットベルト |
-| ロケット納豆_ロケット納豆 | [48b920ad663a4f30.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/48b920ad663a4f30.webp) | 0 KB | ロケット納豆、装備リスト 等 3 页 |
+| ロケット納豆_ロケット納豆 | [48b920ad663a4f30.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/48b920ad663a4f30.webp) | 0 KB | レイド、レイド用編成例 等 5 页 |
 | 一の神鍵アズエル_一の神鍵アズエル | [610bf08c405f4001.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/610bf08c405f4001.webp) | 0 KB | - |
 | 一の神鍵アズエル_一の神鍵アズエル_sd | [7af0ca3cfddb7b57.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7af0ca3cfddb7b57.webp) | 0 KB | - |
 | 一の神鍵アズエル_一の神鍵アズエル強化 | [52c69014eeb93deb.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/52c69014eeb93deb.webp) | 0 KB | - |
@@ -2408,12 +2409,12 @@
 | 装備リスト_ヘイトのパンツ | [8fff3ce8950d3ddd.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8fff3ce8950d3ddd.webp) | 0 KB | ヘイトのパンツ、レイド用編成例 等 4 页 |
 | 装備リスト_マリナの衣装 | [60838067b92bce92.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/60838067b92bce92.webp) | 0 KB | マリナの衣装、装備リスト 等 3 页 |
 | 装備リスト_ムシトリラケット | [a3096ffb9000d75a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a3096ffb9000d75a.webp) | 0 KB | イベント86_殲滅戦、装備リスト 等 3 页 |
-| 装備リスト_ロケットベルト | [c7c5dc3f548e892a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c7c5dc3f548e892a.webp) | 0 KB | レイド用編成例、装備リスト 等 3 页 |
+| 装備リスト_ロケットベルト | [c7c5dc3f548e892a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c7c5dc3f548e892a.webp) | 0 KB | レイド、レイド用編成例 等 4 页 |
 | 装備リスト_ロケット十姉妹 | [57c0db00ba33d345.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/57c0db00ba33d345.webp) | 0 KB | 装備リスト、装備一覧 |
 | 装備リスト_一斬の剣 | [a67156ce905d014d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a67156ce905d014d.webp) | 0 KB | 一斬の剣、装備リスト 等 3 页 |
 | 装備リスト_亀甲の刃 | [584f069e77cfbf30.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/584f069e77cfbf30.webp) | 0 KB | 亀甲の刃、装備リスト 等 3 页 |
-| 装備リスト_仁王タイガー | [202888435b03fe8d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/202888435b03fe8d.webp) | 0 KB | 仁王タイガー、装備リスト 等 3 页 |
-| 装備リスト_仁王ドリル | [db4553f96d7953b5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/db4553f96d7953b5.webp) | 0 KB | 装備リスト、装備一覧 |
+| 装備リスト_仁王タイガー | [202888435b03fe8d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/202888435b03fe8d.webp) | 0 KB | レイド、レイド用編成例 等 5 页 |
+| 装備リスト_仁王ドリル | [db4553f96d7953b5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/db4553f96d7953b5.webp) | 0 KB | レイド、レイド用編成例 等 4 页 |
 | 装備リスト_太陽のトウ | [cc774bd81a382de3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/cc774bd81a382de3.webp) | 0 KB | 太陽のトウ、装備リスト 等 3 页 |
 | 装備リスト_小得のスーパーカー | [88147199940996e2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/88147199940996e2.webp) | 0 KB | 小得のスーパーカー、装備リスト 等 3 页 |
 | 装備リスト_星のカーフィー | [0237dcf4859d66d9.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0237dcf4859d66d9.webp) | 0 KB | 星のカーフィー、装備リスト 等 3 页 |
@@ -2426,14 +2427,14 @@
 | 装備リスト_純白スクみず | [993e6f04d379af36.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/993e6f04d379af36.webp) | 0 KB | 純白スクみず、装備リスト 等 3 页 |
 | 装備リスト_縛りせっかち | [f76df22f62e7d0a2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f76df22f62e7d0a2.webp) | 0 KB | 縛りせっかち、装備リスト 等 3 页 |
 | 装備リスト_縛りべべたー | [338cb7c67a931049.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/338cb7c67a931049.webp) | 0 KB | 縛りべべたー、装備リスト 等 3 页 |
-| 装備リスト_衝撃のあるタイガー | [90e798620329f808.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/90e798620329f808.webp) | 0 KB | レイド用編成例、装備リスト 等 3 页 |
-| 装備リスト_衝撃の仁王 | [0abb0d744e4808b5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0abb0d744e4808b5.webp) | 0 KB | ウェーブフラスト（Bユニバース）、レイド用編成例 等 5 页 |
+| 装備リスト_衝撃のあるタイガー | [90e798620329f808.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/90e798620329f808.webp) | 0 KB | レイド、レイド用編成例 等 4 页 |
+| 装備リスト_衝撃の仁王 | [0abb0d744e4808b5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0abb0d744e4808b5.webp) | 0 KB | ウェーブフラスト（Bユニバース）、レイド 等 6 页 |
 | 装備リスト_謙信の兜 | [3ade78cb21986b7b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3ade78cb21986b7b.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 装備リスト_超昂人ロック | [d87e9ae68cbd66f7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d87e9ae68cbd66f7.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 装備リスト_超昂金 ソル・クラウン(スタミナ) | [ed92cca6af8dd4bb.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ed92cca6af8dd4bb.webp) | 0 KB | レイド用編成例、装備リスト 等 4 页 |
 | 装備リスト_超昂金 ソル・クラウン(攻撃) | [540d878ae8dfd93c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/540d878ae8dfd93c.webp) | 0 KB | レイド用編成例、装備リスト 等 4 页 |
 | 装備リスト_超昂金 パルシオン(スタミナ) | [1c3921ad070fe42b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1c3921ad070fe42b.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
-| 装備リスト_超昂金 パルシオン(攻撃) | [f573283078eb77f9.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f573283078eb77f9.webp) | 0 KB | レイド用編成例、装備リスト 等 4 页 |
+| 装備リスト_超昂金 パルシオン(攻撃) | [f573283078eb77f9.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f573283078eb77f9.webp) | 0 KB | レイド、レイド用編成例 等 5 页 |
 | 装備リスト_超昂金 パルシオン(防御) | [9f6e5008e96a5337.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9f6e5008e96a5337.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 装備リスト_超昂金 滴－シズク－(攻撃) | [bfa74587ac78f27a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bfa74587ac78f27a.webp) | 0 KB | レイド用編成例、装備リスト 等 4 页 |
 | 装備リスト_超昂金 紫竜－シリュウ－(スタミナ) | [784f6811011ef7f2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/784f6811011ef7f2.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
@@ -2449,7 +2450,7 @@
 | 装備リスト_１ダースまねき猫 | [1a712c9c57b55069.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1a712c9c57b55069.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 装備リスト_２コンの一撃 | [01eaab1ff0272927.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/01eaab1ff0272927.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 装備リスト_３セットメモリー | [3790e79112728ce3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3790e79112728ce3.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
-| 装備一覧_1ダースべべたー | [d75c221aa293c55d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d75c221aa293c55d.webp) | 0 KB | 1ダースべべたー、イベント86_殲滅戦 等 7 页 |
+| 装備一覧_1ダースべべたー | [d75c221aa293c55d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d75c221aa293c55d.webp) | 0 KB | 1ダースべべたー、イベント86_殲滅戦 等 8 页 |
 | 装備一覧_DENAI | [1ebb412d270de558.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1ebb412d270de558.webp) | 0 KB | DENAI、よくある質問 等 5 页 |
 | 装備一覧_お年玉2025 | [2bc4dacdadb1c0dc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2bc4dacdadb1c0dc.webp) | 0 KB | お年玉2025、装備リスト 等 3 页 |
 | 装備一覧_お茶会セット | [4d22a3d3ff704def.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4d22a3d3ff704def.webp) | 0 KB | レイド用編成例 |
@@ -2477,7 +2478,7 @@
 | 装備一覧_衝撃のあるベルト | [72a33caef43b9a17.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/72a33caef43b9a17.webp) | 0 KB | イベント86_殲滅戦、ウェーブフラスト（Bユニバース） 等 12 页 |
 | 装備一覧_身代わりの樹II | [44853345f35e4a69.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/44853345f35e4a69.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 装備一覧_長髪まねき猫 | [e14b7259dfb59bd4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e14b7259dfb59bd4.webp) | 0 KB | ウェーブフラスト（Bユニバース）、サイエンフラスト（Bユニバース） 等 9 页 |
-| 装備一覧_電光せっかち | [5cc9e1f585872ea1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5cc9e1f585872ea1.webp) | 0 KB | イベント86_殲滅戦、ウェーブフラスト（Bユニバース） 等 9 页 |
+| 装備一覧_電光せっかち | [5cc9e1f585872ea1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5cc9e1f585872ea1.webp) | 0 KB | イベント86_殲滅戦、ウェーブフラスト（Bユニバース） 等 10 页 |
 | 視えずの黒子サナギ_視えずの黒子サナギ | [8b777c478a70f8ed.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8b777c478a70f8ed.webp) | 0 KB | - |
 | 視えずの黒子サナギ_視えずの黒子サナギ_sd | [0124829ab27d4699.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0124829ab27d4699.webp) | 0 KB | - |
 | 視えずの黒子サナギ_視えずの黒子サナギ強化 | [53209141c2afa689.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/53209141c2afa689.webp) | 0 KB | - |
@@ -2493,7 +2494,7 @@
 | 超昂神騎キリエル_超昂神騎キリエル | [21926c2d654bad81.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/21926c2d654bad81.webp) | 0 KB | - |
 | 超昂神騎キリエル_超昂神騎キリエル_sd | [60a31d23cccd8b47.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/60a31d23cccd8b47.webp) | 0 KB | - |
 | 超昂神騎キリエル_超昂神騎キリエル強化 | [ee2f8b9c35fe5c94.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ee2f8b9c35fe5c94.webp) | 0 KB | - |
-| 超昂装備_DDアクセラレーター | [ddf883960c1a88ee.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ddf883960c1a88ee.webp) | 0 KB | よくある質問、レイド用編成例 等 7 页 |
+| 超昂装備_DDアクセラレーター | [ddf883960c1a88ee.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ddf883960c1a88ee.webp) | 0 KB | よくある質問、レイド 等 8 页 |
 | 超昂装備_パッチA1 | [434c4b655a8b8c29.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/434c4b655a8b8c29.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 超昂装備_パッチA2 | [5a0ece204cd7268a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5a0ece204cd7268a.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 超昂装備_パッチB1 | [ab7b2cc9874ee059.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ab7b2cc9874ee059.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
@@ -2510,7 +2511,7 @@
 | 超昂装備_パッチB9 | [447501c16f99a8be.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/447501c16f99a8be.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 超昂装備_内縛陣 | [752db8237efbc3c4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/752db8237efbc3c4.webp) | 0 KB | 内縛陣、序盤の手引き 等 5 页 |
 | 超昂装備_無名の祭祀書 | [0c04c03930b0a490.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0c04c03930b0a490.webp) | 0 KB | 序盤の手引き、無名の祭祀書 等 5 页 |
-| 超昂装備_聖剣コスモス | [9aa1c71cf2b836e7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9aa1c71cf2b836e7.webp) | 0 KB | レイドおすすめキャラ、レイド用編成例 等 7 页 |
+| 超昂装備_聖剣コスモス | [9aa1c71cf2b836e7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9aa1c71cf2b836e7.webp) | 0 KB | レイド、レイドおすすめキャラ 等 8 页 |
 | 超昂金 滴－シズク－(スタミナ)_超昂金 滴－シズク－(スタミナ) | [b733a8b431a830b2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b733a8b431a830b2.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 超昂金ソル・クラウン（防御）_超昂金ソル・クラウン（防御） | [b0effb7fbd71ecb0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b0effb7fbd71ecb0.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |
 | 超昂金滴-シズク-（防御）_超昂金滴-シズク-（防御） | [9f5b979406fa98e1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9f5b979406fa98e1.webp) | 0 KB | 装備リスト、装備一覧 等 3 页 |

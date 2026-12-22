@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-21T10:05:47+00:00",
+ "generated_at": "2026-12-22T10:08:07+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2877,
-  "on_disk": 3201,
-  "mapped": 2877,
+  "pending": 2878,
+  "on_disk": 3202,
+  "mapped": 2878,
   "orphan": 324,
-  "total_bytes": 415710,
-  "with_page_refs": 1283
+  "total_bytes": 417372,
+  "with_page_refs": 1284
  },
  "entries": [
   {
@@ -9916,6 +9916,18 @@
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/4d4bbe18e3805e7f.webp"
   },
   {
+   "file": "c8223f595342460e.webp",
+   "name": "img_自由枠",
+   "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E887AAE794B1E69EA02E706E67.png",
+   "bytes": 1662,
+   "exists": true,
+   "pages": [
+    "レイド",
+    "レイド用編成例"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/c8223f595342460e.webp"
+  },
+  {
    "file": "0784fbcabad120fc.webp",
    "name": "img_自由枠2",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E887AAE794B1E69EA0322E706E67.png",
@@ -16285,6 +16297,8 @@
    "exists": true,
    "pages": [
     "ドリル十姉妹",
+    "レイド",
+    "レイド用編成例",
     "装備リスト",
     "装備一覧"
    ],
@@ -20665,6 +20679,8 @@
    "bytes": 129,
    "exists": true,
    "pages": [
+    "レイド",
+    "レイド用編成例",
     "ロケット納豆",
     "装備リスト",
     "装備一覧"
@@ -28212,6 +28228,7 @@
    "bytes": 129,
    "exists": true,
    "pages": [
+    "レイド",
     "レイド用編成例",
     "装備リスト",
     "装備一覧"
@@ -28263,6 +28280,8 @@
    "bytes": 129,
    "exists": true,
    "pages": [
+    "レイド",
+    "レイド用編成例",
     "仁王タイガー",
     "装備リスト",
     "装備一覧"
@@ -28276,6 +28295,8 @@
    "bytes": 129,
    "exists": true,
    "pages": [
+    "レイド",
+    "レイド用編成例",
     "装備リスト",
     "装備一覧"
    ],
@@ -28447,6 +28468,7 @@
    "bytes": 129,
    "exists": true,
    "pages": [
+    "レイド",
     "レイド用編成例",
     "装備リスト",
     "装備一覧"
@@ -28461,6 +28483,7 @@
    "exists": true,
    "pages": [
     "ウェーブフラスト（Bユニバース）",
+    "レイド",
     "レイド用編成例",
     "衝撃の仁王",
     "装備リスト",
@@ -28542,6 +28565,7 @@
    "bytes": 129,
    "exists": true,
    "pages": [
+    "レイド",
     "レイド用編成例",
     "装備リスト",
     "装備一覧",
@@ -28758,6 +28782,7 @@
     "1ダースべべたー",
     "イベント86_殲滅戦",
     "ウェーブフラスト（Bユニバース）",
+    "レイド",
     "レイド用編成例",
     "装備リスト",
     "装備一覧",
@@ -29207,6 +29232,7 @@
     "イベント86_殲滅戦",
     "ウェーブフラスト（Bユニバース）",
     "ムービーフラスト（Bユニバース）",
+    "レイド",
     "レイド用編成例",
     "レールフラスト（Bユニバース）",
     "装備リスト",
@@ -29366,6 +29392,7 @@
    "exists": true,
    "pages": [
     "よくある質問",
+    "レイド",
     "レイド用編成例",
     "序盤の手引き",
     "装備リスト",
@@ -29596,6 +29623,7 @@
    "bytes": 129,
    "exists": true,
    "pages": [
+    "レイド",
     "レイドおすすめキャラ",
     "レイド用編成例",
     "序盤の手引き",
