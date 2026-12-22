@@ -5136,7 +5136,8 @@ def render_locale(slug: str, locale: str, *, fill_embeds: bool = True) -> str | 
                         el.set("class", "escah-ilink")
                     return
                 if not ja_text:
-                    el.drop_tag()
+                    # 空文本但带 href 的链接（典型是 twitter-tweet 嵌入的兜底锚点）
+                    # 在 ja 侧保留 <a>；zh 侧也保留壳，维持链接数量一一对应。
                     return
                 # 过滤 PukiWiki 编辑/管理类链接（?cmd=edit / table_edit / backup / source /
                 # freeze 等）：这些是 wiki 后台编辑入口（如表格「編集」按钮指向
@@ -5226,6 +5227,10 @@ def render_locale(slug: str, locale: str, *, fill_embeds: bool = True) -> str | 
                 if href.startswith("#"):
                     continue
                 if not href:
+                    # PukiWiki 目录顶部的 `<a id="contents_1"></a>` 是纯页内锚点，
+                    # ja 侧存在；保留带 id/name 的无 href 锚点，维持链接数一致。
+                    if a.get("id") or a.get("name"):
+                        continue
                     a.drop_tag()
                     continue
                 # 含图片的 <a>（如角色头像链接 <a><img></a>）：这是图片不是纯文字链接，
