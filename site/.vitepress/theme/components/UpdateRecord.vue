@@ -84,40 +84,10 @@ onMounted(() => {
 <template>
   <div class="mirror-content update-record">
     <nav class="update-toc">
-      <a href="#mirror-changelog" @click.prevent="goTo('mirror-changelog')">镜像站更新记录</a>
       <a href="#guide-updates" @click.prevent="goTo('guide-updates')">攻略页面更新记录</a>
       <a href="#character-updates" @click.prevent="goTo('character-updates')">角色页面更新记录</a>
+      <a href="#mirror-changelog" @click.prevent="goTo('mirror-changelog')">镜像站更新记录</a>
     </nav>
-
-    <section class="mirror-changelog">
-      <div class="upd-sec-head">
-        <h2 id="mirror-changelog">镜像站更新记录</h2>
-        <button type="button" class="upd-all" @click="toggleAllVersions">
-          {{ allOpen ? '全部收起' : '全部展开' }}
-        </button>
-      </div>
-      <div
-        v-for="v in versions"
-        :key="v.version"
-        class="changelog-item"
-        :class="{ open: isVersionOpen(v.version) }"
-      >
-        <button
-          type="button"
-          class="changelog-head"
-          :aria-expanded="isVersionOpen(v.version)"
-          @click="toggleVersion(v.version)"
-        >
-          <span class="changelog-ver">v{{ v.version }}</span>
-          <span class="changelog-date">{{ v.date }}</span>
-          <span class="changelog-count">{{ v.changes.length }} 条</span>
-          <span class="changelog-chev" aria-hidden="true"></span>
-        </button>
-        <ul v-show="isVersionOpen(v.version)" class="changelog-list">
-          <li v-for="(c, i) in v.changes" :key="i">{{ c }}</li>
-        </ul>
-      </div>
-    </section>
 
     <section>
       <div class="upd-sec-head">
@@ -188,6 +158,36 @@ onMounted(() => {
         </table>
       </div>
     </section>
+
+    <section class="mirror-changelog">
+      <div class="upd-sec-head">
+        <h2 id="mirror-changelog">镜像站更新记录</h2>
+        <button type="button" class="upd-all" @click="toggleAllVersions">
+          {{ allOpen ? '全部收起' : '全部展开' }}
+        </button>
+      </div>
+      <div
+        v-for="v in versions"
+        :key="v.version"
+        class="changelog-item"
+        :class="{ open: isVersionOpen(v.version) }"
+      >
+        <button
+          type="button"
+          class="changelog-head"
+          :aria-expanded="isVersionOpen(v.version)"
+          @click="toggleVersion(v.version)"
+        >
+          <span class="changelog-ver">v{{ v.version }}</span>
+          <span class="changelog-date">{{ v.date }}</span>
+          <span class="changelog-count">{{ v.changes.length }} 条</span>
+          <span class="changelog-chev" aria-hidden="true"></span>
+        </button>
+        <ul v-show="isVersionOpen(v.version)" class="changelog-list">
+          <li v-for="(c, i) in v.changes" :key="i">{{ c }}</li>
+        </ul>
+      </div>
+    </section>
   </div>
 </template>
 
@@ -222,9 +222,6 @@ onMounted(() => {
 .upd-sec-head h2 {
   margin: 0;
   scroll-margin-top: 80px;
-}
-.mirror-changelog .upd-sec-head {
-  margin-top: 0;
 }
 .upd-count {
   font-size: 14px;

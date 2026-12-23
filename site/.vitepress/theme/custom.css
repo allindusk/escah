@@ -165,11 +165,6 @@
   border-color: var(--escah-ctrl-border);
   color: var(--escah-chrome-text);
 }
-/* 版本号：badge.background / badge.foreground */
-.dark .site-access-wrap .site-version {
-  background: linear-gradient(135deg, #332d5c, #2e2a52);
-  color: #e6e2ff;
-}
 /* GitHub 图标 */
 .dark .escah-gh-link {
   color: var(--escah-chrome-text);
@@ -2858,7 +2853,7 @@ table.escah-tbl-table th.escah-long {
     background: var(--vp-c-bg-soft) !important;
     border: 1px solid var(--escah-border) !important;
     border-radius: 12px !important;     /* 与正文卡片/meta-bar 同弧度 */
-    /* 页脚内容（GitHub+版本号 / 站点切换）两行居中 */
+    /* 页脚内容（GitHub 图标 + 站点切换）单行居中 */
     justify-content: center !important;
     box-shadow: 0 4px 14px rgba(25, 30, 60, 0.05) !important;
   }

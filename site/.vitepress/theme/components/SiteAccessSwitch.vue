@@ -9,14 +9,9 @@ defineProps<{ ghLink?: string }>()
 const ghUrl = 'https://allindusk.github.io/escah'
 const cfUrl = 'https://escah.pages.dev'
 
-// 站点前端版本号（三位数：①大版本 ②新增功能 ③修改）。改前端后递增对应位并 commit+push，
-// 线上才会更新，方便核对本地/线上是否一致。
-// 铁律：每次升版本号，助手（AI）必须同步维护 theme/changelog.json（更新记录页"镜像站更新记录"区块），
-// 两者保持一致；改动前端后务必 commit+push 到 main，否则线上版本号与改动不生效。
 // 注意 changelog.json 位于 theme/ 源码目录（入库），不要放回 .gen-data/（那里是 sync-site 生成的
 // page-times.json，被 gitignore，会导致 CI 构建因文件缺失而失败）。
-const SITE_VERSION = '1.3.2'
-
+// 页脚版本号显示已按要求移除（不再渲染 vSITE_VERSION），版本常量随之删除。
 const options = computed(() => {
   const list: { key: string; label: string; url: string }[] = []
   if (ghUrl) list.push({ key: 'gh', label: 'GH Pages', url: ghUrl })
@@ -57,27 +52,23 @@ function onChange(e: Event) {
 
 <template>
   <span v-if="options.length > 1" class="site-access-wrap">
-    <!-- 两行居中：上为 GitHub 图标 + 版本号 -->
-    <span class="site-access-right">
-      <a
-        v-if="ghLink"
-        class="escah-ctrl-btn escah-gh-link"
-        :href="ghLink"
-        target="_blank"
-        rel="noopener noreferrer"
-        title="GitHub 仓库"
-        aria-label="GitHub 仓库"
-      >
-        <svg class="escah-gh-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"
-            fill="currentColor"
-          />
-        </svg>
-      </a>
-      <span class="site-version" :title="'站点前端版本 ' + SITE_VERSION">v{{ SITE_VERSION }}</span>
-    </span>
-    <!-- 下为切换站点（含说明） -->
+    <!-- 单行居中：GitHub 图标在切换站点（下拉 + 说明）左侧 -->
+    <a
+      v-if="ghLink"
+      class="escah-ctrl-btn escah-gh-link"
+      :href="ghLink"
+      target="_blank"
+      rel="noopener noreferrer"
+      title="GitHub 仓库"
+      aria-label="GitHub 仓库"
+    >
+      <svg class="escah-gh-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"
+          fill="currentColor"
+        />
+      </svg>
+    </a>
     <span class="site-access-center">
       <select
         class="escah-ctrl-btn site-access-switch"
@@ -102,20 +93,15 @@ function onChange(e: Event) {
 <style scoped>
 .site-access-wrap {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
+  flex-direction: row;
   align-items: center;
-  width: 100%;
-  gap: 4px;
+  justify-content: center;
+  gap: 6px;
 }
-/* 两行各自水平居中：上行 GitHub+版本号，下行站点切换+说明 */
+/* 单行水平居中：GitHub 图标在左，站点切换 + 说明在右 */
 .site-access-center {
   position: relative; /* 浮窗以此行为定位基准，跟随下拉+问号这一组 */
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-}
-.site-access-right {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -165,21 +151,5 @@ function onChange(e: Event) {
 .site-help:focus-visible .site-help-tip {
   opacity: 1;
   visibility: visible;
-}
-.site-version {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 4px;
-  margin-left: 2px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--vp-c-text-2);
-  background: none;
-  letter-spacing: 0.3px;
-  user-select: none;
-  cursor: default;
-  white-space: nowrap;
 }
 </style>
