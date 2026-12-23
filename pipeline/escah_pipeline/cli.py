@@ -33,6 +33,27 @@ def _regen_char_refs() -> None:
         log.warning('[cli] 重生成 charRefs.json 失败（不影响站点内容）：%s', e)
 
 
+def _check_site_links() -> None:
+    """sync-site 收尾校验：检查渲染后的链接边界，防止列表/导航链接再次错位。
+
+    只做只读检查；发现链接文字被相邻字符粘连、或旧式句末【链接】回退时直接失败，
+    避免错误产物静默进入本地提交。
+    """
+    import importlib.util
+    import os
+
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    script = os.path.join(root, 'tools', 'check_links.py')
+    spec = importlib.util.spec_from_file_location('check_links', script)
+    if spec is None or spec.loader is None:
+        raise FileNotFoundError(script)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    rc = mod.main(['--render-only'])
+    if rc:
+        raise SystemExit('[cli] 链接防回归检查未通过：请检查 tools/check_links.py 的报错行')
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="escah-pipeline",
@@ -263,6 +284,7 @@ def main(argv: list[str] | None = None) -> None:
         # 否则中文页的角色名无法映射回日文 key → 悬停浮窗失效（日文页正常）。
         # 旧流程需手动跑 tools/gen_char_refs.py，容易漏；这里接入自动重生成。
         _regen_char_refs()
+        _check_site_links()
     elif args.cmd == "local-sync":
         from .local_sync import cmd_local_sync
         cmd_local_sync(args)
