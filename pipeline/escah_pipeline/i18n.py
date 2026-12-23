@@ -237,9 +237,9 @@ def _align_br(zh: str, want: int) -> str:
         return head + ((" " + tail) if tail else "")
     return zh + _BR_PH * (want - have)
 
-# 例外页：原画索引(artists) / 声优一览(voice-actors) 的带超链接文本块不翻译，
-# 直接用日文原文（项目规则，用户 2026-08-04）。这两个页 slug 恒为日文回退，
-# 即使日后内容新增也按此处理。
+# 例外页：原画索引(artists) / 声优一览(voice-actors) 的带超链接文本块默认保留
+# 日文原文与句末链接。若某块已由逐句语义对齐生成 links_zh（如 artists），
+# 则改走通用镜像路径：中文译文内原位输出超链接。
 SKIP_LINK_SLUGS = {"artists", "voice-actors"}
 
 # ---------------- 评论区（div.pcomment）专用规则 ----------------
@@ -5437,9 +5437,10 @@ def render_locale(slug: str, locale: str, *, fill_embeds: bool = True) -> str | 
                 if el.xpath(".//img"):
                     continue
                 src_links = block_links.get(bid, [])
-                # 例外页（artists / voice-actors）：带链接块恒为日文原文，
-                # 句末追加【日文名】（保留 href，不翻译内文）。
-                if slug in SKIP_LINK_SLUGS:
+                # 例外页（artists / voice-actors）：未标注 links_zh 的带链接块保留
+                # 日文原文，句末追加【日文名】（保留 href，不翻译内文）。
+                # 已标注 links_zh 的块跳过此兜底，按中文译文原位输出超链接。
+                if slug in SKIP_LINK_SLUGS and not blk.get("links_zh"):
                     if not blk.get("ja"):
                         continue
                     blk_ja = blk["ja"]
@@ -5464,9 +5465,14 @@ def render_locale(slug: str, locale: str, *, fill_embeds: bool = True) -> str | 
                                     f' class="escah-ilink">【{_html.escape(disp, quote=False)}】</a>'
                                 )
                         _set_block_html(el, _insert_tail_before_tag(blk_ja, extra))
+                        continue
+                    # artists 的无链接块（原画标题、评论等）有块译文，继续走下方通用
+                    # 中文镜像；voice-actors 仍按旧规则保留日文。
+                    if slug == "artists":
+                        pass
                     else:
                         _set_block_html(el, blk_ja)
-                    continue
+                        continue
                 if not blk.get("zh"):
                     # 无块级译文：保留节点级渲染（已标注 links_zh 的块链接壳未被删除）。
                     continue
