@@ -51,16 +51,40 @@ REPORT_FILE = config.DATA_DIR / "upstream" / "local_sync.json"
 
 
 def _stale_page_names() -> set[str]:
-    """raw 与本机上次解析不一致的页名集合（= parse 本轮会真正重解析的那些页）。"""
-    from .snapshot import Manifest
+    """raw 与本机上次解析不一致的页名集合（= parse 本轮会真正重解析的那些页）。
+
+    manifest 的 parsed_sha256 会随另一台机器/CI 的提交来到本机，不能单独当作
+    「本机已解析」的凭据；再用本机 index.json 的 raw_sha 指纹核对（旧索引退回 mtime）。
+    """
+    from .snapshot import Manifest, page_filename
 
     m = Manifest()
+    idx_path = config.DATA_DIR / "parsed" / "index.json"
+    try:
+        idx = json.loads(idx_path.read_text(encoding="utf-8")) if idx_path.exists() else {}
+    except (OSError, ValueError):
+        idx = {}
     out: set[str] = set()
     for name, e in (m.data.get("pages") or {}).items():
         if not isinstance(e, dict):
             continue
-        if e.get("parsed_sha256") and e.get("parsed_sha256") == e.get("sha256"):
+        if not (e.get("parsed_sha256") and e.get("parsed_sha256") == e.get("sha256")):
+            out.add(name)
             continue
+        ie = idx.get(name) or {}
+        sha = e.get("sha256")
+        if ie.get("raw_sha") == sha:
+            continue
+        if "raw_sha" not in ie:
+            try:
+                raw_p = config.RAW_DIR / page_filename(name)
+                frag = ie.get("fragment") or ""
+                frag_p = config.PARSED_JA_DIR / frag if frag else None
+                if (raw_p.exists() and frag_p is not None and frag_p.exists()
+                        and raw_p.stat().st_mtime <= frag_p.stat().st_mtime):
+                    continue
+            except OSError:
+                pass
         out.add(name)
     return out
 

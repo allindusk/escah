@@ -5050,6 +5050,85 @@ def _render_mirror_block_links(raw_text: str, final_text: str, spans) -> str:
     return "".join(pieces)
 
 
+def _fallback_block_links_html(text: str, src_links, locale: str) -> str:
+    """块级回退（无批注的 links_zh）时补回链接。
+
+    一些页面/新增块还没有逐句镜像的 links_zh；若直接整块替换成纯文本就会把
+    链接静默吃掉（bedroom-scenes 的 bugbugCG 外链因此全部失效）。这里按链接
+    显示名在译文里原位包 <a>/char-ref，译文已改写找不到时句末追加【显示名】。
+    """
+    occupied: "list[tuple[int, int, str]]" = []
+    tail: "list[str]" = []
+    for href, ja_text, is_char, _ph in src_links:
+        href = str(href or "")
+        ja_text = str(ja_text or "")
+        disp = _disp_name(ja_text, href, bool(is_char), locale)
+        if not disp:
+            continue
+        hit = None
+        cands = []
+        for c in (disp, _correct_text(disp), _strip_comment_sig(disp)):
+            if c and c not in cands:
+                cands.append(c)
+        for cand in cands:
+            pos = 0
+            while True:
+                i = text.find(cand, pos)
+                if i < 0:
+                    break
+                e = i + len(cand)
+                if all(e <= a or i >= b for a, b, _h in occupied):
+                    hit = (i, e, cand)
+                    break
+                pos = i + 1
+            if hit:
+                break
+        if hit:
+            i, e, label_raw = hit
+            label = _html.escape(label_raw, quote=False)
+            if is_char:
+                anchor = (
+                    f'<span class="char-ref" data-char="'
+                    f'{_html.escape(ja_text, quote=True)}">{label}</span>'
+                )
+            else:
+                href2, target = _normalize_link_href(href)
+                anchor = (
+                    f'<a href="{_html.escape(href2, quote=True)}"{target}'
+                    f' class="escah-ilink">{label}</a>'
+                )
+            occupied.append((i, e, anchor))
+        else:
+            label = _html.escape(disp, quote=False)
+            if is_char:
+                anchor = (
+                    f'<span class="char-ref" data-char="'
+                    f'{_html.escape(ja_text, quote=True)}">【{label}】</span>'
+                )
+            else:
+                href2, target = _normalize_link_href(href)
+                anchor = (
+                    f'<a href="{_html.escape(href2, quote=True)}"{target}'
+                    f' class="escah-ilink">【{label}】</a>'
+                )
+            tail.append(anchor)
+    if not occupied and not tail:
+        return _html.escape(text, quote=False)
+    parts = []
+    pos = 0
+    for i, e, anchor in sorted(occupied, key=lambda x: (x[0], x[1])):
+        if i < pos:
+            continue
+        if i > pos:
+            parts.append(_html.escape(text[pos:i], quote=False))
+        parts.append(anchor)
+        pos = e
+    if pos < len(text):
+        parts.append(_html.escape(text[pos:], quote=False))
+    parts.extend(tail)
+    return "".join(parts)
+
+
 def render_locale(slug: str, locale: str, *, fill_embeds: bool = True) -> str | None:
     """模板 → 最终 HTML。节点级查表替换；zh 局部缺译时块级整句回退。
 
@@ -5498,13 +5577,19 @@ def render_locale(slug: str, locale: str, *, fill_embeds: bool = True) -> str | 
                 # 评论发送签名（-- [ID]YYYY-MM-DD(周X)HH:MM:SS）兜底剥离。
                 blk_zh = _strip_comment_sig(blk_zh)
                 spans = blk.get("links_zh")
-                if not spans:
-                    _set_block_html(el, blk_zh, fmt_runs, blk_zh)
+                if spans:
+                    # 逐句镜像超链接：按 links_zh 在中文译文的对应原词位置原位生成
+                    # <a>/char-ref。
+                    mirrored = _render_mirror_block_links(blk_zh_raw, blk_zh, spans)
+                    _set_block_html(el, mirrored, fmt_runs, blk_zh)
                     continue
-                # 逐句镜像超链接：按 links_zh 在中文译文的对应原词位置原位生成
-                # <a>/char-ref；旧「句中删壳 + 句尾【】/子串猜词」方案已废弃。
-                mirrored = _render_mirror_block_links(blk_zh_raw, blk_zh, spans)
-                _set_block_html(el, mirrored, fmt_runs, blk_zh)
+                if src_links:
+                    # 尚无 links_zh 的块：回退按显示名原位补回链接，绝不静默丢链接。
+                    fallback_html = _fallback_block_links_html(blk_zh, src_links, locale)
+                    _set_block_html(el, fallback_html, fmt_runs, blk_zh)
+                    continue
+                _set_block_html(el, blk_zh, fmt_runs, blk_zh)
+                continue
             tpl = lxml_html.tostring(frag, method="html", encoding="unicode")
             if tpl.startswith("<div>") and tpl.rstrip().endswith("</div>"):
                 tpl = tpl[len("<div>"):-len("</div>")]

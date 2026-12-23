@@ -1055,6 +1055,14 @@ def sync_site() -> None:
                     retain_leaks += sum(
                         1 for c in row if not c.get("h") and c.get("zh")
                     )
+    # 清掉 public/data/char 里已不再生成的旧 JSON（如支援者/NPC），避免残留文件继续被部署
+    expected_char_files = {f.name for f in config.PARSED_CHAR_DIR.glob("*.json")}
+    for old in char_out.glob("*.json"):
+        if old.name not in expected_char_files:
+            try:
+                old.unlink()
+            except OSError:
+                pass
     if retain_leaks:
         log.warning(
             "保留日文规则自检：%d 个值格仍带中文（应保留日文原名），详见 tools/check_retain_ja.py",
@@ -1277,7 +1285,7 @@ def _home_md(locale: str, stats: dict) -> str:
 - 本站对比原站点增加了鼠标移动到角色名字或头像时浮窗展示属性的功能，更方便查看角色信息。
 
 ::: tip 更新节奏
-本站是**个人业余爱好**作品：非官方、非商业，由个人借助 AI 搭建与翻译，只在有空时打理，因此**随缘更新**——原站改版、新角色实装，或者手头有空时才同步内容、修翻译，没有固定频率，也不保证时效。想第一时间看到最新数据，请直接前往原站。
+本站是个人业余爱好作品：非官方、非商业，由个人借助 AI 搭建与翻译。平时利用空闲时间维护，更新随缘：原站改版、新角色实装或手头有空时，才会同步内容、修正翻译，没有固定频率，也不保证及时跟进。想第一时间看到最新数据，可以关注原站。
 :::
 
 """

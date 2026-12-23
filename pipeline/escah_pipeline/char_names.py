@@ -61,13 +61,32 @@ def build_table() -> "dict | None":
     out: "dict[str, str]" = {}
     rows: "list[tuple[str, str, str, str]]" = []
     missing: "list[tuple[str, str, str]]" = []
+    sources: "list[tuple[str, str]]" = []
+    seen: "set[str]" = set()
     for p in sorted(CHAR_DIR.glob("*.json")):
         try:
             d = json.loads(p.read_text(encoding="utf-8"))
         except Exception:  # noqa: BLE001 单个坏文件不该阻断生成
             continue
         ja = d.get("name") or p.stem
-        cur = d.get("name_zh") or ""
+        sources.append((ja, d.get("name_zh") or ""))
+        seen.add(ja)
+    # 角色浮窗 JSON 只给 SSR/SR/R 生成；支援者/NPC 等不生成 JSON，但仍要进
+    # 专名替换表（页面标题/正文里的译名用），所以从注册表把剩余角色名补进来，
+    # 再走同一套 base/prefix/suffix 拼名逻辑。
+    try:
+        from .registry import load_registry
+
+        for e in load_registry():
+            if e.get("category") != "character-detail":
+                continue
+            ja = e.get("name") or ""
+            if ja and ja not in seen:
+                sources.append((ja, ""))
+                seen.add(ja)
+    except Exception:  # noqa: BLE001 注册表不可用时退回只读已有 JSON
+        pass
+    for ja, cur in sources:
         if ja in alias:
             out[ja] = alias[ja]
             rows.append((ja, "", alias[ja], "alias"))

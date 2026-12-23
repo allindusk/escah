@@ -715,8 +715,26 @@ def parse_all(pages: list[str] | None = None, force: bool = False,
         m = manifest.page(name)
         frag_rel, _ = _parsed_paths(e)
         frag_path = config.PARSED_JA_DIR / frag_rel
+        raw_sha = (m or {}).get("sha256")
+        ie = index.get(name) or {}
+        up_to_date = False
         if (frag_path.exists() and not force and name not in relink
                 and m and m.get("parsed_sha256") == m.get("sha256")):
+            if "raw_sha" in ie:
+                # 本地片段指纹必须与当前 raw 一致：manifest 的 parsed_sha256 会随
+                # 另一台机器/CI 的提交来到本机，不能单独作为「本机已解析」的凭据
+                # （2026-12-23：本机片段停 12-18，parsed_sha256 已被推到 12-23 → 静默跳过）。
+                up_to_date = ie.get("raw_sha") == raw_sha
+            else:
+                # 旧版索引没有 raw_sha：退回片段/raw 的 mtime 比对，通过后补记指纹
+                try:
+                    up_to_date = raw_path.stat().st_mtime <= frag_path.stat().st_mtime
+                except OSError:
+                    up_to_date = False
+                if up_to_date:
+                    ie["raw_sha"] = raw_sha
+                    index[name] = ie
+        if up_to_date:
             skipped += 1
             continue
         targets.append((name, raw_path, e, slug_by_name))
@@ -734,6 +752,8 @@ def parse_all(pages: list[str] | None = None, force: bool = False,
             frag_path.write_text(fragment, encoding="utf-8")
             chunks_path = config.PARSED_JA_DIR / chunks_rel
             chunks_path.write_text(json.dumps(chunks, ensure_ascii=False, indent=1), encoding="utf-8")
+            m = manifest.page(name)
+            index_entry["raw_sha"] = (m or {}).get("sha256")
             index[name] = index_entry
             pending_assets.update(local_pending)
             relink.discard(name)

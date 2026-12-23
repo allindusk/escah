@@ -16,12 +16,46 @@ from .logutil import get_logger
 from .parser_puki import needs_translation, safe_id
 from .registry import extract_characters, load_registry
 from . import char_names, i18n
-from .retain import is_retain_label
+from .retain import is_retain_label, normalize_label
 from .snapshot import page_filename
 
 log = get_logger()
 
 SECTION_KEYS = ("プロフィール", "入手方法", "基本ステータス", "詳細ステータス", "必殺技", "固有効果")
+# 只有正式卡（SSR/SR/R）参与角色浮窗；支援者/NPC 等既不触发浮窗，也不生成 JSON，
+# 避免每次构建白跑提取与回填。
+POPUP_RARITIES = ("SSR", "SR", "R")
+
+# ---------------------------------------------------------------------------
+# 浮窗字段白名单（唯一规则源）
+# 原站 wiki 改版会新增/改名/重排表格单元格。浮窗只接收这里登记过的行标签和列，
+# 未登记的一律不进 JSON —— 这样原站加字段时浮窗格式不会跟着变乱。
+# 匹配前统一归一化（NFKC、去空白、去尾部冒号），带括注的变体按括号前主名匹配，
+# 例如「CV（声優）」「フレーバーテキスト(サポーター【正月ver】)」。
+# ---------------------------------------------------------------------------
+PROFILE_FIELDS: tuple[str, ...] = (
+    "名前", "本名", "レアリティ", "通常攻撃", "所属勢力", "特殊属性", "CV", "イラスト",
+)
+# 只列浮窗真正要展示的子标题块；SDキャラ 不展示，不进白名单（前端旧过滤仍保留作兜底）
+PROFILE_SUBHEADERS: tuple[str, ...] = ("フレーバーテキスト",)
+BASIC_STATUS_COLUMNS: tuple[str, ...] = (
+    "レベル", "スタミナ", "攻撃力", "防御力", "魔法力", "魔法抵抗力",
+)
+# 詳細ステータス：固定顺序（每行两对：标签+值）。别名只影响匹配/排序，
+# 显示仍保留原标签格文本（如 回避値/回避率）。
+DETAIL_STATUS_FIELDS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("命中力", ("命中力",)),
+    ("回避力", ("回避力", "回避値", "回避率")),
+    ("連撃率", ("連撃率",)),
+    ("反撃率", ("反撃率",)),
+    ("スタン発動率", ("スタン発動率",)),
+    ("スタン抵抗率", ("スタン抵抗率",)),
+    ("移動速度", ("移動速度",)),
+    ("出撃速度", ("出撃速度",)),
+    ("行動速度", ("行動速度",)),
+    ("必殺充填量", ("必殺充填量",)),
+)
+SKILL_COLUMNS: tuple[str, ...] = ("名称", "効果")
 
 # 「值保留日文原名」的行标签名单统一在 retain.py（本文件、i18n.char_fill_all、
 # i18n.render_locale、前端浮窗共用一份），此处不再维护第二份字符串表。
@@ -90,9 +124,186 @@ def _extract_release_dates() -> dict[str, str]:
     return out
 
 
-def _rows_to_cells(trs) -> list[list[dict]]:
-    """把 <tr> 序列转成浮窗行结构；遇到下一个信息区表头即停止。"""
-    out_rows: list[list[dict]] = []
+def _label_base(text: str) -> str:
+    """白名单匹配用：归一化后去掉末尾括注。"""
+    s = normalize_label(text)
+    i = s.find("(")
+    return s[:i] if i >= 0 else s
+
+
+def _cell_to_dict(c, row_keep_ja: bool) -> dict | None:
+    """单个 th/td → 浮窗单元格；纯图片格（立绘）返回 None。"""
+    text = _cell_text(c)
+    has_img = c.find("img") is not None
+    if has_img and not text:
+        return None  # 立绘单元格不进入悬浮窗（纯文本要求）
+    is_head = c.name == "th"
+    cell = {"h": is_head, "t": text}
+    if c.get("colspan"):
+        cell["cs"] = int(c["colspan"])
+    if c.get("rowspan"):
+        cell["rs"] = int(c["rowspan"])
+    if needs_translation(text):
+        cell["tr"] = True
+    # 每个单元格独立求译文，zh 必须在本格重新赋值：此前它只在
+    # 「非保留行」分支里被赋值，保留行（本名/CV/插画）会直接沿用上一格
+    # 的中文，导致「特殊属性=情人节」串到 CV 标签上（全站 100+ 角色）。
+    # 保留行只锁「值」不锁「标签」：标签仍按词表译（CV→声优），
+    # 标签格额外走站点术语兜底（フレーバーテキスト 等）。
+    zh: "str | None" = None
+    if is_head:
+        zh = i18n.char_label_zh(text)
+    elif not row_keep_ja:
+        zh = i18n.char_cell_zh(text)
+    if zh:
+        cell["zh"] = zh
+    return cell
+
+
+def _filter_profile_rows(rows: list[list[dict]]) -> list[list[dict]]:
+    """プロフィール：只保留白名单字段行（标签+1 个值格）及其子标题块。"""
+    fields = {_label_base(x) for x in PROFILE_FIELDS}
+    subs = {_label_base(x) for x in PROFILE_SUBHEADERS}
+    out: list[list[dict]] = []
+    sub_pending = False
+    for row in rows:
+        hi = next((i for i, c in enumerate(row) if c.get("h")), None)
+        if hi is None:
+            if sub_pending and len(row) == 1 and not row[0].get("h"):
+                out.append(row)
+            sub_pending = False
+            continue
+        label = _label_base(row[hi].get("t", ""))
+        tail = row[hi:]
+        sub_pending = False
+        if label in fields:
+            # 固定 2 格：标签 + 1 个值格。标签前面的非白名单格（如原站把
+            # 立绘/附件报错格塞到行首）和后面多出的格都不进入浮窗。
+            if len(tail) >= 2 and not tail[1].get("h"):
+                out.append(tail[:2])
+        elif label in subs and len(tail) == 1:
+            out.append(tail)
+            sub_pending = True
+    return out
+
+
+def _filter_howto_rows(rows: list[list[dict]]) -> list[list[dict]]:
+    """入手方法：只认第一条单格正文（原站改版新增的行/列不进入浮窗）。"""
+    for row in rows:
+        if len(row) == 1 and not row[0].get("h"):
+            return [row]
+    return []
+
+
+def _filter_basic_rows(rows: list[list[dict]]) -> list[list[dict]]:
+    """基本ステータス：按表头白名单取列，列顺序固定；新增列/非法行丢弃。"""
+    header_idx = next((i for i, r in enumerate(rows) if any(c.get("h") for c in r)), None)
+    if header_idx is None:
+        return []
+    header = rows[header_idx]
+    by_label: dict[str, int] = {}
+    for i, c in enumerate(header):
+        if not c.get("h"):
+            continue
+        lab = _label_base(c.get("t", ""))
+        if lab and lab not in by_label:
+            by_label[lab] = i
+    cols = [
+        (_label_base(name), by_label[_label_base(name)])
+        for name in BASIC_STATUS_COLUMNS
+        if _label_base(name) in by_label
+    ]
+    if not cols:
+        return []
+    level_src = next((src for name, src in cols if name == "レベル"), None)
+    out = [[header[src] for _name, src in cols]]
+    for r in rows[header_idx + 1:]:
+        if any(c.get("h") for c in r):
+            continue
+        if len(r) <= max(src for _name, src in cols):
+            continue
+        if level_src is not None and not re.match(r"^\s*\d", r[level_src].get("t", "")):
+            continue
+        out.append([r[src] for _name, src in cols])
+    return out
+
+
+def _filter_detail_rows(rows: list[list[dict]]) -> list[list[dict]]:
+    """詳細ステータス：白名单字段按固定顺序输出，每行两组「标签+值」。"""
+    alias_to_canon: dict[str, str] = {}
+    for canon, aliases in DETAIL_STATUS_FIELDS:
+        for a in aliases:
+            alias_to_canon[_label_base(a)] = canon
+    found: dict[str, list[dict]] = {}
+    for r in rows:
+        i = 0
+        while i < len(r):
+            c = r[i]
+            canon = alias_to_canon.get(_label_base(c.get("t", ""))) if c.get("h") else None
+            if canon and i + 1 < len(r) and not r[i + 1].get("h"):
+                if canon not in found:
+                    found[canon] = [c, r[i + 1]]
+                i += 2
+                continue
+            i += 1
+    ordered = [found[canon] for canon, _aliases in DETAIL_STATUS_FIELDS if canon in found]
+    out: list[list[dict]] = []
+    for i in range(0, len(ordered), 2):
+        row: list[dict] = []
+        for pair in ordered[i:i + 2]:
+            row.extend(pair)
+        out.append(row)
+    return out
+
+
+def _filter_skill_rows(rows: list[list[dict]]) -> list[list[dict]]:
+    """必殺技 / 固有効果：按表头定位「名称/効果」两列并固定顺序，多余列丢弃。"""
+    wanted = {_label_base(x): pos for pos, x in enumerate(SKILL_COLUMNS)}
+    header_idx = next(
+        (i for i, r in enumerate(rows) if len(r) >= 2 and all(c.get("h") for c in r)),
+        None,
+    )
+    if header_idx is None:
+        return []
+    header = rows[header_idx]
+    by_pos: dict[int, int] = {}
+    for i, c in enumerate(header):
+        pos = wanted.get(_label_base(c.get("t", "")))
+        if pos is not None and pos not in by_pos:
+            by_pos[pos] = i
+    if len(by_pos) < len(SKILL_COLUMNS):
+        return []
+    idxs = [by_pos[pos] for pos in range(len(SKILL_COLUMNS))]
+    out = [[header[i] for i in idxs]]
+    for r in rows[header_idx + 1:]:
+        if any(c.get("h") for c in r):
+            continue
+        if len(r) <= max(idxs):
+            continue
+        out.append([r[i] for i in idxs])
+    return out
+
+
+def _filter_section_rows(section_key: str, rows: list[list[dict]]) -> list[list[dict]]:
+    if section_key == "プロフィール":
+        return _filter_profile_rows(rows)
+    if section_key == "入手方法":
+        return _filter_howto_rows(rows)
+    if section_key == "基本ステータス":
+        return _filter_basic_rows(rows)
+    if section_key == "詳細ステータス":
+        return _filter_detail_rows(rows)
+    if section_key in ("必殺技", "固有効果"):
+        return _filter_skill_rows(rows)
+    return []
+
+
+def _rows_to_cells(trs, section_key: str) -> list[list[dict]]:
+    """把 <tr> 序列转成浮窗行结构；遇到下一个信息区表头即停止。
+
+    转成通用单元格后按 `section_key` 的字段白名单过滤，未知行/列不会进入浮窗。
+    """
+    raw_rows: list[list[dict]] = []
     for r in trs:
         # 遇到下一个信息区表头则结束
         r_ths = r.find_all("th", recursive=False)
@@ -108,34 +319,12 @@ def _rows_to_cells(trs) -> list[list[dict]]:
         row_keep_ja = is_retain_label(row_label)
         cells: list[dict] = []
         for c in r.find_all(["th", "td"], recursive=False):
-            text = _cell_text(c)
-            has_img = c.find("img") is not None
-            if has_img and not text:
-                continue  # 立绘单元格不进入悬浮窗（纯文本要求）
-            is_head = c.name == "th"
-            cell = {"h": is_head, "t": text}
-            if c.get("colspan"):
-                cell["cs"] = int(c["colspan"])
-            if c.get("rowspan"):
-                cell["rs"] = int(c["rowspan"])
-            if needs_translation(text):
-                cell["tr"] = True
-            # 每个单元格独立求译文，zh 必须在本格重新赋值：此前它只在
-            # 「非保留行」分支里被赋值，保留行（本名/CV/插画）会直接沿用上一格
-            # 的中文，导致「特殊属性=情人节」串到 CV 标签上（全站 100+ 角色）。
-            # 保留行只锁「值」不锁「标签」：标签仍按词表译（CV→声优），
-            # 标签格额外走站点术语兜底（フレーバーテキスト 等）。
-            zh: "str | None" = None
-            if is_head:
-                zh = i18n.char_label_zh(text)
-            elif not row_keep_ja:
-                zh = i18n.char_cell_zh(text)
-            if zh:
-                cell["zh"] = zh
-            cells.append(cell)
+            cell = _cell_to_dict(c, row_keep_ja)
+            if cell is not None:
+                cells.append(cell)
         if cells:
-            out_rows.append(cells)
-    return out_rows
+            raw_rows.append(cells)
+    return _filter_section_rows(section_key, raw_rows)
 
 
 def _section_table(body, key: str):
@@ -169,7 +358,7 @@ def _recover_titleless_effect(body, sections: dict) -> None:
             return
         # 这张表自己就以「名称 / 効果」为表头行，整表转行（与其他角色的固有效果
         # 分段结构一致：表头行 + 数据行）。
-        rows = _rows_to_cells(trs)
+        rows = _rows_to_cells(trs, "固有効果")
         if rows:
             sections["固有効果"] = {"label": "固有効果", "rows": rows}
         return
@@ -208,7 +397,7 @@ def extract_character(name: str, raw_html: str) -> dict | None:
         # 「名前」直接开头的表：th 所在行本身就是数据首行（名前/本名/…），需包含；
         # 常规表：th=プロフィール 是标题行，数据从下一行开始。
         first_is_data = key == "プロフィール" and th_text == "名前"
-        out_rows = _rows_to_cells(rows[start + (0 if first_is_data else 1):])
+        out_rows = _rows_to_cells(rows[start + (0 if first_is_data else 1):], key)
         sections[key] = {"label": ("プロフィール" if key == "プロフィール" and th_text != "プロフィール" else th.get_text(strip=True)), "rows": out_rows}
 
     _recover_titleless_effect(body, sections)
@@ -276,13 +465,33 @@ def extract_all_characters(force: bool = False) -> None:
     # 「characters.yaml 加了新角色、生成表没跟上、浮窗只剩日文名」（2026-12-05 聖夜ヴィアール）。
     if char_names.regenerate():
         i18n.reload_name_glossary()
-    entries = [e for e in load_registry() if e.get("category") == "character-detail"]
+    entries = [
+        e for e in load_registry()
+        if e.get("category") == "character-detail" and e.get("rarity") in POPUP_RARITIES
+    ]
+    # 清理非浮窗角色（支援者/NPC 等）的历史 JSON：既不触发浮窗也不应继续留在产物里
+    keep_files = {f"{safe_id(e['name'])}.json" for e in entries}
+    removed = 0
+    for p in config.PARSED_CHAR_DIR.glob("*.json"):
+        if p.name not in keep_files:
+            try:
+                p.unlink()
+                removed += 1
+            except OSError as err:
+                log.warning("清理旧角色数据失败 %s：%s", p.name, err)
+    if removed:
+        log.info("清理非浮窗角色数据：%d 个（仅保留 %s）", removed, "/".join(POPUP_RARITIES))
     charlist_raw = config.RAW_DIR / page_filename(config.CHARLIST_PAGE)
     # 增量依赖：这些文件比输出新时，对应角色必须重解析
     # （一览页快照 → icon/実装日；names.yaml / characters_generated.yaml → name_zh 译名）
     deps: "list[Path]" = []
     if charlist_raw.exists():
         deps.append(charlist_raw)
+    # 実装日来自解析后的 ja/characters.html（不是 raw 大表），它更新时也要刷新元信息，
+    # 否则只重解析了页面却没同步到角色 JSON（2026-12-23 新 SSR 实装日为空即此因）。
+    charlist_ja = config.PARSED_JA_DIR / "characters.html"
+    if charlist_ja.exists():
+        deps.append(charlist_ja)
     for yml in ("names.yaml", "characters_generated.yaml"):
         p = config.ROOT / "glossary" / yml
         if p.exists():
