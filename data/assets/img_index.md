@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-12-22T10:08:07+00:00　|　磁盘 3202 张 / 0 MB　|　对照 2878 条（其中 1284 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-23T10:11:31+00:00　|　磁盘 3202 张 / 0 MB　|　对照 2878 条（其中 1284 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -658,7 +658,7 @@
 | img_聖夜ブロクミエル_icon | [c6f50381cead61d7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c6f50381cead61d7.webp) | 0 KB | CV一覧、SSR 等 13 页 |
 | img_聖夜メイファール_icon | [68e57a757ef75474.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/68e57a757ef75474.webp) | 0 KB | CV一覧、SSR 等 13 页 |
 | img_聖夜ヴィアール_icon | [4d4bbe18e3805e7f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4d4bbe18e3805e7f.webp) | 0 KB | CV一覧、SSR 等 8 页 |
-| img_自由枠 | [c8223f595342460e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c8223f595342460e.webp) | 2 KB | レイド、レイド用編成例 |
+| img_自由枠 | [c8223f595342460e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c8223f595342460e.webp) | 0 KB | レイド、レイド用編成例 |
 | img_自由枠2 | [0784fbcabad120fc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0784fbcabad120fc.webp) | 0 KB | イベント86_殲滅戦、レイド 等 3 页 |
 | img_花のチルカ2_icon | [e76ea3ae1039aae9.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e76ea3ae1039aae9.webp) | 0 KB | CV一覧、SSR 等 6 页 |
 | img_花のチルカ_icon | [f5e66528225fecf8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f5e66528225fecf8.webp) | 0 KB | イベント86_殲滅戦、テーブル/全ストーリー実装順 等 4 页 |

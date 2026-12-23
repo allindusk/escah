@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-22T10:08:07+00:00",
+ "generated_at": "2026-12-23T10:11:31+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
   "pending": 2878,
   "on_disk": 3202,
   "mapped": 2878,
   "orphan": 324,
-  "total_bytes": 417372,
+  "total_bytes": 415839,
   "with_page_refs": 1284
  },
  "entries": [
@@ -9919,7 +9919,7 @@
    "file": "c8223f595342460e.webp",
    "name": "img_自由枠",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E887AAE794B1E69EA02E706E67.png",
-   "bytes": 1662,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "レイド",
