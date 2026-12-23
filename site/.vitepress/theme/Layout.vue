@@ -21,6 +21,7 @@ import { initAnimMedia, refreshAnimMedia, playAnimImage } from './animMedia'
 import { initImgNatural, refreshImgNatural } from './imgNatural'
 import { initLangScroll, restoreLangScroll } from './langScroll'
 import { initOverlayScrollbars, refreshOverlayScrollbars } from './overlayScrollbar'
+import { isAvatarLazyPending } from './lazyAvatars'
 
 const { Layout } = DefaultTheme
 const { t } = useI18n()
@@ -71,6 +72,8 @@ function onDocClick(e: MouseEvent) {
   // 也要能点开动图/灯箱。
   const img = (e.target as HTMLElement).closest?.('.mirror-content img, .escah-tbl-fs img') as HTMLImageElement | null
   if (!img) return
+  // 受控懒加载占位中的头像（尚未排队完成）：不打开 1×1 占位图灯箱
+  if (isAvatarLazyPending(img)) return
   // 角色头像由 MirrorContent 的点击固定逻辑接管（pin 浮窗），不能也触发灯箱放大，
   // 否则会同时弹出浮窗 + 放大头像 + 玻璃遮罩。头像 img 自身通常不带 data-char，
   // 而是包在带 data-char 的 span/祖先元素内，故用 closest 向上查找。

@@ -956,7 +956,7 @@ function shouldShrink(pageSlug?: string): boolean {
 
 /**
  * 列宽按“数据区最长内容”的像素宽为准（忽略表头）：
- * 用脱离表格布局的临时 <span> 测每格内容真实宽，取列最大值 → 写进 <col> 的 width。
+ * 用 canvas.measureText 按单元格字体量每段文字（按 <br> 取最长行）的宽度，取列最大值 → 写进 <col> 的 width。
  * 表头不参与测量、在 CSS 里 break-all 强制换行，因此列宽完全由数据决定，
  * 长中文表头（如“行动速度”）在窄数据列里自动换行。
  *
@@ -984,6 +984,87 @@ function normHeaderLabel(raw: string): string {
   let out = segs[0]
   for (let i = 1; i < segs.length; i++) out += (isCjk(segs[i - 1]) && isCjk(segs[i]) ? '' : ' ') + segs[i]
   return out.replace(/\*+/g, '').replace(/[\s\u3000]+/g, ' ').trim()
+}
+
+// 列宽测量缓存（每次 enhanceTables 开头清空）：同一页多张表里大量单元格内容相同
+// （属性/类型/简写等），按「度量字体 + innerHTML」去重，只给唯一内容建 span 布局。
+let colMeasureCache = new Map<string, Map<string, number>>()
+
+// 列宽用 Canvas measureText 直接量文字（不碰 DOM 布局）：
+// 角色一览刚挂载时主文档还是脏的，旧方案把每格 innerHTML 塞进隐藏测量盒再读几何，
+// 等于强制浏览器立刻对 1 万格巨型表做样式计算 + 布局（单次 150~400ms，且每张表、
+// 每个第三方 onMounted 读几何都会再触发一次，累计 1.3s+，刚进页面拖滚动条就「卡住」）。
+// 实测单元格内只有 a/span(仅颜色)/br，且旧测量盒挂在 body（不在 .mirror-content 内），
+// 链接/标签样式并不参与宽度；用 canvas 按真实单元格字体量每行文字宽再取最大值，
+// 与旧 DOM 测量在全部 1058 个唯一内容上误差 < 0.02px，且不进布局管线、0 重排。
+interface CanvasMeasurer {
+  ctx: CanvasRenderingContext2D
+  font: string
+}
+let canvasMeasurer: CanvasMeasurer | null = null
+function getCanvasMeasurer(): CanvasMeasurer {
+  if (canvasMeasurer) return canvasMeasurer
+  // 从最终生效的 CSS 规则里取正文字体/字号（后出现的覆盖先出现的，与层叠一致），
+  // 读 CSSOM 不触发样式计算与布局；取不到再退回站点默认字体栈。
+  let family = ''
+  let size = ''
+  for (const sheet of Array.from(document.styleSheets)) {
+    let rules: CSSRuleList
+    try {
+      rules = (sheet as CSSStyleSheet).cssRules
+    } catch {
+      continue
+    }
+    for (let i = 0; i < rules.length; i++) {
+      const rule = rules[i] as CSSStyleRule
+      if (!rule.style) continue
+      const fam = rule.style.getPropertyValue('--vp-font-family-base')
+      if (fam) family = fam.replace(/\s+/g, ' ').trim()
+      if (rule.selectorText === '.mirror-content') {
+        const fs = rule.style.getPropertyValue('font-size')
+        if (fs) size = fs.trim()
+      }
+    }
+  }
+  const font =
+    `400 ${size || '14px'} ` +
+    (family || '"Noto Sans", -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif')
+  const canvas = document.createElement('canvas')
+  const ctx = canvas.getContext('2d') as CanvasRenderingContext2D
+  ctx.font = font
+  canvasMeasurer = { ctx, font }
+  return canvasMeasurer
+}
+
+/** 模拟 CSS `white-space: nowrap` 的空白折叠（普通空格/Tab/换行合并为一个、行首尾去掉） */
+function normMeasureLine(s: string): string {
+  return s.replace(/[ \t\n\r\f]+/g, ' ').replace(/^ +| +$/g, '')
+}
+
+/** 量节点内文字的最大行宽：<br> 强制换行，其余元素按 inline 文本累加（忽略图片） */
+function measureNodeLines(root: Node, ctx: CanvasRenderingContext2D): number {
+  const lines: string[] = ['']
+  const walk = (n: Node) => {
+    if (n.nodeType === 3) {
+      lines[lines.length - 1] += (n as Text).nodeValue || ''
+      return
+    }
+    if (n.nodeType !== 1) return
+    const el = n as HTMLElement
+    if (el.tagName === 'BR') {
+      lines.push('')
+      return
+    }
+    if (el.tagName === 'IMG') return
+    for (let c = el.firstChild; c; c = c.nextSibling) walk(c)
+  }
+  for (let c = root.firstChild; c; c = c.nextSibling) walk(c)
+  let max = 0
+  for (const line of lines) {
+    const w = ctx.measureText(normMeasureLine(line)).width
+    if (w > max) max = w
+  }
+  return max
 }
 
 function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
@@ -1053,67 +1134,42 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
     }
   }
 
-  // ===== 列宽测量（2026-10-18 重写）=====
-  // 旧实现：逐格把 cell.innerHTML 拷进同一个临时 span，每格读一次
-  // getBoundingClientRect()。每次 innerHTML 赋值都会让文档样式/布局失效，紧接着的
-  // 读操作就触发一次「整页强制重排」—— 角色一览（432 行 × 6 列 ≈ 2600 格）实测
-  // 单次长任务 2.4s（4× CPU 节流下 9.6s），是全站最重的阻塞源。
-  //
-  // 新实现：把所有待测单元格的 innerHTML **一次性**拼进同一个隐藏容器（每格一个
-  // nowrap inline-block 的 span），DOM 只解析/失效一次，然后连续读 N 个宽度（读操作
-  // 彼此不触发重排）。测量结果与旧实现逐格量取的语义完全一致（同样的字体、同样的
-  // nowrap、同样的单元格内联结构），只是把 2600 次重排压成 1 次。
-  //
-  // 为什么不直接读真实表格的列宽（更省事）：表格是 auto 布局 + max-content 时列宽
-  // 还受**表头**与 min-width:100% 拉伸影响，实测名称列会被表头/撑开的分配算成 481px
-  // （正确值 193px）、备注列 290px→103px，列宽整体错乱，故不可用。
-  const sampleCell0 = rows[0]?.children[0] as HTMLElement | undefined
-  const cs0 = sampleCell0 ? getComputedStyle(sampleCell0) : null
-  const measureFont =
-    `font-size:${cs0 ? cs0.fontSize : '13px'};font-family:${cs0 ? cs0.fontFamily : 'inherit'};`
-  const parts: string[] = []
-  const partCols: number[] = []
+  // ===== 列宽测量（Canvas 文字测宽，2026-12-24）=====
+  // 单元格内容只有文字 / a / span(仅颜色) / br，宽度即「最长一行文字的 advance 宽」。
+  // 用 canvas.measureText 按表格真实字体量每行（<br> 断行、空白按 nowrap 规则折叠），
+  // 完全不读主文档几何 → 不触发样式计算/布局，也不再把 1 万格页面反复重排。
+  // 内容去重（去掉 href 等不影响宽度的属性后唯一内容约 1000 个）并按字体缓存跨表共享。
+  const measurer = getCanvasMeasurer()
+  const measureFont = measurer.font
+  const measureHtml = (html: string) =>
+    html.replace(/\s(?:href|src|alt|title)="[^"]*"/g, '')
+  let fontCache = colMeasureCache.get(measureFont)
+  if (!fontCache) {
+    fontCache = new Map()
+    colMeasureCache.set(measureFont, fontCache)
+  }
+  const cellRefs: { html: string; col: number; cell: HTMLElement }[] = []
   for (const r of rows) {
     for (let c = 0; c < ncols; c++) {
       const cell = r.children[c] as HTMLElement | undefined
       if (!cell || isImgCol[c]) continue
-      // 克隆单元格内部 HTML（保留 <a>/<br> 等结构），测真实内容宽
-      parts.push(`<span style="display:inline-block;white-space:nowrap">${cell.innerHTML}</span>`)
-      partCols.push(c)
+      cellRefs.push({ html: measureHtml(cell.innerHTML), col: c, cell })
     }
   }
-  if (parts.length) {
-    const box = document.createElement('div')
-    box.style.cssText = `position:absolute;left:-99999px;top:0;visibility:hidden;${measureFont}`
-    box.innerHTML = parts.join('')
-    document.body.appendChild(box)
-    const spans = box.children
-    // 结构异常（单元格 HTML 里有未闭合标签把相邻 span 吞掉）时退回逐格测量，保证正确性
-    if (spans.length === parts.length) {
-      for (let i = 0; i < partCols.length; i++) {
-        const w = (spans[i] as HTMLElement).getBoundingClientRect().width + CELL_PAD
-        if (w > maxPx[partCols[i]]) maxPx[partCols[i]] = w
-      }
-    } else {
-      const single = document.createElement('span')
-      single.style.cssText = `position:absolute;left:-99999px;top:0;visibility:hidden;white-space:nowrap;display:inline-block;${measureFont}`
-      document.body.appendChild(single)
-      for (const r of rows) {
-        for (let c = 0; c < ncols; c++) {
-          const cell = r.children[c] as HTMLElement | undefined
-          if (!cell || isImgCol[c]) continue
-          single.innerHTML = cell.innerHTML
-          const w = single.getBoundingClientRect().width + CELL_PAD
-          if (w > maxPx[c]) maxPx[c] = w
-        }
-      }
-      document.body.removeChild(single)
-    }
-    document.body.removeChild(box)
+  const measured = new Set<string>()
+  for (const ref of cellRefs) {
+    if (fontCache.has(ref.html) || measured.has(ref.html)) continue
+    measured.add(ref.html)
+    fontCache.set(ref.html, measureNodeLines(ref.cell, measurer.ctx))
+  }
+  for (const ref of cellRefs) {
+    const w = (fontCache.get(ref.html) ?? 0) + CELL_PAD
+    if (w > maxPx[ref.col]) maxPx[ref.col] = w
   }
   // 筛选行（thead 内 .escah-tbl-filter-row，enhanceTable 先于 shrink 创建）：
-  // 把每列筛选按钮的真实宽纳入列宽下限，保证图标按钮不被压窄；
-  // 筛选行单元格 padding 是 2px 4px，只需加左右内边距+边框（10px），不能用数据格的 CELL_PAD(20)。
+  // 把每列筛选按钮的宽纳入列宽下限，保证图标按钮不被压窄；按钮是 min-width:26px
+  // （box-sizing:border-box），筛选行单元格左右内边距+边框 10px，合计 36px（常量，不读几何）。
+  const FILTER_BTN_W = 26
   const filterRow = table.querySelector('.escah-tbl-filter-row') as HTMLElement | null
   if (filterRow) {
     for (let c = 0; c < ncols; c++) {
@@ -1121,7 +1177,7 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
       if (!cell) continue
       const btn = cell.querySelector('.escah-filter-btn') as HTMLElement | null
       if (!btn) continue
-      const w = btn.getBoundingClientRect().width + 10
+      const w = FILTER_BTN_W + 10
       if (w > maxPx[c]) maxPx[c] = w
     }
   }
@@ -1154,31 +1210,22 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
         col += colspan
       }
     })
-    // 一次性测量所有表头文字的单行宽（同样只触发一次布局）
-    const hbox = document.createElement('div')
-    hbox.style.cssText = `position:absolute;left:-99999px;top:0;visibility:hidden;${measureFont}`
-    hbox.innerHTML = headCells
-      .map(({ cell }) => {
-        // 每行 2 字的表头要保留 <br>：inline-block + nowrap 下量到的是「最宽一行」的宽度
-        const content = cell.classList.contains('escah-th-pair')
-          ? cell.innerHTML
-          : (cell.textContent || '')
-        return `<span style="display:inline-block;white-space:nowrap">${content}</span>`
-      })
-      .join('')
-    document.body.appendChild(hbox)
-    const hspans = hbox.children
-    if (hspans.length === headCells.length) {
-      for (let i = 0; i < headCells.length; i++) {
-        const { cell, col } = headCells[i]
-        // 表头完整文字存进 title：列宽不够被省略号截断时，悬停/长按仍能看到全称
-        const label = (cell.textContent || '').trim()
-        if (label && !cell.title) cell.title = label
-        const w = (hspans[i] as HTMLElement).getBoundingClientRect().width + CELL_PAD
-        if (w > maxPx[col]) maxPx[col] = w
+    const probe = document.createElement('div')
+    for (const { cell, col } of headCells) {
+      // 表头完整文字存进 title：列宽不够被省略号截断时，悬停/长按仍能看到全称
+      const label = (cell.textContent || '').trim()
+      if (label && !cell.title) cell.title = label
+      // 每行 2 字的表头保留 <br>：量到的是「最宽一行」的宽度；其余表头是单行纯文本
+      let raw = 0
+      if (cell.classList.contains('escah-th-pair')) {
+        probe.innerHTML = cell.innerHTML
+        raw = measureNodeLines(probe, measurer.ctx)
+      } else {
+        raw = measurer.ctx.measureText(normMeasureLine(cell.textContent || '')).width
       }
+      const w = raw + CELL_PAD
+      if (w > maxPx[col]) maxPx[col] = w
     }
-    document.body.removeChild(hbox)
   }
 
   const colgroup = document.createElement('colgroup')
@@ -1209,13 +1256,18 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
 /** 测量表头高度（不含筛选行），供筛选行吸顶时偏移，避免与表头重叠。
  *  用精确值（不向上取整）：ceil 会让筛选行 top 比表头实际高度多出最多 1px，
  *  高 DPR 手机上那 1px 是可见的透底细缝（2026-12-18 手机实测）。 */
-function measureHeadHeight(table: HTMLTableElement): void {
+function measureHeadHeightValue(table: HTMLTableElement): number {
   const headerRows = headerRowsOf(table)
   let h = 0
   for (const r of headerRows) {
     if (r.classList.contains('escah-tbl-filter-row')) continue
     h += r.getBoundingClientRect().height
   }
+  return h
+}
+
+function measureHeadHeight(table: HTMLTableElement): void {
+  const h = measureHeadHeightValue(table)
   if (h > 0) table.style.setProperty('--escah-thead-h', h.toFixed(2) + 'px')
 }
 
@@ -1226,10 +1278,33 @@ function measureHeadHeight(table: HTMLTableElement): void {
 const pendingHeadMeasures: HTMLTableElement[] = []
 function flushHeadMeasures(): void {
   const list = pendingHeadMeasures.splice(0)
-  for (const t of list) {
-    measureHeadHeight(t)
-    markFrozenColumns(t)
+  if (!list.length) return
+  // 先纯读：表头高度 + 冻结列决策一次性读完（读操作之间不夹写操作，整页只布局一次）。
+  // 再把写入（CSS 变量 / 冻结类名）推迟到下一帧绘制前的 rAF：
+  //   ① rAF 在首次绘制之前执行，用户看到的仍是最终样式（无闪烁）；
+  //   ② 同一轮挂载里 VitePress 的 useWindowScroll / VPSocialLink 等 onMounted 会读几何，
+  //      若我们刚写完就轮到它们读，每次都会被迫再算一遍整页样式（角色一览实测两次共
+  //      ~420ms）；推迟到它们之后，这些读取命中已算好的布局，写入随首帧一起结算。
+  const heights = list.map(measureHeadHeightValue)
+  const plans = list.map(planFrozenColumns)
+  const apply = () => {
+    for (const t of list) {
+      if (!t.isConnected) continue
+      t.classList.remove('escah-frozen-1', 'escah-frozen-2', 'escah-frozen-second')
+    }
+    list.forEach((t, i) => {
+      if (!t.isConnected) return
+      const h = heights[i]
+      if (h > 0) t.style.setProperty('--escah-thead-h', h.toFixed(2) + 'px')
+    })
+    list.forEach((t, i) => {
+      if (!t.isConnected) return
+      const plan = plans[i]
+      if (plan) applyFrozenPlan(plan)
+    })
   }
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(apply)
+  else apply()
 }
 
 /**
@@ -1254,10 +1329,14 @@ function applyIdentityWidths(table: HTMLTableElement, narrow: boolean): number[]
   const widths: number[] = []
   for (let i = 0; i < 2; i++) {
     const col = cols[i]
-    if (col.dataset.escahW === undefined) col.dataset.escahW = col.style.width || ''
-    if (narrow) col.style.width = MOBILE_IDENT_COLS[i] + 'px'
-    else {
-      col.style.width = col.dataset.escahW
+    if (narrow) {
+      if (col.dataset.escahW === undefined) col.dataset.escahW = col.style.width || ''
+      const target = MOBILE_IDENT_COLS[i] + 'px'
+      // 值没变就别写：写属性会让样式失效，下一张表的宽度读取会被强制重排
+      if (col.style.width !== target) col.style.width = target
+    } else if (col.dataset.escahW !== undefined) {
+      const target = col.dataset.escahW
+      if (col.style.width !== target) col.style.width = target
       delete col.dataset.escahW
     }
     const w = parseFloat(col.style.width)
@@ -1295,23 +1374,31 @@ function tableCols(table: HTMLTableElement): number {
   return n
 }
 
-function markFrozenColumns(table: HTMLTableElement): void {
-  table.classList.remove('escah-frozen-1', 'escah-frozen-2', 'escah-frozen-second')
+interface FrozenPlan {
+  table: HTMLTableElement
+  identNarrow: boolean
+  action: 'none' | 'tooWide' | 'second' | 'first'
+  targetW: number
+}
+
+/** 只读阶段：决定冻结方式与冻结列宽（不写 DOM，所有表可先批读完再统一写）。 */
+function planFrozenColumns(table: HTMLTableElement): FrozenPlan | null {
   const wrap = table.parentElement
-  if (!wrap || !wrap.classList.contains('table-scroll')) return
+  if (!wrap || !wrap.classList.contains('table-scroll')) return null
   // 用户规则（2026-11-26）：**列数 > 10 才冻结列**。
   // 角色详情页的档案表（3 列）、属性表（6 列）这类普通内容表一旦冻结首列，
   // 手机上等于把大半个屏幕钉住，右侧内容被永久遮住 —— 宁可不冻。
-  if (tableCols(table) <= 10) return
-  const overflows = wrap.scrollWidth > wrap.clientWidth + 8
+  if (tableCols(table) <= 10) return null
   const narrow = window.matchMedia('(max-width: 959px)').matches
+  const wrapW = wrap.clientWidth
+  const overflows = wrap.scrollWidth > wrapW + 8
 
   const firstRow = headerRowsOf(table).find((r) => !r.classList.contains('escah-tbl-filter-row'))
-  if (!firstRow) return
+  if (!firstRow) return null
   const ths = Array.from(firstRow.children) as HTMLElement[]
+  if (ths.length < 2) return null
   const c1 = ths[0] ? (ths[0].textContent || '').replace(/\s+/g, '').trim() : ''
   const c2 = ths[1] ? (ths[1].textContent || '').replace(/\s+/g, '').trim() : ''
-  if (ths.length < 2) return
   const nameCol = IDENT_HEAD_RE.test(c2) && !IDENT_HEAD_RE.test(c1) // 第 2 列是「名称/名前」身份列
   // 首列是否「画像/头像」列（角色一览类）：这类表只冻第 1 列头像，不再连名称一起冻结
   // （两列冻结占掉 190px / 309px，横向可用空间太少；名称跟着滚走即可）。
@@ -1321,40 +1408,75 @@ function markFrozenColumns(table: HTMLTableElement): void {
   // 单列冻结目标：优先冻结「名称」列（skills / unique-effects 这类 稀有度|名称|… 的表，
   // 冻第 1 列稀有度没有意义）；首列本身就是名称列或头像是第 1 列时冻第 1 列。全站不再冻两列。
   const freezeSecond = !imgCol && nameCol
+  const isShrink = table.classList.contains('escah-tbl-shrink')
+  const identNarrow = narrow && overflows && isShrink
 
-  // 列宽先恢复/压窄再读（否则读到的是上一个断点的宽度）；角色一览类 shrink 表在手机上仍压窄身份列
-  const identW = applyIdentityWidths(table, narrow && overflows && table.classList.contains('escah-tbl-shrink'))
-  if (!overflows) return // 不横向溢出，不需要冻结
+  // shrink 表列宽直接读 <colgroup> 里已算好的宽度（不开布局）；窄屏时身份列压成固定宽
+  const cols = isShrink
+    ? (Array.from(table.querySelectorAll('colgroup > col')) as HTMLElement[])
+    : []
+  const rawColW = (i: number): number => {
+    const col = cols[i]
+    if (!col) return 0
+    const raw = col.dataset.escahW !== undefined ? col.dataset.escahW : col.style.width
+    return parseFloat(raw) || 0
+  }
+  let targetW = 0
+  if (freezeSecond) {
+    if (identNarrow) targetW = MOBILE_IDENT_COLS[1]
+    else if (rawColW(1)) targetW = rawColW(1)
+  } else if (identNarrow) {
+    targetW = MOBILE_IDENT_COLS[0]
+  } else {
+    targetW = rawColW(0)
+  }
 
-  // 冻结列宽：shrink 表第 1 列以 <col> 为准；冻结第 2 列量真实表头格（无 colgroup）
-  let targetW = freezeSecond ? 0 : identW ? identW[0] : 0
-  if (!targetW) {
+  if (!overflows) {
+    return { table, identNarrow, action: 'none', targetW: 0 } // 仍需恢复可能存在的窄屏压宽
+  }
+  if (!(targetW > 0)) {
     const h = ths[freezeSecond ? 1 : 0]
     const cell = freezeSecond
       ? (dataRows(table)[0]?.children[1] as HTMLElement | undefined) || h
       : (dataRows(table)[0]?.children[0] as HTMLElement | undefined) || h
     targetW = cell ? cell.getBoundingClientRect().width : 0
   }
-  if (!(targetW > 0)) return
+  let action: FrozenPlan['action'] = 'none'
+  if (!(targetW > 0)) action = 'none'
+  else if (targetW > wrapW * 0.7) action = 'tooWide' // 冻结列宽到快占满整屏时不要冻结（手机角色详情立绘表教训）
+  else if (freezeSecond) action = 'second'
+  else action = 'first'
+  return { table, identNarrow, action, targetW }
+}
 
-  // 2026-11-26：冻结列宽到快占满整屏时**不要冻结**（手机角色详情立绘表教训）。
-  if (targetW > wrap.clientWidth * 0.7) {
+/** 写阶段：应用 planFrozenColumns 的决策（全部写操作可在同一批里连续执行）。 */
+function applyFrozenPlan(plan: FrozenPlan): void {
+  const { table } = plan
+  // 列宽先恢复/压窄（角色一览类 shrink 表在手机上仍压窄身份列）
+  applyIdentityWidths(table, plan.identNarrow)
+  if (plan.action === 'tooWide') {
     table.style.removeProperty('--escah-col1-w')
     return
   }
-
-  if (freezeSecond) {
+  if (plan.action === 'second') {
     markFreezeColumnCells(table, 1)
     table.classList.add('escah-frozen-second')
     table.style.removeProperty('--escah-col1-w')
     return
   }
+  if (plan.action === 'first') {
+    // 用精确值而不是 Math.round：第二列 sticky 的 left 若被向上取整，会与首列宽度拉开
+    // 最多 0.5px 的缝，横向滚动时从缝里透出下层数据（border-collapse 时代的老问题之一）。
+    table.style.setProperty('--escah-col1-w', `${plan.targetW}px`)
+    markNoFreezeSpans(table, 1)
+    table.classList.add('escah-frozen-1')
+  }
+}
 
-  // 用精确值而不是 Math.round：第二列 sticky 的 left 若被向上取整，会与首列宽度拉开
-  // 最多 0.5px 的缝，横向滚动时从缝里透出下层数据（border-collapse 时代的老问题之一）。
-  table.style.setProperty('--escah-col1-w', `${targetW}px`)
-  markNoFreezeSpans(table, 1)
-  table.classList.add('escah-frozen-1')
+function markFrozenColumns(table: HTMLTableElement): void {
+  table.classList.remove('escah-frozen-1', 'escah-frozen-2', 'escah-frozen-second')
+  const plan = planFrozenColumns(table)
+  if (plan) applyFrozenPlan(plan)
 }
 
 // 视口宽度变化（跨 960 断点 / 侧栏收放）后重新判定列冻结，避免手机上残留桌面冻结状态
@@ -1687,7 +1809,7 @@ function mergeCharacterTables(root: HTMLElement): void {
         }
         const newSpan = spans.slice(col, col + cs).reduce((a, b) => a + b, 0) || 1
         col += cs
-        const outCell = cell.cloneNode(true) as HTMLElement
+        const outCell = cell.cloneNode(true) as HTMLTableCellElement
         stripCellWidth(outCell)
         if (newSpan > 1) outCell.colSpan = newSpan
         else outCell.removeAttribute('colspan')
@@ -1705,17 +1827,20 @@ function mergeCharacterTables(root: HTMLElement): void {
 }
 
 export function enhanceTables(root: HTMLElement, pageSlug?: string): void {
+  colMeasureCache = new Map()
   mergeCharacterTables(root)
   for (const tbl of Array.from(
     root.querySelectorAll('table.style_table, table[data-escah-enhance]')
   )) {
     enhanceTable(tbl as HTMLTableElement, pageSlug)
   }
-  // 所有表增强完（DOM 变更收敛）后再统一测表头高度，避免「写-读」交替反复重排整页
+  // 相邻表格连成一片（角色详情页的 基础属性/详细属性/必杀技/固有效果 原站本就是紧贴的一整块）。
+  // 必须在测表头高度/冻结列之前执行：它会改表格 class / colgroup / 行内宽度，放在测量之后
+  // 会让已测好的高度和冻结列宽对不上，且再次弄脏样式触发额外整页重排。
+  joinAdjacentTables(root, pageSlug)
+  // 所有表增强完（DOM 变更收敛）后再统一测表头高度/冻结列，避免「写-读」交替反复重排整页
   flushHeadMeasures()
   bindFrozenResize()
-  // 相邻表格连成一片（角色详情页的 基础属性/详细属性/必杀技/固有效果 原站本就是紧贴的一整块）
-  joinAdjacentTables(root, pageSlug)
   // bedroom-scenes 等「每个表格前已有 strong 标题」的页面：在正文开头插入一个
   // 表格目录（列出各表标题并锚点跳转）。标题文字直接取表格前已有的 strong，不重复添加。
   if (pageSlug === 'bedroom-scenes') buildTableToc(root)
@@ -1805,8 +1930,11 @@ function joinAdjacentTables(root: HTMLElement, pageSlug?: string): void {
       el.classList.toggle('escah-tbl-samew', members.includes(el) && members.length >= 2)
       const t = el.querySelector('table')
       if (!t) continue
-      t.style.removeProperty('width')
-      t.style.removeProperty('max-width')
+      // shrink 表（角色一览类）的行内 width:0 由 CSS 同步兜底，保留不动以免无谓地弄脏样式
+      if (!t.classList.contains('escah-tbl-shrink')) {
+        t.style.removeProperty('width')
+        t.style.removeProperty('max-width')
+      }
     }
     if (members.length < 2) continue
     for (const el of members) {

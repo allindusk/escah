@@ -12,6 +12,7 @@ import { rewriteHtml } from '../../media-rewrite.mjs'
 import charRefs from '../charRefs.json'
 import { destroyTables, enhanceTables, syncAllFullBtns } from '../tableEnhancer'
 import { scrollToAnchor, scrollToCurrentHash } from '../anchorNav'
+import { setupLazyAvatars, destroyLazyAvatars } from '../lazyAvatars'
 
 const props = defineProps<{ html: string }>()
 
@@ -537,7 +538,8 @@ function stripPresetCharTags(el: HTMLElement) {
  *  · 只包顶层 h2 与其后续兄弟节点，直到下一个 h2；
  *  · h2 之前的前导节点（Index / .contents 目录 / hr）包成一张 head 卡；
  *  · 幂等：已包过则跳过（props.html 变化时 v-html 换成新 DOM，标记自然消失）；
- *  · 在 enhanceTables 之后调用：表格全屏保存的 parent 就是这里的 section，
+ *  · 在 enhanceTables 之前调用（移动到读几何之前，避免整页样式在测量后再被弄脏）；
+ *    表格随后仍在对应 section 内被增强，全屏保存的 parent 仍是这里的 section，
  *    关闭时插回同一 parent，行为不变。 */
 function wrapIntoPanels(el: HTMLElement) {
   if (el.dataset.panelized === '1') return
@@ -696,7 +698,9 @@ function processEl(el: HTMLElement) {
     upgradeTooltipCharNames(el)
     collectBlockCharTags(el)
   }
-  enhanceTables(el, pageSlug.value)
+  // 先按 h2 分节包成 GF2 风格白卡（.panel），再做表格增强（表格测量/冻结列会读几何，
+  // 把分卡这种「移动整页节点」的 DOM 变更放到读几何之前，避免同一帧里反复弄脏整页样式）
+  wrapIntoPanels(el)
   // region 折叠块：先记初始展开基准（避免脏 inline 态导致无法重新折叠），
   // 再按基准+expanded 类规整 desc/content/图标。默认展开块保持展开，
   // 默认折叠块可正常双向 toggle（展开后能重新折叠），且不再「整块消失」。
@@ -705,10 +709,13 @@ function processEl(el: HTMLElement) {
     _initRgnBase(cc)
     _syncRgn(cc)
   })
-  // 最后按 h2 分节包成 GF2 风格白卡（.panel）
-  wrapIntoPanels(el)
-  // 评论区默认折叠（点击按钮展开），放在分卡之后，按钮与评论区落在同一张卡里
+  // 评论区默认折叠（点击按钮展开），放在分卡之后，按钮与评论区落在同一张卡里。
+  // 必须在 enhanceTables 之前：它会新建/移动评论卡片 DOM，放在测量之后会再次弄脏整页样式，
+  // 让第三方 onMounted 的几何读取被迫重算一遍。
   initCommentSections(el)
+  enhanceTables(el, pageSlug.value)
+  // 列表头像受控懒加载：放在增强/布局读取之后（此时布局是干净的，扫描 450 张图的位置不触发重排）
+  setupLazyAvatars(el)
 }
 
 onMounted(() => {
@@ -731,6 +738,7 @@ onUnmounted(() => {
   // （destroyTables 早就导出，但一直没人调用）。
   const host = root.value
   if (host) destroyTables(host)
+  destroyLazyAvatars()
   document.removeEventListener('click', onRgnClick)
   document.removeEventListener('click', onAnchorClick)
   window.removeEventListener('hashchange', onHashChange)

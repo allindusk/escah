@@ -22,6 +22,9 @@ function origWidth(img: HTMLImageElement): number {
 function capToNatural(img: HTMLImageElement) {
   if (!img.isConnected) return
   if (!img.closest('.mirror-content, .escah-tbl-fs')) return
+  // 受控懒加载的占位图（1×1 透明 gif）不是真实图片尺寸，跳过，否则会把 width/height 缩成 1
+  const lazyState = img.dataset.escahLazyState
+  if (lazyState === 'wait' || lazyState === 'queued') return
   const nw = origWidth(img)
   const nh = img.naturalHeight || 0
   if (!nw || !nh) return
