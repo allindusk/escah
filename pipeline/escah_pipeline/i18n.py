@@ -1779,6 +1779,8 @@ def build_page(slug: str, fresh: bool = False) -> dict | None:
     # ---- 旧译文索引：按 ja 文本归一化建立，与 key 编号无关 ----
     _old_key: dict[str, str] = {}   # 节点级：{_norm_ns(ja): zh}
     _old_blk: dict[str, str] = {}   # 块级：{_norm_ns(_strip_br(ja)): zh}（忽略排版差异）
+    _old_blk_links: dict[str, list] = {}  # 块级：{归一化 ja: links_zh}，重建时原位保留超链接
+    _old_blk_zh_raw: dict[str, str] = {}  # 块级：对应 links_zh 偏移所基于的旧 zh 原文
     _old_src: dict[str, str] = {}   # 归一化 ja → 原文（失效报告用）
     _old_zh: dict[str, str] = {}    # 归一化 ja → **旧译文**（失效报告要带出来，见返回处）
     _used: set[str] = set()          # 本次实际命中回贴的归一化 ja
@@ -1797,9 +1799,13 @@ def build_page(slug: str, fresh: bool = False) -> dict | None:
                 ja = (bv.get("ja") or "").strip()
                 zh = (bv.get("zh") or "").strip()
                 if ja and zh:
-                    _old_blk.setdefault(_norm_ns(_strip_br(ja)), zh)
-                    _old_src.setdefault(_norm_ns(_strip_br(ja)), ja)
-                    _old_zh.setdefault(_norm_ns(_strip_br(ja)), zh)
+                    _nk_blk = _norm_ns(_strip_br(ja))
+                    _old_blk.setdefault(_nk_blk, zh)
+                    _old_src.setdefault(_nk_blk, ja)
+                    _old_zh.setdefault(_nk_blk, zh)
+                    if bv.get("links_zh"):
+                        _old_blk_links.setdefault(_nk_blk, bv["links_zh"])
+                        _old_blk_zh_raw.setdefault(_nk_blk, zh)
 
     def _mem(ja: str) -> str:
         """节点级（keyN）回贴：按 ja 文本查节点级索引。"""
@@ -1966,8 +1972,18 @@ def build_page(slug: str, fresh: bool = False) -> dict | None:
                     el.set("data-link", lid)
         if cur is not None and cur is not blk:
             plain = _norm("".join(cur["parts"]))
-            blocks[cur["id"]] = {"keys": cur["keys"], "ja": plain,
-                                 "zh": _mem_blk(plain)}
+            new_zh = _mem_blk(plain)
+            blk_obj = {"keys": cur["keys"], "ja": plain, "zh": new_zh}
+            # 源页更新重建块时，旧译文会被按文本回贴；links_zh 的偏移同样必须保留。
+            # 否则每次原站同步都会把逐句镜像超链接冲掉，退回节点/回退方案。
+            _nk_blk = _norm_ns(_strip_br(plain))
+            _lz = _old_blk_links.get(_nk_blk)
+            if _lz and new_zh:
+                _old_raw = _old_blk_zh_raw.get(_nk_blk)
+                if _old_raw and _old_raw != new_zh:
+                    _lz = _remap_link_spans(_old_raw, new_zh, _lz)
+                blk_obj["links_zh"] = [list(x) for x in _lz]
+            blocks[cur["id"]] = blk_obj
 
     _walk(frag, None, False)
 
@@ -5051,14 +5067,13 @@ def _render_mirror_block_links(raw_text: str, final_text: str, spans) -> str:
 
 
 def _fallback_block_links_html(text: str, src_links, locale: str) -> str:
-    """块级回退（无批注的 links_zh）时补回链接。
+    """块级回退（无批注的 links_zh）时按显示名原位补回链接。
 
-    一些页面/新增块还没有逐句镜像的 links_zh；若直接整块替换成纯文本就会把
-    链接静默吃掉（bedroom-scenes 的 bugbugCG 外链因此全部失效）。这里按链接
-    显示名在译文里原位包 <a>/char-ref，译文已改写找不到时句末追加【显示名】。
+    注意：禁止句末追加【显示名】。旧「句尾堆链接」方案已在 62a52d07 删除，
+    这里只在译文恰好包含链接显示名时原位包裹；找不到时直接留原译文（链接缺失
+    应由后续补 links_zh 解决），绝不把链接堆到句尾。
     """
     occupied: "list[tuple[int, int, str]]" = []
-    tail: "list[str]" = []
     for href, ja_text, is_char, _ph in src_links:
         href = str(href or "")
         ja_text = str(ja_text or "")
@@ -5098,21 +5113,7 @@ def _fallback_block_links_html(text: str, src_links, locale: str) -> str:
                     f' class="escah-ilink">{label}</a>'
                 )
             occupied.append((i, e, anchor))
-        else:
-            label = _html.escape(disp, quote=False)
-            if is_char:
-                anchor = (
-                    f'<span class="char-ref" data-char="'
-                    f'{_html.escape(ja_text, quote=True)}">【{label}】</span>'
-                )
-            else:
-                href2, target = _normalize_link_href(href)
-                anchor = (
-                    f'<a href="{_html.escape(href2, quote=True)}"{target}'
-                    f' class="escah-ilink">【{label}】</a>'
-                )
-            tail.append(anchor)
-    if not occupied and not tail:
+    if not occupied:
         return _html.escape(text, quote=False)
     parts = []
     pos = 0
@@ -5125,7 +5126,6 @@ def _fallback_block_links_html(text: str, src_links, locale: str) -> str:
         pos = e
     if pos < len(text):
         parts.append(_html.escape(text[pos:], quote=False))
-    parts.extend(tail)
     return "".join(parts)
 
 
@@ -5314,6 +5314,11 @@ def render_locale(slug: str, locale: str, *, fill_embeds: bool = True) -> str | 
                 # 没有"同一句"的概念 —— 原来把它们全塞进共享桶 "__top__"，导致同页第二次
                 # 出现的同一角色直接丢链接（实测 unique-effects：537 个内链只剩 366 个，
                 # 与 ja 不再一一对应）。块外一律不去重。
+                if bid and slug in SKIP_LINK_SLUGS and not blocks.get(bid, {}).get("links_zh"):
+                    # 例外页未标注 links_zh 的带链接块：保留模板 <a> 原位渲染，
+                    # 不再收集后做句末【】追加。
+                    block_links[bid].append(("__keep_template__", "", False, ""))
+                    return
                 if bid is not None and is_char:
                     # 块内去重仅针对角色链接（同一句里同一角色反复出现，避免句末堆
                     # 重复标签）；普通内链（装备/页面）按原文次数一一保留，确保 zh
@@ -5516,41 +5521,20 @@ def render_locale(slug: str, locale: str, *, fill_embeds: bool = True) -> str | 
                 if el.xpath(".//img"):
                     continue
                 src_links = block_links.get(bid, [])
-                # 例外页（artists / voice-actors）：未标注 links_zh 的带链接块保留
-                # 日文原文，句末追加【日文名】（保留 href，不翻译内文）。
-                # 已标注 links_zh 的块跳过此兜底，按中文译文原位输出超链接。
+                # 例外页（artists / voice-actors）：未标注 links_zh 的带链接块
+                # 已由收集阶段打 __keep_template__ 标记，保留模板原位 <a> 渲染；
+                # 不再句末追加【日文名】。已标注 links_zh 的块走下方中文镜像。
                 if slug in SKIP_LINK_SLUGS and not blk.get("links_zh"):
                     if not blk.get("ja"):
                         continue
-                    blk_ja = blk["ja"]
                     if src_links:
-                        extra = ""
-                        seen_links = set()
-                        for href, ja_text, is_char, *_ in src_links:
-                            disp = _disp_name(ja_text, href, is_char, locale)
-                            if (disp, is_char) in seen_links:
-                                continue
-                            seen_links.add((disp, is_char))
-                            if is_char:
-                                extra += (
-                                    f'<span class="char-ref" data-char="'
-                                    f'{_html.escape(ja_text, quote=True)}">'
-                                    f'【{_html.escape(disp, quote=False)}】</span>'
-                                )
-                            else:
-                                href2, target = _normalize_link_href(href)
-                                extra += (
-                                    f'<a href="{_html.escape(href2, quote=True)}"{target}'
-                                    f' class="escah-ilink">【{_html.escape(disp, quote=False)}】</a>'
-                                )
-                        _set_block_html(el, _insert_tail_before_tag(blk_ja, extra))
                         continue
                     # artists 的无链接块（原画标题、评论等）有块译文，继续走下方通用
                     # 中文镜像；voice-actors 仍按旧规则保留日文。
                     if slug == "artists":
                         pass
                     else:
-                        _set_block_html(el, blk_ja)
+                        _set_block_html(el, blk["ja"])
                         continue
                 if not blk.get("zh"):
                     # 无块级译文：保留节点级渲染（已标注 links_zh 的块链接壳未被删除）。
