@@ -4089,8 +4089,20 @@ pages:
   category: character-detail
   mode: static
   rarity: SSR
+  icon: img/014d44946499870d.webp
 - name: 聖夜マヤエル
   slug: characters/聖夜マヤエル
   category: character-detail
   mode: static
   rarity: SSR
+  icon: img/4338d1d421295048.webp
+- name: 超昂唱姫ノドカ【6周年】
+  slug: characters/超昂唱姫ノドカ【6周年】
+  category: character-detail
+  mode: static
+  rarity: サポーター
+- name: SDDS公式ペンライト
+  slug: equip-125
+  category: subpage
+  subgroup: equipment
+  mode: static

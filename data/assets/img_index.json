@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-23T10:11:31+00:00",
+ "generated_at": "2026-12-23T10:20:37+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2878,
-  "on_disk": 3202,
-  "mapped": 2878,
+  "pending": 2885,
+  "on_disk": 3209,
+  "mapped": 2885,
   "orphan": 324,
-  "total_bytes": 415839,
-  "with_page_refs": 1284
+  "total_bytes": 813801,
+  "with_page_refs": 1287
  },
  "entries": [
   {
@@ -6388,7 +6388,6 @@
    "exists": true,
    "pages": [
     "アイテム一覧",
-    "テーブル/全ストーリー実装順",
     "レイド用編成例",
     "仁王ドリル",
     "装備リスト",
@@ -9722,6 +9721,7 @@
    "pages": [
     "CV一覧",
     "SSR",
+    "イベント110_扇情のハッピークリスマス",
     "イベント86_殲滅戦",
     "キャラクター一覧",
     "テーブル/全ストーリー実装順",
@@ -9762,6 +9762,7 @@
    "pages": [
     "CV一覧",
     "SSR",
+    "イベント110_扇情のハッピークリスマス",
     "キャラクター一覧",
     "テーブル/全ストーリー実装順",
     "レイドおすすめキャラ",
@@ -9783,6 +9784,7 @@
     "CV一覧",
     "SSR",
     "キャラクター一覧",
+    "テーブル/全ストーリー実装順",
     "原画別索引",
     "実装履歴",
     "寝室シーン一覧",
@@ -9873,6 +9875,41 @@
     "聖夜ブロクミエル"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/c6f50381cead61d7.webp"
+  },
+  {
+   "file": "014d44946499870d.webp",
+   "name": "img_聖夜ポピー_icon",
+   "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E88196E5A49CE3839DE38394E383BC5F69636F6E2E706E67.png",
+   "bytes": 7294,
+   "exists": true,
+   "pages": [
+    "CV一覧",
+    "SSR",
+    "キャラクター一覧",
+    "テーブル/全ストーリー実装順",
+    "バフ・デバフ能力キャラ　一覧まとめ",
+    "原画別索引",
+    "実装履歴",
+    "聖夜ポピー"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/014d44946499870d.webp"
+  },
+  {
+   "file": "4338d1d421295048.webp",
+   "name": "img_聖夜マヤエル_icon",
+   "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E88196E5A49CE3839EE383A4E382A8E383AB5F69636F6E2E706E67.png",
+   "bytes": 5564,
+   "exists": true,
+   "pages": [
+    "CV一覧",
+    "SSR",
+    "キャラクター一覧",
+    "テーブル/全ストーリー実装順",
+    "原画別索引",
+    "実装履歴",
+    "聖夜マヤエル"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/4338d1d421295048.webp"
   },
   {
    "file": "68e57a757ef75474.webp",
@@ -12244,6 +12281,7 @@
     "CV一覧",
     "NPC",
     "R",
+    "SDDS公式ペンライト",
     "SR",
     "SSR",
     "mDDD-BED",
@@ -27491,6 +27529,42 @@
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/3b179e475037a6dc.webp"
   },
   {
+   "file": "7a811510575c822f.webp",
+   "name": "聖夜ポピー_聖夜ポピー",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE3839DE38394E383BC_E88196E5A49CE3839DE38394E383BC2E706E67.png",
+   "bytes": 115030,
+   "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7a811510575c822f.webp"
+  },
+  {
+   "file": "4fb63bec9c647aea.webp",
+   "name": "聖夜ポピー_聖夜ポピー強化",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE3839DE38394E383BC_E88196E5A49CE3839DE38394E383BCE5BCB7E58C962E706E67.png",
+   "bytes": 160392,
+   "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/4fb63bec9c647aea.webp"
+  },
+  {
+   "file": "6d662fdce3ac157e.webp",
+   "name": "聖夜マヤエル_聖夜マヤエル",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE3839EE383A4E382A8E383AB_E88196E5A49CE3839EE383A4E382A8E383AB2E706E67.png",
+   "bytes": 34012,
+   "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/6d662fdce3ac157e.webp"
+  },
+  {
+   "file": "7a42911971d9e995.webp",
+   "name": "聖夜マヤエル_聖夜マヤエル強化",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE3839EE383A4E382A8E383AB_E88196E5A49CE3839EE383A4E382A8E383ABE5BCB7E58C962E706E67.png",
+   "bytes": 72752,
+   "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7a42911971d9e995.webp"
+  },
+  {
    "file": "97cc0217959c952a.webp",
    "name": "聖夜メイファール_聖夜メイファール",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE383A1E382A4E38395E382A1E383BCE383AB_E88196E5A49CE383A1E382A4E38395E382A1E383BCE383AB2E706E67.png",
@@ -27670,6 +27744,20 @@
     "装備一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/92fa7ce02f0e475c.webp"
+  },
+  {
+   "file": "5fe3433fb725fc2a.webp",
+   "name": "装備リスト_SDDS公式ペンライト",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E8A385E58299E383AAE382B9E38388_53444453E585ACE5BC8FE3839AE383B3E383A9E382A4E383882E706E67.png",
+   "bytes": 2918,
+   "exists": true,
+   "pages": [
+    "SDDS公式ペンライト",
+    "イベント110_扇情のハッピークリスマス",
+    "装備リスト",
+    "装備一覧"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/5fe3433fb725fc2a.webp"
   },
   {
    "file": "5e05aec673307ff4.webp",
