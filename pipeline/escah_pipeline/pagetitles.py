@@ -47,6 +47,8 @@ _SLUG_FALLBACK: dict[str, str] = {
 
 _TITLES: "dict[str, str] | None" = None
 _SLUG_TITLES: "dict[str, str] | None" = None
+_NAME_TITLES: "dict[str, str] | None" = None
+_NAME_TITLES_KEY: "tuple | None" = None
 
 
 def _read_yaml(path) -> dict:
@@ -72,14 +74,34 @@ def titles() -> "dict[str, str]":
     return merged
 
 
+def _character_titles() -> "dict[str, str]":
+    """角色名表兜底（characters_generated + names.yaml），避免新角色漏写 page_titles 就回退日文。"""
+    global _NAME_TITLES, _NAME_TITLES_KEY
+    base = config.GLOSSARY_FILE.parent
+    paths = [base / "characters_generated.yaml", base / "names.yaml"]
+    key = tuple((str(p), p.stat().st_mtime_ns if p.exists() else 0) for p in paths)
+    if _NAME_TITLES is not None and key == _NAME_TITLES_KEY:
+        return _NAME_TITLES
+    merged: dict[str, str] = {}
+    for p in paths:
+        d = _read_yaml(p).get("names") or {}
+        merged.update({k: v for k, v in d.items() if isinstance(k, str) and isinstance(v, str) and k and v})
+    _NAME_TITLES = merged
+    _NAME_TITLES_KEY = key
+    return merged
+
+
 def title_for(name: str) -> "str | None":
-    """单页中文名；无条目返回 None（调用方回退日文原名）。"""
+    """单页中文名；词表缺条目时，角色页自动回退角色名表，仍无则 None。"""
     t = titles().get(name)
     if t:
         return t
     # 主线关卡页：WIKI 用「メインクエスト/…」，中文统一「主线关卡/…」（sitegen 历史规则）
     if name.startswith("メインクエスト/"):
         return "主线关卡/" + name[len("メインクエスト/"):]
+    t = _character_titles().get(name)
+    if t and t != name:
+        return t
     return None
 
 
@@ -94,6 +116,10 @@ def slug_titles() -> "dict[str, str]":
     for ja, zh in titles().items():
         slug = SLUG_MAP.get(ja)
         if slug:
+            m[slug] = zh
+    for ja, zh in _character_titles().items():
+        slug = SLUG_MAP.get(ja)
+        if slug and slug not in m:
             m[slug] = zh
     _SLUG_TITLES = m
     return m

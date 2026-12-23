@@ -3575,6 +3575,73 @@ def fill_todo(filename: str, slugs: list[str] | None = None) -> None:
 _PERPAGE_VOL_LIMIT = 10000  # 单卷字符上限
 
 
+def _todo_page_context(slug: str, items: list[dict], block_limit: int = 600, key_limit: int = 10) -> list[str]:
+    """生成增量待译清单的只读页面上下文（全部以 # 开头，解析/回填时忽略）。
+
+    背景：按页抽取只送「未译/新增」条目；已译的角色背景和既有技能名不会出现在清单里，
+    译者只看到孤立的新技能名，容易脱离角色语境直译（2026-12-23 圣诞波比
+    「ホーリーナイト」被译成「圣夜」的根因）。这里把同页已译背景块和短名称以注释形式
+    附加为参考，不改变待译条目和回填格式。
+    """
+    try:
+        entries = load_entries(slug)
+    except Exception:
+        return []
+    if not entries:
+        return []
+    item_ids = {str(it.get("id", "")) for it in items}
+    lines = ["# --- 页面上下文（只读参考，不要翻译本段；请结合角色/页面背景理解待译条目）---"]
+    try:
+        from .pagetitles import slug_titles, title_for
+        title = slug_titles().get(slug) or ""
+        if not title and "/" in slug:
+            title = title_for(slug.split("/", 1)[1]) or ""
+    except Exception:
+        title = ""
+    lines.append(f"# 页面：{title}（{slug}）" if title else f"# 页面：{slug}")
+    used = 0
+    for bid, blk in _blocks_of(entries).items():
+        if bid in item_ids or not isinstance(blk, dict):
+            continue
+        zh = (blk.get("zh") or "").strip()
+        ja = (blk.get("ja") or "").strip()
+        if not zh or zh == ja or len(zh) < 8:
+            continue
+        if ja.startswith("Index") or "全角色一览" in zh:
+            continue
+        text = zh.replace(_BR_PH, " / ").replace("\n", " / ")
+        room = block_limit - used
+        if room <= 0:
+            break
+        if len(text) > room:
+            break
+        lines.append(f"# 已译块[{bid}]：{text}")
+        used += len(text)
+    refs: list[tuple[str, str, str]] = []
+    seen_refs: set[str] = set()
+    skip_zh = ("一览", "评论", "推特", "杂谈", "表单", "档案", "稀有度", "插画", "解说", "在游戏中", "其他版本")
+    for kid, ent in _keys_of(entries).items():
+        if kid in item_ids or not isinstance(ent, dict):
+            continue
+        ja = (ent.get("ja") or "").strip()
+        zh = (ent.get("zh") or "").strip()
+        if not ja or not zh or zh == ja or len(ja) > 24 or len(zh) > 24:
+            continue
+        if "\n" in ja or _BR_PH in ja or not _KANA_RE.search(ja):
+            continue
+        if any(w in zh for w in skip_zh) or zh in seen_refs:
+            continue
+        seen_refs.add(zh)
+        refs.append((kid, ja, zh))
+        if len(refs) >= key_limit:
+            break
+    if refs:
+        lines.append("# 已译名称/标签参考（同名同译，保持术语一致）：")
+        for kid, ja, zh in refs:
+            lines.append(f"# {kid}：{ja} => {zh}")
+    return lines
+
+
 def extract_todo_per_page(date: str | None = None,
                           slugs: list[str] | None = None,
                           pages_file: str | None = None) -> "list[str]":
@@ -3677,6 +3744,10 @@ def extract_todo_per_page(date: str | None = None,
             lines = [_TODO_INSTRUCTION,
                      f"# 页 {slug} 卷 {vi + 1}/{len(vols)}（v2 key 模式：条目 [keyN]/[blkN] 直接对应 i18n id；"
                      f"多行块拆成 [blkN#1] [blkN#2] ... 逐段翻译，文本内无换行标记）\n"]
+            ctx = _todo_page_context(slug, items)
+            if ctx:
+                lines.extend(ctx)
+                lines.append("")
             for it in vitems:
                 tag = it["id"]  # keyN 或 blkN，已是 i18n 真 id
                 lines.extend(_export_lines(tag, it["ja"]))
