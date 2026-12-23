@@ -427,6 +427,14 @@
   white-space: nowrap;
   vertical-align: baseline;
 }
+/* 表格单元格里的站内链接必须服从列宽：图片列固定 110px，缺图占位链接等较长文本
+   受 nowrap 影响会横向溢出并盖住相邻单元格。正文里的短链接仍保持 nowrap。 */
+table.escah-tbl-table td a.escah-ilink {
+  white-space: normal;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  box-sizing: border-box;
+}
 .mirror-content a.escah-ilink:hover {
   background: rgba(90, 75, 214, 0.22);
   text-decoration: none;
@@ -2065,6 +2073,13 @@ table.escah-tbl-table.escah-tbl-shrink th:first-child,
 table.escah-tbl-table.escah-tbl-shrink td:first-child {
   white-space: nowrap;
   overflow-wrap: normal;
+  word-break: normal;
+}
+/* 首列里的无图单元格（如原站缺图时的占位文本/链接）不能套用首列 nowrap：
+   它们落在固定 110px 的图片列里，不折行就会溢出到第二列角色名上。 */
+table.escah-tbl-table.escah-tbl-shrink td:first-child:not(.escah-img-col) {
+  white-space: normal;
+  overflow-wrap: break-word;
   word-break: normal;
 }
 
