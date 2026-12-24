@@ -2246,6 +2246,10 @@ _MAP_RE = re.compile(r"^# MAP\s+(.*)$", re.M)
 # 页面用不可翻译的字母标记 ===A===/===B=== 分隔；页面↔标记映射记在 ASCII 行 # MAP（不被翻译）。
 _TODO_INSTRUCTION = (
     "你是一名专业的日语翻译简体中文的游戏本地化翻译员，负责游戏《超昂大战》（エスカレーション・ヒロインズ）WIKI 内容翻译。严格遵循：每行格式为 `[N] 日文`，你必须返回 `[N] 中文`，N 与输入完全一致，不得遗漏、合并、重排或增删任何行，翻译的时候需要结合整个文本的上下文翻译。\n"
+    "遇到带超链接的块（页面上下文会列出「待译块[...] 超链接」），必须把每个超链接放回中文译文里语义对应的完整词语上，保持原文的位置和先后顺序："
+    "不得串位（例如把 SR 的链接套到 SSR 里的 SR、把 R 的链接套到 SR 里的 R），不得只包一个字、空区间或重叠区间，不得把链接挪到句末追加【显示名】。"
+    "多个相似标签（SSR/SR/R/NPC 等）必须逐个独立对应；原文链接本身是被拆散的假名、中文没有独立对应词时，宁可不保留该链接，也不要硬套到错误文字上。"
+    "译文定稿后必须按最终中文重新给出准确的 links_zh 区间，不得沿用旧译文算出的偏移。\n"
 )
 
 
@@ -3591,6 +3595,50 @@ def fill_todo(filename: str, slugs: list[str] | None = None) -> None:
 _PERPAGE_VOL_LIMIT = 10000  # 单卷字符上限
 
 
+def _todo_link_lines(slug: str, items: list[dict], entries: dict) -> list[str]:
+    """给待译块附上模板中的超链接原词与目标，供大模型翻译时原位对齐 links_zh。
+
+    仅输出只读 `#` 注释，不改变待译条目；链接顺序与模板一致，便于模型逐项对应。
+    """
+    try:
+        tpl_path = _tpl_path(slug)
+        if not tpl_path.exists():
+            return []
+        frag = lxml_html.fragment_fromstring(tpl_path.read_text(encoding="utf-8"), create_parent="div")
+    except Exception:
+        return []
+    out: list[str] = []
+    for it in items:
+        tid = str(it.get("id", ""))
+        if not tid.startswith("blk"):
+            continue
+        els = frag.xpath(f'.//*[@{_BLK_ATTR}="{tid}"]')
+        if not els:
+            continue
+        parts: list[str] = []
+        for a in els[0].xpath(".//a[@href]"):
+            href = (a.get("href") or "").strip()
+            cls = a.get("class") or ""
+            if not href or href.startswith("#") or "escah-anchor" in cls:
+                continue
+            m = _KEY_PH_RE.search(lxml_html.tostring(a, encoding="unicode"))
+            disp = ""
+            if m:
+                ent = entries.get(m.group(1))
+                if isinstance(ent, dict):
+                    disp = (ent.get("ja") or "").strip()
+            if not disp:
+                disp = "".join(a.itertext()).strip()
+            if disp:
+                parts.append(f"「{disp}」→ {href}")
+        if parts:
+            out.append(
+                f"# 待译块[{tid}] 超链接（须在中文译文对应原词原位保留，顺序不变，"
+                f"禁止串位/拆字/挪到句末）：" + "；".join(parts)
+            )
+    return out
+
+
 def _todo_page_context(slug: str, items: list[dict], block_limit: int = 600, key_limit: int = 10) -> list[str]:
     """生成增量待译清单的只读页面上下文（全部以 # 开头，解析/回填时忽略）。
 
@@ -3615,6 +3663,7 @@ def _todo_page_context(slug: str, items: list[dict], block_limit: int = 600, key
     except Exception:
         title = ""
     lines.append(f"# 页面：{title}（{slug}）" if title else f"# 页面：{slug}")
+    lines.extend(_todo_link_lines(slug, items, entries))
     used = 0
     for bid, blk in _blocks_of(entries).items():
         if bid in item_ids or not isinstance(blk, dict):
