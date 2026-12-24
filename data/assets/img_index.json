@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-24T10:09:53+00:00",
+ "generated_at": "2026-12-24T10:18:14+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2885,
-  "on_disk": 3209,
-  "mapped": 2885,
+  "pending": 2891,
+  "on_disk": 3215,
+  "mapped": 2891,
   "orphan": 324,
-  "total_bytes": 416748,
-  "with_page_refs": 1287
+  "total_bytes": 1203098,
+  "with_page_refs": 1292
  },
  "entries": [
   {
@@ -9876,6 +9876,17 @@
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/68e57a757ef75474.webp"
   },
   {
+   "file": "a0770e57f54fd318.webp",
+   "name": "img_聖夜ユーノ_icon",
+   "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E88196E5A49CE383A6E383BCE3838E5F69636F6E2E706E67.png",
+   "bytes": 4688,
+   "exists": true,
+   "pages": [
+    "サポーター"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a0770e57f54fd318.webp"
+  },
+  {
    "file": "4d4bbe18e3805e7f.webp",
    "name": "img_聖夜ヴィアール_icon",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E88196E5A49CE383B4E382A3E382A2E383BCE383AB5F69636F6E2E706E67.png",
@@ -10053,6 +10064,17 @@
     "超昂唱姫ノドカ"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/5627cc82f366e705.webp"
+  },
+  {
+   "file": "d97ef18297617611.webp",
+   "name": "img_超昂唱姫ノドカ【6周年】_icon",
+   "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E8B685E69882E594B1E5A7ABE3838EE38389E382ABE3809036E591A8E5B9B4E380915F69636F6E2E706E67.png",
+   "bytes": 7352,
+   "exists": true,
+   "pages": [
+    "サポーター"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d97ef18297617611.webp"
   },
   {
    "file": "618fd757ff59b5f8.webp",
@@ -14340,6 +14362,28 @@
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/892bfd47c93b30d6.webp"
   },
   {
+   "file": "e6c3686010b2286f.webp",
+   "name": "イベント110_扇情のハッピークリスマス_SSR_聖夜ポピー",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_5353525FE88196E5A49CE3839DE38394E383BC2E6A7067.jpg",
+   "bytes": 108244,
+   "exists": true,
+   "pages": [
+    "イベント110_扇情のハッピークリスマス"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e6c3686010b2286f.webp"
+  },
+  {
+   "file": "821ea94a58401b63.webp",
+   "name": "イベント110_扇情のハッピークリスマス_SSR_聖夜マヤエル",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_5353525FE88196E5A49CE3839EE383A4E382A8E383AB2E6A7067.jpg",
+   "bytes": 83578,
+   "exists": true,
+   "pages": [
+    "イベント110_扇情のハッピークリスマス"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/821ea94a58401b63.webp"
+  },
+  {
    "file": "0d3072a6f5841f49.webp",
    "name": "イベント110_扇情のハッピークリスマス_banner",
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_62616E6E65722E706E67.png",
@@ -14361,6 +14405,17 @@
     "イベント110_扇情のハッピークリスマス"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/1e709a608b796d69.webp"
+  },
+  {
+   "file": "a7e3ef0a183a4352.webp",
+   "name": "イベント110_扇情のハッピークリスマス_ログボ20261223",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_E383ADE382B0E3839C32303236313232332E77656270.webp",
+   "bytes": 257704,
+   "exists": true,
+   "pages": [
+    "イベント110_扇情のハッピークリスマス"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a7e3ef0a183a4352.webp"
   },
   {
    "file": "e23850071c80ee06.webp",
@@ -29339,6 +29394,15 @@
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a920be50b35a406b.webp"
+  },
+  {
+   "file": "fbacb887f4d3e845.webp",
+   "name": "超昂唱姫ノドカ【6周年】_超昂唱姫ノドカ【6周年】",
+   "url": "https://escalationheroines.wikiru.jp/attach2/E8B685E69882E594B1E5A7ABE3838EE38389E382ABE3809036E591A8E5B9B4E38091_E8B685E69882E594B1E5A7ABE3838EE38389E382ABE3809036E591A8E5B9B4E380912E706E67.png",
+   "bytes": 324784,
+   "exists": true,
+   "pages": [],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/fbacb887f4d3e845.webp"
   },
   {
    "file": "c51d953a5b236d0a.webp",

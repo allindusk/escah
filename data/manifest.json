@@ -657,7 +657,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-09-18 19:16:58",
       "fetched_at": "2026-12-23T10:19:04+00:00",
-      "checked_at": "2026-12-23T10:19:04+00:00",
+      "checked_at": "2026-12-24T10:17:11+00:00",
       "status": "ok",
       "parsed_sha256": "644d7bef908e394f2b5c9b7b8bc1ef2dba0e6e83a2056cfeab75457a9b3c37b7"
     },
@@ -1776,14 +1776,13 @@
       "name": "交換所",
       "url": "https://escalationheroines.wikiru.jp/?%E4%BA%A4%E6%8F%9B%E6%89%80",
       "file": "raw/%E4%BA%A4%E6%8F%9B%E6%89%80.html",
-      "sha256": "3e870653d884be0ea3035a1a795fd1a5e8e7540bb4d5e678b03479ea2722b65b",
-      "content_key": "87b15eb9a8ade613f4ae7370b05758e38d9c7d472dd001778ff22fc7210de4d0",
+      "sha256": "21bed7c830496b7d9fca8eca4d8dea4387e57107e6bbeb9304969d7dfa7cd548",
+      "content_key": "564cb5ea54c9e65c12534ed26a3fede747618cdace1b50eb0be4b67fcc9d8020",
       "http_last_modified": null,
-      "wiki_last_modified": "2026-12-16 17:26:00",
-      "fetched_at": "2026-12-16T10:49:56+00:00",
-      "checked_at": "2026-12-17T10:17:02+00:00",
-      "status": "ok",
-      "parsed_sha256": "3e870653d884be0ea3035a1a795fd1a5e8e7540bb4d5e678b03479ea2722b65b"
+      "wiki_last_modified": "2026-12-24 04:24:48",
+      "fetched_at": "2026-12-24T10:17:08+00:00",
+      "checked_at": "2026-12-24T10:17:08+00:00",
+      "status": "ok"
     },
     "怠惰魔影アル・ペオル": {
       "name": "怠惰魔影アル・ペオル",
@@ -1816,7 +1815,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-12-23 16:24:11",
       "fetched_at": "2026-12-23T10:18:56+00:00",
-      "checked_at": "2026-12-23T10:18:56+00:00",
+      "checked_at": "2026-12-24T10:17:10+00:00",
       "status": "ok",
       "parsed_sha256": "ae4e2af86f713a5dbca5786cb76040535b707abe695a14d78b74163c615fd5bd"
     },
@@ -2615,12 +2614,13 @@
       "name": "エスカルビー・アステライズ",
       "url": "https://escalationheroines.wikiru.jp/?%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%AB%E3%83%93%E3%83%BC%E3%83%BB%E3%82%A2%E3%82%B9%E3%83%86%E3%83%A9%E3%82%A4%E3%82%BA",
       "file": "raw/%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%AB%E3%83%93%E3%83%BC%E3%83%BB%E3%82%A2%E3%82%B9%E3%83%86%E3%83%A9%E3%82%A4%E3%82%BA.html",
-      "sha256": "eddfbe855da8bbfa016d4db078b472679305cdd1579fc0b2b4b04b4fd8b2a999",
+      "sha256": "6842858d7d0f4db891a82fe8bc10f2c364fa60860b62456c57f8b8e4529fe146",
+      "content_key": "56cf70fc7c22d1a36cdd0e8b185c104ad80729f42b73ea64282b1a4531471c73",
       "http_last_modified": null,
       "wiki_last_modified": "2026-08-23 11:57:25",
-      "fetched_at": "2026-11-25T14:00:42+00:00",
-      "status": "ok",
-      "parsed_sha256": "eddfbe855da8bbfa016d4db078b472679305cdd1579fc0b2b4b04b4fd8b2a999"
+      "fetched_at": "2026-12-24T10:17:11+00:00",
+      "checked_at": "2026-12-24T10:17:11+00:00",
+      "status": "ok"
     },
     "めいこ": {
       "name": "めいこ",
@@ -4419,12 +4419,13 @@
       "name": "聖夜エスカ・トパーズ",
       "url": "https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%83%88%E3%83%91%E3%83%BC%E3%82%BA",
       "file": "raw/%E8%81%96%E5%A4%9C%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%BB%E3%83%88%E3%83%91%E3%83%BC%E3%82%BA.html",
-      "sha256": "336a277f6a7f5d4ee3563439ca6d710fee010671fdbc9da35a832255add93c68",
+      "sha256": "53995248cbfd797a1988c2c8b6388d4517e8d9e852ea50a6304f0d9b91bcae39",
+      "content_key": "15978be75145c7c31ec76f3a03754b6ed8a922f4818029a71d0271cac86bdf8f",
       "http_last_modified": null,
       "wiki_last_modified": "2026-07-22 10:41:00",
-      "fetched_at": "2026-11-25T14:00:51+00:00",
-      "status": "ok",
-      "parsed_sha256": "336a277f6a7f5d4ee3563439ca6d710fee010671fdbc9da35a832255add93c68"
+      "fetched_at": "2026-12-24T10:17:13+00:00",
+      "checked_at": "2026-12-24T10:17:13+00:00",
+      "status": "ok"
     },
     "ハロウィンミヤビ": {
       "name": "ハロウィンミヤビ",
@@ -4726,7 +4727,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-11-28 18:58:36",
       "fetched_at": "2026-12-23T10:19:05+00:00",
-      "checked_at": "2026-12-23T10:19:05+00:00",
+      "checked_at": "2026-12-24T10:17:11+00:00",
       "status": "ok",
       "parsed_sha256": "3d1a6113a700c4744161d885fab590b543fe4ecf0279fd2acc7a69464fc8ff8c"
     },
@@ -5104,7 +5105,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-12-11 23:59:29",
       "fetched_at": "2026-12-23T10:19:03+00:00",
-      "checked_at": "2026-12-23T10:19:03+00:00",
+      "checked_at": "2026-12-24T10:17:10+00:00",
       "status": "ok",
       "parsed_sha256": "dc956f26aac4a6ec8d2e446f3b3103e5d9b6ac661aef9f9fdb486115a3a91e3a"
     },
@@ -5694,7 +5695,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-12-23 18:52:39",
       "fetched_at": "2026-12-23T10:18:55+00:00",
-      "checked_at": "2026-12-23T10:18:55+00:00",
+      "checked_at": "2026-12-24T10:17:09+00:00",
       "status": "ok",
       "parsed_sha256": "8e6bb4976bdabd844ce8a3173e3c1068e0c3b4080113028482228c09e5795376"
     },
@@ -5909,7 +5910,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-05-15 04:39:33",
       "fetched_at": "2026-12-23T10:19:05+00:00",
-      "checked_at": "2026-12-23T10:19:05+00:00",
+      "checked_at": "2026-12-24T10:17:12+00:00",
       "status": "ok",
       "parsed_sha256": "c70cb440eac9bfb3871b4b424228348100f9c78b5e02fdae953dc007f78dbb2c"
     },
@@ -7174,14 +7175,13 @@
       "name": "レイドおすすめキャラ",
       "url": "https://escalationheroines.wikiru.jp/?%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9",
       "file": "raw/%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9.html",
-      "sha256": "b4dd460d5abdede8b3d907c7257d264a2773c7bcf321937d6710b8a16e0dadfc",
-      "content_key": "8cad50c59952267b658b67347e345bed5bf44d502cfc840f0978c8ff61244d9c",
+      "sha256": "78f14a70ed4b525b2d76bb22a03062e7eb03eadcf322455fd170e1ab33310b0f",
+      "content_key": "96b22dc324a42372d321b8fbb1abe5dbaffec3799112159a117a7feec1a827c2",
       "http_last_modified": null,
       "wiki_last_modified": "2026-12-13 17:02:07",
-      "fetched_at": "2026-12-23T10:19:03+00:00",
-      "checked_at": "2026-12-23T10:19:03+00:00",
-      "status": "ok",
-      "parsed_sha256": "b4dd460d5abdede8b3d907c7257d264a2773c7bcf321937d6710b8a16e0dadfc"
+      "fetched_at": "2026-12-24T10:17:11+00:00",
+      "checked_at": "2026-12-24T10:17:11+00:00",
+      "status": "ok"
     },
     "メインクエスト/Area34": {
       "name": "メインクエスト/Area34",
@@ -7255,14 +7255,13 @@
       "name": "サポーター",
       "url": "https://escalationheroines.wikiru.jp/?%E3%82%B5%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%BC",
       "file": "raw/%E3%82%B5%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%BC.html",
-      "sha256": "27357772f73e52753eb2d295825e1a5f3af70d813734641bcf480692acd4937d",
-      "content_key": "318bfd2f6e14adae04eee1143fe2c836eb56088962ed1fc63a05340fda1c4156",
+      "sha256": "1025b34c124594d42b765faaa225bbe5fabcf3dca84cc82b494bced4aedb59e9",
+      "content_key": "b74b7e84deb63d4442a65669a7d5f304ff58657b34977591eeb2b29c37e18bea",
       "http_last_modified": null,
       "wiki_last_modified": "2026-08-14 18:06:47",
-      "fetched_at": "2026-12-23T10:19:04+00:00",
-      "checked_at": "2026-12-23T10:19:04+00:00",
-      "status": "ok",
-      "parsed_sha256": "27357772f73e52753eb2d295825e1a5f3af70d813734641bcf480692acd4937d"
+      "fetched_at": "2026-12-24T10:17:11+00:00",
+      "checked_at": "2026-12-24T10:17:11+00:00",
+      "status": "ok"
     },
     "NPC": {
       "name": "NPC",
@@ -7492,7 +7491,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-12-23 16:17:11",
       "fetched_at": "2026-12-23T10:18:57+00:00",
-      "checked_at": "2026-12-23T10:18:57+00:00",
+      "checked_at": "2026-12-24T10:17:10+00:00",
       "status": "ok",
       "parsed_sha256": "d53d207c25ad0498b42c16e6a663f7bb271c60f4cfe3c65dfe222c3285ae99cc"
     },
@@ -7505,7 +7504,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-12-11 23:42:08",
       "fetched_at": "2026-12-23T10:19:03+00:00",
-      "checked_at": "2026-12-23T10:19:03+00:00",
+      "checked_at": "2026-12-24T10:17:10+00:00",
       "status": "ok",
       "parsed_sha256": "b9ed1c414475d3b61b1b9568da37ece9a90a8f292b5f7e07cd38cf90ea11f21a"
     },
@@ -7825,27 +7824,25 @@
       "name": "寝室シーン一覧",
       "url": "https://escalationheroines.wikiru.jp/?%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7",
       "file": "raw/%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7.html",
-      "sha256": "0ce9fe3697f2c51a823ebc1c702f98eeab04a63dbb75af38044d5dfa554df91c",
-      "content_key": "e9cfe6baacb103bccfc0cdc750064f5a10c7b23af5a14b7b78746852e173b64f",
+      "sha256": "72dd0cfe99c6e5077dd32c43186228478f268313dcabbfcacaebc07cfc606835",
+      "content_key": "dcf35ced530d91c4ae7af4d2f137cc0edf14763ebf7c7d1176a60dd869615e26",
       "http_last_modified": null,
       "wiki_last_modified": "2025-05-05 06:29:31",
-      "fetched_at": "2026-12-23T10:19:04+00:00",
-      "checked_at": "2026-12-23T10:19:04+00:00",
-      "status": "ok",
-      "parsed_sha256": "0ce9fe3697f2c51a823ebc1c702f98eeab04a63dbb75af38044d5dfa554df91c"
+      "fetched_at": "2026-12-24T10:17:13+00:00",
+      "checked_at": "2026-12-24T10:17:13+00:00",
+      "status": "ok"
     },
     "クリア・ゲタスキー": {
       "name": "クリア・ゲタスキー",
       "url": "https://escalationheroines.wikiru.jp/?%E3%82%AF%E3%83%AA%E3%82%A2%E3%83%BB%E3%82%B2%E3%82%BF%E3%82%B9%E3%82%AD%E3%83%BC",
       "file": "raw/%E3%82%AF%E3%83%AA%E3%82%A2%E3%83%BB%E3%82%B2%E3%82%BF%E3%82%B9%E3%82%AD%E3%83%BC.html",
-      "sha256": "ffac895a2a064108bc71ee4726de99353587272c5bb40bb70e3bd7dbdc62594b",
-      "content_key": "8f479ff159f5cc00bbb70b4e92fcd8d317fbde556d58000e7927971b9b2c3cec",
+      "sha256": "75b44e46584ac64f156d7c27a4092c3e6b48e10db1390f5222e015d26e52f4f9",
+      "content_key": "9f70850105421cce047f84c5e0e2a57969f20e77aff9ea06e8ade9dba2b83452",
       "http_last_modified": null,
       "wiki_last_modified": "2022-12-22 10:04:23",
-      "fetched_at": "2026-12-08T04:32:09+00:00",
-      "checked_at": "2026-12-08T04:32:09+00:00",
-      "status": "ok",
-      "parsed_sha256": "ffac895a2a064108bc71ee4726de99353587272c5bb40bb70e3bd7dbdc62594b"
+      "fetched_at": "2026-12-24T10:17:08+00:00",
+      "checked_at": "2026-12-24T10:17:08+00:00",
+      "status": "ok"
     },
     "メインクエスト/Area11": {
       "name": "メインクエスト/Area11",
@@ -8101,7 +8098,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-12-23 15:17:11",
       "fetched_at": "2026-12-23T10:18:57+00:00",
-      "checked_at": "2026-12-23T10:18:57+00:00",
+      "checked_at": "2026-12-24T10:17:10+00:00",
       "status": "ok",
       "parsed_sha256": "8e0d1c5908d8c8feee59b8daaab283ce683859269bb97c8c3933236f8f281d16"
     },
@@ -8325,7 +8322,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-12-23 17:43:16",
       "fetched_at": "2026-12-23T10:18:55+00:00",
-      "checked_at": "2026-12-23T10:18:55+00:00",
+      "checked_at": "2026-12-24T10:17:09+00:00",
       "status": "ok",
       "parsed_sha256": "4030f70b736acae844374dd1269949fbf7e463ac3e526fef1375f2521b76f7c2"
     },
@@ -8552,14 +8549,13 @@
       "name": "装備リスト",
       "url": "https://escalationheroines.wikiru.jp/?%E8%A3%85%E5%82%99%E3%83%AA%E3%82%B9%E3%83%88",
       "file": "raw/%E8%A3%85%E5%82%99%E3%83%AA%E3%82%B9%E3%83%88.html",
-      "sha256": "6071415784c6d45d4a5d68d9fbe63fe865f2b71c92e38b65bf0f97c522e10c5d",
-      "content_key": "059c398e59c89e237eb4fbda9827d39b9c9ab21cb3a8c1d875b09c7ee180ad5c",
+      "sha256": "55d737bee2fc1e270d72c7cf404df1cc75a22fb4215685748426d08eb86c8573",
+      "content_key": "0b8c007ed8c45c5e63f09862ff2c03254ffcc90cc57a135cf0f7df6db2ec02d8",
       "http_last_modified": null,
-      "wiki_last_modified": "2026-12-23 17:02:20",
-      "fetched_at": "2026-12-23T10:18:56+00:00",
-      "checked_at": "2026-12-23T10:18:56+00:00",
-      "status": "ok",
-      "parsed_sha256": "6071415784c6d45d4a5d68d9fbe63fe865f2b71c92e38b65bf0f97c522e10c5d"
+      "wiki_last_modified": "2026-12-24 04:38:20",
+      "fetched_at": "2026-12-24T10:17:08+00:00",
+      "checked_at": "2026-12-24T10:17:08+00:00",
+      "status": "ok"
     },
     "魔女リンゴ": {
       "name": "魔女リンゴ",
@@ -8602,14 +8598,13 @@
       "name": "装備一覧",
       "url": "https://escalationheroines.wikiru.jp/?%E8%A3%85%E5%82%99%E4%B8%80%E8%A6%A7",
       "file": "raw/%E8%A3%85%E5%82%99%E4%B8%80%E8%A6%A7.html",
-      "sha256": "694057e4060bb7ae8a17ab31ed7b55ed0f79faa1c4ac7d0fbdffce0e04b43a52",
-      "content_key": "7be7097c758dccd7d1856db295dfce4080d56611230f28f7fd421912e1c49f3c",
+      "sha256": "1dc42f009c2c65c5eedd398c7e48c961ce39bd2f2e560f9415b58fa5033d1829",
+      "content_key": "ea1ee07711f6dd14cd1a280c1f80725f349fc43d17bede01c71cc265dd9637c4",
       "http_last_modified": null,
       "wiki_last_modified": "2026-09-22 16:55:20",
-      "fetched_at": "2026-12-23T10:19:05+00:00",
-      "checked_at": "2026-12-23T10:19:05+00:00",
-      "status": "ok",
-      "parsed_sha256": "694057e4060bb7ae8a17ab31ed7b55ed0f79faa1c4ac7d0fbdffce0e04b43a52"
+      "fetched_at": "2026-12-24T10:17:13+00:00",
+      "checked_at": "2026-12-24T10:17:13+00:00",
+      "status": "ok"
     },
     "仁王タイガー": {
       "name": "仁王タイガー",
@@ -8751,14 +8746,13 @@
       "name": "イベント110_扇情のハッピークリスマス",
       "url": "https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9",
       "file": "raw/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9.html",
-      "sha256": "141aadc1fdcbff3c64d89bdae564b9650460ed5d7af4c63c596a2a23ef0c8c7d",
-      "content_key": "c47c40797a02271b8a3dc5c1c42c7ce0104440df21aa02d0040e6eca27992e78",
+      "sha256": "19eed07b5dc2bc39bac7cdfdf0a9b0f08ff225b288f81682aa3592503cfd8afd",
+      "content_key": "184393619730ee5ffe388bb798bd9abecab86503881c7ad56047677ebc11872b",
       "http_last_modified": null,
-      "wiki_last_modified": "2026-12-23 15:54:19",
-      "fetched_at": "2026-12-23T10:18:57+00:00",
-      "checked_at": "2026-12-23T10:18:57+00:00",
-      "status": "ok",
-      "parsed_sha256": "141aadc1fdcbff3c64d89bdae564b9650460ed5d7af4c63c596a2a23ef0c8c7d"
+      "wiki_last_modified": "2026-12-24 15:21:27",
+      "fetched_at": "2026-12-24T10:17:08+00:00",
+      "checked_at": "2026-12-24T10:17:08+00:00",
+      "status": "ok"
     },
     "聖夜クミコ": {
       "name": "聖夜クミコ",
@@ -8868,53 +8862,49 @@
       "name": "聖夜ポピー",
       "url": "https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%83%9D%E3%83%94%E3%83%BC",
       "file": "raw/%E8%81%96%E5%A4%9C%E3%83%9D%E3%83%94%E3%83%BC.html",
-      "sha256": "e373ff3c339f2858fce8e497aa8205a944a715656dfbd7cc1bc4bcc842c98857",
-      "content_key": "670814af1530de71e6b17e584607325a1f601c01eba0bd67688d14a40a698e5f",
+      "sha256": "824136ebb25dbb2bc92f7224e63e868dd8fc7180dd3203aa34c8cff0adabd6b3",
+      "content_key": "a478872afe1233b4eae308df4e64c632a104639b534ce98becc9619d74d86164",
       "http_last_modified": null,
-      "wiki_last_modified": "2026-12-23 18:04:44",
-      "fetched_at": "2026-12-23T10:18:55+00:00",
-      "checked_at": "2026-12-23T10:18:55+00:00",
-      "status": "ok",
-      "parsed_sha256": "e373ff3c339f2858fce8e497aa8205a944a715656dfbd7cc1bc4bcc842c98857"
+      "wiki_last_modified": "2026-12-24 09:35:44",
+      "fetched_at": "2026-12-24T10:17:08+00:00",
+      "checked_at": "2026-12-24T10:17:08+00:00",
+      "status": "ok"
     },
     "聖夜マヤエル": {
       "name": "聖夜マヤエル",
       "url": "https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%83%9E%E3%83%A4%E3%82%A8%E3%83%AB",
       "file": "raw/%E8%81%96%E5%A4%9C%E3%83%9E%E3%83%A4%E3%82%A8%E3%83%AB.html",
-      "sha256": "282c6cc293474b782a6378a157adbe889562b98cc6fde39535e932a2635089da",
-      "content_key": "b70880f7168e8ded12427e8787a7595ccdac83a3c2f86de34685147ad8273da6",
+      "sha256": "15423021cf2431ae0cdbcff73dfce9d83a618d00be24d19f424449f09426a626",
+      "content_key": "b9f0f2babe1d61bb671f1abcd32beb049e660b65036a0dfd69a2f9b518177dc7",
       "http_last_modified": null,
-      "wiki_last_modified": "2026-12-23 18:11:10",
-      "fetched_at": "2026-12-23T10:18:55+00:00",
-      "checked_at": "2026-12-23T10:18:55+00:00",
-      "status": "ok",
-      "parsed_sha256": "282c6cc293474b782a6378a157adbe889562b98cc6fde39535e932a2635089da"
+      "wiki_last_modified": "2026-12-23 22:40:57",
+      "fetched_at": "2026-12-24T10:17:09+00:00",
+      "checked_at": "2026-12-24T10:17:09+00:00",
+      "status": "ok"
     },
     "超昂唱姫ノドカ【6周年】": {
       "name": "超昂唱姫ノドカ【6周年】",
       "url": "https://escalationheroines.wikiru.jp/?%E8%B6%85%E6%98%82%E5%94%B1%E5%A7%AB%E3%83%8E%E3%83%89%E3%82%AB%E3%80%906%E5%91%A8%E5%B9%B4%E3%80%91",
       "file": "raw/%E8%B6%85%E6%98%82%E5%94%B1%E5%A7%AB%E3%83%8E%E3%83%89%E3%82%AB%E3%80%906%E5%91%A8%E5%B9%B4%E3%80%91.html",
-      "sha256": "5e4294aa4b14d9fd810fa87e640e9d362f514d57033dc84b9201bcbe669e30ab",
-      "content_key": "2de04df15983ac885f8c72deffa7635a4ef39a86b14cb634f20c76ccbd895463",
+      "sha256": "342308c6d32d49fe536e252e729f3d07da748aa476a38bb1d8822c252ac9b148",
+      "content_key": "767cbe4060d24e1927f2ddecb6f07f9c316b26419e0a3b7e07cb047cc4efb753",
       "http_last_modified": null,
-      "wiki_last_modified": "2026-12-23 17:59:23",
-      "fetched_at": "2026-12-23T10:19:19+00:00",
-      "checked_at": "2026-12-23T10:19:19+00:00",
-      "status": "ok",
-      "parsed_sha256": "5e4294aa4b14d9fd810fa87e640e9d362f514d57033dc84b9201bcbe669e30ab"
+      "wiki_last_modified": "2026-12-24 11:31:14",
+      "fetched_at": "2026-12-24T10:17:09+00:00",
+      "checked_at": "2026-12-24T10:17:09+00:00",
+      "status": "ok"
     },
     "SDDS公式ペンライト": {
       "name": "SDDS公式ペンライト",
       "url": "https://escalationheroines.wikiru.jp/?SDDS%E5%85%AC%E5%BC%8F%E3%83%9A%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%88",
       "file": "raw/SDDS%E5%85%AC%E5%BC%8F%E3%83%9A%E3%83%B3%E3%83%A9%E3%82%A4%E3%83%88.html",
-      "sha256": "4b0d9908d0ec4b19ad9ca767f046346316075d20d2d52b48d6ef33239b880742",
-      "content_key": "5e81c5dcab387b0167158b64b1363de8cc465b253fa11347112c085dfbcad603",
+      "sha256": "14d4cf1ad594bff06c1ef905f6c48d6daad241e5c7eb7a99047cbc80cc36e3b5",
+      "content_key": "a9a09e5aa7c7f425410047a0897389f63a96060658c2b96cca04bc5e5b026b7e",
       "http_last_modified": null,
       "wiki_last_modified": "2022-12-22 10:04:23",
-      "fetched_at": "2026-12-23T10:19:21+00:00",
-      "checked_at": "2026-12-23T10:19:21+00:00",
-      "status": "ok",
-      "parsed_sha256": "4b0d9908d0ec4b19ad9ca767f046346316075d20d2d52b48d6ef33239b880742"
+      "fetched_at": "2026-12-24T10:17:09+00:00",
+      "checked_at": "2026-12-24T10:17:09+00:00",
+      "status": "ok"
     }
   },
   "assets": {
@@ -22482,6 +22472,36 @@
       "sha256": "f591db9dde13cf1da7168de330df06d2e1a819a690beb93cbfc7946a835f916f",
       "file": "assets/img/4fb63bec9c647aea.webp",
       "fetched_at": "2026-12-23T10:20:36+00:00"
+    },
+    "https://escalationheroines.wikiru.jp/attach2/696D67_E88196E5A49CE383A6E383BCE3838E5F69636F6E2E706E67.png": {
+      "sha256": "60f3284d84ea1fd7c108f017c9bef518866589334beb3958a97b28a565be08b8",
+      "file": "assets/img/a0770e57f54fd318.webp",
+      "fetched_at": "2026-12-24T10:18:08+00:00"
+    },
+    "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_5353525FE88196E5A49CE3839EE383A4E382A8E383AB2E6A7067.jpg": {
+      "sha256": "4230ce478b4b2662d7c6b2a6725d2d0e3f54c6cd4feb8c14c21f7ec99c6c5632",
+      "file": "assets/img/821ea94a58401b63.webp",
+      "fetched_at": "2026-12-24T10:18:08+00:00"
+    },
+    "https://escalationheroines.wikiru.jp/attach2/696D67_E8B685E69882E594B1E5A7ABE3838EE38389E382ABE3809036E591A8E5B9B4E380915F69636F6E2E706E67.png": {
+      "sha256": "ce1c83c13f4bfc2683c8a2eae67ec3562062c213a528b6643a2002c184f4e6a1",
+      "file": "assets/img/d97ef18297617611.webp",
+      "fetched_at": "2026-12-24T10:18:08+00:00"
+    },
+    "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_5353525FE88196E5A49CE3839DE38394E383BC2E6A7067.jpg": {
+      "sha256": "77f9e9119cdaed881c5bccc5a7f30243a856cc5d572517604efd050786e44fc6",
+      "file": "assets/img/e6c3686010b2286f.webp",
+      "fetched_at": "2026-12-24T10:18:08+00:00"
+    },
+    "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131305FE68987E68385E381AEE3838FE38383E38394E383BCE382AFE383AAE382B9E3839EE382B9_E383ADE382B0E3839C32303236313232332E77656270.webp": {
+      "sha256": "92e152f72aa2d85e8edaafae809b40c907e25835ece6626fd978f18a30a2b057",
+      "file": "assets/img/a7e3ef0a183a4352.webp",
+      "fetched_at": "2026-12-24T10:18:09+00:00"
+    },
+    "https://escalationheroines.wikiru.jp/attach2/E8B685E69882E594B1E5A7ABE3838EE38389E382ABE3809036E591A8E5B9B4E38091_E8B685E69882E594B1E5A7ABE3838EE38389E382ABE3809036E591A8E5B9B4E380912E706E67.png": {
+      "sha256": "40c3e0c3fde9d7ed68c2a78d69ff21b6d974486d9af13b2af08e646beced1ed2",
+      "file": "assets/img/fbacb887f4d3e845.webp",
+      "fetched_at": "2026-12-24T10:18:14+00:00"
     }
   },
   "last_update_run": "2026-09-26T10:51:19+00:00"

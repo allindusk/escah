@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-12-24T10:09:53+00:00　|　磁盘 3209 张 / 0 MB　|　对照 2885 条（其中 1287 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-24T10:18:14+00:00　|　磁盘 3215 张 / 1 MB　|　对照 2891 条（其中 1292 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -659,6 +659,7 @@
 | img_聖夜ポピー_icon | [014d44946499870d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/014d44946499870d.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_聖夜マヤエル_icon | [4338d1d421295048.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4338d1d421295048.webp) | 0 KB | CV一覧、SSR 等 7 页 |
 | img_聖夜メイファール_icon | [68e57a757ef75474.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/68e57a757ef75474.webp) | 0 KB | CV一覧、SSR 等 13 页 |
+| img_聖夜ユーノ_icon | [a0770e57f54fd318.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a0770e57f54fd318.webp) | 5 KB | サポーター |
 | img_聖夜ヴィアール_icon | [4d4bbe18e3805e7f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4d4bbe18e3805e7f.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_自由枠 | [c8223f595342460e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c8223f595342460e.webp) | 0 KB | レイド、レイド用編成例 |
 | img_自由枠2 | [0784fbcabad120fc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0784fbcabad120fc.webp) | 0 KB | イベント86_殲滅戦、レイド 等 3 页 |
@@ -671,6 +672,7 @@
 | img_補助枠 | [277cfab3e4142d41.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/277cfab3e4142d41.webp) | 0 KB | レイド、レイド用編成例 |
 | img_視えずの黒子サナギ_icon | [bc31b26bc144d4dc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bc31b26bc144d4dc.webp) | 0 KB | CV一覧、SSR 等 9 页 |
 | img_超昂唱姫ノドカ_icon | [5627cc82f366e705.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/5627cc82f366e705.webp) | 0 KB | CV一覧、SSR 等 9 页 |
+| img_超昂唱姫ノドカ【6周年】_icon | [d97ef18297617611.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d97ef18297617611.webp) | 7 KB | サポーター |
 | img_超昂大戦初心者講座_banner | [618fd757ff59b5f8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/618fd757ff59b5f8.webp) | 0 KB | よくある質問 |
 | img_超昂神騎エクシール_icon | [2a1807094186e38b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2a1807094186e38b.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_超昂神騎キリエル_icon | [6c3af55c537e190a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6c3af55c537e190a.webp) | 0 KB | CV一覧、SSR 等 11 页 |
@@ -961,8 +963,11 @@
 | イベント108_6thアニバーサリー_banner1 | [4af444b9ba5ac74d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4af444b9ba5ac74d.webp) | 0 KB | - |
 | イベント109_包む夢、抗う鼓動_banner | [b5968e79098fb251.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b5968e79098fb251.webp) | 0 KB | - |
 | イベント110_扇情のハッピークリスマス_SSR_聖夜クミコ | [892bfd47c93b30d6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/892bfd47c93b30d6.webp) | 0 KB | イベント110_扇情のハッピークリスマス |
+| イベント110_扇情のハッピークリスマス_SSR_聖夜ポピー | [e6c3686010b2286f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e6c3686010b2286f.webp) | 106 KB | イベント110_扇情のハッピークリスマス |
+| イベント110_扇情のハッピークリスマス_SSR_聖夜マヤエル | [821ea94a58401b63.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/821ea94a58401b63.webp) | 82 KB | イベント110_扇情のハッピークリスマス |
 | イベント110_扇情のハッピークリスマス_banner | [0d3072a6f5841f49.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0d3072a6f5841f49.webp) | 0 KB | イベント110_扇情のハッピークリスマス、イベント一覧 |
 | イベント110_扇情のハッピークリスマス_ログボ20261216 | [1e709a608b796d69.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1e709a608b796d69.webp) | 0 KB | イベント110_扇情のハッピークリスマス |
+| イベント110_扇情のハッピークリスマス_ログボ20261223 | [a7e3ef0a183a4352.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a7e3ef0a183a4352.webp) | 252 KB | イベント110_扇情のハッピークリスマス |
 | イベント12_レイドイベント『ゴールデンハニー』_banner | [e23850071c80ee06.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e23850071c80ee06.webp) | 0 KB | - |
 | イベント12_レイドイベント『ゴールデンハニー』_banner2 | [a42488363e2993fc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a42488363e2993fc.webp) | 0 KB | イベント12_レイドイベント『ゴールデンハニー』 |
 | イベント12_レイドイベント『ゴールデンハニー』_ゴールデンハニー情報 | [b9f0875eadb45072.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b9f0875eadb45072.webp) | 0 KB | イベント12_レイドイベント『ゴールデンハニー』 |
@@ -2494,6 +2499,7 @@
 | 覚醒強化_覚醒段階調整画面 | [04a0d4a9d92b1ec4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/04a0d4a9d92b1ec4.webp) | 0 KB | 覚醒強化 |
 | 超昂唱姫ノドカ_超昂唱姫ノドカ | [cbd227c020a5bfc5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/cbd227c020a5bfc5.webp) | 0 KB | - |
 | 超昂唱姫ノドカ_超昂唱姫ノドカ強化 | [a920be50b35a406b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a920be50b35a406b.webp) | 0 KB | - |
+| 超昂唱姫ノドカ【6周年】_超昂唱姫ノドカ【6周年】 | [fbacb887f4d3e845.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/fbacb887f4d3e845.webp) | 317 KB | - |
 | 超昂神騎エクシール_超昂神騎エクシール | [c51d953a5b236d0a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c51d953a5b236d0a.webp) | 0 KB | - |
 | 超昂神騎エクシール_超昂神騎エクシール_sd | [3b7bb9e4161f33ca.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3b7bb9e4161f33ca.webp) | 0 KB | - |
 | 超昂神騎エクシール_超昂神騎エクシール_第1部 | [673abd575040dad8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/673abd575040dad8.webp) | 0 KB | - |
