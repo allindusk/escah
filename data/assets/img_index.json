@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-23T10:20:37+00:00",
+ "generated_at": "2026-12-24T10:09:53+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
   "pending": 2885,
   "on_disk": 3209,
   "mapped": 2885,
   "orphan": 324,
-  "total_bytes": 813801,
+  "total_bytes": 416748,
   "with_page_refs": 1287
  },
  "entries": [
@@ -2197,11 +2197,7 @@
    "exists": true,
    "pages": [
     "NPC",
-    "キャラクター一覧",
-    "剣菱圭",
-    "差木地沙綾",
-    "戦部ヨウイチ",
-    "魔王ダイモン"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/1602e5cde4b78d6d.webp"
   },
@@ -2254,7 +2250,6 @@
    "exists": true,
    "pages": [
     "NPC",
-    "めいこ",
     "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e14371841911a90b.webp"
@@ -2298,7 +2293,6 @@
    "bytes": 129,
    "exists": true,
    "pages": [
-    "よっしー",
     "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/478cc459386f2a29.webp"
@@ -2447,7 +2441,6 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "エクシール・リバース",
     "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/bec998980dd1454e.webp"
@@ -2507,7 +2500,6 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "エスカチーム",
     "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/1a88593c7b978280.webp"
@@ -2747,7 +2739,6 @@
    "exists": true,
    "pages": [
     "NPC",
-    "エリートコマンダー",
     "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/71201ef65d43e82f.webp"
@@ -2788,7 +2779,6 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "オルシワトル",
     "キャラクター一覧",
     "サポーター",
     "原画別索引"
@@ -2803,7 +2793,6 @@
    "exists": true,
    "pages": [
     "NPC",
-    "オルタナテオトル",
     "キャラクター一覧",
     "サポーター",
     "原画別索引"
@@ -2830,7 +2819,6 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "オルテクトル",
     "キャラクター一覧",
     "サポーター",
     "原画別索引"
@@ -2846,7 +2834,6 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "オルバ",
     "キャラクター一覧",
     "サポーター",
     "原画別索引",
@@ -2885,7 +2872,6 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "カンナ",
     "キャラクター一覧",
     "原画別索引"
    ],
@@ -2942,8 +2928,7 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "キャラクター一覧",
-    "ゲッツェン"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/befba038e347c4bb.webp"
   },
@@ -2957,8 +2942,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "正義の鼓動に目覚めたコマンダー"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/c9b3d431c7b29797.webp"
   },
@@ -3007,7 +2991,6 @@
    "bytes": 129,
    "exists": true,
    "pages": [
-    "サイゼル",
     "サポーター",
     "原画別索引"
    ],
@@ -3103,7 +3086,6 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "シーネル・ブラウン",
     "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/08cb6d3cb10bad57.webp"
@@ -3251,7 +3233,6 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "ディストバーン",
     "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/746338d9c69a140d.webp"
@@ -3337,8 +3318,7 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "キャラクター一覧",
-    "ノロイ"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/2fad4f76c3fcbdb7.webp"
   },
@@ -3362,8 +3342,7 @@
    "pages": [
     "NPC",
     "キャラクター一覧",
-    "サポーター",
-    "ハニーキング"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/c3b2845a51cc8fcb.webp"
   },
@@ -3374,8 +3353,7 @@
    "bytes": 129,
    "exists": true,
    "pages": [
-    "サポーター",
-    "ハニ子"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/85a8dfb13ff8519e.webp"
   },
@@ -3429,8 +3407,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "殲忍ハルキ"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7585667be6d40f2b.webp"
   },
@@ -4145,8 +4122,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "サポーター",
-    "ビートアイドル"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/6535403076af00ac.webp"
   },
@@ -5272,8 +5248,7 @@
    "exists": true,
    "pages": [
     "NPC",
-    "キャラクター一覧",
-    "フォルテ・グッズ"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/6cfe238e002d840d.webp"
   },
@@ -5736,7 +5711,6 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "ユーノ",
     "原画別索引",
     "寝室シーン一覧"
    ],
@@ -5749,8 +5723,7 @@
    "bytes": 129,
    "exists": true,
    "pages": [
-    "サポーター",
-    "ラッシー"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/bf30338cac19ba11.webp"
   },
@@ -5765,7 +5738,6 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "ランス",
     "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/0909cf6e9741142a.webp"
@@ -5913,8 +5885,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "サポーター",
-    "レガリアの神騎"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/b9ed9a21abb41d99.webp"
   },
@@ -6080,8 +6051,7 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "キャラクター一覧",
-    "レコロディア"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7e36df09a847e10f.webp"
   },
@@ -6092,8 +6062,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "サポーター",
-    "レジェンドヒロイン【5周年】"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/33b7d867e3ac52f4.webp"
   },
@@ -6284,8 +6253,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "サポーター",
-    "久世七暴"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a9c94a0d1fb15e52.webp"
   },
@@ -6296,8 +6264,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "サポーター",
-    "久世元七暴"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/01c08e046e042ab8.webp"
   },
@@ -6337,8 +6304,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "サポーター",
-    "九大神騎"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/64fcc114d768c9bd.webp"
   },
@@ -6711,7 +6677,6 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "匂坂かんざし",
     "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/c52e94ff05bd8347.webp"
@@ -6725,8 +6690,7 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "キャラクター一覧",
-    "十崎羽折"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/b506fa1041e8ec0d.webp"
   },
@@ -6741,8 +6705,7 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "原画別索引",
-    "君枝広大"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/98a5d23231384b27.webp"
   },
@@ -6795,8 +6758,7 @@
    "bytes": 129,
    "exists": true,
    "pages": [
-    "サポーター",
-    "四方堂三姉妹"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d888af666eeb7536.webp"
   },
@@ -6862,8 +6824,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "堕天使オズウェル"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/fbdc67bad7d4cc51.webp"
   },
@@ -6886,8 +6847,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "堕天使カンザエル"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/30177c4bbfa6dba4.webp"
   },
@@ -6926,8 +6886,7 @@
    "exists": true,
    "pages": [
     "NPC",
-    "キャラクター一覧",
-    "天空洞"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/8495ad94d2b37f4f.webp"
   },
@@ -7017,8 +6976,7 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "キャラクター一覧",
-    "嫉妬魔影アタン"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/16fab827e83445ea.webp"
   },
@@ -7094,8 +7052,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "山城鷹路"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/aeae08abc0171ca8.webp"
   },
@@ -7206,8 +7163,7 @@
    "pages": [
     "NPC",
     "キャラクター一覧",
-    "サポーター",
-    "忍者剣士ハルヒーナ"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e8b479c5488d1b7b.webp"
   },
@@ -7259,8 +7215,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "怠惰魔影アル・ペオル"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/be6f47d0e8aaa536.webp"
   },
@@ -7305,8 +7260,7 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "キャラクター一覧",
-    "魔蔑将レイス"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/1a7031d8e0bda6e9.webp"
   },
@@ -7338,8 +7292,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "戦部タカムネ"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/313d7e8378c122e5.webp"
   },
@@ -7351,8 +7304,7 @@
    "exists": true,
    "pages": [
     "NPC",
-    "キャラクター一覧",
-    "戦部トキサダ"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/9d561f51d99cf2a5.webp"
   },
@@ -7367,8 +7319,7 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "原画別索引",
-    "戦部ハルナ"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d75ad3a87de73222.webp"
   },
@@ -7391,8 +7342,7 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "原画別索引",
-    "戦部ユキタカ"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e98e0be7b1828fa4.webp"
   },
@@ -7451,8 +7401,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "明石大佐"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/f8a9b4a53adad304.webp"
   },
@@ -7472,8 +7421,7 @@
    "bytes": 129,
    "exists": true,
    "pages": [
-    "サポーター",
-    "月下擾乱"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/1ee978b9b7d2eeb1.webp"
   },
@@ -7827,8 +7775,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "死霊判官マッキンリー"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e6723baa681189a1.webp"
   },
@@ -7843,8 +7790,7 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "原画別索引",
-    "殲忍カゲリ"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a91f33ccfae45a64.webp"
   },
@@ -7870,8 +7816,7 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "原画別索引",
-    "殲忍ハガネ"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/cb7ef677bfb86a3e.webp"
   },
@@ -7947,8 +7892,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "氷村教授"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/246aa35d138703be.webp"
   },
@@ -8055,8 +7999,7 @@
    "pages": [
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "烏丸羅喉"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/0fa763b1c30776af.webp"
   },
@@ -8151,8 +8094,7 @@
     "サポーター",
     "バフ・デバフ能力キャラ　一覧まとめ",
     "レイド",
-    "原画別索引",
-    "獣頭拳将タイガージョー"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/5d66a9039bf261eb.webp"
   },
@@ -8236,8 +8178,7 @@
     "CV一覧",
     "NPC",
     "キャラクター一覧",
-    "原画別索引",
-    "皆代奈月"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/4554319b05b6a9c3.webp"
   },
@@ -9880,7 +9821,7 @@
    "file": "014d44946499870d.webp",
    "name": "img_聖夜ポピー_icon",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E88196E5A49CE3839DE38394E383BC5F69636F6E2E706E67.png",
-   "bytes": 7294,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "CV一覧",
@@ -9898,7 +9839,7 @@
    "file": "4338d1d421295048.webp",
    "name": "img_聖夜マヤエル_icon",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E88196E5A49CE3839EE383A4E382A8E383AB5F69636F6E2E706E67.png",
-   "bytes": 5564,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "CV一覧",
@@ -10014,8 +9955,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "サポーター",
-    "花のチルカ【5周年】"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/4d9e21f8b9fa02ff.webp"
   },
@@ -10042,8 +9982,7 @@
     "サポーター",
     "バフ・デバフ能力キャラ　一覧まとめ",
     "レイド",
-    "原画別索引",
-    "英田牧子"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e61d30e011538c8c.webp"
   },
@@ -10347,8 +10286,7 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "原画別索引",
-    "鈴森歳之"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/579d717ddcf3e9a3.webp"
   },
@@ -11218,8 +11156,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
-    "サポーター",
-    "雪月花"
+    "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/5892dd08234c5846.webp"
   },
@@ -11339,8 +11276,7 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "原画別索引",
-    "高円寺さやか"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a7b2c3fb0526b813.webp"
   },
@@ -11364,8 +11300,7 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "原画別索引",
-    "高円寺滝太郎"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/2812dc023fd3aa62.webp"
   },
@@ -11850,8 +11785,7 @@
     "NPC",
     "キャラクター一覧",
     "サポーター",
-    "原画別索引",
-    "魔女マウラ"
+    "原画別索引"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d24b7ae288b1915f.webp"
   },
@@ -12089,8 +12023,7 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "キャラクター一覧",
-    "魔宰相ルルゼブ"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/59cad52b942d932d.webp"
   },
@@ -12112,8 +12045,7 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "キャラクター一覧",
-    "魔憤将スレート"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/ab80b2a3a8903522.webp"
   },
@@ -12195,8 +12127,7 @@
    "pages": [
     "CV一覧",
     "NPC",
-    "キャラクター一覧",
-    "魔玩将ミギーク"
+    "キャラクター一覧"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/5f4db5ae482fc1c0.webp"
   },
@@ -27532,7 +27463,7 @@
    "file": "7a811510575c822f.webp",
    "name": "聖夜ポピー_聖夜ポピー",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE3839DE38394E383BC_E88196E5A49CE3839DE38394E383BC2E706E67.png",
-   "bytes": 115030,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7a811510575c822f.webp"
@@ -27541,7 +27472,7 @@
    "file": "4fb63bec9c647aea.webp",
    "name": "聖夜ポピー_聖夜ポピー強化",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE3839DE38394E383BC_E88196E5A49CE3839DE38394E383BCE5BCB7E58C962E706E67.png",
-   "bytes": 160392,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/4fb63bec9c647aea.webp"
@@ -27550,7 +27481,7 @@
    "file": "6d662fdce3ac157e.webp",
    "name": "聖夜マヤエル_聖夜マヤエル",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE3839EE383A4E382A8E383AB_E88196E5A49CE3839EE383A4E382A8E383AB2E706E67.png",
-   "bytes": 34012,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/6d662fdce3ac157e.webp"
@@ -27559,7 +27490,7 @@
    "file": "7a42911971d9e995.webp",
    "name": "聖夜マヤエル_聖夜マヤエル強化",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE3839EE383A4E382A8E383AB_E88196E5A49CE3839EE383A4E382A8E383ABE5BCB7E58C962E706E67.png",
-   "bytes": 72752,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7a42911971d9e995.webp"
@@ -27749,7 +27680,7 @@
    "file": "5fe3433fb725fc2a.webp",
    "name": "装備リスト_SDDS公式ペンライト",
    "url": "https://escalationheroines.wikiru.jp/attach2/E8A385E58299E383AAE382B9E38388_53444453E585ACE5BC8FE3839AE383B3E383A9E382A4E383882E706E67.png",
-   "bytes": 2918,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "SDDS公式ペンライト",
