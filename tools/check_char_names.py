@@ -35,12 +35,24 @@ for k, v in gen.items():
 print(f'  差异 {n} 条')
 
 print('\n=== B. 基名不一致（形态译名不含基名）===')
+def occurs_as_name(full, short):
+    """基名出现在完整名中，且不是更长外来词的一部分（如 ストリーマー 中的 リーマ）。"""
+    start = 0
+    while True:
+        i = full.find(short, start)
+        if i < 0:
+            return False
+        after = full[i + len(short)] if i + len(short) < len(full) else ""
+        if after != "ー":
+            return True
+        start = i + 1
+
 bad = 0
 for k, v in man.items():
     for b, bz in base.items():
         if not isinstance(b, str) or not isinstance(bz, str):
             continue
-        if b in k and k != b and bz not in v and len(b) >= 3:
+        if occurs_as_name(k, b) and k != b and bz not in v and len(b) >= 3:
             print(f'  {k} -> {v}  （基名 {b} -> {bz}）')
             bad += 1
             break
