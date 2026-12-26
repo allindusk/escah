@@ -24,7 +24,16 @@
  * 语言菜单会拼上当前 hash）也照常按段落恢复，并把这个已失效的 hash 清掉，避免新页先按
  * 旧章节跳一次（观感就是「切语言回到页首」）。
  */
-import { cancelAnchorPin, expandRgnAncestors } from './anchorNav'
+import {
+  cancelAnchorPin,
+  captureCommentStates,
+  captureRegionStates,
+  expandCommentTarget,
+  expandRgnAncestors,
+  restoreCommentStates,
+  restoreRegionStates,
+  type CommentSectionState,
+} from './anchorNav'
 import { syncAllFullBtns } from './tableEnhancer'
 
 const KEY = 'escah:lang-scroll'
@@ -60,6 +69,10 @@ type Payload = {
   blockOffset?: number
   /** 整页进度（0~1），结构完全对不上时的兜底 */
   ratio: number
+  /** 切换前各评论区的展开/折叠状态（按标题顺序/id 还原） */
+  comments?: CommentSectionState[]
+  /** 切换前各折叠块（.rgn-container）的展开状态（按文档顺序；中日结构同源） */
+  regions?: boolean[]
   at: number
 }
 
@@ -135,6 +148,8 @@ function snapshot(to: string): Payload | null {
     frac: aH > 0 ? Math.max(-1, Math.min(2, (y - aTop) / aH)) : 0,
     blockOffset: y - aTop,
     ratio: maxScroll() > 0 ? y / maxScroll() : 0,
+    comments: captureCommentStates(),
+    regions: captureRegionStates(),
     at: Date.now(),
   }
 }
@@ -163,6 +178,45 @@ function jumpTo(y: number) {
 
 /** 新一轮定位作废旧的一轮，避免两次 apply 的校正循环互相拉扯 */
 let pinToken = 0
+
+/* 还原后延迟布局（推文/视频卡片异步加载、图片加载、表格增强）会把锚点块顶走：
+   在还原后的短时间内观察正文高度变化，变了就重新钉一次；用户一动就停。 */
+let layoutObserver: ResizeObserver | null = null
+let layoutObsTimer: number | null = null
+function stopLayoutObserver() {
+  if (layoutObserver) {
+    layoutObserver.disconnect()
+    layoutObserver = null
+  }
+  if (layoutObsTimer !== null) {
+    window.clearTimeout(layoutObsTimer)
+    layoutObsTimer = null
+  }
+}
+function observeLayout(p: Payload) {
+  stopLayoutObserver()
+  if (typeof ResizeObserver === 'undefined') return
+  const target = document.querySelector('.vp-doc')
+  if (!target) return
+  let scheduled = false
+  layoutObserver = new ResizeObserver(() => {
+    if (moved || scheduled) return
+    scheduled = true
+    window.setTimeout(() => {
+      scheduled = false
+      if (moved) return
+      const cur = splitLocale(location.pathname)
+      if (!cur || `/${cur.lang}${cur.rest}` !== p.to) {
+        stopLayoutObserver()
+        return
+      }
+      apply(p)
+    }, 60)
+  })
+  layoutObserver.observe(target)
+  // 最多观察 8 秒：覆盖推文接口较慢（但未超时）才返回的情形；之后即使再变也不抢滚动
+  layoutObsTimer = window.setTimeout(stopLayoutObserver, 8000)
+}
 
 /**
  * 把 target 钉在「target 顶部 + offset()」处，最多 1.8s。
@@ -242,7 +296,9 @@ function apply(p: Payload) {
   //    ⚠️ 只在目标真的不可见时展开：折叠态下 .rgn-description 里的说明文字是可见的，
   //    它也挂在 .rgn-container 下，无条件展开会把说明文字藏起来、锚点直接失效。
   if (target.getClientRects().length === 0) {
-    if (expandRgnAncestors(target)) syncAllFullBtns()
+    const cmtOpened = expandCommentTarget(target)
+    const rgnOpened = expandRgnAncestors(target)
+    if (cmtOpened || rgnOpened) syncAllFullBtns()
     // 展开后仍然量不到（空内容 / 该 region 本来就展开着而目标在隐藏的说明区）→ 退回标题
     if (target.getClientRects().length === 0) {
       fallback()
@@ -336,6 +392,7 @@ export function initLangScroll() {
  * 再补一次 re-apply（token 会让前一轮的校正循环自动作废）。
  */
 export function restoreLangScroll(routePath: string) {
+  stopLayoutObserver()
   let p: Payload | null = null
   try {
     const raw = sessionStorage.getItem(KEY)
@@ -376,11 +433,22 @@ export function restoreLangScroll(routePath: string) {
   let tries = 0
   const run = () => {
     const doc = document.querySelector('.vp-doc')
-    if ((!doc || (doc.textContent || '').trim().length < 20) && tries++ < 20) {
+    const mirror = document.querySelector<HTMLElement>('.mirror-content')
+    // 等正文渲染 + MirrorContent.processEl（含评论区初始化）完成后再还原，
+    // 否则新页评论区仍处于默认折叠态、块序号/高度都对不上。
+    const ready = !mirror || mirror.dataset.escahReadyPath === location.pathname
+    if ((!doc || (doc.textContent || '').trim().length < 20 || !ready) && tries++ < 20) {
       window.setTimeout(run, 80)
       return
     }
+    const rgnChanged = restoreRegionStates((p as Payload).regions)
+    const cmtChanged = restoreCommentStates((p as Payload).comments)
+    if (rgnChanged || cmtChanged) {
+      syncAllFullBtns()
+      requestAnimationFrame(() => syncAllFullBtns())
+    }
     apply(p as Payload)
+    observeLayout(p as Payload)
     window.setTimeout(() => apply(p as Payload), 400)
     window.setTimeout(() => apply(p as Payload), 1100)
   }

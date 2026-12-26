@@ -14,7 +14,7 @@ import json
 import os
 import re
 from concurrent.futures import ProcessPoolExecutor
-from urllib.parse import quote, unquote, urljoin
+from urllib.parse import quote, unquote, urljoin, urlparse
 
 from bs4 import BeautifulSoup, Comment, Tag
 
@@ -44,6 +44,52 @@ _INVALID_FILENAME = str.maketrans({"/": "／", "\\": "＼", ":": "：", "*": "�
 
 CHROME_LINK_RE = re.compile(r"[?&]cmd=(edit|guiedit|freeze|diff|backup)")
 CHROME_IMG_RE = re.compile(r"(guiedit|paraedit|edit)\.png")
+
+# 允许保留为占位节点的视频嵌入平台（仅记录 URL，不直接输出 iframe）
+_EMBED_IFRAME_HOSTS = {
+    "www.youtube-nocookie.com", "youtube-nocookie.com",
+    "www.youtube.com", "youtube.com", "m.youtube.com",
+    "player.nicovideo.jp", "www.nicovideo.jp",
+    "player.vimeo.com", "www.dailymotion.com",
+    "player.bilibili.com", "www.bilibili.com",
+}
+
+
+def _safe_embed_src(src: str) -> str:
+    """校验 iframe src 是否为白名单视频平台 https 嵌入地址；通过则返回规范化 URL。"""
+    raw = (src or "").strip()
+    if not raw:
+        return ""
+    try:
+        p = urlparse(raw if "://" in raw else f"https:{raw}")
+        if p.scheme not in ("http", "https"):
+            return ""
+        host = (p.hostname or "").lower()
+        if host not in _EMBED_IFRAME_HOSTS:
+            return ""
+        if p.scheme == "http":
+            raw = "https://" + raw.split("://", 1)[1]
+            p = urlparse(raw)
+        # 统一返回绝对 https 地址：协议相对地址（//host/...）不能原样留给前端
+        # （浏览器/URL 解析依赖页面协议与 base，前端 safeHttpUrl 会直接判无效）。
+        return p.geturl()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def _embed_platform(src: str) -> str:
+    host = (urlparse(src).hostname or "").lower()
+    if "youtube" in host:
+        return "youtube"
+    if "nicovideo" in host:
+        return "nicovideo"
+    if "bilibili" in host:
+        return "bilibili"
+    if "vimeo" in host:
+        return "vimeo"
+    if "dailymotion" in host:
+        return "dailymotion"
+    return "generic"
 
 # 上游 wiki 用 [添付:名_icon.png] 引用角色头像；若该附件未上传，wiki 会渲染出
 # “File not found: "名_icon.png" at page "img"[添付]” 文本。下游镜像据此替换为角色已知头像。
@@ -249,8 +295,23 @@ def _remove_table_edit_columns(body: Tag) -> int:
 
 
 def _remove_chrome(body: BeautifulSoup) -> None:
-    """移除 wiki 管理控件：编辑链接、锚点标记、脚本、表单控件（不碰正文文本）。"""
+    """移除 wiki 管理控件：编辑链接、锚点标记、脚本、表单控件（不碰正文文本）。
+
+    iframe 本身一律不进产物（SSR 注入风险），但原站 netvideo 插件的外链视频
+    （YouTube 等）被剥掉后会留下空白的 .netvideo-responsive。这里把白名单平台
+    的 embed iframe 降级为带 data-embed-src 的安全占位节点，由前端按需渲染
+    （点击播放 / 缩略图失败提示），避免展开后一片空白。
+    """
     for tag in body.find_all(["script", "style", "noscript", "iframe"]):
+        if tag.name == "iframe":
+            src = _safe_embed_src(tag.get("src") or "")
+            if src:
+                ph = body.new_tag("div")
+                ph["class"] = "escah-video-embed"
+                ph["data-embed-src"] = src
+                ph["data-embed-platform"] = _embed_platform(src)
+                tag.replace_with(ph)
+                continue
         tag.decompose()
     for tag in body.find_all(["form", "input", "button", "select", "textarea"]):
         tag.decompose()

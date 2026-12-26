@@ -24,6 +24,48 @@
 // 现在这一步放在定位之前（下一帧）执行，避免按钮显隐晚于定位、把刚对好的标题顶走。
 import { syncAllFullBtns } from './tableEnhancer'
 
+/** 应用 region 展开/折叠视觉状态（与 MirrorContent._syncRgn 等价）。 */
+export function applyRgnExpanded(container: HTMLElement, expanded: boolean): void {
+  container.classList.toggle('expanded', expanded)
+  const desc = container.querySelector('.rgn-description') as HTMLElement | null
+  const content = container.querySelector('.rgn-content') as HTMLElement | null
+  const plus = container.querySelector('.plus-icon') as HTMLElement | null
+  const minus = container.querySelector('.minus-icon') as HTMLElement | null
+  if (desc) desc.style.display = expanded ? 'none' : 'block'
+  if (content) content.style.display = expanded ? 'block' : 'none'
+  if (plus) plus.style.display = expanded ? 'none' : 'block'
+  if (minus) minus.style.display = expanded ? 'block' : 'none'
+}
+
+/** 记录当前页所有折叠块（.rgn-container）的展开状态，按文档顺序排列。 */
+export function captureRegionStates(root: ParentNode = document): boolean[] {
+  const rgns = Array.from(root.querySelectorAll<HTMLElement>('.vp-doc .rgn-container'))
+  return rgns.map((r) => r.classList.contains('expanded'))
+}
+
+/**
+ * 把记录下来的折叠块展开状态还原到新页面（切语言后调用）。
+ * 中日两版页面结构同源（.rgn-container 数量与顺序一致），数量不一致时不硬套，避免错位。
+ */
+export function restoreRegionStates(states: boolean[] | undefined, root: ParentNode = document): boolean {
+  if (!states || !states.length) return false
+  const rgns = Array.from(root.querySelectorAll<HTMLElement>('.vp-doc .rgn-container'))
+  if (!rgns.length || rgns.length !== states.length) return false
+  let changed = false
+  rgns.forEach((r, i) => {
+    const want = !!states[i]
+    if (r.classList.contains('expanded') !== want) {
+      applyRgnExpanded(r, want)
+      changed = true
+    }
+  })
+  if (changed && typeof window !== 'undefined') {
+    // 通知按需加载的组件（推文/视频嵌入）加载已展开区域
+    window.dispatchEvent(new Event('escah:rgn-expanded'))
+  }
+  return changed
+}
+
 /** 展开目标元素所在的所有折叠 region（PukiWiki .rgn-container），返回是否有展开动作。 */
 export function expandRgnAncestors(el: HTMLElement): boolean {
   let changed = false
@@ -38,17 +80,15 @@ export function expandRgnAncestors(el: HTMLElement): boolean {
       // 目标在「折叠时的说明文字」里：展开会把它藏起来（display:none），反而找不到目标。
       // 这类目标本身是可见的，不需要展开，直接跳过这一层继续往上找外层 region。
       if (content && !(desc && desc.contains(el))) {
-        cur.classList.add('expanded')
-        const plus = cur.querySelector('.plus-icon') as HTMLElement | null
-        const minus = cur.querySelector('.minus-icon') as HTMLElement | null
-        if (desc) desc.style.display = 'none'
-        content.style.display = 'block'
-        if (plus) plus.style.display = 'none'
-        if (minus) minus.style.display = 'block'
+        applyRgnExpanded(cur, true)
         changed = true
       }
     }
     cur = cur.parentElement
+  }
+  // 通知按需加载的组件（如推文嵌入）折叠块已被展开，补做加载
+  if (changed && typeof window !== 'undefined') {
+    window.dispatchEvent(new Event('escah:rgn-expanded'))
   }
   return changed
 }
@@ -160,6 +200,79 @@ export function resolveAnchorEl(id: string): HTMLElement | null {
   return null
 }
 
+/** 评论区折叠状态（跨语言切换时按标题顺序 + id 还原） */
+export interface CommentSectionState {
+  /** 评论区标题 id（缺失时为生成 id；用于优先匹配） */
+  id: string
+  /** 标题在页面 .escah-cmt-heading 序列中的序号（结构同源时的兜底） */
+  index: number
+  open: boolean
+}
+
+/** 记录当前页所有已初始化评论区的展开/折叠状态。 */
+export function captureCommentStates(root: ParentNode = document): CommentSectionState[] {
+  const heads = Array.from(root.querySelectorAll<HTMLElement>('.escah-cmt-heading[aria-controls]'))
+  return heads.map((h, index) => ({
+    id: h.id || '',
+    index,
+    open: h.getAttribute('aria-expanded') === 'true',
+  }))
+}
+
+/** 展开/收起某评论区标题对应的所有 .pcomment，并同步标题无障碍属性与提示文案。 */
+export function setCommentSectionOpen(heading: HTMLElement, open: boolean): boolean {
+  const ids = (heading.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean)
+  const doc = heading.ownerDocument
+  let changed = false
+  for (const id of ids) {
+    const pc = doc.getElementById(id)
+    if (pc && pc.classList.contains('pcomment')) {
+      const isOpen = pc.classList.contains('escah-cmt-open')
+      if (isOpen !== open) {
+        pc.classList.toggle('escah-cmt-open', open)
+        changed = true
+      }
+    }
+  }
+  heading.setAttribute('aria-expanded', open ? 'true' : 'false')
+  const explicit = open ? heading.dataset.cmtLabelOpen : heading.dataset.cmtLabelClose
+  if (explicit) {
+    heading.title = explicit
+  } else {
+    // 兜底：初始化前（或旧 DOM 未写 data 属性）按标题现有文案双向替换
+    const t = heading.title || ''
+    heading.title = open
+      ? t.replace('点击展开评论', '点击收起评论').replace('クリックでコメントを表示', 'クリックでコメントを閉じる')
+      : t.replace('点击收起评论', '点击展开评论').replace('クリックでコメントを閉じる', 'クリックでコメントを表示')
+  }
+  return changed
+}
+
+/** 把记录下来的评论区状态还原到新页面（切语言后调用）。 */
+export function restoreCommentStates(
+  states: CommentSectionState[] | undefined,
+  root: ParentNode = document,
+): boolean {
+  if (!states || !states.length) return false
+  const heads = Array.from(root.querySelectorAll<HTMLElement>('.escah-cmt-heading[aria-controls]'))
+  if (!heads.length) return false
+  const byId = new Map<string, HTMLElement>()
+  for (const h of heads) if (h.id) byId.set(h.id, h)
+  let changed = false
+  const used = new Set<HTMLElement>()
+  for (const st of states) {
+    // 先按序号匹配（再核对 id），结构对不上时再按 id 兜底
+    let h: HTMLElement | undefined
+    const at = st.index >= 0 && st.index < heads.length ? heads[st.index] : undefined
+    if (at && (!st.id || at.id === st.id)) h = at
+    if (!h && st.id) h = byId.get(st.id)
+    if (!h || used.has(h)) continue
+    used.add(h)
+    if (setCommentSectionOpen(h, st.open)) changed = true
+  }
+  return changed
+}
+
 /** 若锚点指向评论区标题或评论内部，先展开被折叠的 .pcomment。 */
 export function expandCommentTarget(target: HTMLElement): boolean {
   const headings = Array.from(
@@ -176,22 +289,7 @@ export function expandCommentTarget(target: HTMLElement): boolean {
     }
   }
   if (!heading) return false
-  const ids = (heading.getAttribute('aria-controls') || '').split(/\s+/).filter(Boolean)
-  let opened = false
-  for (const id of ids) {
-    const pc = document.getElementById(id)
-    if (pc && pc.classList.contains('pcomment') && !pc.classList.contains('escah-cmt-open')) {
-      pc.classList.add('escah-cmt-open')
-      opened = true
-    }
-  }
-  if (opened) {
-    heading.setAttribute('aria-expanded', 'true')
-    heading.title = (heading.title || '')
-      .replace('点击展开评论', '点击收起评论')
-      .replace('クリックでコメントを表示', 'クリックでコメントを閉じる')
-  }
-  return opened
+  return setCommentSectionOpen(heading, true)
 }
 
 /** 滚动到指定 id 的标题（必要时先展开折叠块）。返回目标是否存在。 */

@@ -11,10 +11,14 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { rewriteHtml } from '../../media-rewrite.mjs'
 import charRefs from '../charRefs.json'
 import { destroyTables, enhanceTables, syncAllFullBtns } from '../tableEnhancer'
-import { scrollToAnchor, scrollToCurrentHash } from '../anchorNav'
+import { scrollToAnchor, scrollToCurrentHash, setCommentSectionOpen } from '../anchorNav'
 import { setupLazyAvatars, destroyLazyAvatars } from '../lazyAvatars'
+import { initTwitterEmbeds, hydrateTwitterEmbeds } from '../twitterEmbed'
+import { initVideoEmbeds, hydrateVideoEmbeds } from '../videoEmbed'
 
 const props = defineProps<{ html: string }>()
+const { frontmatter } = useData()
+const twSourceUrl = computed(() => ((frontmatter.value as any)?.meta?.sourceUrl as string) || undefined)
 
 // 当前页面 slug（去掉语言前缀与扩展名），用于让表格增强按页面定制
 // （如「角色一览」类页面启用「列宽按最长数据为准」）。
@@ -447,9 +451,10 @@ function toggleRgn(btn: HTMLElement) {
   if (!container) return
   const expanded = container.classList.toggle('expanded')
   _syncRgn(container)
-  // 折叠内容里含表格时，初始增强因 display:none 宽度=0 把全屏/重置按钮隐藏，
-  // 展开后宽度恢复，需重算按钮可见性，否则展开后看不到全屏/重置按钮。
+  // 折叠内容里含表格/推文嵌入时：展开后要补做增强（表格重算全屏按钮、推文按需加载）。
   if (expanded) {
+    hydrateTwitterEmbeds(container)
+    hydrateVideoEmbeds(container)
     requestAnimationFrame(() => syncAllFullBtns())
   }
 }
@@ -666,12 +671,12 @@ function initCommentSections(el: HTMLElement) {
       ja
         ? open ? 'クリックでコメントを閉じる' : 'クリックでコメントを表示'
         : open ? '点击收起评论' : '点击展开评论'
+    heading.dataset.cmtLabelOpen = labelOf(true)
+    heading.dataset.cmtLabelClose = labelOf(false)
     heading.title = labelOf(false)
     const toggle = () => {
       const open = !pcs.some((p) => p.classList.contains('escah-cmt-open'))
-      pcs.forEach((p) => p.classList.toggle('escah-cmt-open', open))
-      heading.setAttribute('aria-expanded', open ? 'true' : 'false')
-      heading.title = labelOf(open)
+      setCommentSectionOpen(heading, open)
       if (!open) heading.scrollIntoView({ block: 'nearest' })
     }
     heading.addEventListener('click', (e) => {
@@ -709,6 +714,12 @@ function processEl(el: HTMLElement) {
     _initRgnBase(cc)
     _syncRgn(cc)
   })
+  // 推文嵌入（blockquote.twitter-tweet）改由站内按需渲染：默认折叠块展开时才请求，
+  // 失败/链接缺失也给出「前往原站点查看」的提示，不再留下空块。
+  initTwitterEmbeds(el, { locale: pageLocale.value, sourceUrl: twSourceUrl.value })
+  // 外链视频（原 netvideo 插件，如 YouTube）：按需渲染缩略图 + 点击播放，
+  // 缩略图加载失败/超时也会显示原因与跳转链接。
+  initVideoEmbeds(el, { locale: pageLocale.value, sourceUrl: twSourceUrl.value })
   // 评论区默认折叠（点击按钮展开），放在分卡之后，按钮与评论区落在同一张卡里。
   // 必须在 enhanceTables 之前：它会新建/移动评论卡片 DOM，放在测量之后会再次弄脏整页样式，
   // 让第三方 onMounted 的几何读取被迫重算一遍。
@@ -716,6 +727,8 @@ function processEl(el: HTMLElement) {
   enhanceTables(el, pageSlug.value)
   // 列表头像受控懒加载：放在增强/布局读取之后（此时布局是干净的，扫描 450 张图的位置不触发重排）
   setupLazyAvatars(el)
+  // 标记当前正文已处理完成（含评论区初始化），供语言切换恢复阅读位置/折叠状态时等待
+  el.dataset.escahReadyPath = window.location.pathname
 }
 
 onMounted(() => {

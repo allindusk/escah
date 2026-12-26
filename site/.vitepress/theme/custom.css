@@ -264,7 +264,7 @@
    内联 background-color 优先级高于类样式，故用 background-image 半透明深色遮罩
    （!important）压暗：它与 background-color 是不同属性，互不覆盖，只把浅底变暗、
    隐约保留原色相，亮字恢复可读。限定在正文/全屏表格/浮窗内，不影响站点 UI。 */
-.dark .mirror-content [style*="background"],
+.dark .mirror-content [style*="background"]:not(.escah-tw-avatar),
 .dark .escah-tbl-fs-scroll [style*="background"],
 .dark .char-modal-body [style*="background"] {
   background-image: linear-gradient(rgba(12, 12, 20, 0.72), rgba(12, 12, 20, 0.72)) !important;
@@ -591,6 +591,307 @@ table.escah-tbl-table td a.escah-ilink {
   width: 20px;
   height: 20px;
 }
+
+/* 推文嵌入（原站 blockquote.twitter-tweet）：由 twitterEmbed.ts 按需拉取并渲染卡片，
+   加载中/失败/链接缺失也显示提示与跳转链接，不再出现展开后空白。 */
+.mirror-content .escah-tw {
+  max-width: 550px;
+  margin: 10px 0 14px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.mirror-content .escah-tw-card {
+  border: 1px solid var(--escah-border);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+  padding: 12px 14px;
+}
+.escah-tw-head { display: flex; align-items: center; gap: 10px; }
+.escah-tw-avatar {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--vp-c-bg-el);
+  background-position: center;
+  background-size: cover;
+  color: var(--vp-c-text-2);
+  font-weight: 700;
+}
+.escah-tw-who { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; line-height: 1.3; }
+.escah-tw-name {
+  color: var(--vp-c-text-1);
+  font-size: 14.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.escah-tw-handle { color: var(--vp-c-text-2); font-size: 12.5px; }
+.escah-tw-xlink {
+  flex: 0 0 auto;
+  padding: 2px 9px;
+  border: 1px solid var(--escah-border);
+  border-radius: 999px;
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.escah-tw-xlink:hover { color: var(--vp-c-brand-1); border-color: var(--vp-c-brand-1); }
+.escah-tw-text {
+  margin-top: 10px;
+  color: var(--vp-c-text-1);
+  font-size: 14.5px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.escah-tw-text a,
+.escah-tw-inline-link { color: var(--vp-c-brand-1); text-decoration: none; }
+.escah-tw-text a:hover,
+.escah-tw-inline-link:hover { text-decoration: underline; }
+.escah-tw-media {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.escah-tw-media-n1 { grid-template-columns: 1fr; }
+.escah-tw-media-n2,
+.escah-tw-media-n3,
+.escah-tw-media-n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mirror-content .escah-tw-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  margin: 0;
+  border-radius: 8px;
+  object-fit: cover;
+  cursor: zoom-in;
+  background: var(--vp-c-bg-el);
+}
+.mirror-content .escah-tw-media-n2 .escah-tw-photo,
+.mirror-content .escah-tw-media-n3 .escah-tw-photo,
+.mirror-content .escah-tw-media-n4 .escah-tw-photo {
+  aspect-ratio: 1 / 1;
+  max-height: none;
+  border-radius: 6px;
+}
+.escah-tw-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--escah-border);
+  color: var(--vp-c-text-2);
+  font-size: 12px;
+}
+.escah-tw-stats { letter-spacing: 0.2px; }
+.escah-tw-foot a {
+  margin-left: auto;
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+.escah-tw-foot a:hover { text-decoration: underline; }
+.mirror-content .escah-tw-loading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 10px 14px;
+  border: 1px dashed var(--escah-border);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 13.5px;
+}
+.escah-tw-loading-links { margin-left: auto; }
+.escah-tw-loading-links a,
+.escah-tw-fallback .escah-tw-link {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+  text-decoration: none;
+}
+.escah-tw-loading-links a:hover,
+.escah-tw-fallback .escah-tw-link:hover { text-decoration: underline; }
+.mirror-content .escah-tw-fallback {
+  padding: 10px 14px;
+  border: 1px dashed var(--escah-border);
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 13.5px;
+}
+.escah-tw-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 6px;
+}
+.escah-tw-retry {
+  padding: 2px 10px;
+  border: 1px solid var(--escah-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vp-c-brand-1);
+  font-size: 12.5px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.escah-tw-retry:hover { background: var(--vp-c-brand-soft); }
+@media (max-width: 640px) {
+  .mirror-content .escah-tw-text { font-size: 14px; }
+}
+
+/* 外链视频嵌入（原站 netvideo 插件，如 YouTube）：解析期保留的占位节点由 videoEmbed.ts
+   渲染为缩略图 + 点击播放；加载失败/超时显示原因与跳转链接。 */
+.mirror-content .netvideo-wrap { max-width: 100%; margin: 10px 0 14px; }
+.mirror-content .netvideo-wrap.align-center { margin-left: auto; margin-right: auto; }
+.mirror-content .netvideo-responsive {
+  position: relative;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--vp-c-bg-soft);
+}
+.mirror-content .escah-video-embed {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vp-c-text-2);
+  font-size: 13.5px;
+}
+.mirror-content .escah-video-embed > iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.mirror-content .netvideo-responsive.is-fallback { height: auto; padding-bottom: 0 !important; }
+.mirror-content .netvideo-responsive.is-fallback > .escah-video-embed { position: static; }
+.escah-video-preview { position: absolute; inset: 0; }
+.mirror-content .escah-video-thumb {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+}
+.escah-video-play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: rgba(0, 0, 0, 0.12);
+  color: #fff;
+  cursor: pointer;
+}
+.escah-video-play-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  padding-left: 4px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s, background 0.15s;
+}
+.escah-video-play:hover .escah-video-play-icon { transform: scale(1.07); background: rgba(0, 0, 0, 0.82); }
+.escah-video-play-label {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.escah-video-watch {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.escah-video-watch:hover { background: rgba(0, 0, 0, 0.88); text-decoration: underline; }
+.escah-video-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+.escah-video-fallback-msg { color: var(--vp-c-text-2); }
+.escah-video-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 12px;
+}
+.escah-video-links a { color: var(--vp-c-brand-1); font-weight: 600; text-decoration: none; }
+.escah-video-links a:hover { text-decoration: underline; }
+.escah-video-btn {
+  padding: 2px 10px;
+  border: 1px solid var(--escah-border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--vp-c-brand-1);
+  font-size: 12.5px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+.escah-video-btn:hover { background: var(--vp-c-brand-soft); }
+.escah-video-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px 12px;
+  margin-top: 4px;
+  font-size: 12px;
+}
+.escah-video-caption a { color: var(--vp-c-brand-1); font-weight: 600; text-decoration: none; }
+.escah-video-caption a:hover { text-decoration: underline; }
 
 /* 评论区样式（页底网友留言） */
 .mirror-content .pcomment { margin-top: 1em; font-size: 14px; }
