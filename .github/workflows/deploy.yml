@@ -84,6 +84,10 @@ jobs:
       - name: Generate site content
         run: python -m escah_pipeline.cli sync-site
 
+      # 全站锚点回归闸门：任何页内/跨页 #fragment 目标不存在即阻断部署
+      - name: Check site anchors
+        run: python tools/check_anchors.py
+
       - name: Set up Node
         uses: actions/setup-node@v7
         with:

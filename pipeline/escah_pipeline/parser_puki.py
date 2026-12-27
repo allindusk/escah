@@ -346,11 +346,74 @@ _RULES_MARKERS = ("板を利用する前にルールを必ずお読みくださ�
 
 
 def _remove_rules_region(body: BeautifulSoup) -> None:
-    """删除每页自动附加的「利用規約/板の利用ルール」通知区域。"""
-    for div in list(body.find_all("div", class_="rgn-container")):
+    """删除每页自动附加的「利用規約/板の利用ルール」通知区域。
+
+    注意：个别页面（如 殲忍ハガネ）的 raw 结构畸形，外层 rgn-container 把作者正文
+    与内层规则区一起包住；外层文本因此也包含规则标记。只删**最内层**命中的容器，
+    避免整块正文被误删。
+    """
+    marked: list[Tag] = []
+    for div in body.find_all("div", class_="rgn-container"):
         txt = div.get_text(" ", strip=True) or ""
         if any(m in txt for m in _RULES_MARKERS):
+            marked.append(div)
+    for div in marked:
+        has_marked_child = any(
+            other is not div and other.find_parent("div", class_="rgn-container") is div
+            for other in marked
+        )
+        if has_marked_child:
+            continue
+        if div.parent is not None:
             div.decompose()
+
+
+def _rescue_body_tail(body: Tag) -> None:
+    """救援被原站畸形 HTML 挤到 #body 之后的正文。
+
+    少数 raw（实测 buniv-005 / 閃忍ツカサ）的 #body 在正文中途提前闭合，剩余标题、
+    列表、评论区等成为 #body 的同级节点（仍在同一内容 td 内）。仅在尾部确实含有
+    实质正文（标题 / content_* / pcomment / 大段文本）时，才把它们搬回 #body，
+    搬移范围截止于 sticky-ads / footer，避免误收页面广告与外壳。
+    """
+    parent = body.parent
+    if parent is None:
+        return
+    sibs = list(body.find_next_siblings())
+    if not sibs:
+        return
+
+    def _is_stop(tag: Tag) -> bool:
+        classes = tag.get("class") or []
+        return ("sticky-ads" in classes or tag.get("id") in ("note", "footer")
+                or tag.name == "footer")
+
+    tail: list[Tag] = []
+    for sib in sibs:
+        if not isinstance(sib, Tag):
+            continue
+        if _is_stop(sib):
+            break
+        tail.append(sib)
+    if not tail:
+        return
+    substantive = False
+    for t in tail:
+        classes = t.get("class") or []
+        if (t.name in ("h1", "h2", "h3", "h4")
+                or "pcomment" in classes
+                or str(t.get("id") or "").startswith("content_")
+                or len(t.get_text(strip=True)) > 20):
+            substantive = True
+            break
+    if not substantive:
+        return
+    moved = 0
+    for t in tail:
+        body.append(t.extract())
+        moved += 1
+    if moved:
+        log.info("[parser] 将 #body 之后的 %d 个正文节点搬回正文", moved)
 
 
 def _rewrite_links(body: BeautifulSoup, slug_by_name: dict[str, str]) -> None:
@@ -587,6 +650,7 @@ def parse_page_html(name: str, raw_html: str, slug_by_name: dict[str, str], pend
     if body is None:
         log.warning("%s：未找到 #body，整页作为正文", name)
         body = soup.body or soup
+    _rescue_body_tail(body)
     _repair_stray_list_content(body)
     # 评论救援必须在整文档层面做：部分页面的 pcomment 被原站渲染在 #body 之外
     # （如嵌于错位表格后，lxml 把评论推出 #body），仅处理 #body 会漏掉它们。

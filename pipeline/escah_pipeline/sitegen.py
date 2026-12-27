@@ -418,6 +418,366 @@ def _localize_routes(html: str, from_slug: str) -> str:
     return re.sub(r'href="__ROUTE__/([^"#]+?)(\.html)(#[^"]*)?"', repl, html)
 
 
+# ------------------------------------------------- 站内锚点纠偏 / 脚注重建 ----
+# 原站 PukiWiki 里存在两类历史遗留：
+#   1) 页内链接直接写 `#hash`，但目标 hash 实际在另一个页面（如 raid-recommended
+#      的「こちら」指向 raid-formations 的 #v65b6282）；
+#   2) 页码/章节改名后残留的旧 hash（如 FAQ 的 #x194a186）。
+# 这里在渲染落盘前统一做一次确定性纠偏：先匹配目标页标题文本，再在
+# 「全站 parsed/ja 页面 id 索引」里找唯一归属页并改写成跨页链接。
+# 纠偏后仍无法落地的内链由 tools/check_anchors.py 兜底报错，避免后续更新再退化。
+_ANCHOR_INDEX_CACHE: "dict[str, set[str]] | None" = None
+_ANCHOR_PAGE_IDS_CACHE: "dict[str, set[str]]" = {}
+_ANCHOR_HEADINGS_CACHE: "dict[str, list[tuple[str, str]]]" = {}
+_ANCHOR_FIX_CACHE: "dict[str, dict[str, str]]" = {}
+_ANCHOR_UNRESOLVED: "list[str]" = []
+_FOOTNOTES_RAW_CACHE: "dict[str, list[dict]]" = {}
+_FOOTNOTES_ZH_CACHE: "dict[str, str] | None" = None
+_FOOTNOTE_ID_RE = re.compile(r"^notefoot_(\d+)$")
+
+
+def _norm_anchor_text(text: str) -> str:
+    txt = re.sub(r"\s+", "", text or "").replace("†", "")
+    return re.sub(r"[^\w\u3000-\u9fff\u3040-\u30ff]", "", txt)
+
+
+def _anchor_page_ids(slug: str) -> set[str]:
+    cached = _ANCHOR_PAGE_IDS_CACHE.get(slug)
+    if cached is not None:
+        return cached
+    path = config.PARSED_JA_DIR / f"{slug}.html"
+    ids: set[str] = set()
+    if path.exists():
+        try:
+            ids = set(re.findall(r'\bid="([^"]+)"', path.read_text(encoding="utf-8", errors="replace")))
+        except OSError:
+            ids = set()
+    _ANCHOR_PAGE_IDS_CACHE[slug] = ids
+    return ids
+
+
+def _anchor_index() -> dict[str, set[str]]:
+    global _ANCHOR_INDEX_CACHE
+    if _ANCHOR_INDEX_CACHE is not None:
+        return _ANCHOR_INDEX_CACHE
+    idx: dict[str, set[str]] = {}
+    for e in load_registry():
+        slug = e["slug"]
+        for aid in _anchor_page_ids(slug):
+            idx.setdefault(aid, set()).add(slug)
+    _ANCHOR_INDEX_CACHE = idx
+    return idx
+
+
+def _anchor_headings(slug: str) -> list[tuple[str, str]]:
+    cached = _ANCHOR_HEADINGS_CACHE.get(slug)
+    if cached is not None:
+        return cached
+    out: list[tuple[str, str]] = []
+    path = config.PARSED_JA_DIR / f"{slug}.html"
+    if path.exists():
+        try:
+            soup = BeautifulSoup(path.read_text(encoding="utf-8", errors="replace"), "lxml")
+            for h in soup.find_all(["h1", "h2", "h3", "h4", "h5", "h6"]):
+                hid = h.get("id")
+                if not hid:
+                    continue
+                txt = _norm_anchor_text(h.get_text(" ", strip=True))
+                if txt:
+                    out.append((txt, hid))
+        except Exception:  # noqa: BLE001
+            out = []
+    _ANCHOR_HEADINGS_CACHE[slug] = out
+    return out
+
+
+def _match_heading(text: str, slug: str) -> str | None:
+    norm = _norm_anchor_text(text)
+    if not norm:
+        return None
+    heads = _anchor_headings(slug)
+    exact = [hid for t, hid in heads if t == norm]
+    if exact:
+        return exact[0]
+    # 旧链接文字常带「時は？」等尾巴、或只写了标题前半截；按包含/共同前缀兜底。
+    # 命中多个标题时优先最短标题（如「参加報酬」→「討伐参加報酬」优先于
+    # 「アイテム各種（討伐参加報酬）」），仍相同则视为歧义不改。
+    scored: list[tuple[int, str]] = []
+    for t, hid in heads:
+        if not t or any(h == hid for _, h in scored):
+            continue
+        if (norm in t or t in norm) and min(len(t), len(norm)) >= 3:
+            scored.append((len(t), hid))
+            continue
+        n = 0
+        for a, b in zip(norm, t):
+            if a != b:
+                break
+            n += 1
+        if n >= 4:
+            scored.append((len(t) + 100, hid))
+    if not scored:
+        return None
+    scored.sort()
+    best_len, best_hid = scored[0]
+    # 同分多候选则放弃，避免误跳
+    ties = [hid for ln, hid in scored if ln == best_len]
+    return best_hid if len(set(ties)) == 1 else None
+
+
+_PAGE_TITLE_SLUG_CACHE: "dict[str, str] | None" = None
+
+
+def _page_slug_by_title(text: str) -> str | None:
+    """链接文字恰好等于某个已镜像页面的页名时，转成该页链接（如 覚醒強化）。"""
+    global _PAGE_TITLE_SLUG_CACHE
+    if _PAGE_TITLE_SLUG_CACHE is None:
+        m: dict[str, str] = {}
+        for e in load_registry():
+            key = _norm_anchor_text(e.get("name", ""))
+            if key:
+                m.setdefault(key, e["slug"])
+        _PAGE_TITLE_SLUG_CACHE = m
+    return _PAGE_TITLE_SLUG_CACHE.get(_norm_anchor_text(text))
+
+
+def _split_local_href(href: str, from_slug: str) -> tuple[str | None, str] | None:
+    """把本地 href 拆成 (目标 slug | None=同页, 锚点)。非本地页链接返回 None。"""
+    if not href or href.startswith(("http://", "https://", "//", "mailto:", "tel:", "javascript:", "data:")):
+        return None
+    if "#" not in href:
+        return None
+    path, anchor = href.split("#", 1)
+    anchor = unquote(anchor)
+    if not path:
+        return None, anchor
+    path = unquote(path)
+    root_rel = False
+    if path.startswith("__ROUTE__/"):
+        path = path[len("__ROUTE__/"):]
+        root_rel = True
+    m = re.match(r"^/(?:escah/)?(?:zh|ja)/(.*)$", path)
+    if m:
+        path = m.group(1)
+        root_rel = True
+    elif path.startswith("/"):
+        return None
+    if path.endswith(".html"):
+        path = path[:-5]
+    elif "." in posixpath.basename(path) and not path.endswith("/"):
+        return None
+    base = "" if root_rel else posixpath.dirname(from_slug)
+    target = posixpath.normpath(posixpath.join(base, path))
+    if target == from_slug:
+        return None, anchor
+    return target, anchor
+
+
+def _rel_href(from_slug: str, target_slug: str, anchor: str) -> str:
+    rel = _rel(from_slug, target_slug)
+    if any(ord(c) > 127 for c in rel):
+        rel = quote(rel, safe="/")
+    return f"{rel}#{anchor}" if anchor else rel
+
+
+def _ja_source_html(slug: str) -> str:
+    if i18n.has_i18n(slug):
+        return i18n.render_locale(slug, "ja")
+    path = config.PARSED_JA_DIR / f"{slug}.html"
+    if not path.exists():
+        return ""
+    return _localize_routes(path.read_text(encoding="utf-8", errors="replace"), slug)
+
+
+def _compute_anchor_fixes(from_slug: str) -> dict[str, str]:
+    html = _ja_source_html(from_slug)
+    if not html:
+        return {}
+    try:
+        soup = BeautifulSoup(html, "lxml")
+    except Exception:  # noqa: BLE001
+        return {}
+    own_ids = {t.get("id") for t in soup.find_all(id=True)}
+    fixes: dict[str, str] = {}
+    for a in soup.find_all("a", href=True):
+        href = a.get("href", "")
+        if "#" not in href:
+            continue
+        split = _split_local_href(href, from_slug)
+        if split is None:
+            continue
+        target, anchor = split
+        if not anchor:
+            if href.endswith("#"):
+                fixes[href] = href[:-1]
+            continue
+        if anchor.startswith(("notefoot_", "notetext_")):
+            continue
+        target_ids = own_ids if target is None else _anchor_page_ids(target)
+        if anchor in target_ids:
+            continue
+        text = a.get_text(" ", strip=True)
+        # 1) 先用链接文字去目标页标题里找真实 id（修 TOC / 章节改名遗留 hash）
+        hid = _match_heading(text, from_slug if target is None else target)
+        if hid:
+            fixes[href] = (f"#{hid}" if target is None else _rel_href(from_slug, target, hid))
+            continue
+        # 2) 链接文字就是另一个已镜像页的页名（如 #v89f55cf「覚醒強化」→ awakening）
+        title_slug = _page_slug_by_title(text)
+        if title_slug and title_slug != (from_slug if target is None else target):
+            fixes[href] = _rel_href(from_slug, title_slug, "")
+            continue
+        # 3) 再看这个 hash 在全站是否只归属另一个页面（如 #v65b6282 → raid-formations）
+        pool = [s for s in _anchor_index().get(anchor, set()) if s != (from_slug if target is None else target)]
+        if len(pool) == 1:
+            fixes[href] = _rel_href(from_slug, pool[0], anchor)
+            continue
+        if len(pool) > 1:
+            matched = [(s, _match_heading(text, s)) for s in pool]
+            matched = [(s, h) for s, h in matched if h]
+            if len(matched) == 1:
+                fixes[href] = _rel_href(from_slug, matched[0][0], matched[0][1] or anchor)
+                continue
+        # 4) 原站已失效的旧 hash：退化为目标页链接（至少能打开相关页面，避免死锚）
+        fallback_slug = target if target is not None else from_slug
+        if fallback_slug:
+            fixes[href] = _rel_href(from_slug, fallback_slug, "")
+            log.warning("[锚点] %s %s (%s) 原站已无此锚点，回退到页首", from_slug, href, text[:20])
+            continue
+        _ANCHOR_UNRESOLVED.append(f"{from_slug}: {href} ({text[:30]})")
+    if fixes:
+        log.info("[锚点] %s 纠正 %d 个链接", from_slug, len(fixes))
+    return fixes
+
+
+def _anchor_fix_map(from_slug: str) -> dict[str, str]:
+    if from_slug not in _ANCHOR_FIX_CACHE:
+        _ANCHOR_FIX_CACHE[from_slug] = _compute_anchor_fixes(from_slug)
+    return _ANCHOR_FIX_CACHE[from_slug]
+
+
+def _fragment_needs_anchor_fix(html: str, from_slug: str) -> bool:
+    ids = set(re.findall(r'\bid="([^"]+)"', html))
+    for m in re.finditer(r'\bhref="([^"]*)"', html):
+        href = m.group(1)
+        if href.endswith("#"):
+            return True
+        if "#" not in href:
+            continue
+        split = _split_local_href(href, from_slug)
+        if split is None:
+            continue
+        target, anchor = split
+        if not anchor:
+            continue
+        target_ids = ids if target is None else _anchor_page_ids(target)
+        if anchor not in target_ids:
+            return True
+    return False
+
+
+def _load_footnote_zh() -> dict[str, str]:
+    global _FOOTNOTES_ZH_CACHE
+    if _FOOTNOTES_ZH_CACHE is not None:
+        return _FOOTNOTES_ZH_CACHE
+    path = config.ROOT / "glossary" / "footnotes_zh.yaml"
+    data: dict[str, str] = {}
+    if path.exists():
+        try:
+            raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+            if isinstance(raw, dict):
+                data = {str(k).strip(): str(v).strip() for k, v in raw.items()}
+        except Exception as e:  # noqa: BLE001
+            log.warning("[脚注] glossary/footnotes_zh.yaml 读取失败：%s", e)
+    _FOOTNOTES_ZH_CACHE = data
+    return data
+
+
+def _raw_footnotes(slug: str) -> list[dict]:
+    if slug in _FOOTNOTES_RAW_CACHE:
+        return _FOOTNOTES_RAW_CACHE[slug]
+    items: list[dict] = []
+    try:
+        entries = {e["slug"]: e["name"] for e in load_registry()}
+        name = entries.get(slug)
+        if name:
+            raw_path = config.RAW_DIR / page_filename(name)
+            if raw_path.exists():
+                soup = BeautifulSoup(raw_path.read_text(encoding="utf-8", errors="replace"), "lxml")
+                note = soup.find(id="note")
+                if note is not None:
+                    for a in note.find_all("a", id=_FOOTNOTE_ID_RE):
+                        sp = a.find_next_sibling("span")
+                        text = sp.get_text(" ", strip=True) if sp else ""
+                        if not text:
+                            continue
+                        items.append({
+                            "id": a.get("id", ""),
+                            "href": a.get("href", ""),
+                            "marker": a.get_text(strip=True),
+                            "ja": text,
+                        })
+    except Exception as e:  # noqa: BLE001
+        log.warning("[脚注] %s 原始脚注读取失败：%s", slug, e)
+    _FOOTNOTES_RAW_CACHE[slug] = items
+    return items
+
+
+def _inject_footnotes(html: str, from_slug: str, locale: str) -> str:
+    """把原站 #body 之外的脚注区补回正文尾部，恢复 #notefoot_N / #notetext_N 跳转。"""
+    if 'id="note"' in html or "escah-notes" in html:
+        return html
+    items = _raw_footnotes(from_slug)
+    if not items:
+        return html
+    zh_map = _load_footnote_zh() if locale == "zh" else {}
+    parts = ['<div class="escah-notes" id="note"><hr class="note_hr" />']
+    for it in items:
+        text = zh_map.get(it["ja"], "") if locale == "zh" else it["ja"]
+        missing_attr = ""
+        if locale == "zh" and not text:
+            log.warning("[脚注] %s %s 缺少中文翻译：%s", from_slug, it["id"], it["ja"][:40])
+            text = it["ja"]
+            missing_attr = ' data-zh-missing="1"'
+        href = it["href"] if it["href"].startswith("#") else f"#{it['id']}".replace("notefoot_", "notetext_")
+        parts.append(
+            f'<a class="note_super" id="{_html.escape(it["id"], quote=True)}" href="{_html.escape(href, quote=True)}">'
+            f'{_html.escape(it["marker"])}</a>'
+            f'<span class="small"{missing_attr}>{_html.escape(text)}</span><br />'
+        )
+    parts.append("</div>")
+    return html + "".join(parts)
+
+
+def _apply_anchor_fixes(html: str, from_slug: str, locale: str) -> str:
+    html = _inject_footnotes(html, from_slug, locale)
+    if not _fragment_needs_anchor_fix(html, from_slug):
+        return html
+    fixes = _anchor_fix_map(from_slug)
+    if not fixes:
+        return html
+    # 日文源页的 href 多是相对路径；zh 渲染后会带 /escah/zh/ 前缀。
+    # 统一按 (目标 slug, 锚点) 做键，避免同一修复在 zh 侧匹配不到。
+    by_key: dict[tuple[str | None, str], str] = {}
+    for old, new in fixes.items():
+        split = _split_local_href(old, from_slug)
+        if split is not None:
+            by_key[split] = new
+
+    def repl(m: re.Match) -> str:
+        href = m.group(1)
+        if not href:
+            return m.group(0)
+        split = _split_local_href(href, from_slug)
+        if split is not None and split in by_key:
+            return f'href="{by_key[split]}"'
+        if href.endswith("#"):
+            return f'href="{href[:-1]}"'
+        return m.group(0)
+
+    return re.sub(r'\bhref="([^"]*)"', repl, html)
+
+
 # ------------------------------------------------- 上游表页外链 → 站内小节 ----
 # 背景（2026-11-26，用户实测 limit-break）：正文把上游「テーブル/レイドおすすめ
 # ヒーラー」这类表格页写成外链，可同样的表格本站早已镜像（raid-recommended 的
@@ -649,6 +1009,8 @@ def _write_md(path, title: str, fragment: str, from_slug: str, source_url: str, 
         sanitized = _neutralize_char_links_html(fragment)
     else:
         sanitized = _sanitize_html(_localize_routes(fragment, from_slug))
+    # 站内锚点纠偏 + 原站脚注补回（恢复跨页 hash 与 #notefoot_N 跳转）
+    sanitized = _apply_anchor_fixes(sanitized, from_slug, locale)
     # 懒加载图兜底（2026-11-13）：原站 `<img class="lazyload" data-src="attach2/…png"
     # src="data:image/gif;base64,…">` 在旧产物里 src 仍是占位符 → 浏览器什么都不显示。
     # 这里在落 frag 前统一改写成 /img/<hash>.webp（幂等），历史 i18n 模板无需重跑 parse。

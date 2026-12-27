@@ -3321,3 +3321,22 @@ table.escah-tbl-table th.escah-long {
 
 /* 左侧条目样式已并入上面「左右共用」的唯一规则块，此处不再重复定义。 */
 
+
+
+/* 原站 PukiWiki 脚注区（#note）：补回页尾后的基础排版 */
+.mirror-content .escah-notes {
+  margin-top: 1.8rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 0.9em;
+  line-height: 1.7;
+  color: var(--vp-c-text-2);
+  overflow-wrap: anywhere;
+}
+.mirror-content .escah-notes .note_hr { display: none; }
+.mirror-content .escah-notes .note_super {
+  margin-right: 0.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.mirror-content .escah-notes .small { font-size: inherit; }
