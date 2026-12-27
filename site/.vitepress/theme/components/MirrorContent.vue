@@ -130,23 +130,14 @@ function markAvatarImages(html: string): string {
   })
 }
 
-// ===== 支援者 / NPC 不弹角色浮窗 =====
-// 判据一（页面语境）：list-supporter / list-npc 整页都是支援者 / NPC，按用户要求
-// 「这些单元格单独处理」——整页不挂任何角色浮窗，从根本上绕过「同名歧义」
-// （例如支援者「阿兹艾尔」与 SSR「一の神鍵アズエル」同名，靠显示名→key 无法区分，
-// 但整页都是支援者，直接整页禁掉最稳）。名字仍保留站内链接，可正常点进对应角色页。
-//
-// 判据二（稀有度名单）：其余页面（含混合页 characters.html）按 rarity 名单跳过
-// サポーター / NPC 的 data-char 标记——它们技能面板没规律、不适合做浮窗；
-// 但 SSR/SR/R 仍按原样弹浮窗。名单由 tools/gen_char_refs.py 从角色数据自动生成。
-//
-// 头像 / 文本名 / 预生成【】标签 四个打标入口都走 noPopup()。
-const SITE_PURES = new Set(['list-supporter', 'list-npc'])
+// ===== 角色浮窗白名单 =====
+// 前端以 charRefs.names（正式角色卡）为唯一白名单：白名单之外的名字既不会打 data-char，
+// 也不会被包成 char-ref，自然不会触发浮窗（支援者 / NPC 不进 names）。
+// NO_POPUP_KEYS 仅保留给 gen_char_refs.py 后续可能单独列出的例外名单，当前为空。
+// 注意：不再按页面整页禁浮窗——例如 list-supporter 页里也有正式角色卡，
+// 整页禁掉会把它们的 char-ref 全部剥成纯文本，导致链接丢失。
 const NO_POPUP_KEYS = new Set<string>((charRefs as any).noPopup || [])
 function noPopup(key: string): boolean {
-  // 整页语境：该页是纯支援者/纯NPC列表 → 一律不弹
-  if (SITE_PURES.has(pageSlug.value)) return true
-  // 其余页面：仅跳过 サポーター / NPC 名单
   return NO_POPUP_KEYS.has(key)
 }
 
@@ -532,16 +523,6 @@ function stripPresetCharTags(el: HTMLElement) {
     const txt = (sp.textContent || '').trim()
     if (/^【[\s\S]*】$/.test(txt)) {
       sp.remove()
-      return
-    }
-    // 整页禁浮窗的名单页（list-supporter/list-npc）：正式角色卡仍应保留可跳转链接，
-    // 把生成期的 char-ref span 升级为普通站内链接，而不是剥成纯文本。
-    if (SITE_PURES.has(pageSlug.value) && nameSet.has(key)) {
-      const a = document.createElement('a')
-      a.className = 'escah-ilink'
-      a.setAttribute('href', `${DEPLOY_BASE}/${pageLocale.value}/characters/${encodeURIComponent(key)}.html`)
-      a.textContent = sp.textContent || ''
-      sp.replaceWith(a)
       return
     }
     sp.removeAttribute('data-char')

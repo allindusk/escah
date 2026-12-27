@@ -12,7 +12,7 @@
  */
 import { startRouteLoading } from './components/routeLoadingState'
 
-const RELOAD_GUARD_KEY = 'escah-build-reload-at'
+const RELOAD_GUARD_PREFIX = 'escah-build-reload:'
 const CHECK_INTERVAL_MS = 5 * 60 * 1000
 const RETRY_GUARD_MS = 30 * 1000
 
@@ -77,28 +77,34 @@ export function initBuildFreshness(): void {
   if (typeof window === 'undefined' || !import.meta.env.PROD) return
   const localId = readLocalPageVersion()
   if (!localId) return
+  // 页面级 meta 只属于首次整页加载的文档。VitePress 的站内 SPA 换页不会替换 <head>
+  // 里构建时写死的 escah-page-version，继续拿它和别的页面 .ver 比会误判成「发现新版本」并
+  // 触发整页刷新；因此这里记住文档所属 pathname，只对当前文档页做版本检查，站内 SPA
+  // 换到的页面等下次整页刷新/新标签打开时再按该页自己的 meta 校验。
+  const documentPath = window.location.pathname
 
   void settleCleanUrl(localId)
 
   let checking = false
   const check = async () => {
     if (checking || document.visibilityState === 'hidden') return
+    if (window.location.pathname !== documentPath) return
     checking = true
     try {
       const remote = await fetchRemotePageVersion()
       if (!remote) return
-      if (remote === localId) {
-        try { sessionStorage.removeItem(RELOAD_GUARD_KEY) } catch { /* 忽略 */ }
-        return
-      }
+      if (remote === localId) return
+      const guardKey = `${RELOAD_GUARD_PREFIX}${documentPath}:${remote}`
       try {
-        const last = Number(sessionStorage.getItem(RELOAD_GUARD_KEY) || 0)
+        const last = Number(sessionStorage.getItem(guardKey) || 0)
         if (Date.now() - last < RETRY_GUARD_MS) return
-        sessionStorage.setItem(RELOAD_GUARD_KEY, String(Date.now()))
+        sessionStorage.setItem(guardKey, String(Date.now()))
       } catch {
         /* 私密模式下 sessionStorage 不可用时仍尝试刷新一次 */
       }
       const u = new URL(window.location.href)
+      // 已经带着同一个 _v 目标来过仍拿到旧文档：不再重复弹提示触发定向刷新循环。
+      if (u.searchParams.get('_v') === remote) return
       u.searchParams.set('_v', remote)
       // 复用站内换页的加载提示组件，立即出现并明确告知是版本变化，避免旧页静默闪一下才换新。
       startRouteLoading({ immediate: true, versionUpdate: true })

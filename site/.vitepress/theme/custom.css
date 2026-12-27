@@ -2215,6 +2215,11 @@ table.escah-tbl-table td {
   overflow-wrap: break-word;
   background-clip: border-box;
 }
+/* 恢复 PukiWiki 原站 skin/pukiwiki.css 的 .style_th 默认居中：上面的 th/td 统一
+   左对齐会把它覆盖掉，导致没写内联 text-align 的表头（如 raid-recommended 的 ★★★）
+   在原站居中、镜像站却靠左。单元格自带内联 text-align（包括显式 left）仍优先。 */
+.table-scroll > table th.style_th,
+table.escah-tbl-table th.style_th { text-align: center; }
 /* 角色详情页：多张原始小节表合并成一张 6 列网格表 */
 table.escah-tbl-table.escah-tbl-char {
   table-layout: fixed;
