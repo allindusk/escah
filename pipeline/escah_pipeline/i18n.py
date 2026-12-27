@@ -5122,6 +5122,27 @@ def _render_mirror_block_links(raw_text: str, final_text: str, spans) -> str:
     return "".join(pieces)
 
 
+_CHAR_CARD_SLUG_CACHE: "frozenset[str] | None" = None
+
+
+def _char_card_slugs() -> "frozenset[str]":
+    """正式角色卡页面的 slug 集合（data/parsed/characters/*.json）。
+
+    前端 charRefs.names 与这套角色卡同名；只有这些页面能渲染成 char-ref 浮窗。
+    支援者/NPC 只有 i18n 角色页、没有角色卡，必须按普通 <a> 渲染，否则前端会把
+    data-char 剥掉，链接直接消失。
+    """
+    global _CHAR_CARD_SLUG_CACHE
+    if _CHAR_CARD_SLUG_CACHE is None:
+        try:
+            _CHAR_CARD_SLUG_CACHE = frozenset(
+                p.stem for p in (config.DATA_DIR / "parsed" / "characters").glob("*.json")
+            )
+        except Exception:
+            _CHAR_CARD_SLUG_CACHE = frozenset()
+    return _CHAR_CARD_SLUG_CACHE
+
+
 def _fallback_block_links_html(text: str, src_links, locale: str) -> str:
     """块级回退（无批注的 links_zh）时按显示名原位补回链接。
 
@@ -5157,10 +5178,19 @@ def _fallback_block_links_html(text: str, src_links, locale: str) -> str:
         if hit:
             i, e, label_raw = hit
             label = _html.escape(label_raw, quote=False)
+            # 角色链接的浮窗 key 必须用目标页 slug（正式角色卡名），不能用原文短名
+            # （如 ファンタスマ / ニル）；目标不是正式角色卡时降级为普通链接。
             if is_char:
+                raw_href = urllib.parse.unquote(href)
+                m_char = re.search(r"characters/([^ \"#'?]+?)\.html", raw_href)
+                char_slug = m_char.group(1) if m_char else ""
+            else:
+                char_slug = ""
+            use_char = bool(is_char and char_slug and char_slug in _char_card_slugs())
+            if use_char:
                 anchor = (
                     f'<span class="char-ref" data-char="'
-                    f'{_html.escape(ja_text, quote=True)}">{label}</span>'
+                    f'{_html.escape(char_slug, quote=True)}">{label}</span>'
                 )
             else:
                 href2, target = _normalize_link_href(href)

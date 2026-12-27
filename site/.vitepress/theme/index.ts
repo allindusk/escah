@@ -15,6 +15,7 @@ import MirrorContent from './components/MirrorContent.vue'
 import './custom.css'
 import './mobile.css' // 移动端专项布局（≤959px，全部在媒体查询内，桌面零影响）
 import { initSafeArea } from './safeArea' // 底部安全区统一量成 px，供左右两个悬浮按钮共用
+import { initBuildFreshness } from './buildFreshness' // 发版后普通刷新/回到旧标签页自动换新
 
 // iOS / iPadOS 判定：iOS 上所有浏览器（Safari/Chrome/Firefox/Edge）都是 WebKit，
 // 聚焦小于 16px 的输入框会触发整页自动放大。给 <html> 打标，供 mobile.css 仅对 iOS
@@ -38,6 +39,7 @@ export default {
   enhanceApp({ app }) {
     markIOSClass()
     initSafeArea()
+    if (typeof window !== 'undefined') initBuildFreshness()
     app.component('CharHoverModal', CharHoverModal)
     app.component('MetaBar', MetaBar)
     app.component('UpdatesLog', UpdatesLog)

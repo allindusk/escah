@@ -11,48 +11,32 @@
  *   · 超过 350ms 仍没换完 → 顶部进度条 + 显眼的「正在加载页面…」胶囊提示；
  *   · 超过 5s → 文案换成「页面数据较多，仍在加载…」，让用户知道还在跑；
  *   · 15s 兜底收起（防止异常情况下提示常驻）。
+ *   · 发版后的整页换新（buildFreshness.ts）复用同一提示，immediate 模式立即显示，
+ *     文案改为「当前页面发现新版本，正在更新…」，明确告知是当前页面的版本变化而非全站或普通换页。
  * 提示层 pointer-events:none，不挡任何点击。
  */
 import { useRouter } from 'vitepress'
-import { computed, onUnmounted, ref } from 'vue'
+import { computed, onUnmounted } from 'vue'
 import { useI18n } from '../i18n'
+import {
+  routeLoadingVisible as visible,
+  routeLoadingSlow as slow,
+  routeLoadingVersionUpdate as versionUpdate,
+  clearRouteLoadingTimers,
+  startRouteLoading,
+  stopRouteLoading,
+} from './routeLoadingState'
 
 const router = useRouter()
 const { t } = useI18n()
 
-const visible = ref(false)
-const slow = ref(false)
-
-let showTimer: number | undefined
-let slowTimer: number | undefined
-let guardTimer: number | undefined
-
-const hint = computed(() => (slow.value ? t('loading.slow') : t('loading.page')))
-
-function clearTimers(): void {
-  if (showTimer !== undefined) window.clearTimeout(showTimer)
-  if (slowTimer !== undefined) window.clearTimeout(slowTimer)
-  if (guardTimer !== undefined) window.clearTimeout(guardTimer)
-  showTimer = slowTimer = guardTimer = undefined
-}
-
-function stop(): void {
-  clearTimers()
-  visible.value = false
-  slow.value = false
-}
+const hint = computed(() => {
+  if (versionUpdate.value) return t('loading.version')
+  return slow.value ? t('loading.slow') : t('loading.page')
+})
 
 function start(): void {
-  clearTimers()
-  visible.value = false
-  slow.value = false
-  showTimer = window.setTimeout(() => {
-    visible.value = true
-  }, 350)
-  slowTimer = window.setTimeout(() => {
-    slow.value = true
-  }, 5000)
-  guardTimer = window.setTimeout(stop, 15000)
+  startRouteLoading()
 }
 
 // onBeforeRouteChange：用户点了站内链接、路由开始切换（此时还没下载/渲染新页）
@@ -74,11 +58,11 @@ if (typeof window !== 'undefined') {
   // onAfterRouteChanged：新页已渲染完成（正文组件的 onMounted 也已跑完）
   router.onAfterRouteChanged = () => {
     // 等两帧再收起，保证提示消失时新内容已经画到屏幕上
-    requestAnimationFrame(() => requestAnimationFrame(stop))
+    requestAnimationFrame(() => requestAnimationFrame(stopRouteLoading))
   }
 }
 
-onUnmounted(clearTimers)
+onUnmounted(clearRouteLoadingTimers)
 </script>
 
 <template>

@@ -6,13 +6,21 @@
 import { build, serve, createServer } from 'vitepress'
 import { rewriteMedia } from './.vitepress/postprocess-media.mjs'
 import { cpSync } from 'node:fs'
-import { readFileSync, writeFileSync, existsSync, readdirSync, renameSync, rmSync, writeSync } from 'node:fs'
-import { resolve, basename } from 'node:path'
+import { readFileSync, writeFileSync, existsSync, readdirSync, renameSync, rmSync, writeSync, mkdirSync } from 'node:fs'
+import { resolve, basename, dirname, relative } from 'node:path'
+import { createHash } from 'node:crypto'
 import { spawnSync, execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const mode = process.argv[2] || 'build'
 const root = process.cwd()
+
+// 每次构建生成唯一发版标记，写入 dist/version.json 供排查/旧客户端兼容。
+// 页面级版本号由 writePageVersions() 按每页最终 HTML 内容哈希生成，不再注入 JS bundle
+// （否则每次构建哈希都变，所有页面都会被判定为需要重下）。
+const BUILD_ID =
+  process.env.ESCAH_BUILD_ID ||
+  `${process.env.GITHUB_SHA || 'local'}-${Date.now().toString(36)}`
 
 // --- 自愈：safe-delete shim 会让 build 永久挂起，检测到就带干净环境重跑自己 ---
 // 根因（2026-10-19 实测）：vitepress 收尾会 `rimraf .vitepress/.temp`（数千个 *.md.js），
@@ -297,7 +305,10 @@ function patch404(dist) {
  * - /assets/* 文件名带**内容哈希**（rollup）→ 可以永久缓存（immutable，省掉每次回源校验）
  * - /img/*    文件名是 `sha256(源URL)[:16].webp`（内容可能因重转码/源站换图而变），
  *             所以给 30 天而不是 immutable，过期后靠 ETag 条件请求校验
- * - HTML 必须每次回源校验，否则发版后访问者会长期看到旧的页面壳
+ * - 页面 HTML 给 1 小时浏览器缓存，普通刷新直接读本地缓存（页面 gzip 中位 ~40KB），
+ *   不再每次刷新都下载整页；页面内嵌 escah-page-version，JS 启动后无缓存拉取
+ *   /ver/<路径>.ver（十几字节）比对，版本变化才导航取新 HTML。
+ * - /ver/*、/version.json 永不缓存，保证版本号本身总是最新。
  */
 function writeHeaders(dist) {
   const body = [
@@ -307,11 +318,28 @@ function writeHeaders(dist) {
     '/img/*',
     '  Cache-Control: public, max-age=2592000',
     '',
+    // 页面 HTML 正常缓存：刷新秒开本地副本，页面内版本检查发现发版后再换新。
+    '/zh/*',
+    '  Cache-Control: public, max-age=3600',
+    '',
+    '/ja/*',
+    '  Cache-Control: public, max-age=3600',
+    '',
     '/*.html',
-    '  Cache-Control: public, max-age=0, must-revalidate',
+    '  Cache-Control: public, max-age=3600',
     '',
     '/',
-    '  Cache-Control: public, max-age=0, must-revalidate',
+    '  Cache-Control: public, max-age=3600',
+    '',
+    '/ver/*',
+    '  Cache-Control: no-store, max-age=0',
+    '',
+    // 404 兜底页不缓存，避免把错误页长期留在浏览器里。
+    '/404.html',
+    '  Cache-Control: no-cache, no-store, must-revalidate',
+    '',
+    '/version.json',
+    '  Cache-Control: no-store, max-age=0',
     '',
     // 安全响应头（GitHub Pages 忽略本文件，仅 Cloudflare Pages 生效）。
     // 不设 CSP：站点依赖内联脚本（__VP_HASH_MAP__ / JSON-LD / 首屏偏好预置），
@@ -325,6 +353,52 @@ function writeHeaders(dist) {
     '',
   ].join('\n')
   writeFileSync(resolve(dist, '_headers'), body, 'utf-8')
+}
+
+/** 发版标记（构建元数据/排查用）；页面级即时校验走 writePageVersions() 生成的 /ver/*.ver。 */
+function writeVersion(dist) {
+  writeFileSync(
+    resolve(dist, 'version.json'),
+    JSON.stringify({ buildId: BUILD_ID, builtAt: new Date().toISOString() }, null, 2),
+    'utf-8',
+  )
+}
+
+const PAGE_VERSION_META_RE = /<meta\s+name=["']escah-page-version["']\s+content=["'][^"']*["']\s*\/?>\s*/i
+
+function walkHtml(dir, out = []) {
+  for (const ent of readdirSync(dir, { withFileTypes: true })) {
+    const p = resolve(dir, ent.name)
+    if (ent.isDirectory()) walkHtml(p, out)
+    else if (ent.name.endsWith('.html')) out.push(p)
+  }
+  return out
+}
+
+/**
+ * 每页版本号：在媒体改写等全部收尾完成后计算最终 HTML 的内容哈希，
+ * 写入 HTML 的 <meta name="escah-page-version">，并镜像产出 /ver/<路径>.ver。
+ * 哈希不含这个 meta 本身，保证同一内容多次构建得到同一个版本号。
+ */
+function writePageVersions(dist) {
+  const verDir = resolve(dist, 'ver')
+  rmSync(verDir, { recursive: true, force: true })
+  mkdirSync(verDir, { recursive: true })
+  let count = 0
+  for (const file of walkHtml(dist)) {
+    let html = readFileSync(file, 'utf-8')
+    if (!/<\/head>/i.test(html)) continue
+    html = html.replace(PAGE_VERSION_META_RE, '')
+    const hash = createHash('sha256').update(html, 'utf8').digest('hex').slice(0, 16)
+    const withMeta = html.replace(/<\/head>/i, `<meta name="escah-page-version" content="${hash}">\n</head>`)
+    writeFileSync(file, withMeta, 'utf-8')
+    const rel = relative(dist, file).split('\\').join('/').replace(/\.html$/, '.ver')
+    const outVer = resolve(verDir, rel)
+    mkdirSync(dirname(outVer), { recursive: true })
+    writeFileSync(outVer, hash + '\n', 'utf-8')
+    count++
+  }
+  return count
 }
 
 if (mode === 'build') {
@@ -362,6 +436,7 @@ if (mode === 'build') {
       writeSitemap(d)
       writeRobots(d)
       patch404(d)
+      writeVersion(d)
       writeHeaders(d)
       // 图片瘦身：动图换成首帧海报（点按才播），静态大图补 srcset/sizes。
       // 见 .vitepress/postprocess-media.mjs；素材由 tools/gen_img_variants.py 预生成。
@@ -374,6 +449,9 @@ if (mode === 'build') {
       } catch (e) {
         syncLog('[media] 图片改写失败（不影响其它产物）：' + (e && e.message ? e.message : e))
       }
+      // 必须在媒体改写全部完成后计算，否则页面 HTML 后续再变会导致版本号与内容不一致。
+      const pageVerCount = writePageVersions(d)
+      syncLog(`[page-ver] 写入页面版本号 ${pageVerCount} 个`)
       syncLog('Build complete -> ' + d)
       syncLog('SEO: canonical/sitemap 主站 = ' + SITE_ROOT)
     } catch (e) {

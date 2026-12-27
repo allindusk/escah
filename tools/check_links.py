@@ -29,10 +29,24 @@ FRAG = REPO / "site" / ".vitepress" / "frag"
 
 ASCII_WORD = re.compile(r"^[A-Za-z]{1,5}$")
 ALNUM = re.compile(r"[A-Za-z0-9]")
+CHAR_REFS = REPO / "site" / ".vitepress" / "theme" / "charRefs.json"
+
+
+def _char_names(errors: list[str] | None = None) -> set[str]:
+    """读取前端角色浮窗白名单；不在表内的 data-char 会被 stripPresetCharTags 剥成纯文本。"""
+    try:
+        refs = json.loads(CHAR_REFS.read_text(encoding="utf-8"))
+        names = refs.get("names") or []
+        return set(names) if isinstance(names, list) else set()
+    except Exception:
+        if errors is not None:
+            errors.append(f"[数据] 角色表缺失或无法读取：{CHAR_REFS}（请先运行 sync-site）")
+        return set()
 
 
 def check_data(errors: list[str]) -> int:
     checked = 0
+    char_names = _char_names(errors)
     for path in sorted(I18N.rglob("*.json")):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -73,6 +87,15 @@ def check_data(errors: list[str]) -> int:
                 prev_end = max(prev_end, end)
                 if not zh[start:end].strip():
                     errors.append(f"[数据] {rel} {bid} links_zh[{idx}] 命中的译文为空")
+                # is_char=1 会渲染成 <span class="char-ref" data-char="...">；
+                # 前端只保留 charRefs.names 里的角色，其余会被剥成纯文本 → 链接丢失。
+                if len(span) >= 5 and int(span[3]) == 1 and char_names:
+                    key = str(span[4])
+                    if key not in char_names:
+                        errors.append(
+                            f"[数据] {rel} {bid} links_zh[{idx}] data-char {key!r} "
+                            f"不在角色表（前端会剥离链接，译文={zh[start:end]!r}）"
+                        )
     return checked
 
 
@@ -106,6 +129,7 @@ def _link_boundary_issue(anchor, text: str) -> tuple[str, str] | None:
 def check_rendered(errors: list[str]) -> tuple[int, int]:
     checked = 0
     tail_links = 0
+    char_names = _char_names(errors)
     if not FRAG.is_dir():
         errors.append(f"[渲染] 片段目录不存在：{FRAG}（请先运行 sync-site）")
         return 0, 0
@@ -114,9 +138,17 @@ def check_rendered(errors: list[str]) -> tuple[int, int]:
             html = json.loads(path.read_text(encoding="utf-8")).get("html") or ""
         except Exception:
             continue
-        if 'class="escah-ilink"' not in html:
+        if 'class="escah-ilink"' not in html and 'class="char-ref"' not in html:
             continue
         soup = BeautifulSoup(html, "lxml")
+        if char_names:
+            for sp in soup.select("span.char-ref[data-char]"):
+                key = sp.get("data-char") or ""
+                if key not in char_names:
+                    errors.append(
+                        f"[渲染] {path.name} 角色链接 data-char {key!r} "
+                        f"不在角色表（前端会剥成纯文本）：{sp.get_text()[:30]!r}"
+                    )
         for anchor in soup.select("a.escah-ilink"):
             checked += 1
             text = anchor.get_text()
