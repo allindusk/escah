@@ -16,10 +16,27 @@ import './custom.css'
 import './mobile.css' // 移动端专项布局（≤959px，全部在媒体查询内，桌面零影响）
 import { initSafeArea } from './safeArea' // 底部安全区统一量成 px，供左右两个悬浮按钮共用
 
+// iOS / iPadOS 判定：iOS 上所有浏览器（Safari/Chrome/Firefox/Edge）都是 WebKit，
+// 聚焦小于 16px 的输入框会触发整页自动放大。给 <html> 打标，供 mobile.css 仅对 iOS
+// 抬高表单字号；其他浏览器（含窄窗口下的桌面端）保持与表格一致的 14px。
+function isIOS(): boolean {
+  if (typeof navigator === 'undefined') return false
+  const ua = navigator.userAgent || ''
+  if (/iP(?:hone|ad|od)/.test(ua)) return true
+  // iPadOS 13+ 默认请求桌面 UA（Macintosh + 触屏）
+  return /Macintosh/.test(ua) && (navigator.maxTouchPoints || 0) > 1
+}
+
+function markIOSClass(): void {
+  if (typeof document === 'undefined') return
+  document.documentElement.classList.toggle('escah-ios', isIOS())
+}
+
 export default {
   extends: DefaultTheme,
   Layout,
   enhanceApp({ app }) {
+    markIOSClass()
     initSafeArea()
     app.component('CharHoverModal', CharHoverModal)
     app.component('MetaBar', MetaBar)

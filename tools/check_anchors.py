@@ -56,9 +56,9 @@ def main(argv: list[str] | None = None) -> int:
     for path in glob.glob(os.path.join(FRAG_DIR, "**", "*.json"), recursive=True):
         bn = os.path.basename(path)
         if bn.endswith(".zh.json"):
-            loc, slug = "zh", os.path.relpath(path, FRAG_DIR)[:-8].replace("\\", "/")
+            loc, slug = "zh", os.path.relpath(path, FRAG_DIR)[:-8]
         elif bn.endswith(".ja.json"):
-            loc, slug = "ja", os.path.relpath(path, FRAG_DIR)[:-8].replace("\\", "/")
+            loc, slug = "ja", os.path.relpath(path, FRAG_DIR)[:-8]
         else:
             continue
         try:

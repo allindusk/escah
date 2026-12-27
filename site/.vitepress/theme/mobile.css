@@ -540,15 +540,19 @@
   .escah-tbl-filter {
     width: 100%;
     max-width: 100%;
-    font-size: 16px; /* ≥16px：iOS Safari 聚焦时才不会自动放大整页 */
     padding: 8px 10px;
   }
   /* 与桌面同步：只作用于筛选控件，筛选行 td 也带 escah-col-filter，别把 padding/字号套到 td 上 */
   input.escah-col-filter,
   select.escah-col-filter {
     min-width: 52px;
-    font-size: 16px;
     padding: 5px 4px;
+  }
+  /* iOS WebKit 聚焦 <16px 输入框会放大整页：仅 iOS 抬高字号，其他浏览器沿用桌面 14px */
+  html.escah-ios .escah-tbl-filter,
+  html.escah-ios input.escah-col-filter,
+  html.escah-ios select.escah-col-filter {
+    font-size: 16px;
   }
   .escah-filter-btn {
     width: 100%;
@@ -806,8 +810,11 @@
     flex: 1 1 auto;
     width: 100%;
     min-width: 0;
-    font-size: 16px; /* 防 iOS 聚焦缩放 */
     padding: 9px 10px;
+  }
+  html.escah-ios .charlist-toolbar input[type='text'],
+  html.escah-ios .charlist-toolbar select {
+    font-size: 16px;
   }
   .charlist-count {
     margin-left: 0;
@@ -1166,8 +1173,10 @@
   }
   .filter-input {
     width: 100%;
-    font-size: 16px;
     padding: 9px 12px;
+  }
+  html.escah-ios .filter-input {
+    font-size: 16px;
   }
   .vp-doc {
     /* 右下角悬浮栈（44px × 3 + 间距 ≈ 150px，只占右边缘）会压住最后一行内容的右侧；

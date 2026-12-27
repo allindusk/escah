@@ -63,6 +63,7 @@ def main():
     # 避免给「无角色卡页的称号/必杀技冠名」加浮窗导致点击 404。
     extra = 0
     skipped = 0
+    name_glossary: dict[str, str] = {}
     if os.path.exists(NAMES_YAML):
         gloss = yaml.safe_load(open(NAMES_YAML, encoding='utf-8')) or {}
         for ja, zh in (gloss.get('names') or {}).items():
@@ -71,6 +72,8 @@ def main():
             z = zh if isinstance(zh, str) else (zh.get('name_zh') if isinstance(zh, dict) else '')
             if not z or z == ja:
                 continue  # 同形不重复映射
+            # 全量 ja→zh 对照（含支援者/NPC/无链接条目）：供前端「名称」列按中文/日文名筛选
+            name_glossary[ja] = z
             if ja in names:  # 该日文原名本身是角色卡 page key
                 if z not in name_aliases:
                     name_aliases[z] = ja
@@ -79,11 +82,11 @@ def main():
                 skipped += 1  # 无角色卡页，跳过（避免浮窗 404）
 
     out = {'names': names, 'avatarHashes': avatar_hashes, 'nameAliases': name_aliases,
-           'noPopup': sorted(no_popup)}
+           'nameGlossary': name_glossary, 'noPopup': sorted(no_popup)}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=0)
-    print(f'角色名: {len(names)}  头像hash映射: {len(avatar_hashes)}  别名(含中文名): {len(name_aliases)}  (+names.yaml权威中文名 {extra}, 跳过无卡 {skipped})  不弹浮窗(支援者/NPC): {len(no_popup)}  -> {os.path.relpath(OUT, ROOT)}')
+    print(f'角色名: {len(names)}  头像hash映射: {len(avatar_hashes)}  别名(含中文名): {len(name_aliases)}  (+names.yaml权威中文名 {extra}, 跳过无卡 {skipped})  中日名对照: {len(name_glossary)}  不弹浮窗(支援者/NPC): {len(no_popup)}  -> {os.path.relpath(OUT, ROOT)}')
 
 
 if __name__ == '__main__':

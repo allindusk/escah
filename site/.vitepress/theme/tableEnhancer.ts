@@ -4,6 +4,116 @@
  * 由 MirrorContent.vue 在 v-html 注入后调用（enhanceTables）。
  */
 import { charModalStore as charModalStore } from './components/charModalStore'
+import charRefs from './charRefs.json'
+
+// 角色名中日别名表：charRefs.nameAliases =「显示名（中文/日文）→ 日文 key」。
+// 中文页的「名称」列只显示中文名，但链接 href / data-char 里仍带日文原名，
+// 筛选时需要把同一角色的中文名与日文名都并入可搜索文本（见 charNameSearchTokens）。
+const CHAR_NAME_ALIASES: Record<string, string> =
+  (charRefs as { nameAliases?: Record<string, string> }).nameAliases || {}
+const CHAR_NAME_SET = new Set<string>((charRefs as { names?: string[] }).names || [])
+// 全量日文名 → 中文名对照（含支援者/NPC/无链接条目，来源 glossary/names.yaml）
+const CHAR_NAME_GLOSSARY: Record<string, string> =
+  (charRefs as { nameGlossary?: Record<string, string> }).nameGlossary || {}
+const CHAR_ALIASES_BY_KEY: Record<string, string[]> = (() => {
+  const out: Record<string, string[]> = {}
+  for (const [display, key] of Object.entries(CHAR_NAME_ALIASES)) {
+    if (!display || !key) continue
+    const arr = out[key] || (out[key] = [])
+    if (!arr.includes(display)) arr.push(display)
+  }
+  return out
+})()
+const CHAR_GLOSSARY_REV: Record<string, string[]> = (() => {
+  const out: Record<string, string[]> = {}
+  for (const [ja, zh] of Object.entries(CHAR_NAME_GLOSSARY)) {
+    if (!ja || !zh || ja === zh) continue
+    const arr = out[zh] || (out[zh] = [])
+    if (!arr.includes(ja)) arr.push(ja)
+  }
+  return out
+})()
+
+/** 一个名字的等价写法：中文名、日文名、别名（供名称列中日文互查）。 */
+function nameNeighbors(name: string): string[] {
+  const res: string[] = []
+  const zh = CHAR_NAME_GLOSSARY[name]
+  if (zh) res.push(zh)
+  for (const ja of CHAR_GLOSSARY_REV[name] || []) res.push(ja)
+  for (const alias of CHAR_ALIASES_BY_KEY[name] || []) res.push(alias)
+  const key = CHAR_NAME_ALIASES[name] || (CHAR_NAME_SET.has(name) ? name : '')
+  if (key) {
+    res.push(key)
+    for (const alias of CHAR_ALIASES_BY_KEY[key] || []) res.push(alias)
+  }
+  return res
+}
+
+/** 从种子名出发扩展所有等价写法（小写、去掉单元格显示文本本身）。 */
+function expandNameForms(seeds: string[], baseText: string): string[] {
+  const base = baseText.trim().toLowerCase()
+  const out = new Set<string>()
+  const seen = new Set<string>()
+  const queue: string[] = []
+  const enqueue = (raw: string) => {
+    const t = (raw || '').trim()
+    if (!t || seen.has(t)) return
+    seen.add(t)
+    const tl = t.toLowerCase()
+    if (tl && tl !== base) out.add(tl)
+    queue.push(t)
+  }
+  seeds.forEach(enqueue)
+  while (queue.length) {
+    const cur = queue.shift() as string
+    for (const nxt of nameNeighbors(cur)) enqueue(nxt)
+  }
+  return [...out]
+}
+
+/**
+ * 单元格里明确的「角色名」种子（不含 glossary 泛化）：
+ *  1) 指向角色详情页的链接 href（/zh|ja/characters/<日文名>.html）——支援者/NPC 也在内；
+ *  2) 预渲染的 data-char 日文 key；
+ *  3) 单元格文本本身经 charRefs 别名表/名单能反查到角色。
+ * 用来判定该「名称」列是否真的是角色名列。
+ */
+function linkedCharNameSeeds(cell: HTMLElement): string[] {
+  const seeds: string[] = []
+  cell.querySelectorAll('a[href]').forEach((a) => {
+    const href = a.getAttribute('href') || ''
+    const m = href.match(/(?:^|\/)characters\/([^/?#]+)\.html(?:[?#]|$)/)
+    if (!m) return
+    let key = m[1]
+    try {
+      key = decodeURIComponent(key)
+    } catch {
+      // 非法转义按原文继续
+    }
+    if (key) seeds.push(key)
+  })
+  cell.querySelectorAll('[data-char]').forEach((el) => {
+    const key = (el.getAttribute('data-char') || '').trim()
+    if (key) seeds.push(key)
+  })
+  const rawName = (cell.textContent || '').trim()
+  const mapped = CHAR_NAME_ALIASES[rawName]
+  if (mapped) seeds.push(mapped)
+  else if (CHAR_NAME_SET.has(rawName)) seeds.push(rawName)
+  return seeds
+}
+
+/**
+ * 名称列单元格的「中日名扩展搜索词」：返回该单元格角色的日文原名与所有中文/日文别名
+ * （小写，排除显示文本本身）。中文页只显示中文名，靠链接 href / data-char 拿到日文原名；
+ * 无链接的支援者/NPC 条目（如「天都」「M型人造人」）再经 glossary 双向对照补齐。
+ */
+function charNameSearchTokens(cell: HTMLElement): string[] {
+  const rawName = (cell.textContent || '').trim()
+  const seeds = linkedCharNameSeeds(cell)
+  if (rawName) seeds.push(rawName)
+  return expandNameForms(seeds, rawName)
+}
 /**
  * 表头行块：表格开头“连续的全 th 行”（PukiWiki 双行表头常带 rowspan/colspan）。
  * 必须整块放进 <thead>：rowspan 无法跨 thead/tbody 行组生效，
@@ -541,13 +651,35 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
   const isNameColumn = (c: number) => /^(名称|名前|名前・レアリティ|名前\(本名\)|キャラ名|角色名)$/.test(colHeaderTexts[c] || '')
   const rows = dataRows(table)
   if (!rows.length || !totalCols) return
+  // 判定哪些「名称」列是角色名列（单元格含角色详情页链接 / data-char / 别名表可识别文本）。
+  // 只对角色名列并入中日别名；道具名等普通「名称」列保持原样，也不显示「支持中日名」文案。
+  const charNameCols: boolean[] = new Array(totalCols).fill(false)
+  for (let c = 0; c < totalCols; c++) {
+    if (!isNameColumn(c)) continue
+    for (const r of rows) {
+      const dc = r.children[c] as HTMLElement | undefined
+      if (dc && linkedCharNameSeeds(dc).length) {
+        charNameCols[c] = true
+        break
+      }
+    }
+  }
   // 预存每行每列的小写 trim 文本 + 数据行数组，供 applyColumnFilters 纯内存判定，
   // 避免勾选/取消时反复 querySelectorAll 与读 textContent（后者易触发强制布局）。
+  // 角色名「名称」列额外并入该角色的日文名/中文别名，使中文页可按中日文名筛选。
   const rowTexts: string[][] = rows.map((r) => {
     const arr: string[] = []
     for (let c = 0; c < totalCols; c++) {
       const dc = r.children[c] as HTMLElement | undefined
-      arr.push(((dc?.textContent || '').trim().toLowerCase()))
+      const raw = (dc?.textContent || '').trim().toLowerCase()
+      if (dc && charNameCols[c]) {
+        const extra = charNameSearchTokens(dc)
+        if (extra.length) {
+          arr.push(raw + ' ' + extra.join(' '))
+          continue
+        }
+      }
+      arr.push(raw)
     }
     return arr
   })
@@ -663,11 +795,14 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
       cell.appendChild(wrap)
     } else {
       // 高基数自由文本列 → “包含”文本框实时筛选
+      const isCharNameCol = charNameCols[c]
       const inp = document.createElement('input')
       inp.type = 'text'
       inp.className = 'escah-col-filter'
-      inp.placeholder = '包含筛选…'
-      inp.title = '输入关键字，仅显示该列包含此文本的行'
+      inp.placeholder = isCharNameCol ? '支持中日名筛选' : '包含筛选…'
+      inp.title = isCharNameCol
+        ? '输入关键字，仅显示该列包含此文本的行（角色名支持中文/日文筛选）'
+        : '输入关键字，仅显示该列包含此文本的行'
       inp.addEventListener('input', () => {
         cell.classList.toggle('escah-filter-active', inp.value.trim().length > 0)
         applyColumnFilters(table)
