@@ -11,6 +11,7 @@
  * 换新前复用 RouteLoading 提示组件（立即显示），文案明确提示「当前页面发现新版本，正在更新…」。
  */
 import { startRouteLoading } from './components/routeLoadingState'
+import { saveScrollStateForReload } from './langScroll'
 
 const RELOAD_GUARD_PREFIX = 'escah-build-reload:'
 const CHECK_INTERVAL_MS = 5 * 60 * 1000
@@ -106,6 +107,8 @@ export function initBuildFreshness(): void {
       // 已经带着同一个 _v 目标来过仍拿到旧文档：不再重复弹提示触发定向刷新循环。
       if (u.searchParams.get('_v') === remote) return
       u.searchParams.set('_v', remote)
+      // 刷新前先记下当前阅读位置/展开的折叠块，新页面启动后由 langScroll 还原。
+      saveScrollStateForReload()
       // 复用站内换页的加载提示组件，立即出现并明确告知是版本变化，避免旧页静默闪一下才换新。
       startRouteLoading({ immediate: true, versionUpdate: true })
       window.location.replace(u.toString())

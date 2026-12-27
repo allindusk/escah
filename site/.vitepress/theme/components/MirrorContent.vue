@@ -12,6 +12,7 @@ import { rewriteHtml } from '../../media-rewrite.mjs'
 import charRefs from '../charRefs.json'
 import { destroyTables, enhanceTables, syncAllFullBtns } from '../tableEnhancer'
 import { scrollToAnchor, scrollToCurrentHash, setCommentSectionOpen } from '../anchorNav'
+import { hasPendingScrollRestore, isScrollRestoreActive } from '../langScroll'
 import { setupLazyAvatars, destroyLazyAvatars } from '../lazyAvatars'
 import { initTwitterEmbeds, hydrateTwitterEmbeds } from '../twitterEmbed'
 import { initVideoEmbeds, hydrateVideoEmbeds } from '../videoEmbed'
@@ -794,7 +795,9 @@ onMounted(() => {
   document.addEventListener('click', onAnchorClick)
   // 带 #hash 直接打开 / 刷新：目标若在折叠块内，VitePress 自带的滚动也会失效，
   // 这里补一次「先展开再定位」（对已展开的块是空操作，不会破坏默认行为）。
-  setTimeout(scrollToCurrentHash, 0)
+  setTimeout(() => {
+    if (!isScrollRestoreActive() && !hasPendingScrollRestore()) scrollToCurrentHash()
+  }, 0)
   // 同一页面内的 hash 跳变（外部链接、浏览器前进后退）不会重新挂载，也要补一次定位
   window.addEventListener('hashchange', onHashChange)
 })

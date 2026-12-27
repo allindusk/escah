@@ -27,10 +27,12 @@
 import {
   cancelAnchorPin,
   captureCommentStates,
+  captureHelpCardStates,
   captureRegionStates,
   expandCommentTarget,
   expandRgnAncestors,
   restoreCommentStates,
+  restoreHelpCardStates,
   restoreRegionStates,
   type CommentSectionState,
 } from './anchorNav'
@@ -73,6 +75,10 @@ type Payload = {
   comments?: CommentSectionState[]
   /** 切换前各折叠块（.rgn-container）的展开状态（按文档顺序；中日结构同源） */
   regions?: boolean[]
+  /** official-help 分类卡片展开状态 */
+  helpCards?: boolean[]
+  /** 同页版本更新刷新时保留原 #hash（语言切换时属于旧章节 hash，需要清掉） */
+  keepHash?: boolean
   at: number
 }
 
@@ -150,7 +156,45 @@ function snapshot(to: string): Payload | null {
     ratio: maxScroll() > 0 ? y / maxScroll() : 0,
     comments: captureCommentStates(),
     regions: captureRegionStates(),
+    helpCards: captureHelpCardStates(),
     at: Date.now(),
+  }
+}
+
+/** 正在执行「语言切换/版本刷新」的阅读状态还原：此时不要让 #hash 自动定位来抢滚动。 */
+let restoringScroll = false
+
+export function isScrollRestoreActive(): boolean {
+  return restoringScroll
+}
+
+/** 读取当前还没被还原流程消费的阅读状态（用于 MirrorContent 判断要不要跳过 hash 定位）。 */
+export function hasPendingScrollRestore(): boolean {
+  try {
+    const raw = sessionStorage.getItem(KEY)
+    if (!raw) return false
+    const p = JSON.parse(raw) as Payload
+    if (Date.now() - p.at > 120_000) return false
+    const cur = splitLocale(location.pathname)
+    return !!cur && p.to === `/${cur.lang}${cur.rest}`
+  } catch {
+    return false
+  }
+}
+
+/** 版本更新触发整页刷新前调用：记录当前页的折叠状态与阅读位置，供新页面加载后恢复。 */
+export function saveScrollStateForReload(): boolean {
+  if (typeof window === 'undefined') return false
+  const cur = splitLocale(location.pathname)
+  if (!cur) return false
+  const p = snapshot(`/${cur.lang}${cur.rest}`)
+  if (!p) return false
+  p.keepHash = true
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify(p))
+    return true
+  } catch {
+    return false
   }
 }
 
@@ -393,6 +437,7 @@ export function initLangScroll() {
  */
 export function restoreLangScroll(routePath: string) {
   stopLayoutObserver()
+  restoringScroll = false
   let p: Payload | null = null
   try {
     const raw = sessionStorage.getItem(KEY)
@@ -417,12 +462,15 @@ export function restoreLangScroll(routePath: string) {
   }
   sessionStorage.removeItem(KEY)
   watchUserScroll()
+  restoringScroll = true
+  window.setTimeout(() => { restoringScroll = false }, 3000)
 
   // 语言链接可能带着「上一个章节」的 #hash。位置改由块级锚点恢复，旧 hash 只会让新页
   // 先跳到旧章节、并让 reload 回到错误位置，这里直接清掉；同时作废可能已经启动的
   // 页内锚点定位循环（它只在 hash 非空时才跑，但清 hash 可能晚于它启动）。
+  // 版本更新刷新是同页刷新，原来的 #hash 有意义，keepHash 时保留地址栏锚点。
   cancelAnchorPin()
-  if (location.hash) {
+  if (location.hash && !p.keepHash) {
     try {
       history.replaceState(null, '', location.pathname + location.search)
     } catch {
@@ -442,8 +490,9 @@ export function restoreLangScroll(routePath: string) {
       return
     }
     const rgnChanged = restoreRegionStates((p as Payload).regions)
+    const helpChanged = restoreHelpCardStates((p as Payload).helpCards)
     const cmtChanged = restoreCommentStates((p as Payload).comments)
-    if (rgnChanged || cmtChanged) {
+    if (rgnChanged || helpChanged || cmtChanged) {
       syncAllFullBtns()
       requestAnimationFrame(() => syncAllFullBtns())
     }

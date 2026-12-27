@@ -66,6 +66,31 @@ export function restoreRegionStates(states: boolean[] | undefined, root: ParentN
   return changed
 }
 
+/** 记录 official-help 分类卡片（.escah-panel-help）的展开状态。 */
+export function captureHelpCardStates(root: ParentNode = document): boolean[] {
+  const cards = Array.from(root.querySelectorAll<HTMLElement>('.vp-doc .escah-panel-help'))
+  return cards.map((c) => !c.classList.contains('is-collapsed'))
+}
+
+/** 还原 official-help 分类卡片展开状态（按文档顺序，数量不一致不硬套）。 */
+export function restoreHelpCardStates(states: boolean[] | undefined, root: ParentNode = document): boolean {
+  if (!states || !states.length) return false
+  const cards = Array.from(root.querySelectorAll<HTMLElement>('.vp-doc .escah-panel-help'))
+  if (!cards.length || cards.length !== states.length) return false
+  let changed = false
+  cards.forEach((card, i) => {
+    const wantOpen = !!states[i]
+    const collapsed = card.classList.contains('is-collapsed')
+    if (collapsed === wantOpen) {
+      card.classList.toggle('is-collapsed', !wantOpen)
+      const toggle = card.querySelector(':scope > h2.escah-panel-toggle') as HTMLElement | null
+      if (toggle) toggle.setAttribute('aria-expanded', String(wantOpen))
+      changed = true
+    }
+  })
+  return changed
+}
+
 /** 展开目标元素所在的所有折叠 region（PukiWiki .rgn-container），返回是否有展开动作。 */
 export function expandRgnAncestors(el: HTMLElement): boolean {
   let changed = false

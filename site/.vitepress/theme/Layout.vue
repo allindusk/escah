@@ -138,6 +138,8 @@ onMounted(() => {
     stabilizeQQNav()
     localizeThemeSwitch()
     pinTitleLang()
+    // 版本更新触发整页刷新后，新文档首次挂载同样要还原阅读位置与折叠状态
+    restoreLangScroll(route.path)
     // SPA 切页后 aside / 目录是新建的 DOM，需要重新挂滑块
     initOverlayScrollbars()
     syncSidebarRoute()

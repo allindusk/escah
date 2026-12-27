@@ -45,6 +45,17 @@ _INVALID_FILENAME = str.maketrans({"/": "／", "\\": "＼", ":": "：", "*": "�
 CHROME_LINK_RE = re.compile(r"[?&]cmd=(edit|guiedit|freeze|diff|backup)")
 CHROME_IMG_RE = re.compile(r"(guiedit|paraedit|edit)\.png")
 
+
+def _is_chrome_icon_img(img: Tag) -> bool:
+    """判断 <img> 是否是 PukiWiki 管理工具图标（编辑/冻结/备份/上传/新建等）。"""
+    src = (img.get("data-src") or img.get("src") or "").strip()
+    if not src or src.startswith("data:"):
+        return False
+    if CHROME_IMG_RE.search(src):
+        return True
+    # 管理图标都放在 skin 的 image/ 目录下；正文附件在 attach2/ 或 /img/。
+    return bool(re.search(r"(?:^|/)image/", src))
+
 # 允许保留为占位节点的视频嵌入平台（仅记录 URL，不直接输出 iframe）
 _EMBED_IFRAME_HOSTS = {
     "www.youtube-nocookie.com", "youtube-nocookie.com",
@@ -327,7 +338,14 @@ def _remove_chrome(body: BeautifulSoup) -> None:
             continue
         # 编辑/管理链接
         if CHROME_LINK_RE.search(href) or "plugin=newpage" in href:
-            a.decompose()
+            # 原站偶尔把正文图片挂在「不存在页面」的 cmd=edit 链接里（例如角色名打错导致
+            # 头像链接指向 ?cmd=edit）。直接 decompose 会把头像一起删掉，造成整列唯独
+            # 某个角色没头像；含非管理图标的图片时改为 unwrap，只去掉编辑链接壳。
+            imgs = a.find_all("img")
+            if any(not _is_chrome_icon_img(img) for img in imgs):
+                a.unwrap()
+            else:
+                a.decompose()
             continue
         # 空锚点标记（#xxx 且无文本）
         if href.startswith("#") and not a.get_text(strip=True) and a.find("img") is None:
