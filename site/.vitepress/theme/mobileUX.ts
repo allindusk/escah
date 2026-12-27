@@ -77,7 +77,7 @@ function unfoldLabel(n: number): string {
 function scanInlineToc(): void {
   const boxes = Array.from(
     document.querySelectorAll<HTMLElement>(
-      '.mirror-content .contents, .mirror-content .oh-toc',
+      '.mirror-content .contents, .mirror-content .oh-toc, .mirror-content .escah-table-toc',
     ),
   )
 

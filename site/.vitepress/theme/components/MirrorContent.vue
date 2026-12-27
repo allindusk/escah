@@ -559,16 +559,63 @@ function wrapIntoPanels(el: HTMLElement) {
   if (head.childNodes.length) sections.push(head)
 
   let cur: HTMLElement | null = null
+  const h2Nodes = nodes.filter(
+    (n) => n.nodeType === 1 && (n as HTMLElement).tagName === 'H2',
+  ) as HTMLElement[]
+  // 只有「分类 h2 + h2.help-entry 子条目」结构的页面（official-help）才分组折叠；
+  // 像 tips 这种只有一个 h2.help-entry 的普通页面保持平铺展开。
+  const isHelpPage =
+    h2Nodes.some((h) => h.classList.contains('help-entry')) &&
+    h2Nodes.some((h) => !h.classList.contains('help-entry'))
   for (let i = firstH2; i < nodes.length; i++) {
     const n = nodes[i]
     if (n.nodeType === 1 && (n as HTMLElement).tagName === 'H2') {
-      cur = document.createElement('section')
-      cur.className = 'escah-panel'
-      sections.push(cur)
+      const h = n as HTMLElement
+      // official-help 类页面：分类 h2 后跟着多条 h2.help-entry 子条目。
+      // 子条目不另起卡片，归入当前分类卡片；分类卡片默认折叠，避免整页过长。
+      const isSubEntry = h.classList.contains('help-entry') && cur !== null
+      if (!isSubEntry) {
+        cur = document.createElement('section')
+        cur.className = isHelpPage
+          ? 'escah-panel escah-panel-help is-collapsed'
+          : 'escah-panel'
+        sections.push(cur)
+      }
     }
     if (cur) cur.appendChild(n)
   }
   sections.forEach((s) => el.appendChild(s))
+  if (isHelpPage) {
+    sections.forEach((sec) => {
+      if (!sec.classList.contains('escah-panel-help')) return
+      // 折叠隐藏规则只作用于元素节点，正文里夹在标题间的裸文本节点（如直接跟在
+      // h4 后面的说明文字）不受 display:none 影响；统一包成 span 后才能随卡片折叠。
+      for (const n of Array.from(sec.childNodes)) {
+        if (n.nodeType === Node.TEXT_NODE && (n.nodeValue || '').trim()) {
+          const sp = document.createElement('span')
+          sec.insertBefore(sp, n)
+          sp.appendChild(n)
+        }
+      }
+      const h = sec.querySelector(':scope > h2:not(.help-entry)') as HTMLElement | null
+      if (!h) return
+      h.classList.add('escah-panel-toggle')
+      h.setAttribute('role', 'button')
+      h.setAttribute('tabindex', '0')
+      h.setAttribute('aria-expanded', 'false')
+      const toggle = () => {
+        const collapsed = sec.classList.toggle('is-collapsed')
+        h.setAttribute('aria-expanded', String(!collapsed))
+      }
+      h.addEventListener('click', toggle)
+      h.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault()
+          toggle()
+        }
+      })
+    })
+  }
   el.dataset.panelized = '1'
 }
 
@@ -691,8 +738,22 @@ function initCommentSections(el: HTMLElement) {
   })
 }
 
+/** 原站部分 h4 标题文本自带「・/·」项目符号，与 CSS h4::before 的 ◆ 叠加会
+ *  显示成两个点；去掉文本开头的自带符号，统一由 CSS 绘制单一 ◆ 前缀。 */
+function stripHeadingBullets(el: HTMLElement) {
+  el.querySelectorAll<HTMLElement>('h1,h2,h3,h4,h5,h6').forEach((h) => {
+    const walker = document.createTreeWalker(h, NodeFilter.SHOW_TEXT)
+    let node = walker.nextNode() as Text | null
+    while (node && !(node.nodeValue || '').trim()) node = walker.nextNode() as Text | null
+    if (!node || !node.nodeValue) return
+    const cleaned = node.nodeValue.replace(/^[\s\u3000]*[・･·•]\s*/, '')
+    if (cleaned !== node.nodeValue) node.nodeValue = cleaned
+  })
+}
+
 function processEl(el: HTMLElement) {
   fixInternalLinks(el)
+  stripHeadingBullets(el)
   stripPresetCharTags(el)
   tagCharLinks(el)
   tagAvatars(el)

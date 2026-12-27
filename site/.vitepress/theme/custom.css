@@ -2768,64 +2768,54 @@ table.escah-tbl-table th.escah-long {
 }
 /* 当前项不加粗，仅靠浅紫胶囊 + 强调色区分 */
 
-/* ========== 页内表格目录（bedroom-scenes 等：标题已在表格前，仅注入跳转目录） ========== */
+/* ========== 页内表格目录（bedroom-scenes 等：标题已在表格前，仅注入跳转目录） ==========
+   与 .contents / .oh-toc 统一为同一种浅卡片 + 左紫边 + 竖排列表样式，
+   不再使用与全站割裂的胶囊标签形态。 */
 .escah-table-toc {
-  margin: 0 0 20px;
-  padding: 12px 16px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  margin: 1em 0 1.4em;
+  padding: 12px 18px;
   background: var(--vp-c-bg-soft);
+  border: 1px solid var(--escah-border);
+  border-left: 4px solid var(--escah-purple);
+  border-radius: 10px;
+  box-shadow: var(--escah-shadow);
   font-size: 14px;
   line-height: 1.5;
 }
 .escah-table-toc-title {
-  margin: 0 0 8px;
+  margin: 0 0 0.6em;
   font-weight: 700;
-  font-size: 14px;
-  color: var(--vp-c-text-1);
+  font-size: 15px;
+  color: var(--escah-purple);
 }
 .escah-table-toc ul {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center; /* 同行各项中线对齐，保证同一水平线 */
-  gap: 8px;
 }
-/* 每个 li 自身也是 flex 容器并把内容垂直居中：双保险，所有标签严格等高水平线。
-   注意：VitePress 的 .vp-doc li+li 特异性为 (0,1,2)，会胜过 .escah-table-toc li (0,1,1)，
-   导致自第二个 li 起被加 margin-top:8px（阶梯下移、水平线不齐）。这里用更高特异性 +
-   !important 强制清零，确保全部标签零外边距、同一水平线。 */
+/* 一级条目：左侧色条 + 加粗紫字（与 .contents > ul > li / .oh-toc .toc-l1 同视觉） */
 .escah-table-toc ul li {
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0.25em 0 !important;
+  padding: 0 0 0 0.6em !important;
   list-style: none !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
+  border-left: 3px solid var(--escah-border);
   line-height: 1.5 !important;
 }
-/* 所有标题用完全一致的基础样式：固定行高、内边距、box-sizing，不依赖内容（全角括号等） */
+.escah-table-toc ul li:first-child { margin-top: 0 !important; }
 .escah-table-toc a {
-  display: block;
-  box-sizing: border-box;
-  line-height: 1.5;
-  white-space: nowrap; /* 单项标题不长，禁止换行导致高度不一致 */
-  padding: 4px 12px;
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--vp-c-text-2);
+  display: inline;
+  padding: 0;
+  font-size: 1em;
+  font-weight: 700;
+  color: var(--escah-purple);
   text-decoration: none;
-  border-radius: 14px;
-  background: var(--vp-c-default-soft);
-  border: 1px solid var(--vp-c-divider);
-  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  white-space: normal;
+  transition: color 0.15s;
 }
-.escah-table-toc a:hover {
-  color: var(--vp-c-text-1);
-  border-color: var(--vp-c-brand-1);
-}
+.escah-table-toc a:hover { color: var(--escah-pink); text-decoration: underline; }
 
 /* ========== 搜索：隐藏 VitePress 默认搜索区 [搜索功能已禁用] ========== */
 /* 默认 VPNavBarSearch 由默认主题局部 import，无法通过 theme 覆盖；
@@ -3258,6 +3248,46 @@ table.escah-tbl-table th.escah-long {
   font-size: 18px;
 }
 .vp-doc .mirror-content > .escah-panel > h2::before { content: none; }
+/* official-help：分类卡片内的 help-entry 子条目作为小节标题，与分类标题拉开层级 */
+.vp-doc .mirror-content > .escah-panel.escah-panel-help > h2.help-entry {
+  margin: 18px 0 10px;
+  padding: 0 0 6px;
+  border-bottom: 1px dashed var(--escah-border);
+  font-size: 16px;
+}
+.vp-doc .mirror-content > .escah-panel.escah-panel-help > h2:not(.help-entry) + h2.help-entry { margin-top: 0; }
+/* official-help 分类卡片：默认折叠，点击分类标题展开/收起内部条目 */
+.vp-doc .mirror-content > .escah-panel.escah-panel-help.is-collapsed > :not(:first-child) { display: none; }
+.vp-doc .mirror-content > .escah-panel.escah-panel-help > h2:first-child {
+  position: relative;
+  padding-right: 30px;
+  cursor: pointer;
+  user-select: none;
+}
+.vp-doc .mirror-content > .escah-panel.escah-panel-help > h2:first-child::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--vp-c-text-2);
+  border-bottom: 2px solid var(--vp-c-text-2);
+  transform: translateY(-55%) rotate(-45deg);
+  transition: transform 0.15s;
+  opacity: 0.65;
+}
+.vp-doc .mirror-content > .escah-panel.escah-panel-help:not(.is-collapsed) > h2:first-child::after {
+  transform: translateY(-55%) rotate(45deg);
+}
+.vp-doc .mirror-content > .escah-panel.escah-panel-help.is-collapsed > h2:first-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.vp-doc .mirror-content > .escah-panel.escah-panel-help > h2:first-child:hover {
+  color: var(--escah-purple);
+}
 
 /* ==========================================================================
    左右悬浮卡样式统一（2026-12-17 用户要求「左右样式做成一样」）

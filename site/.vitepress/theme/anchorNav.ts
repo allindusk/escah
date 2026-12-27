@@ -84,6 +84,13 @@ export function expandRgnAncestors(el: HTMLElement): boolean {
         changed = true
       }
     }
+    // official-help 分类卡片默认折叠：跳转目标在其内部时先展开分类
+    if (cur.classList.contains('escah-panel-help') && cur.classList.contains('is-collapsed')) {
+      cur.classList.remove('is-collapsed')
+      const toggle = cur.querySelector(':scope > h2.escah-panel-toggle') as HTMLElement | null
+      if (toggle) toggle.setAttribute('aria-expanded', 'true')
+      changed = true
+    }
     cur = cur.parentElement
   }
   // 通知按需加载的组件（如推文嵌入）折叠块已被展开，补做加载

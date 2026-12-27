@@ -2162,7 +2162,7 @@ function buildTableToc(root: HTMLElement): void {
   nav.className = 'escah-table-toc'
   const title = document.createElement('p')
   title.className = 'escah-table-toc-title'
-  title.textContent = '表格目录'
+  title.textContent = '目录'
   nav.appendChild(title)
   const ul = document.createElement('ul')
   for (const it of items) {

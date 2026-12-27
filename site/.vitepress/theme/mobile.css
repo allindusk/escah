@@ -405,17 +405,19 @@
     background: var(--vp-c-default-soft);
   }
 
-  /* 表格内目录（bedroom-scenes 的胶囊目录）*/
+  /* 页内表格目录（bedroom-scenes，与 .contents/.oh-toc 同款） */
   .escah-table-toc {
     padding: 10px 12px;
-    font-size: 14px;
+    margin: 0.7em 0 1.1em;
+    border-radius: 8px;
   }
-  .escah-table-toc ul {
-    gap: 6px;
-  }
-  .escah-table-toc a {
-    padding: 4px 10px;
+  .escah-table-toc-title { font-size: 14px; }
+  .escah-table-toc ul { columns: 2; column-gap: 12px; }
+  .escah-table-toc ul li {
+    break-inside: avoid;
+    margin: 0.12em 0 !important;
     font-size: 14px;
+    line-height: 1.45 !important;
   }
 }
 
