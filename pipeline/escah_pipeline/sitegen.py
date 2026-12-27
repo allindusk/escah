@@ -589,8 +589,12 @@ def _ja_source_html(slug: str) -> str:
     return _localize_routes(path.read_text(encoding="utf-8", errors="replace"), slug)
 
 
-def _compute_anchor_fixes(from_slug: str) -> dict[str, str]:
-    html = _ja_source_html(from_slug)
+def _compute_anchor_fixes_from_html(from_slug: str, html: str) -> dict[str, str]:
+    """对指定来源 HTML 计算站内锚点纠偏表 {旧 href: 新 href}。
+
+    既用于 sync-site 的渲染兜底，也用于 i18n build 时把原站遗留链接一次性
+    固化进模板/JSON，避免每轮构建对同一批老页反复纠偏。
+    """
     if not html:
         return {}
     try:
@@ -609,9 +613,13 @@ def _compute_anchor_fixes(from_slug: str) -> dict[str, str]:
         target, anchor = split
         if not anchor:
             if href.endswith("#"):
-                fixes[href] = href[:-1]
+                fixes[href] = _rel_href(from_slug, target, "") if target is not None else href[:-1]
             continue
         if anchor.startswith(("notefoot_", "notetext_")):
+            continue
+        # 原站每节末尾的「↑」跳转菜单（#navigator）会被 sanitize 阶段剥掉，
+        # 不参与 i18n 源链接纠偏，避免无意义的 warning 和错误改写。
+        if anchor == "navigator":
             continue
         target_ids = own_ids if target is None else _anchor_page_ids(target)
         if anchor in target_ids:
@@ -648,6 +656,45 @@ def _compute_anchor_fixes(from_slug: str) -> dict[str, str]:
     if fixes:
         log.info("[锚点] %s 纠正 %d 个链接", from_slug, len(fixes))
     return fixes
+
+
+def _compute_anchor_fixes(from_slug: str) -> dict[str, str]:
+    return _compute_anchor_fixes_from_html(from_slug, _ja_source_html(from_slug))
+
+
+def normalize_source_anchor_hrefs(from_slug: str, source_html: str,
+                                   target_html: str | None = None) -> str:
+    """在 i18n build 之前把原站遗留的失效锚点改写为最终目标并写回源模板。
+
+    source_html 用原始 parsed/ja 页面计算旧 href → 新 href 映射（链接文字为
+    日文，才能按标题文本匹配）；target_html 则是已经过 sanitize/localize 的
+    模板 HTML，只改其中真实保留下来的链接，不会碰到随后会被剥掉的导航链接。
+
+    这些链接多为 PukiWiki 历史遗留（章节改名、旧 hash 落到别页、原站本身
+    的死锚点）。只在 i18n build 时做一次、随 template/json 入库；sync-site
+    的 _apply_anchor_fixes 仍保留为兜底，用于处理跨页目标改名等运行时情况。
+    """
+    fixes = _compute_anchor_fixes_from_html(from_slug, source_html)
+    html = source_html if target_html is None else target_html
+    if not fixes:
+        return html
+    by_key: dict[tuple[str | None, str], str] = {}
+    for old, new in fixes.items():
+        split = _split_local_href(old, from_slug)
+        if split is not None:
+            by_key[split] = new
+
+    def repl(m: re.Match) -> str:
+        href = m.group(1)
+        if not href:
+            return m.group(0)
+        split = _split_local_href(href, from_slug)
+        if split is not None and split in by_key:
+            new = by_key[split]
+            return 'href="%s"' % _html.escape(new, quote=True)
+        return m.group(0)
+
+    return re.sub(r'\bhref="([^"]*)"', repl, html)
 
 
 def _anchor_fix_map(from_slug: str) -> dict[str, str]:

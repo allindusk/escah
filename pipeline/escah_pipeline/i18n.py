@@ -1768,13 +1768,20 @@ def build_page(slug: str, fresh: bool = False) -> dict | None:
         - 句子变了  → zh 留空，自动进入待译清单等待翻译
       因此 build 可以在每次同步时安全执行，不必再担心「清空全站译文」。
     """
-    from .sitegen import _localize_routes, _sanitize_html  # 延迟导入避免环
+    from .sitegen import (  # 延迟导入避免环
+        _localize_routes,
+        _sanitize_html,
+        normalize_source_anchor_hrefs,
+    )
 
     src = config.PARSED_JA_DIR / f"{slug}.html"
     if not src.exists():
         return None
     raw = src.read_text(encoding="utf-8")
     sanitized = _sanitize_html(_localize_routes(raw, slug))
+    # 原站遗留的失效锚点（历史 hash、跨页旧锚点、原站死链）在这里一次性
+    # 写回 template/json，避免每次 sync-site 对同一批页面反复纠正。
+    sanitized = normalize_source_anchor_hrefs(slug, raw, sanitized)
 
     # ---- 旧译文索引：按 ja 文本归一化建立，与 key 编号无关 ----
     _old_key: dict[str, str] = {}   # 节点级：{_norm_ns(ja): zh}
