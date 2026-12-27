@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-12-27T07:30:23+00:00　|　磁盘 3215 张 / 0 MB　|　对照 2891 条（其中 1292 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-27T10:09:05+00:00　|　磁盘 3215 张 / 0 MB　|　对照 2891 条（其中 1292 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -433,7 +433,7 @@
 | img_レガリアの超昂神騎マヤエル_icon | [599613f0d53c9c1a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/599613f0d53c9c1a.webp) | 0 KB | Bユニバース、CV一覧 等 12 页 |
 | img_レガリアの超昂神騎ミカフィール_icon | [4f71086ab4fac3b9.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4f71086ab4fac3b9.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
 | img_レガリアの超昂神騎メガエル_icon | [795bb9f75bdeffe1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/795bb9f75bdeffe1.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
-| img_レガリアの超昂神騎ユリエル_icon | [4dc455113a6f9160.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4dc455113a6f9160.webp) | 0 KB | Bユニバース、CV一覧 等 15 页 |
+| img_レガリアの超昂神騎ユリエル_icon | [4dc455113a6f9160.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4dc455113a6f9160.webp) | 0 KB | Bユニバース、CV一覧 等 16 页 |
 | img_レコロディア_NPC_icon | [7e36df09a847e10f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7e36df09a847e10f.webp) | 0 KB | CV一覧、NPC 等 3 页 |
 | img_レジェンドヒロイン【5周年】_icon | [33b7d867e3ac52f4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/33b7d867e3ac52f4.webp) | 0 KB | サポーター |
 | img_レジェンド・エクシール_icon | [4ee2eb193ed076c4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4ee2eb193ed076c4.webp) | 0 KB | Bユニバース、CV一覧 等 11 页 |
@@ -676,7 +676,7 @@
 | img_超昂大戦初心者講座_banner | [618fd757ff59b5f8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/618fd757ff59b5f8.webp) | 0 KB | よくある質問 |
 | img_超昂神騎エクシール_icon | [2a1807094186e38b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2a1807094186e38b.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_超昂神騎キリエル_icon | [6c3af55c537e190a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6c3af55c537e190a.webp) | 0 KB | CV一覧、SSR 等 11 页 |
-| img_超昂閃忍イノリ_icon | [55e1df7b41ecc90f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/55e1df7b41ecc90f.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
+| img_超昂閃忍イノリ_icon | [55e1df7b41ecc90f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/55e1df7b41ecc90f.webp) | 0 KB | Bユニバース、CV一覧 等 14 页 |
 | img_超昂閃忍スバル_icon | [b790f139f38852ab.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b790f139f38852ab.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_超昂閃忍チルカ_icon | [e02698f028c78c78.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e02698f028c78c78.webp) | 0 KB | CV一覧、SSR 等 14 页 |
 | img_超昂閃忍ナリカ_icon | [f36cd13b2d1cb401.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f36cd13b2d1cb401.webp) | 0 KB | Bユニバース、CV一覧 等 13 页 |
