@@ -532,10 +532,20 @@ function stripPresetCharTags(el: HTMLElement) {
     const txt = (sp.textContent || '').trim()
     if (/^【[\s\S]*】$/.test(txt)) {
       sp.remove()
-    } else {
-      sp.removeAttribute('data-char')
-      sp.classList.remove('char-ref')
+      return
     }
+    // 整页禁浮窗的名单页（list-supporter/list-npc）：正式角色卡仍应保留可跳转链接，
+    // 把生成期的 char-ref span 升级为普通站内链接，而不是剥成纯文本。
+    if (SITE_PURES.has(pageSlug.value) && nameSet.has(key)) {
+      const a = document.createElement('a')
+      a.className = 'escah-ilink'
+      a.setAttribute('href', `${DEPLOY_BASE}/${pageLocale.value}/characters/${encodeURIComponent(key)}.html`)
+      a.textContent = sp.textContent || ''
+      sp.replaceWith(a)
+      return
+    }
+    sp.removeAttribute('data-char')
+    sp.classList.remove('char-ref')
   })
 }
 

@@ -30,6 +30,8 @@ FRAG = REPO / "site" / ".vitepress" / "frag"
 ASCII_WORD = re.compile(r"^[A-Za-z]{1,5}$")
 ALNUM = re.compile(r"[A-Za-z0-9]")
 CHAR_REFS = REPO / "site" / ".vitepress" / "theme" / "charRefs.json"
+# 这俩页面整页禁用角色浮窗（MirrorContent.vue SITE_PURES），char-ref 会被剥成纯文本，必须用普通 <a>。
+NO_POPUP_PAGES = {"list-supporter", "list-npc"}
 
 
 def _char_names(errors: list[str] | None = None) -> set[str]:
@@ -89,12 +91,17 @@ def check_data(errors: list[str]) -> int:
                     errors.append(f"[数据] {rel} {bid} links_zh[{idx}] 命中的译文为空")
                 # is_char=1 会渲染成 <span class="char-ref" data-char="...">；
                 # 前端只保留 charRefs.names 里的角色，其余会被剥成纯文本 → 链接丢失。
-                if len(span) >= 5 and int(span[3]) == 1 and char_names:
+                if len(span) >= 5 and int(span[3]) == 1:
                     key = str(span[4])
-                    if key not in char_names:
+                    if char_names and key not in char_names:
                         errors.append(
                             f"[数据] {rel} {bid} links_zh[{idx}] data-char {key!r} "
                             f"不在角色表（前端会剥离链接，译文={zh[start:end]!r}）"
+                        )
+                    if path.stem in NO_POPUP_PAGES:
+                        errors.append(
+                            f"[数据] {rel} {bid} links_zh[{idx}] 位于整页禁浮窗页面，"
+                            f"is_char 必须为 0 普通链接（当前 data-char={key!r}）"
                         )
     return checked
 
@@ -148,6 +155,11 @@ def check_rendered(errors: list[str]) -> tuple[int, int]:
                     errors.append(
                         f"[渲染] {path.name} 角色链接 data-char {key!r} "
                         f"不在角色表（前端会剥成纯文本）：{sp.get_text()[:30]!r}"
+                    )
+                if path.name.split(".")[0] in NO_POPUP_PAGES:
+                    errors.append(
+                        f"[渲染] {path.name} 整页禁浮窗页面仍出现 char-ref span "
+                        f"data-char={key!r}（前端会剥成纯文本）：{sp.get_text()[:30]!r}"
                     )
         for anchor in soup.select("a.escah-ilink"):
             checked += 1
