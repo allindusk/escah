@@ -86,7 +86,36 @@ def run(args: list[str], cwd: Path = ROOT) -> int:
 
 
 def spawn_console(title: str, command: str, cwd: Path) -> None:
-    """在新控制台窗口里跑命令（等价于 start "TITLE" /D dir ...），窗口随进程结束关闭。"""
+    """在新控制台窗口里跑命令（等价于 start "TITLE" /D dir ...，窗口随进程结束关闭）。
+
+    为什么走 WMI 创建（2026-12-28）：原先用 Popen(shell=True, CREATE_NEW_CONSOLE) 拉起的
+    窗口会留在调用方的 job/进程树里，IDE 的任务面板要等这些子进程全部结束才判定命令完成
+    （实测 start-dev.bat 内容 10 秒跑完，面板却卡到 600 秒超时，且超时清理把 dev 服务器
+    一起杀掉、随后 stop-dev 报 5173 无人监听）。Win32_Process.Create 由 WMI 服务创建进程，
+    不在调用方 job 内，主命令立刻返回 0，子窗口继续存活。失败时回退旧的 Popen 方式。
+    """
+    cmdline = f'cmd /c start "{title}" /D "{cwd}" {command}'
+    env = _child_env()
+    env["ESCAH_SPAWN_CMDLINE"] = cmdline
+    ps_script = (
+        "$ErrorActionPreference='Stop';"
+        "$r=Invoke-CimMethod -ClassName Win32_Process -MethodName Create "
+        "-Arguments @{CommandLine=$env:ESCAH_SPAWN_CMDLINE};"
+        "if($r.ReturnValue -ne 0){exit 1}"
+    )
+    try:
+        probe = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", ps_script],
+            cwd=str(cwd),
+            env=env,
+            capture_output=True,
+            timeout=20,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        if probe.returncode == 0:
+            return
+    except (FileNotFoundError, OSError, subprocess.TimeoutExpired):
+        pass
     subprocess.Popen(
         f"title {title} & {command}",
         cwd=str(cwd),

@@ -434,6 +434,20 @@ _ANCHOR_UNRESOLVED: "list[str]" = []
 _FOOTNOTES_RAW_CACHE: "dict[str, list[dict]]" = {}
 _FOOTNOTES_ZH_CACHE: "dict[str, str] | None" = None
 _FOOTNOTE_ID_RE = re.compile(r"^notefoot_(\d+)$")
+_FOOTNOTE_NAME_MAP: "tuple[tuple[int, int], dict[str, str]] | None" = None
+
+
+def _slug_name_map() -> "dict[str, str]":
+    """slug → 页名（按 pages.yaml 的 mtime/size 缓存，别每个 slug 重读一遍 YAML）。"""
+    global _FOOTNOTE_NAME_MAP
+    try:
+        st = config.REGISTRY_FILE.stat()
+        stamp = (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return {}
+    if _FOOTNOTE_NAME_MAP is None or _FOOTNOTE_NAME_MAP[0] != stamp:
+        _FOOTNOTE_NAME_MAP = (stamp, {e["slug"]: e["name"] for e in load_registry()})
+    return _FOOTNOTE_NAME_MAP[1]
 
 
 def _norm_anchor_text(text: str) -> str:
@@ -745,25 +759,37 @@ def _raw_footnotes(slug: str) -> list[dict]:
         return _FOOTNOTES_RAW_CACHE[slug]
     items: list[dict] = []
     try:
-        entries = {e["slug"]: e["name"] for e in load_registry()}
-        name = entries.get(slug)
+        name = _slug_name_map().get(slug)
         if name:
             raw_path = config.RAW_DIR / page_filename(name)
             if raw_path.exists():
-                soup = BeautifulSoup(raw_path.read_text(encoding="utf-8", errors="replace"), "lxml")
-                note = soup.find(id="note")
-                if note is not None:
-                    for a in note.find_all("a", id=_FOOTNOTE_ID_RE):
-                        sp = a.find_next_sibling("span")
-                        text = sp.get_text(" ", strip=True) if sp else ""
-                        if not text:
-                            continue
-                        items.append({
-                            "id": a.get("id", ""),
-                            "href": a.get("href", ""),
-                            "marker": a.get_text(strip=True),
-                            "ja": text,
-                        })
+                text = raw_path.read_text(encoding="utf-8", errors="replace")
+                # 788 个 raw 页里只有 155 个带脚注区；先做一次字符串判定直接跳过
+                # 其余 80%，再用 lxml 原生解析（比 BeautifulSoup 快约 5 倍），
+                # 避免每次 sync-site 为这条辅助逻辑白耗一两分钟。
+                if 'id="note"' in text:
+                    doc = lxml_html.fromstring(text)
+                    notes = doc.xpath('//*[@id="note"]')
+                    note = notes[0] if notes else None
+                    if note is not None:
+                        for a in note.xpath(".//a[@id]"):
+                            aid = a.get("id", "")
+                            if not _FOOTNOTE_ID_RE.match(aid):
+                                continue
+                            sp = None
+                            for sib in a.itersiblings():
+                                if sib.tag == "span":
+                                    sp = sib
+                                    break
+                            text_ = " ".join(" ".join(sp.itertext()).split()) if sp is not None else ""
+                            if not text_:
+                                continue
+                            items.append({
+                                "id": aid,
+                                "href": a.get("href", ""),
+                                "marker": " ".join(" ".join(a.itertext()).split()),
+                                "ja": text_,
+                            })
     except Exception as e:  # noqa: BLE001
         log.warning("[脚注] %s 原始脚注读取失败：%s", slug, e)
     _FOOTNOTES_RAW_CACHE[slug] = items
