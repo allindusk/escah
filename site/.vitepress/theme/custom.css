@@ -414,7 +414,9 @@
 /* 句末【中文名】链接标签（i18n 新链接方案，2026-08-11）：链接数据取自日文原页 <a>，
    渲染时在中文句末追加【中文名】标签（绑定原日文 href，不依赖中文名匹配）。
    显示名取 glossary 中文译名，跳转恒正确。样式为可点击下方小角标，与正文区分。 */
-.mirror-content a.escah-ilink {
+.mirror-content a.escah-ilink,
+.mirror-content td a.source-link,
+.mirror-content th a.source-link {
   display: inline-block;
   margin-left: 2px;
   padding: 0 4px;
@@ -429,22 +431,30 @@
 }
 /* 表格单元格里的站内链接必须服从列宽：图片列固定 110px，缺图占位链接等较长文本
    受 nowrap 影响会横向溢出并盖住相邻单元格。正文里的短链接仍保持 nowrap。 */
-table.escah-tbl-table td a.escah-ilink {
+table.escah-tbl-table td a.escah-ilink,
+table.escah-tbl-table td a.source-link,
+table.escah-tbl-table th a.source-link {
   white-space: normal;
   overflow-wrap: break-word;
   max-width: 100%;
   box-sizing: border-box;
 }
-.mirror-content a.escah-ilink:hover {
+.mirror-content a.escah-ilink:hover,
+.mirror-content td a.source-link:hover,
+.mirror-content th a.source-link:hover {
   background: rgba(90, 75, 214, 0.22);
   text-decoration: none;
 }
 /* 句末链接标签：chat.slashCommandBackground/Foreground (#34414B / #40A6FF) */
-.dark .mirror-content a.escah-ilink {
+.dark .mirror-content a.escah-ilink,
+.dark .mirror-content td a.source-link,
+.dark .mirror-content th a.source-link {
   background: #34414b;
   color: #40a6ff;
 }
-.dark .mirror-content a.escah-ilink:hover {
+.dark .mirror-content a.escah-ilink:hover,
+.dark .mirror-content td a.source-link:hover,
+.dark .mirror-content th a.source-link:hover {
   background: #3e4f5b;
 }
 /* 角色名句末【角色名】浮窗标签（i18n 新链接方案的「角色」分支，2026-08-11）：
