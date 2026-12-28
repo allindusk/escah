@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-27T10:09:05+00:00",
+ "generated_at": "2026-12-28T10:10:07+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
   "pending": 2891,
@@ -7,7 +7,7 @@
   "mapped": 2891,
   "orphan": 324,
   "total_bytes": 417529,
-  "with_page_refs": 1292
+  "with_page_refs": 1319
  },
  "entries": [
   {
@@ -2420,7 +2420,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382A6E382A7E383BCE38396E38395E383A9E382B9E383885F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/53db773af11b95da.webp"
   },
   {
@@ -2749,7 +2751,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382A8E383ADE382B3E3839EE383B3E38380E383BC5F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/16b4a61bf930e683.webp"
   },
   {
@@ -2916,7 +2920,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382AFE383ACE382A4E383895F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a3b289d44a35c8a0.webp"
   },
   {
@@ -2952,7 +2958,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382B4E38396E383AAE383B35F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/759ae1826aab2c19.webp"
   },
   {
@@ -2961,7 +2969,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382B4E383BCE383ABE38387E383B3E3838FE3838BE383BC5F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/67b93f91f0c9b293.webp"
   },
   {
@@ -2981,7 +2991,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382B5E382A4E382A8E383B3E38395E383A9E382B9E383885F69636F6E2E706E67.png",
    "bytes": 130,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/edda6308d39f733e.webp"
   },
   {
@@ -3023,7 +3035,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382B6E382A4E383B35F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/efa123ba343c7e47.webp"
   },
   {
@@ -3096,7 +3110,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382B7E383BCE38395E383A9E382B9E383885F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/00c741de53f3dc31.webp"
   },
   {
@@ -3105,7 +3121,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382B8E382B7E383A3E38395E383A9E382B9E383885F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/9a2958775f3990b2.webp"
   },
   {
@@ -3114,7 +3132,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382B8E383A7E382A4E38395E383A9E382B9E383885F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a55827e07d782bcc.webp"
   },
   {
@@ -3123,7 +3143,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E382B8E383ADE382A6E382ABE383BCE383895F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/ff209c92384e706b.webp"
   },
   {
@@ -3330,6 +3352,7 @@
    "bytes": 130,
    "exists": true,
    "pages": [
+    "CV一覧",
     "サポーター"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/6026ae7f1189cb9f.webp"
@@ -3643,7 +3666,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E3838FE383B3E3838BE38390E383AB5F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a768bf69afb8f30c.webp"
   },
   {
@@ -3701,6 +3726,7 @@
     "テーブル/全ストーリー実装順",
     "バビロニア・イーイー",
     "バフ・デバフ能力キャラ　一覧まとめ",
+    "レイドおすすめキャラ",
     "原画別索引",
     "実装履歴",
     "寝室シーン一覧"
@@ -5260,7 +5286,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E38395E383BCE3839EE383B35F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/84d18d797c1bda8c.webp"
   },
   {
@@ -5642,7 +5670,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E383A0E383BCE38393E383BCE38395E383A9E382B9E383885F69636F6E2E706E67.png",
    "bytes": 130,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/793b9af237ec9206.webp"
   },
   {
@@ -6182,7 +6212,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E383ACE383BCE383ABE38395E383A9E382B9E383885F69636F6E2E706E67.png",
    "bytes": 130,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/27478b983eb98d67.webp"
   },
   {
@@ -6861,7 +6893,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E5A095E5A881E5A4A7E4BB8F5F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/f11fb2c507471912.webp"
   },
   {
@@ -6879,7 +6913,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E5A4A7E5BE80E5ACA25F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/5432fedefb69aff4.webp"
   },
   {
@@ -6944,7 +6980,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E5A696E99680E78B90E58FB85F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7e64ac3a8f82da72.webp"
   },
   {
@@ -7147,7 +7185,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E5BCB7E6ACB2E9AD94E5BDB15F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d36ab0759e2f561e.webp"
   },
   {
@@ -7416,7 +7456,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E69AB4E9A39FE9AD94E5BDB15F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/a0fe79a97e8cd7fb.webp"
   },
   {
@@ -7950,7 +7992,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E6BB85E5BF8D315F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/75c427e88fd8e7c6.webp"
   },
   {
@@ -7959,7 +8003,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E6BB85E5BF8D325F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/01085a408e0c1d50.webp"
   },
   {
@@ -8129,7 +8175,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E794B7E680A7E59E8BE382A2E383B3E38389E383ADE382A4E383895F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/c67fc7e149b96b46.webp"
   },
   {
@@ -11226,7 +11274,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E99C8AE99680E9BA97E5A3AB5F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/9e6603e533b2e63e.webp"
   },
   {
@@ -11302,7 +11352,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E9AAB8E7BE85E9AAB8E7BE855F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/f6714c6b8e99e24d.webp"
   },
   {
@@ -11371,7 +11423,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E9ACBCE99680E58E84E5B0845F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/4d55a92256f2bd5b.webp"
   },
   {
@@ -11380,7 +11434,9 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E9ACBCE99680E7B89BE5A3AB5F69636F6E2E706E67.png",
    "bytes": 129,
    "exists": true,
-   "pages": [],
+   "pages": [
+    "CV一覧"
+   ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/067084a69ff76906.webp"
   },
   {
