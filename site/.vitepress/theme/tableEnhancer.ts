@@ -885,7 +885,10 @@ function applyImageStack(table: HTMLTableElement): void {
     const anchors = Array.from(cell.querySelectorAll('a')).filter((a) => a.querySelector('img'))
     if (anchors.length === 0) continue
     const probe = cell.cloneNode(true) as HTMLElement
-    probe.querySelectorAll('a, img').forEach((e) => e.remove())
+    // 只移除图片，不能连 <a> 一起移除：像 scenario-order 这种“事件标题链接 + 角色图标”
+    // 的单元格，标题文字就在 <a class="source-link"> 里面；把 <a> 删掉会误判成纯图标格，
+    // 进而包上 line-height:0 的 .escah-img-row，导致标题所有行叠在一起。
+    probe.querySelectorAll('img').forEach((e) => e.remove())
     const rest = (probe.textContent || '').replace(/\s+/g, '')
     if (rest.length === 0) {
       if (anchors.length === 1) {
