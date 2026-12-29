@@ -376,11 +376,55 @@ function walkHtml(dir, out = []) {
 }
 
 /**
- * 每页版本号：在媒体改写等全部收尾完成后计算最终 HTML 的内容哈希，
- * 写入 HTML 的 <meta name="escah-page-version">，并镜像产出 /ver/<路径>.ver。
+ * 共享运行时资源哈希：只覆盖所有页面共用的 JS/CSS（app / chunks/framework / chunks/theme / style）。
+ * 排除每页自己的路由 chunk（文件名含 `.md.`），这样修改某一页正文不会改变运行时代码哈希；
+ * 而主题组件、样式或公共脚本变化时，所有页面版本号都会变化，触发一次全站更新。
+ */
+function computeRuntimeVersion(dist) {
+  const assets = resolve(dist, 'assets')
+  const files = []
+  const walkAssets = (dir) => {
+    if (!existsSync(dir)) return
+    for (const ent of readdirSync(dir, { withFileTypes: true })) {
+      const p = resolve(dir, ent.name)
+      if (ent.isDirectory()) walkAssets(p)
+      else if (/\.(?:js|css)$/.test(ent.name) && !/\.md\.[^/]*\.(?:js|css)$/.test(ent.name)) files.push(p)
+    }
+  }
+  walkAssets(assets)
+  files.sort()
+  const h = createHash('sha256')
+  for (const f of files) {
+    const rel = relative(dist, f).split('\\').join('/')
+    h.update(rel + '\0')
+    h.update(readFileSync(f))
+    h.update('\0')
+  }
+  return h.digest('hex').slice(0, 16)
+}
+
+/** 取本页真正的内容区域：标题 + <main>。排除 __VP_HASH_MAP__、共享资源文件名、站点数据等全站噪声。 */
+function pageContentFingerprintSource(html) {
+  const title = (html.match(/<title>[\s\S]*?<\/title>/i) || [''])[0]
+  const main = (html.match(/<main\b[^>]*>[\s\S]*?<\/main>/i) || [''])[0]
+  if (main) return title + '\n' + main
+  // 根跳转页 / 404 没有 <main>：去掉所有脚本与资源预加载标签后退回正文
+  return html
+    .replace(PAGE_VERSION_META_RE, '')
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<link\b[^>]*(?:modulepreload|preload|stylesheet)[^>]*>/gi, '')
+}
+
+/**
+ * 每页版本号：在媒体改写等全部收尾完成后计算。
+ * 版本 = hash(本页正文指纹 + 共享运行时代码哈希)，写入 HTML meta 并镜像产出 /ver/<路径>.ver：
+ * - 仅某页正文/数据变化：该页指纹变化，其余页版本号保持不变；
+ * - 公共 JS/CSS 变化：runtimeHash 变化，所有页面版本一并变化；
+ * - 全站噪声（__VP_HASH_MAP__、字体、路由 chunk 文件名）不参与页面指纹，避免误触发全站刷新。
  * 哈希不含这个 meta 本身，保证同一内容多次构建得到同一个版本号。
  */
 function writePageVersions(dist) {
+  const runtimeHash = computeRuntimeVersion(dist)
   const verDir = resolve(dist, 'ver')
   rmSync(verDir, { recursive: true, force: true })
   mkdirSync(verDir, { recursive: true })
@@ -389,7 +433,11 @@ function writePageVersions(dist) {
     let html = readFileSync(file, 'utf-8')
     if (!/<\/head>/i.test(html)) continue
     html = html.replace(PAGE_VERSION_META_RE, '')
-    const hash = createHash('sha256').update(html, 'utf8').digest('hex').slice(0, 16)
+    const content = pageContentFingerprintSource(html)
+    const hash = createHash('sha256')
+      .update(runtimeHash + '\n' + content, 'utf8')
+      .digest('hex')
+      .slice(0, 16)
     const withMeta = html.replace(/<\/head>/i, `<meta name="escah-page-version" content="${hash}">\n</head>`)
     writeFileSync(file, withMeta, 'utf-8')
     const rel = relative(dist, file).split('\\').join('/').replace(/\.html$/, '.ver')
@@ -398,7 +446,7 @@ function writePageVersions(dist) {
     writeFileSync(outVer, hash + '\n', 'utf-8')
     count++
   }
-  return count
+  return { count, runtimeHash }
 }
 
 if (mode === 'build') {
@@ -450,8 +498,8 @@ if (mode === 'build') {
         syncLog('[media] 图片改写失败（不影响其它产物）：' + (e && e.message ? e.message : e))
       }
       // 必须在媒体改写全部完成后计算，否则页面 HTML 后续再变会导致版本号与内容不一致。
-      const pageVerCount = writePageVersions(d)
-      syncLog(`[page-ver] 写入页面版本号 ${pageVerCount} 个`)
+      const pageVer = writePageVersions(d)
+      syncLog(`[page-ver] 写入页面版本号 ${pageVer.count} 个（runtime ${pageVer.runtimeHash}）`)
       syncLog('Build complete -> ' + d)
       syncLog('SEO: canonical/sitemap 主站 = ' + SITE_ROOT)
     } catch (e) {

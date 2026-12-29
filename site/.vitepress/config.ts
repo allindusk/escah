@@ -166,6 +166,38 @@ function applySidebarBase(sidebar: any[]): any[] {
 const sidebarJaFixed = applySidebarBase(sidebarJa as any[])
 const sidebarZhFixed = applySidebarBase(sidebarZh as any[])
 
+// 仅首页 / 更新记录页需要的生成数据，由 sync-site 写到 .gen-data。
+// 在构建期通过 transformPageData 注入各页的 pageData（随该页路由 chunk/HTML 输出），
+// 不要改回在 theme 组件里 import：那会把日更时间戳打进全站共用 theme JS，
+// 导致任意一页更新时间变化都让全站页面 HTML 与版本号跟着变化。
+const GEN_DATA_DIR = resolve(process.cwd(), '.vitepress/theme/.gen-data')
+function readGenData(name: string): any {
+  try {
+    return JSON.parse(readFileSync(resolve(GEN_DATA_DIR, name), 'utf-8'))
+  } catch {
+    return null
+  }
+}
+function escahTransformPageData(pageData: any): Record<string, any> | undefined {
+  const rel = String(pageData?.relativePath || '')
+  if (rel === 'zh/index.md' || rel === 'ja/index.md') {
+    return {
+      escahData: {
+        latestSSR: readGenData('latest-ssr.json'),
+        latestEvents: readGenData('latest-events.json'),
+      },
+    }
+  }
+  if (rel === 'zh/updates.md' || rel === 'ja/updates.md') {
+    return {
+      escahData: {
+        pageTimes: readGenData('page-times.json'),
+      },
+    }
+  }
+  return undefined
+}
+
 const navJa = [
   { text: 'ホーム', link: '/ja/' },
   { text: '公式ヘルプ', link: '/ja/official-help.html' },
@@ -305,8 +337,12 @@ export default defineConfig({
     ['script', {}, PREF_BOOT],
     ['script', {}, NAV_BOOT],
   ],
-  // 每页独立的 meta description（默认取正文首段）
-  transformPageData: seoTransformPageData,
+  // 每页独立的 meta description（默认取正文首段），并注入仅该页需要的生成数据
+  transformPageData(pageData: any) {
+    const seo = seoTransformPageData(pageData)
+    const extra = escahTransformPageData(pageData)
+    return extra ? { ...(seo || {}), ...extra } : seo
+  },
   // 每页 canonical / hreflang / og:url / JSON-LD 结构化数据
   transformHead: seoTransformHead,
   locales: {

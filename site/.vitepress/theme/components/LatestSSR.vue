@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import latestData from '../.gen-data/latest-ssr.json'
 
 interface LatestItem {
   name: string
@@ -13,11 +12,14 @@ interface LatestItem {
 // 数据由 sync-site 生成（pipeline/escah_pipeline/sitegen.py::_latest_ssr_data），
 // 每次构建按实装日重算，新角色入库后首页自动跟随，前端不写死名单。
 // 首页只展示最近 3 个（2026-12-12 用户要求：5 个摊在正文里每格太窄，名字会被劈成两三行）。
-const { lang } = useData()
+const { lang, page } = useData()
 const isZh = computed(() => lang.value.startsWith('zh'))
 const label = computed(() => (isZh.value ? '最新收录 SSR' : '新着SSR'))
+const latestData = computed<{ items?: LatestItem[] }>(
+  () => ((page.value as any)?.escahData?.latestSSR || {}) as { items?: LatestItem[] },
+)
 const items = computed<LatestItem[]>(() => {
-  const raw = (latestData as { items?: LatestItem[] }).items || []
+  const raw = latestData.value.items || []
   return raw.filter((it) => it && it.name).slice(0, 3)
 })
 

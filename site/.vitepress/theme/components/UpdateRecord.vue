@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
+import { useData } from 'vitepress'
 import { enhanceTables } from '../tableEnhancer'
-// 页面更新时间数据由 sitegen 在 sync-site 阶段生成（grouped: guide / characters）
-import pageTimes from '../.gen-data/page-times.json'
 // 镜像站版本更新记录（由助手在每次升版本号时维护，见 theme/changelog.json）
 import changelog from '../changelog.json'
 
@@ -17,7 +16,16 @@ interface VersionEntry {
   date: string
   changes: string[]
 }
-const data = pageTimes as unknown as { guide: PageTime[]; characters: PageTime[] }
+const { page } = useData()
+// 页面更新时间数据由 sitegen 在 sync-site 阶段生成，构建期注入本页 pageData，
+// 不放进全站共用的 theme JS（否则任意一页更新时间变化都会改变全站 JS 哈希）。
+const data = computed(() => {
+  const raw = (page.value as any)?.escahData?.pageTimes
+  return (raw && { guide: raw.guide || [], characters: raw.characters || [] }) as {
+    guide: PageTime[]
+    characters: PageTime[]
+  }
+})
 const versions = (changelog as { versions: VersionEntry[] }).versions
 
 const guideWrap = ref<HTMLElement | null>(null)

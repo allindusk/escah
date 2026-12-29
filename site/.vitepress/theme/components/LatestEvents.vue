@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import eventsData from '../.gen-data/latest-events.json'
 
 interface EventItem {
   kind?: string
@@ -25,12 +24,15 @@ interface EventItem {
 // 数据由 sync-site 生成（pipeline/escah_pipeline/sitegen.py::_latest_events_data）：
 // - 当期活动只取 イベント一覧 的「開催中イベント」区块 —— 活动一换，首页自动跟随；
 // - kind=external 的是固定的「序列号＆外部活动」卡片：不是本站镜像页，新窗口打开。
-const { lang } = useData()
+const { lang, page } = useData()
 const isZh = computed(() => lang.value.startsWith('zh'))
 const label = computed(() => (isZh.value ? '最新收录活动' : '開催中のイベント'))
 
+const eventsData = computed<{ items?: EventItem[] }>(
+  () => ((page.value as any)?.escahData?.latestEvents || {}) as { items?: EventItem[] },
+)
 const items = computed<EventItem[]>(() => {
-  const raw = (eventsData as { items?: EventItem[] }).items || []
+  const raw = eventsData.value.items || []
   return raw.filter((it) => it && (it.name || it.title))
 })
 

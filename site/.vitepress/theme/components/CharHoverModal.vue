@@ -4,15 +4,30 @@ import { useData, withBase } from 'vitepress'
 import { useI18n } from '../i18n'
 import charRefs from '../charRefs.json'
 import { charModalStore as store, type HoverAnchor } from './charModalStore'
-import siteTerms from '../.gen-data/site-terms.json'
 // 角色分段标题 / 字段标签 / 「值保留日文」名单，全部由 build 生成：
 //   char_sections / char_labels ← glossary/terms.yaml
 //   retain_ja_rows              ← pipeline/escah_pipeline/retain.py（唯一规则源）
-// 前端不再自备一份字符串表，改名单只需改后端词表/retain.py。
-const terms = siteTerms as {
+// 运行时从 /data/site-terms.json 按需加载，避免日更数据被打进全站共用 theme JS。
+interface SiteTerms {
   char_sections?: Record<string, string>
   char_labels?: Record<string, string>
   retain_ja_rows?: string[]
+}
+const terms = ref<SiteTerms>({})
+let termsPromise: Promise<void> | null = null
+async function loadTerms(): Promise<void> {
+  try {
+    const res = await fetch(withBase('/data/site-terms.json'))
+    if (!res.ok) return
+    const json = (await res.json()) as SiteTerms
+    if (json && typeof json === 'object') terms.value = json
+  } catch {
+    /* 加载失败时回退 JSON 自带的 zh / 日文标签 */
+  }
+}
+function ensureTerms(): Promise<void> {
+  if (!termsPromise) termsPromise = loadTerms()
+  return termsPromise
 }
 
 interface Cell { h: boolean; t: string; zh?: string; cs?: number; rs?: number }
@@ -622,21 +637,22 @@ const columns = computed(() => {
 function normLabel(text: string): string {
   return (text || '').normalize('NFKC').replace(/[\s\u3000]+/g, '').replace(/[:：]+$/, '')
 }
-const RETAIN_JA_ROWS = new Set((terms.retain_ja_rows || []).map(normLabel))
+const retainJaRows = computed(() => new Set((terms.value.retain_ja_rows || []).map(normLabel)))
 
 function rowKeepsJa(row: Cell[] | undefined): boolean {
   const head = row && row[0]
   if (!head || !head.h) return false
   const key = normLabel(head.t || '')
   // 与后端 retain.is_retain_label 同口径：允许「CV（声優）」这类括注
-  return RETAIN_JA_ROWS.has(key) || RETAIN_JA_ROWS.has(key.replace(/\([^()]*\)$/, ''))
+  const rows = retainJaRows.value
+  return rows.has(key) || rows.has(key.replace(/\([^()]*\)$/, ''))
 }
 
 // 标签格译文：词表 char_labels 优先，其次才用 JSON 里的 zh。
 // 兜住「值被误写进标签」这类脏数据（历史事故：CV 标签显示成「情人节」）。
 function labelText(cell: Cell): string {
   if (!isZh()) return cell.t
-  const map = terms.char_labels || {}
+  const map = terms.value.char_labels || {}
   return map[cell.t] || cell.zh || cell.t
 }
 
@@ -648,7 +664,7 @@ function cellText(cell: Cell, row?: Cell[]): string {
 
 function charSectionZh(label: string): string {
   if (!isZh()) return label
-  const map = terms.char_sections || {}
+  const map = terms.value.char_sections || {}
   if (map[label]) return map[label]
   // 带星阶说明的「基本ステータス(⭐︎1時点)※…」：基础名查表 + 说明按中文角色页口径整体翻译，
   // 否则前缀能翻、后半句仍会露日文（用户 2026-12-07 反馈）。
@@ -704,6 +720,7 @@ async function load(name: string) {
   const seq = ++loadSeq
   const cached = cache.get(name)
   if (cached) {
+    void ensureTerms()
     data.value = cached
     loading.value = false
     loadError.value = false
@@ -713,7 +730,7 @@ async function load(name: string) {
   loading.value = true
   loadError.value = false
   try {
-    const json = await fetchChar(name)
+    const [json] = await Promise.all([fetchChar(name), ensureTerms()])
     if (seq !== loadSeq) return // 期间又切了角色：结果作废，状态归最新那次请求管
     data.value = json
   } catch {
@@ -818,6 +835,7 @@ function stopDrag() {
 }
 
 onMounted(() => {
+  void ensureTerms()
   document.addEventListener('keydown', onKeydown)
   document.addEventListener('mousemove', onDrag)
   document.addEventListener('mouseup', stopDrag)

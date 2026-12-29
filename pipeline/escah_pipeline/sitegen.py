@@ -1445,9 +1445,9 @@ def sync_site() -> None:
     # ---- 4. 数据 JSON ----
     public_data = config.SITE_PUBLIC_DIR / "data"
     public_data.mkdir(parents=True, exist_ok=True)
-    # 同时写入 theme/.gen-data：供前端组件在 SSR 阶段 import（消除首屏空白、利于 SEO）。
-    # 组件原本用 onMounted fetch(public/data/*)，SSR 时 onMounted 不执行会导致首屏真空白；
-    # 改为 import 静态数据后，SSR 与 CSR 都能直接渲染内容。
+    # 同时写入 theme/.gen-data：构建期由 config.ts 的 transformPageData 读取，
+    # 仅注入首页 / 更新记录页各自的 pageData（SSR 仍可直接渲染），不要改回在 theme
+    # 组件里 import —— 那会把日更数据打进全站共用 theme JS，一页时间变化会让全站版本都变。
     gen_data = config.SITE_DIR / ".vitepress" / "theme" / ".gen-data"
     gen_data.mkdir(parents=True, exist_ok=True)
 
