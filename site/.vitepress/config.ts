@@ -195,6 +195,13 @@ function escahTransformPageData(pageData: any): Record<string, any> | undefined 
       },
     }
   }
+  if (rel === 'zh/char-hon.md' || rel === 'ja/char-hon.md' || rel === 'zh/char-hon-map.md' || rel === 'ja/char-hon-map.md') {
+    return {
+      escahData: {
+        charHon: readGenData('char-hon.json'),
+      },
+    }
+  }
   return undefined
 }
 

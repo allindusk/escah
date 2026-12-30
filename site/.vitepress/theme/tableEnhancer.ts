@@ -582,6 +582,27 @@ function positionFilterPop(pop: HTMLElement, btn: HTMLElement): void {
 }
 
 /**
+ * 打开筛选下拉时的滚动定位：
+ * - 有已勾选项（input:checked）：把 DOM 顺序最靠前的一个已选项滚到下拉可视区中部，
+ *   让用户打开就能看到自己选了什么，不必从头往下翻；
+ * - 无已勾选项：回到顶部（scrollTop = 0）。
+ * 直接写 pop.scrollTop（不用 scrollIntoView），避免连带滚动外层页面或横向表格容器。
+ */
+function scrollFilterPopToChecked(pop: HTMLElement): void {
+  const firstChecked = pop.querySelector('input[type="checkbox"]:checked') as HTMLElement | null
+  if (!firstChecked) {
+    pop.scrollTop = 0
+    return
+  }
+  const item = (firstChecked.closest('.escah-filter-opt') || firstChecked) as HTMLElement
+  const popRect = pop.getBoundingClientRect()
+  const itemRect = item.getBoundingClientRect()
+  const delta =
+    (itemRect.top - popRect.top) - (pop.clientHeight / 2 - itemRect.height / 2)
+  pop.scrollTop += delta
+}
+
+/**
  * 打开时把下拉移进 <body>。**必须**这么做而不能只靠 fixed：
  * 筛选行的 td 是 `position: sticky; z-index: 3`（见 custom.css 吸顶规则），sticky +
  * z-index 会自建层叠上下文，fixed 下拉的 z-index 只在该格内部生效 —— 对外层它整个
@@ -692,8 +713,8 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
     const cell = document.createElement('td')
     cell.className = 'escah-col-filter-none'
     filterRow.appendChild(cell)
-    // 「特殊属性」列的单元格由 <br> 分隔多个属性，筛选选项与匹配都按单个属性处理
-    const isMultiCol = /特殊属性/.test(colHeaderTexts[c] || '')
+    // 「特殊属性」「编队」列的单元格由 <br> 分隔多个值，筛选选项与匹配都按单个值处理
+    const isMultiCol = /特殊属性|编队|編成/.test(colHeaderTexts[c] || '')
     const vals = new Set<string>()
     const rowTokens: string[][] = []
     for (const r of rows) {
@@ -758,7 +779,11 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
       setFilterBtnState(btn, 0)
       const pop = document.createElement('div')
       pop.className = 'escah-filter-pop'
-      const sorted = [...vals].sort((a, b) => a.localeCompare(b))
+      // 默认按拼音/本地化字典序；表格显式声明 data-escah-filter-keep-order 时保留数据行首见顺序
+      // （如「角色本名分类一览」：所属/编队下拉顺序与正文分组的固有排列保持一致）。
+      const sorted = table.hasAttribute('data-escah-filter-keep-order')
+        ? [...vals]
+        : [...vals].sort((a, b) => a.localeCompare(b))
       sorted.forEach((v) => {
         const label = document.createElement('label')
         label.className = 'escah-filter-opt'
@@ -784,6 +809,7 @@ function buildColumnFilterRow(table: HTMLTableElement): void {
           attachPop(pop) // 先脱离 sticky 单元格的层叠上下文
           pop.classList.add('open')
           positionFilterPop(pop, btn) // 必须在显示之后量尺寸
+          scrollFilterPopToChecked(pop) // 有已选项则滚到已选项，否则回顶部
         }
       }
       ;(pop as any)._escahHome = wrap

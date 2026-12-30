@@ -74,6 +74,9 @@ I18N_DIR = config.DATA_DIR / "parsed" / "i18n"
 TOOLS_DIR = config.ROOT / "tools"
 TRANSLATED_DIR = TOOLS_DIR / "_translated_texts"
 TODO_DIR = TOOLS_DIR / "_todo_translate"
+# 特意做中日混排、不参与翻译导出的特殊站点页（角色本名分类一览 char-hon.html）。
+# 即使显式 --pages 指定或未来误建 i18n 文件，也不导出待译清单。
+EXCLUDED_TODO_SLUGS = frozenset({"char-hon", "char-hon-map"})
 TEXTS_FOR_TRANS_DIR = TOOLS_DIR / "_texts_for_translation"
 
 # 日文判定统一在 textutil.py（新代码不要再抄正则）
@@ -3285,6 +3288,7 @@ def extract_todo(slugs: list[str] | None = None, date: str | None = None) -> str
     if slugs:
         wanted = set(slugs)
         targets = [s for s in targets if s in wanted or s.split("/")[-1] in wanted]
+    targets = [s for s in targets if s not in EXCLUDED_TODO_SLUGS]
 
     todo_path = TODO_DIR / f"{TODO_PREFIX}{date}.txt"
     translated_path = TODO_DIR / f"{TODO_PREFIX}{date}_translated.txt"
@@ -3360,7 +3364,7 @@ def extract_dedup(date: str | None = None) -> str:
     from .registry import load_registry
 
     reg = load_registry()
-    targets = [e["slug"] for e in reg]
+    targets = [e["slug"] for e in reg if e["slug"] not in EXCLUDED_TODO_SLUGS]
 
     # 归一化 ja -> 首次出现原文 + 出现位置列表
     seen_order: list[str] = []          # 去重后 ja（原文，_norm 后的键）
@@ -3749,6 +3753,7 @@ def extract_todo_per_page(date: str | None = None,
     if slugs:
         wanted = set(slugs)
         targets = [s for s in targets if s in wanted or s.split("/")[-1] in wanted]
+    targets = [s for s in targets if s not in EXCLUDED_TODO_SLUGS]
 
     TODO_DIR.mkdir(parents=True, exist_ok=True)
     generated: list[str] = []

@@ -1424,17 +1424,28 @@ def sync_site() -> None:
     # ---- 2. 特殊页：首页 / 更新记录 ----
     special = {
         "updates": "<UpdateRecord />",
+        "char-hon": "<CharHonTable />",
+        "char-hon-map": "<CharHonMindmap />",
     }
     special_titles = {
         "updates": {"ja": "更新履歴", "zh": "更新记录"},
+        # 只做中文版：日文站同名页（语言切换落点）同样渲染中文标题与中文表格
+        "char-hon": {"ja": "角色本名分类一览", "zh": "角色本名分类一览"},
+        "char-hon-map": {"ja": "角色本名分类思维导图", "zh": "角色本名分类思维导图"},
     }
     for slug_key, component in special.items():
         for locale, site_dir in (("ja", config.SITE_JA_DIR), ("zh", config.SITE_ZH_DIR)):
             title = special_titles[slug_key][locale]
-            body = (
-                f'---\ntitle: "{title}"\nlayout: doc\n---\n\n'
-                f'<h1 class="escah-page-h1">{_html_escape(title)}</h1>\n\n{component}\n'
-            )
+            if slug_key == "char-hon-map":
+                # 思维导图用全宽 page 布局，标题与工具栏由组件自绘（不进左侧栏）
+                body = (
+                    f'---\ntitle: "{title}"\nlayout: page\nsidebar: false\nnavbar: false\n---\n\n{component}\n'
+                )
+            else:
+                body = (
+                    f'---\ntitle: "{title}"\nlayout: doc\n---\n\n'
+                    f'<h1 class="escah-page-h1">{_html_escape(title)}</h1>\n\n{component}\n'
+                )
             (site_dir / f"{slug_key}.md").write_text(body, encoding="utf-8")
 
     # ---- 3. 首页门户 ----
@@ -1505,6 +1516,7 @@ def sync_site() -> None:
         )
     _dump("updates.json", _updates_data(entries, manifest))
     _dump("page-times.json", _page_times_data(entries, manifest))
+    _dump("char-hon.json", _char_hon_data())
     # 首页「最新收录 SSR」：每次构建按 data/parsed/characters 的实装日重算，
     # 新角色同步进仓库后首页自动跟随，md 里只放组件占位、不写死名单。
     _dump("latest-ssr.json", _latest_ssr_data())
@@ -1830,6 +1842,142 @@ def _updates_data(entries: list[dict], manifest: Manifest) -> dict:
     }
 
 
+_CHAR_HON_AFF_JA = {"神骑": "神騎", "闪忍": "閃忍", "战士": "戦士", "魔女": "魔女"}
+_CHAR_HON_CAMP_JA = {
+    "天界": "天界", "地上": "地上", "想破": "想破", "久世": "久世",
+    "异界": "異界", "现界": "現界",
+}
+
+
+def _char_hon_label_ja(aff_name: str, camp_name: str) -> str:
+    if aff_name == "魔女":
+        if camp_name == "未归类":
+            return "魔女・その他"
+        return f"魔女・{camp_name}"
+    camp = _CHAR_HON_CAMP_JA.get(camp_name, camp_name)
+    aff = _CHAR_HON_AFF_JA.get(aff_name, aff_name)
+    return f"{camp}{aff}"
+
+
+def _char_hon_data() -> dict:
+    """「角色本名分类一览」表格数据：每个本名一行，数据源为 data/char_hon_groups.json。
+
+    该 JSON 由《超昂大战角色思维导图.html》的 DATA 抽取（226 个本名、394 个变身形态）。
+    所属列按用户指定口径生成：天界神骑 / 地上神骑 / 想破闪忍 / 久世闪忍 /
+    异界战士 / 现界战士 / 魔女XX派 / 魔女其他归类。
+    """
+    path = config.DATA_DIR / "char_hon_groups.json"
+    if not path.exists():
+        log.warning("[sitegen] 缺 %s → 角色本名分类一览为空", path)
+        return {"v": 3, "rows": [], "groups": []}
+    try:
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    except Exception as err:  # noqa: BLE001
+        log.warning("[sitegen] 读取 %s 失败：%s", path.name, err)
+        return {"v": 3, "rows": [], "groups": []}
+
+    # 本名与变身形态名称动态取自镜像站角色详情页数据（data/parsed/characters/<日文名>.json）：
+    # 本名读角色档案「本名」行，形态日文名读 name、中文名读 name_zh，避免导图旧译名与详情页不一致。
+    char_cache: dict[str, dict] = {}
+
+    def _char_json(name_ja: str) -> dict:
+        if name_ja not in char_cache:
+            jp = config.PARSED_CHAR_DIR / f"{name_ja}.json"
+            try:
+                char_cache[name_ja] = (
+                    json.loads(jp.read_text(encoding="utf-8")) if jp.exists() else {}
+                )
+            except Exception:  # noqa: BLE001 单个文件异常回退导图原值
+                char_cache[name_ja] = {}
+        return char_cache[name_ja]
+
+    def _profile_hon(d: dict) -> str:
+        for sec in (d.get("sections") or {}).values():
+            for row in sec.get("rows") or []:
+                if row and (row[0].get("t") or "").strip() == "本名" and len(row) > 1:
+                    return " ".join((row[1].get("t") or "").split())
+        return ""
+
+    extra_teams_map: dict[str, list[str]] = raw.get("extraTeams") or {}
+    rows: list[dict] = []
+    groups: list[dict] = []
+    seen_groups: set[str] = set()
+    for aff in raw.get("affiliations", []):
+        aff_name = aff.get("name") or ""
+        for camp in aff.get("camps", []):
+            camp_name = camp.get("name") or ""
+            if aff_name == "魔女":
+                group_zh = "魔女其他归类" if camp_name == "未归类" else f"魔女{camp_name}"
+            else:
+                group_zh = f"{camp_name}{aff_name}"
+            group_ja = _char_hon_label_ja(aff_name, camp_name)
+            if group_zh not in seen_groups:
+                seen_groups.add(group_zh)
+                groups.append({
+                    "key": group_zh,
+                    "zh": group_zh,
+                    "ja": group_ja,
+                    "color": camp.get("color") or aff.get("color") or "#4f82c4",
+                })
+            for team in camp.get("teams", []):
+                for ch in team.get("chars", []):
+                    if ch.get("ref"):
+                        continue
+                    forms = []
+                    for f in ch.get("forms", []):
+                        key_ja = f.get("ja") or ""
+                        cd = _char_json(key_ja)
+                        f_ja = (cd.get("name") or key_ja).strip()
+                        f_zh = (cd.get("name_zh") or "").strip() or f_ja
+                        forms.append({
+                            "ja": f_ja,
+                            "zh": f_zh,
+                            "icon": f.get("icon") or "",
+                            "first": bool(f.get("first")),
+                            "date": f.get("date") or "",
+                        })
+                    base_form = next(
+                        (f for f in ch.get("forms", []) if f.get("first")),
+                        (ch.get("forms") or [{}])[0],
+                    )
+                    hon_canon = (
+                        _profile_hon(_char_json(base_form.get("ja") or ""))
+                        or (ch.get("hon") or "")
+                    )
+                    rows.append({
+                        "hon": hon_canon,
+                        "avatar": ch.get("avatar") or "",
+                        "forms": forms,
+                        "group": group_zh,
+                        "groupJa": group_ja,
+                        "color": camp.get("color") or aff.get("color") or "#4f82c4",
+                        "teamLines": list(team.get("lines") or []),
+                        # 跨编队补充归属（思维导图 supplement 汇总括号里【本名】名单推导出的其它编队）
+                        "extraTeams": list(extra_teams_map.get(ch.get("hon") or "", [])),
+                    })
+    # 所属顺序：异界战士→现界战士→想破闪忍→久世闪忍→天界神骑→地上神骑→魔女XX派→魔女其他归类。
+    # 稳定排序保留每个所属内部原有的编队/本名顺序；表格行顺序与所属/编队下拉筛选项都按此排。
+    gmap = {g["zh"]: g for g in groups}
+    base_order = ["异界战士", "现界战士", "想破闪忍", "久世闪忍", "天界神骑", "地上神骑"]
+    ordered_keys = [k for k in base_order if k in gmap]
+    witch_factions = [
+        g["zh"] for g in groups
+        if g["zh"].startswith("魔女") and g["zh"] != "魔女其他归类"
+    ]
+    ordered_keys += witch_factions
+    other = [
+        g["zh"] for g in groups
+        if g["zh"] not in ordered_keys and g["zh"] != "魔女其他归类"
+    ]
+    ordered_keys += other
+    if "魔女其他归类" in gmap:
+        ordered_keys.append("魔女其他归类")
+    rank = {k: i for i, k in enumerate(ordered_keys)}
+    rows.sort(key=lambda r: rank.get(r["group"], len(ordered_keys)))
+    groups = [gmap[k] for k in ordered_keys]
+    return {"v": 3, "rows": rows, "groups": groups}
+
+
 def _page_times_data(entries: list[dict], manifest: "Manifest") -> dict:
     """更新记录页数据：按「攻略 / 角色」分两组，每组四列
     （日文名 / 中文名 / 原WIKI最后编辑时间 / 镜像站点更新时间）。
@@ -1965,7 +2113,11 @@ def _write_sidebars(entries: list[dict]) -> None:
                             "link": f"/{locale}/{s}.html",
                         })
             if cat == "misc":
-                # 站点栏目：更新记录（非 registry 条目）
+                # 站点栏目：角色本名分类一览 / 更新记录（非 registry 条目）
+                items.append({
+                    "text": "角色本名分类一览",
+                    "link": f"/{locale}/char-hon.html",
+                })
                 items.append({
                     "text": "更新履歴" if locale == "ja" else "更新记录",
                     "link": f"/{locale}/updates.html",

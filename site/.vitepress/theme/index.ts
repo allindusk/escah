@@ -4,6 +4,8 @@ import Layout from './Layout.vue'
 import CharHoverModal from './components/CharHoverModal.vue'
 import MetaBar from './components/MetaBar.vue'
 import UpdateRecord from './components/UpdateRecord.vue'
+import CharHonTable from './components/CharHonTable.vue'
+import CharHonMindmap from './components/CharHonMindmap.vue'
 import MirrorChangelog from './components/MirrorChangelog.vue'
 import CategoryCards from './components/CategoryCards.vue'
 import LatestSSR from './components/LatestSSR.vue'
@@ -41,6 +43,8 @@ export default {
     app.component('CharHoverModal', CharHoverModal)
     app.component('MetaBar', MetaBar)
     app.component('UpdateRecord', UpdateRecord)
+    app.component('CharHonTable', CharHonTable)
+    app.component('CharHonMindmap', CharHonMindmap)
     app.component('MirrorChangelog', MirrorChangelog)
     app.component('CategoryCards', CategoryCards)
     app.component('LatestSSR', LatestSSR)
