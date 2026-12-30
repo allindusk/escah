@@ -1088,7 +1088,6 @@ onUnmounted(() => {
     <header class="mm-toolbar">
       <div class="mm-head-left">
         <div class="mm-brand">
-          <span class="mm-logo">导图</span>
           <strong>角色本名分类思维导图</strong>
         </div>
         <a class="mm-back" :href="tableHref"><span class="mm-back-full">← 返回表格</span><span class="mm-back-short">← 返回</span></a>
@@ -1475,10 +1474,6 @@ main:has(.char-hon-map-page) {
 }
 .mm-bar-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .mm-brand { display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.mm-logo {
-  display: inline-block; padding: 3px 7px; border-radius: 6px; font-size: 11px;
-  color: #fff; background: linear-gradient(135deg, #5a4bd6, #7d6bf0);
-}
 .mm-back-short { display: none; }
 .mm-back { font-size: 12px; display: inline-flex; align-items: center; font-weight: 400; color: #7b6ef0; text-decoration: none; white-space: nowrap; }
 .mm-back:hover { text-decoration: underline; }
