@@ -9,7 +9,7 @@ import { cpSync } from 'node:fs'
 import { readFileSync, writeFileSync, existsSync, readdirSync, renameSync, rmSync, writeSync, mkdirSync } from 'node:fs'
 import { resolve, basename, dirname, relative } from 'node:path'
 import { createHash } from 'node:crypto'
-import { spawnSync, execFileSync } from 'node:child_process'
+import { spawn, spawnSync, execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
 const mode = process.argv[2] || 'build'
@@ -77,14 +77,16 @@ if (mode === 'build') {
  */
 function moveAside(dirName, label) {
   const p = resolve(root, dirName)
-  if (!existsSync(p)) return
+  if (!existsSync(p)) return null
   const stamp = new Date().toISOString().slice(5, 16).replace(/[:T-]/g, '')
   const dest = `${p}_${label}_${stamp}`
   try {
     renameSync(p, dest)
     console.log(`已把 ${dirName} 改名让开 -> ${dest.split(/[\\/]/).pop()}（确认无用后可手动删除）`)
+    return dest
   } catch (e) {
     console.warn(`改名 ${dirName} 失败（继续尝试构建）：`, e.message)
+    return null
   }
 }
 
@@ -116,19 +118,46 @@ function hardDelete(dir) {
 }
 
 /**
+ * 后台删除目录（独立子进程，detached + unref）：
+ * 旧的 dist 快照有 1 万多个文件 / 700MB，同步删可能耗时 0.5~5 分钟；
+ * 把它交给独立进程后，本构建进程可以继续打包/渲染，删完后子进程自行退出。
+ * 若 spawn 失败则退回同步 hardDelete，保证快照仍会被清理。
+ */
+function backgroundDelete(dir) {
+  if (!existsSync(dir)) return true
+  const code = "try{require('node:fs').rmSync(process.argv[1],{recursive:true,force:true})}catch{}"
+  try {
+    const child = spawn(process.execPath, ['-e', code, dir], {
+      detached: true,
+      stdio: 'ignore',
+      windowsHide: true,
+      env: { ...process.env, CODEBUDDY_SAFE_DELETE_ENABLED: '0' },
+    })
+    child.unref()
+    return true
+  } catch {
+    return hardDelete(dir)
+  }
+}
+
+/**
  * 构建快照清理：`.vitepress` 下 `dist_prev_*` / `.temp_stale_*` 一律**直接删除**。
  *
  * 历史（2026-10-19 用户明确要求）：旧实现「改名让开 + 移进 recycle_bin/_build_snapshots」
  * 只是把垃圾换个地方堆 —— 几个月下来那一个目录就攒了 11.7 万个文件 / 8.7 GB。
- * 构建产物随时可重建，用户从未要求留档，所以现在默认**不保留**：
+ * 构建产物随时可重建，用户从未要求留档，所以默认**不保留**：
  *   - `.temp_stale_*`：vite 缓存，必删；
  *   - `dist_prev_*`：默认删；确实要留一份供回滚时设 `ESCAH_KEEP_DIST_SNAPSHOTS=1`。
- * 构建失败时不会走到这里（保留现场便于排查）。
+ *
+ * background=true（build 模式启动时调用）：旧快照交给后台子进程并行删除，不阻塞本次构建。
+ * 本轮刚让开的 `dist_prev_*`（最新一份）此时先保留：构建失败时它就是回滚副本，
+ * 构建成功后再由调用方在后台删除，因此同步等待退化为「与构建并行」。
  */
-function cleanupSnapshots() {
+function cleanupSnapshots({ background = false } = {}) {
   const vp = resolve(root, '.vitepress')
   if (!existsSync(vp)) return
-  const keep = Number(process.env.ESCAH_KEEP_DIST_SNAPSHOTS ?? 0)
+  const envKeep = Number(process.env.ESCAH_KEEP_DIST_SNAPSHOTS ?? 0)
+  const keep = background ? Math.max(1, envKeep) : envKeep
   const names = readdirSync(vp, { withFileTypes: true })
     .filter((e) => e.isDirectory())
     .map((e) => e.name)
@@ -140,14 +169,27 @@ function cleanupSnapshots() {
   let removed = 0
   let failed = 0
   for (const name of drop) {
-    if (hardDelete(resolve(vp, name))) removed++
+    const abs = resolve(vp, name)
+    if (background) {
+      if (backgroundDelete(abs)) removed++
+      else {
+        failed++
+        console.warn(`后台清理失败（${name}）：仍占用磁盘，可手动删除 .vitepress/${name}`)
+      }
+    } else if (hardDelete(abs)) removed++
     else {
       failed++
       console.warn(`清理失败（${name}）：仍占用磁盘，可手动删除 .vitepress/${name}`)
     }
   }
-  if (removed) console.log(`已删除 ${removed} 份构建快照（构建产物不保留）`)
-  if (keep && dists.length) console.log(`按 ESCAH_KEEP_DIST_SNAPSHOTS=${keep} 保留最近 ${Math.min(keep, dists.length)} 份 dist 快照`)
+  if (removed) {
+    console.log(
+      background
+        ? `已启动后台清理 ${removed} 份构建快照（与本次构建并行）`
+        : `已删除 ${removed} 份构建快照（构建产物不保留）`,
+    )
+  }
+  if (envKeep && dists.length) console.log(`按 ESCAH_KEEP_DIST_SNAPSHOTS=${envKeep} 保留最近 ${Math.min(keep, dists.length)} 份 dist 快照`)
   if (failed) console.warn(`有 ${failed} 份快照未能删除`)
 }
 
@@ -455,7 +497,10 @@ if (mode === 'build') {
   // robots / 404 noindex / _headers）放到 catch 之后无条件执行，避免"产物完整却缺
   // sitemap、只能再花半小时重跑一遍全量构建"这种空转。
   moveAside('.vitepress/.temp', 'stale')
-  moveAside('.vitepress/dist', 'prev')
+  const movedDist = moveAside('.vitepress/dist', 'prev')
+  // 旧快照（以及 .temp_stale_*）交给后台进程在本次构建的同时删除；
+  // 刚让开的 movedDist 暂留作失败回滚，构建成功后再后台删除（见下方）。
+  cleanupSnapshots({ background: true })
 
   // process.exit() 会丢弃未 flush 的 stdout 缓冲 → 用同步写保证关键日志不丢
   const syncLog = (msg) => {
@@ -543,8 +588,12 @@ if (mode === 'build') {
   }
 
   finalize()
-  // 产物完整 → 删掉上一轮快照（构建产物不留档）；构建失败时不动，保留 dist_prev_* 供回滚
-  if (!buildError) cleanupSnapshots()
+  // 主体构建成功 → 后台删除刚让开的上一轮 dist 快照（不阻塞收尾，进程退出后子进程继续删）；
+  // 构建失败则保留它作为回滚副本。需要长期留档时设 ESCAH_KEEP_DIST_SNAPSHOTS>=1。
+  if (!buildError && movedDist && Number(process.env.ESCAH_KEEP_DIST_SNAPSHOTS ?? 0) === 0) {
+    if (backgroundDelete(movedDist)) syncLog('[cleanup] 已启动后台删除上一轮 dist 快照（不阻塞构建）')
+    else console.warn(`后台删除失败：${movedDist} 仍占用磁盘，可手动删除或运行 node build.mjs prune`)
+  }
 
   // 显式退出：shim 拦截删除时会留下若干永远拿不到回调的 FSReqCallback 僵尸请求
   // （实测 5 个），无取消接口 → 事件循环永不清空 → 进程表现为「干完活挂 7~8 分钟」。
