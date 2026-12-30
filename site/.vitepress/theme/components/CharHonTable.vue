@@ -194,7 +194,7 @@ watch(tableHtml, () => {
 <template>
   <div class="char-hon-root">
     <section v-if="tableHtml" class="escah-panel char-hon-note">
-      <p>本页由AI分析分类，依据为角色的最初变身形态。<a class="char-hon-map-link" :href="mapHref" target="_blank" rel="noopener noreferrer">【在新标签页打开思维导图】</a></p>
+      <p>本页由AI分析分类，依据为角色的最初变身形态。本页无日文版。<a class="char-hon-map-link" :href="mapHref" target="_blank" rel="noopener noreferrer">【点击此处打开思维导图版】</a></p>
     </section>
     <section ref="panelRef" v-if="tableHtml" class="escah-panel char-hon-panel">
       <div class="char-hon-quick" aria-label="快捷筛选">
@@ -332,11 +332,11 @@ table.escah-tbl-table td.hon-team-td {
 .hon-g-5 { --fg: #2265bb; --bg: #e5eefa; --bd: #b1cdf1; }
 .dark .hon-g-5 { --fg: #7aaae7; --bg: #1d2b47; --bd: #28508c; } /* 地上神骑 */
 .hon-g-6 { --fg: #af2c88; --bg: #f7e8f2; --bd: #e4b3d6; }
-.dark .hon-g-6 { --fg: #d68cc0; --bg: #34203b; --bd: #702d66; } /* 魔女伊丽莎白派 */
+.dark .hon-g-6 { --fg: #d68cc0; --bg: #34203b; --bd: #702d66; } /* 魔女NAU伊丽莎白派 */
 .hon-g-7 { --fg: #8e32e2; --bg: #f3e9fd; --bd: #d8b6f7; }
-.dark .hon-g-7 { --fg: #c089f3; --bg: #2f214a; --bd: #5f3095; } /* 魔女齐格弗里德派 */
+.dark .hon-g-7 { --fg: #c089f3; --bg: #2f214a; --bd: #5f3095; } /* 魔女NAU齐格弗里德派 */
 .hon-g-8 { --fg: #b73659; --bg: #faeaee; --bd: #f0b9c7; }
-.dark .hon-g-8 { --fg: #e688a0; --bg: #3a2234; --bd: #803452; } /* 魔女维多利亚派 */
+.dark .hon-g-8 { --fg: #e688a0; --bg: #3a2234; --bd: #803452; } /* 魔女NAU维多利亚派 */
 .hon-g-9 { --fg: #5e6b2a; --bg: #ebeee0; --bd: #ccd3b0; }
 .dark .hon-g-9 { --fg: #a2ae6d; --bg: #2b2f2b; --bd: #525c37; } /* 魔女其他归类：橄榄绿，避开编队灰色 */
 

@@ -131,6 +131,10 @@ function buildLevelSet(mode: LevelMode): Set<string> {
   return next
 }
 
+// 同步初始化折叠集合：SSR 预渲染/首屏即在 1 级（全收起）状态，
+// 避免先以「全展开」HTML 输出、hydration 后才被异步 watcher 收起导致刷新闪烁。
+collapsedIds.value = buildLevelSet(levelMode.value)
+
 function isCollapsed(id: string, _kind?: NodeKind): boolean {
   return collapsedIds.value.has(id)
 }
@@ -1361,7 +1365,7 @@ onUnmounted(() => {
                   :transform="`translate(10, ${(n.headH || 46) + 4 + fi * 23})`"
                 >
                   <title>{{ f.ja }}{{ f.zh && f.zh !== f.ja ? '【' + f.zh + '】' : '' }} {{ f.date }}（点击查看角色浮窗）</title>
-                  <rect :width="n.w - 20" height="21" rx="4" :fill="f.first ? '#fff3d1' : 'transparent'" />
+                  <rect :width="n.w - 20" height="21" rx="4" fill="transparent" :class="{ 'mm-form-first': f.first }" />
                   <text x="4" y="15" class="mm-form-text">{{ fullFormText(f) }}</text>
                 </g>
               </template>
@@ -1419,6 +1423,9 @@ main:has(.char-hon-map-page) {
   --mm-card-border: #d5deeb;
   --mm-dot: rgba(100, 116, 139, 0.16);
   --mm-root-bg: #3f3785;
+  --mm-accent: #7b6ef0;
+  --mm-accent-soft: rgba(90, 75, 214, 0.14);
+  --mm-first-bg: #fff3d1;
   height: 100vh;
   height: 100dvh;
   min-height: 480px;
@@ -1434,6 +1441,7 @@ main:has(.char-hon-map-page) {
   --mm-bg: #14151f; --mm-panel: #1f202d; --mm-text: #e5e7eb; --mm-muted: #9ca3af;
   --mm-border: #333549; --mm-card-bg: #252635; --mm-card-border: #3c3e54;
   --mm-dot: rgba(255, 255, 255, 0.06); --mm-root-bg: #6b5ce7;
+  --mm-accent: #a99dff; --mm-accent-soft: rgba(169, 157, 255, 0.16); --mm-first-bg: #4a3d12;
 }
 .char-hon-map-page[data-mm-theme="green"] {
   --mm-bg: #e6f1e2; --mm-panel: #f3f8ef; --mm-text: #21392a; --mm-muted: #5b7864;
@@ -1449,6 +1457,7 @@ main:has(.char-hon-map-page) {
   --mm-bg: #1b1830; --mm-panel: #26213f; --mm-text: #ece8ff; --mm-muted: #ada4d6;
   --mm-border: #3d3663; --mm-card-bg: #2f294d; --mm-card-border: #4a4175;
   --mm-dot: rgba(180, 155, 255, 0.14); --mm-root-bg: #7b5ff0;
+  --mm-accent: #b6a8ff; --mm-accent-soft: rgba(182, 168, 255, 0.16); --mm-first-bg: #4a3d12;
 }
 .char-hon-map-page[data-mm-theme="mono"] {
   --mm-bg: #ffffff; --mm-panel: #ffffff; --mm-text: #111111; --mm-muted: #555555;
@@ -1469,15 +1478,15 @@ main:has(.char-hon-map-page) {
 .mm-bar-main { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .mm-brand { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .mm-back-short { display: none; }
-.mm-back { font-size: 12px; display: inline-flex; align-items: center; font-weight: 400; color: #7b6ef0; text-decoration: none; white-space: nowrap; }
+.mm-back { font-size: 12px; display: inline-flex; align-items: center; font-weight: 400; color: var(--mm-accent); text-decoration: none; white-space: nowrap; }
 .mm-back:hover { text-decoration: underline; }
 .mm-search-wrap { display: flex; align-items: center; gap: 8px; flex: 0 1 260px; min-width: 150px; }
 .mm-search {
   width: 100%; padding: 5px 10px; font-size: 13px; border: 1px solid var(--mm-border);
   border-radius: 8px; background: var(--mm-bg); color: var(--mm-text); outline: none;
 }
-.mm-search:focus { border-color: #5a4bd6; }
-.mm-match-badge { flex: 0 0 auto; font-size: 12px; color: #7b6ef0; white-space: nowrap; }
+.mm-search:focus { border-color: var(--mm-accent); }
+.mm-match-badge { flex: 0 0 auto; font-size: 12px; color: var(--mm-accent); white-space: nowrap; }
 
 .mm-level-group { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-wrap: wrap; }
 .mm-level-group button {
@@ -1486,8 +1495,8 @@ main:has(.char-hon-map-page) {
   background: var(--mm-panel); color: var(--mm-text); cursor: pointer;
   touch-action: manipulation;
 }
-.mm-level-group button:hover { border-color: #8b7ff0; }
-.mm-level-group button.on { background: rgba(90, 75, 214, 0.14); border-color: #5a4bd6; color: #7b6ef0; font-weight: 600; }
+.mm-level-group button:hover { border-color: var(--mm-accent); }
+.mm-level-group button.on { background: var(--mm-accent-soft); border-color: var(--mm-accent); color: var(--mm-accent); font-weight: 600; }
 .mm-level-group .mm-btn-collapse-all { border-style: dashed; margin-right: 4px; }
 .mm-level-title { font-size: 12px; color: var(--mm-muted); }
 
@@ -1530,7 +1539,7 @@ main:has(.char-hon-map-page) {
   background: var(--mm-panel); color: var(--mm-text); cursor: pointer;
   touch-action: manipulation;
 }
-.mm-zoom-btns button:hover { border-color: #8b7ff0; }
+.mm-zoom-btns button:hover { border-color: var(--mm-accent); }
 .mm-zoom-btns .mm-zoom-val { min-width: 52px; text-align: center; }
 .mm-zoom-btns .mm-fit { font-size: 12px; }
 
@@ -1618,12 +1627,14 @@ main:has(.char-hon-map-page) {
 .mm-toggle { cursor: pointer; }
 .mm-toggle circle { fill: var(--mm-panel); stroke: #9fb2cc; stroke-width: 1.2; }
 .mm-toggle text { fill: var(--mm-muted); font-size: 13px; font-weight: 700; pointer-events: none; }
-.mm-toggle:hover circle { stroke: #5a4bd6; fill: #efecff; }
+.mm-toggle:hover circle { stroke: var(--mm-accent); fill: var(--mm-card-bg); }
+.mm-toggle:hover text { fill: var(--mm-accent); }
 
 .mm-team-note { fill: var(--mm-muted); font-size: 11px; font-weight: 400; }
 
 .mm-form-row { cursor: pointer; }
 .mm-form-row:hover rect { fill: rgba(90, 75, 214, 0.12) !important; }
+.mm-form-first { fill: var(--mm-first-bg); }
 .mm-form-text { fill: var(--mm-text); font-size: 12px; font-weight: 400; }
 
 .mm-empty {

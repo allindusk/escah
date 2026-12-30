@@ -1907,7 +1907,7 @@ def _char_hon_data() -> dict:
         for camp in aff.get("camps", []):
             camp_name = camp.get("name") or ""
             if aff_name == "魔女":
-                group_zh = "魔女其他归类" if camp_name == "未归类" else f"魔女{camp_name}"
+                group_zh = "魔女其他归类" if camp_name == "未归类" else f"魔女NAU{camp_name}"
             else:
                 group_zh = f"{camp_name}{aff_name}"
             group_ja = _char_hon_label_ja(aff_name, camp_name)
