@@ -1,29 +1,18 @@
 {
- "generated_at": "2026-12-29T10:12:42+00:00",
+ "generated_at": "2026-12-30T10:11:18+00:00",
  "iso_week": "2026-W53",
  "source": "https://escalationheroines.wikiru.jp/?%E6%9B%B4%E6%96%B0%E5%B1%A5%E6%AD%B4%E3%83%9A%E3%83%BC%E3%82%B8",
  "window": [
   "2026-12-09",
-  "2026-12-28"
+  "2026-12-29"
  ],
  "truncated": true,
  "counts": {
   "excluded": 48,
-  "unchanged": 46,
-  "update": 6
+  "update": 7,
+  "unchanged": 45
  },
  "items": [
-  {
-   "name": "コメント/レイドおすすめキャラ",
-   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9",
-   "date": null,
-   "within_days": 0,
-   "section": "最新の100件",
-   "slug": null,
-   "status": "excluded",
-   "local_updated": null,
-   "needs_update": false
-  },
   {
    "name": "コメント/雑談掲示板",
    "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E9%9B%91%E8%AB%87%E6%8E%B2%E7%A4%BA%E6%9D%BF",
@@ -36,8 +25,8 @@
    "needs_update": false
   },
   {
-   "name": "コメント/イベント110_扇情のハッピークリスマス",
-   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9",
+   "name": "コメント/質問掲示板",
+   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF",
    "date": null,
    "within_days": 0,
    "section": "最新の100件",
@@ -47,8 +36,8 @@
    "needs_update": false
   },
   {
-   "name": "コメント/寝室シーン一覧",
-   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7",
+   "name": "MenuBar",
+   "url": "https://escalationheroines.wikiru.jp/?MenuBar",
    "date": null,
    "within_days": 1,
    "section": "最新の100件",
@@ -58,21 +47,54 @@
    "needs_update": false
   },
   {
-   "name": "レイド用編成例",
-   "url": "https://escalationheroines.wikiru.jp/?%E3%83%AC%E3%82%A4%E3%83%89%E7%94%A8%E7%B7%A8%E6%88%90%E4%BE%8B",
+   "name": "コメント/レイドおすすめキャラ",
+   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9",
    "date": null,
    "within_days": 1,
    "section": "最新の100件",
-   "slug": "raid-formations",
-   "status": "unchanged",
-   "local_updated": "2022-12-22",
+   "slug": null,
+   "status": "excluded",
+   "local_updated": null,
    "needs_update": false
+  },
+  {
+   "name": "コメント/イベント110_扇情のハッピークリスマス",
+   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9",
+   "date": "2026-12-29",
+   "within_days": 2,
+   "section": "最新の100件",
+   "slug": null,
+   "status": "excluded",
+   "local_updated": null,
+   "needs_update": false
+  },
+  {
+   "name": "コメント/寝室シーン一覧",
+   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7",
+   "date": "2026-12-29",
+   "within_days": 2,
+   "section": "最新の100件",
+   "slug": null,
+   "status": "excluded",
+   "local_updated": null,
+   "needs_update": false
+  },
+  {
+   "name": "レイド用編成例",
+   "url": "https://escalationheroines.wikiru.jp/?%E3%83%AC%E3%82%A4%E3%83%89%E7%94%A8%E7%B7%A8%E6%88%90%E4%BE%8B",
+   "date": "2026-12-29",
+   "within_days": 2,
+   "section": "最新の100件",
+   "slug": "raid-formations",
+   "status": "update",
+   "local_updated": "2022-12-22",
+   "needs_update": true
   },
   {
    "name": "テーブル/スタミナ回復・スタミナ減少停止キャラ",
    "url": "https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB/%E3%82%B9%E3%82%BF%E3%83%9F%E3%83%8A%E5%9B%9E%E5%BE%A9%E3%83%BB%E3%82%B9%E3%82%BF%E3%83%9F%E3%83%8A%E6%B8%9B%E5%B0%91%E5%81%9C%E6%AD%A2%E3%82%AD%E3%83%A3%E3%83%A9",
-   "date": null,
-   "within_days": 1,
+   "date": "2026-12-28",
+   "within_days": 2,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -83,7 +105,7 @@
    "name": "聖夜ポピー",
    "url": "https://escalationheroines.wikiru.jp/?%E8%81%96%E5%A4%9C%E3%83%9D%E3%83%94%E3%83%BC",
    "date": "2026-12-28",
-   "within_days": 2,
+   "within_days": 3,
    "section": "最新の100件",
    "slug": "characters/聖夜ポピー",
    "status": "unchanged",
@@ -94,7 +116,7 @@
    "name": "レイドおすすめキャラ",
    "url": "https://escalationheroines.wikiru.jp/?%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9",
    "date": "2026-12-27",
-   "within_days": 2,
+   "within_days": 3,
    "section": "最新の100件",
    "slug": "raid-recommended",
    "status": "unchanged",
@@ -102,21 +124,10 @@
    "needs_update": false
   },
   {
-   "name": "コメント/質問掲示板",
-   "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E8%B3%AA%E5%95%8F%E6%8E%B2%E7%A4%BA%E6%9D%BF",
-   "date": "2026-12-27",
-   "within_days": 3,
-   "section": "最新の100件",
-   "slug": null,
-   "status": "excluded",
-   "local_updated": null,
-   "needs_update": false
-  },
-  {
    "name": "テーブル/寝室SSR（限定）",
    "url": "https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB/%E5%AF%9D%E5%AE%A4SSR%EF%BC%88%E9%99%90%E5%AE%9A%EF%BC%89",
    "date": "2026-12-27",
-   "within_days": 3,
+   "within_days": 4,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -127,7 +138,7 @@
    "name": "イベント110_扇情のハッピークリスマス",
    "url": "https://escalationheroines.wikiru.jp/?%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88110_%E6%89%87%E6%83%85%E3%81%AE%E3%83%8F%E3%83%83%E3%83%94%E3%83%BC%E3%82%AF%E3%83%AA%E3%82%B9%E3%83%9E%E3%82%B9",
    "date": "2026-12-26",
-   "within_days": 3,
+   "within_days": 4,
    "section": "最新の100件",
    "slug": "event-002",
    "status": "unchanged",
@@ -138,7 +149,7 @@
    "name": "SandBox/レイドおすすめキャラ早見表",
    "url": "https://escalationheroines.wikiru.jp/?SandBox/%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9%E6%97%A9%E8%A6%8B%E8%A1%A8",
    "date": "2026-12-26",
-   "within_days": 4,
+   "within_days": 5,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -149,7 +160,7 @@
    "name": "テーブル/レイドおすすめアタッカー",
    "url": "https://escalationheroines.wikiru.jp/?%E3%83%86%E3%83%BC%E3%83%96%E3%83%AB/%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%A2%E3%82%BF%E3%83%83%E3%82%AB%E3%83%BC",
    "date": "2026-12-26",
-   "within_days": 4,
+   "within_days": 5,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -160,7 +171,7 @@
    "name": "コメント/エスカトパーズ・ミスティカル",
    "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E3%82%A8%E3%82%B9%E3%82%AB%E3%83%88%E3%83%91%E3%83%BC%E3%82%BA%E3%83%BB%E3%83%9F%E3%82%B9%E3%83%86%E3%82%A3%E3%82%AB%E3%83%AB",
    "date": "2026-12-26",
-   "within_days": 4,
+   "within_days": 5,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -171,7 +182,7 @@
    "name": "コメント/レガリアの超昂神騎マヤエル",
    "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E3%83%AC%E3%82%AC%E3%83%AA%E3%82%A2%E3%81%AE%E8%B6%85%E6%98%82%E7%A5%9E%E9%A8%8E%E3%83%9E%E3%83%A4%E3%82%A8%E3%83%AB",
    "date": "2026-12-26",
-   "within_days": 4,
+   "within_days": 5,
    "section": "最新の100件",
    "slug": null,
    "status": "excluded",
@@ -291,17 +302,6 @@
   {
    "name": "コメント/聖夜ポピー",
    "url": "https://escalationheroines.wikiru.jp/?%E3%82%B3%E3%83%A1%E3%83%B3%E3%83%88/%E8%81%96%E5%A4%9C%E3%83%9D%E3%83%94%E3%83%BC",
-   "date": "2026-12-24",
-   "within_days": 5,
-   "section": "最新の100件",
-   "slug": null,
-   "status": "excluded",
-   "local_updated": null,
-   "needs_update": false
-  },
-  {
-   "name": "MenuBar",
-   "url": "https://escalationheroines.wikiru.jp/?MenuBar",
    "date": "2026-12-24",
    "within_days": 5,
    "section": "最新の100件",
