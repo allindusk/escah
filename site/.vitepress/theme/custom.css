@@ -352,7 +352,7 @@
    现在只保底「至少和内容一样宽」，比容器窄时左对齐留白，真超宽时照旧横向滚动。 */
 .table-scroll > table { width: max-content; min-width: 0; border-collapse: collapse; }
 .table-scroll > table th, .table-scroll > table td {
-  border: 1px solid var(--escah-tbl-grid); padding: 5px 10px; text-align: left; vertical-align: top;
+  border: 1px solid var(--escah-tbl-grid); padding: 5px 10px; text-align: left; vertical-align: middle;
 }
 .table-scroll > table th { background: var(--escah-grad-soft); font-weight: 600; white-space: nowrap; }
 /* H1 / H2：整行淡紫底块 + 左侧竖条（恢复上一版方案） */
@@ -537,7 +537,7 @@ table.escah-tbl-table th a.source-link {
   border: 1px solid var(--escah-border);
   padding: 5px 9px;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
 }
 .mirror-content th {
   background: rgba(90, 75, 214, 0.08);
@@ -2209,6 +2209,9 @@ table.escah-tbl-table {
   background-color: var(--tbl-row-bg);
   font-size: 14px;
 }
+/* 对齐以原站 PukiWiki raw 为准：.style_table 默认左对齐、.style_th 居中（见下），
+   单元格自带的内联 text-align 优先；垂直方向沿用浏览器对 td 的默认 middle。
+   旧值 vertical-align: top 与原站不一致，会让文字/头像在行高被撑大时贴顶。 */
 table.escah-tbl-table th,
 table.escah-tbl-table td {
   box-sizing: border-box;
@@ -2217,13 +2220,32 @@ table.escah-tbl-table td {
   border-bottom: 1px solid var(--tbl-grid);
   padding: 5px 9px;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   width: auto;
   height: auto;
   max-width: 30vw;
   white-space: normal;
   overflow-wrap: break-word;
   background-clip: border-box;
+}
+/* 原站 raw 在单元格内联写了 width 时（如 raid-recommended 速查表的 width:505px，
+   原站 content-box + padding:5px 量出来总宽 515px）以 raw 为准：JS 已给像素宽补上
+   padding 10px 差并打标，这里放开 30vw 上限，不能把 raw 的列宽压窄。
+   移动端 mobile.css 的 58vw 适配规则仍然优先（在 custom.css 之后引入）。 */
+table.escah-tbl-table th.escah-raw-width,
+table.escah-tbl-table td.escah-raw-width {
+  max-width: none;
+  /* 原站 .style_td/.style_th 原生 padding 是 5px；速查表宽 515px 时内容区须留够
+     10 个 50px 头像（500px）一行，9px 的通用左右内边距会把内容区压到 495px 只剩 9 个。 */
+  padding-left: 5px;
+  padding-right: 5px;
+}
+/* raw 宽格里的多图标流：原站头像紧贴排列（10×50=500 正好进 505 内容区），
+   去掉 .escah-img-row a 自带的左右 3px 外边距，否则 10 个需要 560px 只能放 9 个 */
+table.escah-tbl-table td.escah-raw-width .escah-img-row a,
+table.escah-tbl-table th.escah-raw-width .escah-img-row a {
+  margin-left: 0;
+  margin-right: 0;
 }
 /* 恢复 PukiWiki 原站 skin/pukiwiki.css 的 .style_th 默认居中：上面的 th/td 统一
    左对齐会把它覆盖掉，导致没写内联 text-align 的表头（如 raid-recommended 的 ★★★）
@@ -2648,12 +2670,17 @@ table.escah-tbl-table td .char-ref { position: relative; z-index: 1; }
 .escah-date-sel:hover { border-color: var(--escah-pink); }
 .escah-date-sel:focus { outline: none; border-color: var(--escah-pink); }
 
-/* 图像列：固定最小宽度，保证图片正常显示；图文混排时居中 */
-.escah-img-col { min-width: 80px; text-align: center; vertical-align: middle; }
+/* 图像列：固定最小宽度，保证图片正常显示。
+   对齐以原站 raw 为准：单元格自带的 text-align 内联样式优先（原站多数图片格写
+   text-align:center），未写内联的格子沿用 .style_table 的左对齐；垂直方向保持
+   浏览器默认的 middle（与原站 PukiWiki 一致），不再由 .escah-img-col 强制居中。 */
+.escah-img-col { min-width: 80px; }
 .escah-img-col img { display: inline-block; vertical-align: middle; max-width: none; height: auto; }
 
-/* 纯图标列表单元格（tableEnhancer 标记的 escah-img-stack / escah-img-row） */
-.escah-img-stack a { display: flex; align-items: center; gap: 6px; line-height: 1.4; }
+/* 纯图标列表单元格（tableEnhancer 标记的 escah-img-stack / escah-img-row）。
+   inline-flex 让锚点按单元格 text-align（原站内联样式/默认左对齐）排列，
+   避免 display:flex 撑满整格后总是被迫靠左或居中。 */
+.escah-img-stack a { display: inline-flex; align-items: center; gap: 6px; line-height: 1.4; vertical-align: middle; }
 .escah-img-stack a + a { margin-top: 4px; }
 .escah-img-row { display: block; line-height: 0; }
 .escah-img-row a { display: inline-block; margin: 2px 3px; line-height: 0; }

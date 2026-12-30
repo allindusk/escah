@@ -504,8 +504,8 @@ const layout = computed(() => {
   const rawLinks: RawLink[] = []
   const root: MMNode = {
     id: 'root', kind: 'root',
-    label: `角色本名分类（${rows.value.length} 名）`,
-    x: 0, top: 0, w: 205, h: 50,
+    label: `超昂大战角色本名分类（${rows.value.length} 名）`,
+    x: 0, top: 0, w: 205, h: 64,
     orient: layoutType.value === 'TB' ? 'D' : layoutType.value === 'RL' ? 'L' : 'R',
     color: '#3f3785', count: rows.value.length, collapsed: false,
   }
@@ -690,9 +690,23 @@ function focusReadableCam(): Cam {
   const rect = svg.getBoundingClientRect()
   if (rect.width < 20 || rect.height < 20) return cur
   const b = layout.value.bbox
+  const rootNode = layout.value.nodes.find((n) => n.kind === 'root')
+  // 横向初始锚点按【结构】方向决定：向右展开→根贴左缘；向左展开→根贴右缘；
+  // 左右双侧→根水平居中；向下展开在下面单独按顶部居中处理。
+  const rootAnchorX = (s: number, margin: number): number => {
+    if (layoutType.value === 'RL') {
+      const right = rootNode ? rootNode.x + rootNode.w : b.x + b.w
+      return Math.round(rect.width - margin - right * s)
+    }
+    if (layoutType.value === 'LRB') {
+      const rcx = rootNode ? rootNode.x + rootNode.w / 2 : b.x + b.w / 2
+      return Math.round(rect.width / 2 - rcx * s)
+    }
+    const left = rootNode ? rootNode.x : b.x
+    return Math.round(margin - left * s)
+  }
   if (layoutType.value === 'TB') {
     const ts = rect.width < 640 ? 0.65 : 0.85
-    const rootNode = layout.value.nodes.find((n) => n.kind === 'root')
     const rcx = rootNode ? rootNode.x + rootNode.w / 2 : b.x + b.w / 2
     return {
       scale: ts,
@@ -702,9 +716,13 @@ function focusReadableCam(): Cam {
   }
   if (rect.width < 640) {
     if (levelMode.value === 'group') {
-      // 手机 1 级总览：整棵（根 + 10 个所属）一屏完整居中放下
+      // 手机 1 级总览：整棵（根 + 10 个所属）一屏完整显示，横向按结构方向贴边/居中
       const gs = Math.min(1, (rect.width - 32) / b.w, (rect.height - 40) / b.h)
-      return { scale: Number(gs.toFixed(3)), tx: Math.round((rect.width - b.w * gs) / 2 - b.x * gs), ty: Math.round((rect.height - b.h * gs) / 2 - b.y * gs) }
+      return {
+        scale: Number(gs.toFixed(3)),
+        tx: rootAnchorX(gs, 16),
+        ty: Math.round((rect.height - b.h * gs) / 2 - b.y * gs),
+      }
     }
     // 其余层级：以第一个所属卡的中心为横向锚点，首屏正中间直接是可点的卡片，不落进空白缝隙
     const gs = layout.value.nodes.filter((n) => n.kind === 'group')
@@ -715,16 +733,14 @@ function focusReadableCam(): Cam {
     return { scale: ms, tx: Math.round(rect.width / 2 - cx * ms), ty: Math.round(rect.height * 0.35 - cy * ms) }
   }
   const s = Math.min(1, Math.max(0.3, (rect.width - 56) / b.w))
-  let tX = Math.round((rect.width - b.w * s) / 2 - b.x * s)
+  let tX = rootAnchorX(s, 48)
   let tY: number
   if (b.h * s <= rect.height - 40) {
     tY = Math.round((rect.height - b.h * s) / 2 - b.y * s)
   } else {
-    // 树比一屏高时：直接对准根节点本身（根放在视口左上方），四列都在屏内，向下滚动浏览其余分支
-    const rootNode = layout.value.nodes.find((n) => n.kind === 'root')
+    // 树比一屏高时：准星对准根节点（根放在视口顶部），向下滚动浏览其余分支
     const rootTop = rootNode ? rootNode.top : b.y
     tY = Math.round(36 - rootTop * s)
-    if (rect.width >= 640) tX = Math.round(48 - b.x * s)
   }
   return { scale: Number(s.toFixed(3)), tx: tX, ty: tY }
 }
@@ -735,7 +751,7 @@ function focusReadable(): void {
 
 // ---- 层级 / 节点点击：统一设置 pendingCamMode，由 layout 单一 watcher 执行一次平滑过渡 ----
 let pendingCamMode: 'keep' | 'fitReadable' | 'fitAll' | 'anchor' = 'fitReadable'
-let pendingAnchor: { id: string; prevScreenTop: number; wasCollapsed: boolean; kind: NodeKind } | null = null
+let pendingAnchor: { id: string; prevScreenLeft: number; prevScreenTop: number; wasCollapsed: boolean; kind: NodeKind } | null = null
 let sceneReady = false
 let animateNext = true
 
@@ -779,55 +795,30 @@ function toggleNode(id: string, kind: NodeKind, wholeBranch = false): void {
     if (isCollapsed(id, kind)) next.delete(id)
     else next.add(id)
   }
-  // 保持当前视角平滑过渡，定位仍锁定在被点击的节点上
+  // 展开/收起只改变树结构，保持被点击节点在屏幕上的原位置，不主动移动视角
+  // （否则拖到右下角的节点一点击就跳回左上，连续展开时内容不断上移、下方留白）
   const sRect = svgRef.value ? svgRef.value.getBoundingClientRect() : null
   const prevDisp = rNodes.value.find((n) => n.id === id)
+  const prevScreenLeft = prevDisp && sRect ? sRect.left + tx.value + prevDisp.x * scale.value : 0
   const prevScreenTop = prevDisp && sRect ? sRect.top + ty.value + prevDisp.top * scale.value : 0
   pendingCamMode = 'anchor'
-  pendingAnchor = { id, prevScreenTop, wasCollapsed: isCollapsed(id, kind), kind }
+  pendingAnchor = { id, prevScreenLeft, prevScreenTop, wasCollapsed: isCollapsed(id, kind), kind }
   animateNext = true
   collapsedIds.value = next
 }
 
 function anchorCamTarget(info: NonNullable<typeof pendingAnchor>): Cam {
-  const cam = focusReadableCam()
   const svg = svgRef.value
   const after = layout.value.nodes.find((n) => n.id === info.id)
-  if (!svg || !after) return cam
+  if (!svg || !after) return focusReadableCam()
   const sRect = svg.getBoundingClientRect()
-  const headerH = after.kind === 'char' ? (after.headH || after.h) : after.h
-  const stageH = sRect.height
-  const minTop = 24
-  const maxTop = Math.max(minTop + 10, Math.min(stageH * 0.42, stageH - headerH * scale.value - 100))
-  let targetClientTop = info.prevScreenTop
-  if (info.wasCollapsed && info.kind !== 'char') {
-    targetClientTop = Math.min(Math.max(minTop, info.prevScreenTop), Math.max(minTop, stageH * 0.28))
+  const s = scale.value
+  // 只补偿布局重排带来的节点坐标变化，让被点击节点在屏幕上保持原位（不缩放、不贴边、不居中）
+  return {
+    scale: s,
+    tx: Math.round(info.prevScreenLeft - sRect.left - after.x * s),
+    ty: Math.round(info.prevScreenTop - sRect.top - after.top * s),
   }
-  targetClientTop = Math.min(Math.max(targetClientTop, minTop), maxTop)
-  const tY = targetClientTop - sRect.top - after.top * scale.value
-  let tX = tx.value
-  const curLeft = sRect.left + tx.value + after.x * scale.value
-  const curRight = curLeft + after.w * scale.value
-  // 手机窄屏：钻取式跟随——展开时把新出现的下一级子节点列推进屏幕内（展开本名卡则让整张卡居中），收起时让父卡回到屏内
-  if (sRect.width < 640) {
-    if (info.kind === 'char') {
-      tX = Math.round(sRect.left + (sRect.width - after.w * scale.value) / 2 - after.x * scale.value)
-    } else if (info.wasCollapsed) {
-      // 取新露出的下一级列的最小世界 x，把该列推入屏幕左缘留白 18px 处
-      const nextKind = info.kind === 'group' ? 'team' : 'char'
-      const kids = layout.value.nodes.filter((n) => n.kind === nextKind)
-      if (kids.length) {
-        const colX = Math.min(...kids.map((k) => k.x))
-        tX = Math.round(sRect.left + 18 - colX * scale.value)
-      }
-    } else {
-      // 收起：让父卡左缘回到屏幕左侧留白处，父卡内容居中偏左可读
-      tX = Math.round(sRect.left + 20 - after.x * scale.value)
-    }
-    } else if (curLeft < sRect.left + 16 || curRight > sRect.right - 16) {
-    tX = Math.round(sRect.left + Math.min(80, sRect.width * 0.12) - after.x * scale.value)
-  }
-  return { scale: scale.value, tx: tX, ty: tY }
 }
 
 function runSceneSync(): void {
@@ -1280,7 +1271,10 @@ onUnmounted(() => {
           >
             <template v-if="n.kind === 'root'">
               <rect :width="n.w" :height="n.h" rx="12" class="mm-root-box" />
-              <text :x="n.w / 2" :y="n.h / 2 + 5" text-anchor="middle" class="mm-root-text">{{ n.label }}</text>
+              <text :x="n.w / 2" text-anchor="middle" class="mm-root-text">
+                <tspan :x="n.w / 2" :y="n.h / 2 - 5">超昂大战角色本名分类</tspan>
+                <tspan :x="n.w / 2" :y="n.h / 2 + 14">（{{ n.count }} 名）</tspan>
+              </text>
             </template>
 
             <template v-else-if="n.kind === 'group'">

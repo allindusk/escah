@@ -142,7 +142,7 @@ const tableHtml = computed<string>(() => {
     .map((row) => {
       const base = row.forms.find((f) => f.first) || row.forms[0]
       const avatarHtml = base
-        ? `<a href="/escah/zh/characters/${encodeURIComponent(base.ja)}.html"><img class="hon-avatar-img" alt="${esc(base.ja)}_icon.png" height="96" loading="lazy" src="/${esc(row.avatar)}" title="${esc(base.ja)}" width="96"/></a>`
+        ? `<a href="/escah/zh/characters/${encodeURIComponent(base.ja)}.html"><img class="hon-avatar-img" alt="${esc(base.ja)}_icon.png" height="100" loading="lazy" src="/${esc(row.avatar)}" title="${esc(base.ja)}" width="100"/></a>`
         : ''
       const gi = groupRank(row.group)
       const formsHtml = row.forms
@@ -176,9 +176,9 @@ const tableHtml = computed<string>(() => {
     '<colgroup>' +
     '<col class="hon-avatar-col">' +
     '<col style="width:170px">' +
-    '<col style="width:600px">' +
+    '<col style="width:570px">' +
     '<col style="width:148px">' +
-    '<col style="width:118px">' +
+    '<col style="width:145px">' +
     '</colgroup>'
   return `<table class="style_table hon-no-row-hover" data-escah-enhance="1" data-escah-filter-keep-order="1">${cols}<thead><tr>${headHtml}</tr></thead><tbody>${body}</tbody></table>`
 })
@@ -242,26 +242,30 @@ watch(tableHtml, () => {
 
 <!-- 非 scoped：表格「页面内全屏」会把表格移到 body 下，类名规则仍需生效 -->
 <style>
-/* 桌面（≥768px）头像 96×96；≤767px 交给全站 img[data-avatar] 56px 适配规则，头像列同步收窄 */
+/* 桌面（≥768px）头像 100×100（与角色一览等列表页一致）；≤767px 交给全站 img[data-avatar] 56px 适配规则，头像列同步收窄 */
 col.hon-avatar-col {
-  width: 116px;
+  width: 120px;
 }
 @media (min-width: 768px) {
   table.escah-tbl-table img.hon-avatar-img {
-    width: 96px;
-    height: 96px;
-    max-width: 96px;
+    width: 100px;
+    height: 100px;
+    max-width: 100px;
   }
 }
 @media (max-width: 767px) {
   col.hon-avatar-col {
     width: 70px;
   }
-  /* markSpecialColumns 按 width 属性内联写入 min-width:96px，窄屏覆盖回适配宽度 */
+  /* markSpecialColumns 按 width 属性内联写入 min-width:100px，窄屏覆盖回适配宽度 */
   .escah-tbl table.escah-tbl-table td.hon-avatar-td,
   table.escah-tbl-table th.hon-avatar-th {
     min-width: 66px !important;
   }
+}
+/* 本页单元格统一靠上：头像不做垂直居中，只水平居中，与「本名」同顶（不受全站垂直 middle 影响） */
+.escah-tbl table.escah-tbl-table.hon-no-row-hover tbody > tr > td {
+  vertical-align: top;
 }
 /* 本页表格关闭悬停行 / 选中行变色（奇偶行各自保持原斑马底色；全屏模式同样生效） */
 .escah-tbl table.escah-tbl-table.hon-no-row-hover tbody > tr:hover > td,
@@ -273,12 +277,13 @@ col.hon-avatar-col {
 .escah-tbl table.escah-tbl-table.hon-no-row-hover tbody > tr:nth-child(even).escah-row-selected > td {
   background-color: var(--tbl-row-alt) !important;
 }
-/* 变身形态列固定 600px（盖过全站增强表 td/th 的 max-width:30vw / 移动端 58vw） */
+/* 变身形态列固定 570px（盖过全站增强表 td/th 的 max-width:30vw / 移动端 58vw） */
 table.escah-tbl-table th.hon-forms-th,
 table.escah-tbl-table td.hon-forms-td {
-  max-width: 600px;
+  max-width: 570px;
 }
-/* 所属 / 编队 列宽按 8 个字（14px 字号下 8×14=112px 文字 + 内边距；所属色签另留一点余量） */
+/* 所属 / 编队 列宽按 9 个字（14px 字号下 9×14=126px 文字 + 左右 9px 内边距 + 1px 边框 = 145px）。
+   所属色签另留一点余量。 */
 table.escah-tbl-table th.hon-grp-th,
 table.escah-tbl-table td.hon-grp-td {
   width: 148px;
@@ -288,8 +293,8 @@ table.escah-tbl-table td.hon-grp-td {
 }
 table.escah-tbl-table th.hon-team-th,
 table.escah-tbl-table td.hon-team-td {
-  width: 118px;
-  max-width: 118px;
+  width: 145px;
+  max-width: 145px;
 }
 
 /* ---- 本名 / 所属 同步色签（无色条）：同一所属同色，淡彩底 + 细描边 + 彩色文字 ---- */

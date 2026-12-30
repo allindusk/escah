@@ -884,6 +884,24 @@ function makeSortable(table: HTMLTableElement): void {
 }
 
 /**
+ * 标记带 raw 内联 width 的单元格（style="width:..." 或 width 属性）：
+ * 1) 打 .escah-raw-width，让 CSS 放开 30vw 的 max-width 上限，按原站 raw 的列宽渲染。
+ * 2) 原站是 content-box（width 只管内容宽）+ padding:5px，实际单元格总宽 = width + 10px；
+ *    本站全局 box-sizing:border-box，需把像素宽补上左右 padding 的 10px 才能得到相同列宽
+ *    （如 raw width:505px 在原站量出来是 515px）。
+ * 只用 CSSOM 的 cell.style.width（不会被 min-width 误命中）。
+ */
+function markRawWidthCells(table: HTMLTableElement): void {
+  for (const cell of Array.from(table.querySelectorAll('th, td')) as HTMLElement[]) {
+    if (!cell.style.width && !cell.hasAttribute('width')) continue
+    cell.classList.add('escah-raw-width')
+    const w = cell.style.width
+    const m = w && w.match(/^(\d+(?:\.\d+)?)px$/i)
+    if (m) cell.style.width = parseFloat(m[1]) + 10 + 'px'
+  }
+}
+
+/**
  * 标记图像单元格（固定最小宽度保证图片正常显示）与超长文本单元格（限高并加宽）。
  */
 function markSpecialColumns(table: HTMLTableElement): void {
@@ -1275,7 +1293,7 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
 
   const maxPx = new Array(ncols).fill(0)
   const isImgCol = new Array(ncols).fill(false)
-  let imgWidth = 110
+  let imgAttrW = 0
 
   // 筛选行图标按钮下限：fixed 布局下列宽只认 <col>，必须保证 <col> 至少放得下图标按钮，
   // 否则窄数字列的筛选按钮会溢出、与相邻列重叠（图标化后按钮约 24px，不再用「筛选 ▾」撑宽列）。
@@ -1293,7 +1311,7 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
         if (!img) continue
         isImgCol[c] = true
         const w = parseInt(img.getAttribute('width') || '', 10)
-        if (!isNaN(w) && w > imgWidth) imgWidth = Math.min(w, 280)
+        if (!isNaN(w) && w > 0) imgAttrW = Math.max(imgAttrW, Math.min(w, 280))
       }
     }
   }
@@ -1396,7 +1414,12 @@ function shrinkColumnsToData(table: HTMLTableElement, colCapPx?: number): void {
   const capPx = colCapPx && colCapPx > 0 ? colCapPx : Infinity
   for (let c = 0; c < ncols; c++) {
     const col = document.createElement('col')
-    if (isImgCol[c]) col.style.width = Math.min(imgWidth, capPx) + 'px'
+    // 图片列宽度 = 图片显示宽 + 单元格左右 padding/border（CELL_PAD）。
+    // 只按图片宽给列宽会把内容盒压得比图片还窄，text-align:center 失效、图片被顶到左侧。
+    if (isImgCol[c]) {
+      const imgColW = Math.max(110, imgAttrW + CELL_PAD)
+      col.style.width = Math.min(imgColW, capPx) + 'px'
+    }
     else col.style.width = Math.max(FILTER_BTN_MIN, Math.min(Math.round(maxPx[c]) + 2, capPx)) + 'px'
     colgroup.appendChild(col)
   }
@@ -1795,6 +1818,7 @@ function enhanceTable(table: HTMLTableElement, pageSlug?: string): void {
   // 必须在 buildColumnFilterRow 之后：筛选行是后建的，若提前标记会漏掉它的首格左边框
   markLeftEdgeCells(table)
   bindRowTapSelection(table)
+  markRawWidthCells(table)
   markSpecialColumns(table)
   applyImageStack(table)
   const doShrink = shouldShrink(pageSlug) && !isCharTable
