@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2026-12-30T10:11:16+00:00　|　磁盘 3215 张 / 0 MB　|　对照 2891 条（其中 1319 条标出了所在页）　|　孤儿 324 张
+生成时间：2026-12-31T10:11:49+00:00　|　磁盘 3216 张 / 1 MB　|　对照 2892 条（其中 1320 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -471,6 +471,7 @@
 | img_前衛2人を後列に後衛2人を前列に配置 | [03b4a8d37b1780de.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/03b4a8d37b1780de.webp) | 0 KB | ムービーフラスト（Bユニバース） |
 | img_剛毅のレヴィ_icon | [24e36c957e77c143.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/24e36c957e77c143.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_加速装備 | [d9663982a982eac2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d9663982a982eac2.webp) | 0 KB | レイド、レイド用編成例 |
+| img_助っ人・時短画面 | [6552b80ec5e073a0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6552b80ec5e073a0.webp) | 105 KB | よくある質問 |
 | img_匂坂かんざし_NPC | [2b2da35397958ba0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2b2da35397958ba0.webp) | 0 KB | - |
 | img_匂坂かんざし_NPC_icon | [c52e94ff05bd8347.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c52e94ff05bd8347.webp) | 0 KB | CV一覧、NPC 等 4 页 |
 | img_十崎羽折_NPC_icon | [b506fa1041e8ec0d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b506fa1041e8ec0d.webp) | 0 KB | CV一覧、NPC 等 3 页 |

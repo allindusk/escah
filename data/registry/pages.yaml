@@ -4107,3 +4107,18 @@ pages:
   category: subpage
   subgroup: equipment
   mode: static
+- name: 正月ハルカ
+  slug: characters/正月ハルカ
+  category: character-detail
+  mode: static
+  rarity: SSR
+- name: 正月ハナコ
+  slug: characters/正月ハナコ
+  category: character-detail
+  mode: static
+  rarity: SSR
+- name: 閃忍ミキ
+  slug: characters/閃忍ミキ
+  category: character-detail
+  mode: static
+  rarity: R

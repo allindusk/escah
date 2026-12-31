@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-30T10:11:16+00:00",
+ "generated_at": "2026-12-31T10:11:49+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
-  "pending": 2891,
-  "on_disk": 3215,
-  "mapped": 2891,
+  "pending": 2892,
+  "on_disk": 3216,
+  "mapped": 2892,
   "orphan": 324,
-  "total_bytes": 417529,
-  "with_page_refs": 1319
+  "total_bytes": 524953,
+  "with_page_refs": 1320
  },
  "entries": [
   {
@@ -6693,6 +6693,17 @@
     "レイド用編成例"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/d9663982a982eac2.webp"
+  },
+  {
+   "file": "6552b80ec5e073a0.webp",
+   "name": "img_助っ人・時短画面",
+   "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E58AA9E381A3E4BABAE383BBE69982E79FADE794BBE99DA22E6A7067.jpg",
+   "bytes": 107424,
+   "exists": true,
+   "pages": [
+    "よくある質問"
+   ],
+   "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/6552b80ec5e073a0.webp"
   },
   {
    "file": "2b2da35397958ba0.webp",
