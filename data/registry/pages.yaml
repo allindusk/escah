@@ -4112,13 +4112,23 @@ pages:
   category: character-detail
   mode: static
   rarity: SSR
+  icon: img/b6d5ba088af30798.webp
 - name: 正月ハナコ
   slug: characters/正月ハナコ
   category: character-detail
   mode: static
   rarity: SSR
+  icon: img/122114c2e300499c.webp
 - name: 閃忍ミキ
   slug: characters/閃忍ミキ
   category: character-detail
   mode: static
   rarity: R
+  icon: img/09d9809b8c111203.webp
+- name: イベント111_百忍逸酒　～わがふるさとに　いま酔へり～
+  slug: event-003
+  category: subpage
+  subgroup: event
+  mode: watch
+  event_title: 百忍逸酒 ～わがふるさとに いま酔へり～
+  event_period: 01/01 [水曜] 00:00 ～ 01/13 09:59 （01/06 メンテナンス無し）
