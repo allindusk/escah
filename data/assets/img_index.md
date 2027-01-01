@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2027-01-01T04:59:11+00:00　|　磁盘 3233 张 / 2 MB　|　对照 2909 条（其中 1329 条标出了所在页）　|　孤儿 324 张
+生成时间：2027-01-01T10:11:51+00:00　|　磁盘 3233 张 / 0 MB　|　对照 2909 条（其中 1329 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -540,8 +540,8 @@
 | img_正月タイガージョナ_icon | [9a52905547c5779a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9a52905547c5779a.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_正月ナリカ_icon | [eced46ddbb9443ac.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/eced46ddbb9443ac.webp) | 0 KB | Bユニバース、CV一覧 等 12 页 |
 | img_正月ノノノ_icon | [e6568b3db391b281.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e6568b3db391b281.webp) | 0 KB | CV一覧、SSR 等 14 页 |
-| img_正月ハナコ_icon | [122114c2e300499c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/122114c2e300499c.webp) | 7 KB | CV一覧、SSR 等 6 页 |
-| img_正月ハルカ_icon | [b6d5ba088af30798.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b6d5ba088af30798.webp) | 6 KB | CV一覧、SSR 等 6 页 |
+| img_正月ハナコ_icon | [122114c2e300499c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/122114c2e300499c.webp) | 0 KB | CV一覧、SSR 等 6 页 |
+| img_正月ハルカ_icon | [b6d5ba088af30798.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b6d5ba088af30798.webp) | 0 KB | CV一覧、SSR 等 6 页 |
 | img_正月ポラリス_icon | [255a87d12dc5d5e3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/255a87d12dc5d5e3.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_正月ユーノ_icon2 | [c36e3146ca0837e8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c36e3146ca0837e8.webp) | 0 KB | サポーター |
 | img_正義のヒトミ_icon | [46fe23e4cb421ce4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/46fe23e4cb421ce4.webp) | 0 KB | CV一覧、SSR 等 8 页 |
@@ -721,7 +721,7 @@
 | img_閃忍マチ_icon | [75e0096dc2c76efd.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/75e0096dc2c76efd.webp) | 0 KB | Bユニバース、CV一覧 等 12 页 |
 | img_閃忍マナヅル_icon | [cb44474fe22cb268.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/cb44474fe22cb268.webp) | 0 KB | CV一覧、SSR 等 12 页 |
 | img_閃忍マユリ_icon | [65a93893437abec0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/65a93893437abec0.webp) | 0 KB | CV一覧、R 等 10 页 |
-| img_閃忍ミキ_icon | [09d9809b8c111203.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/09d9809b8c111203.webp) | 6 KB | CV一覧、R 等 6 页 |
+| img_閃忍ミキ_icon | [09d9809b8c111203.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/09d9809b8c111203.webp) | 0 KB | CV一覧、R 等 6 页 |
 | img_閃忍ムツカ_icon | [243a549f1a3f0276.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/243a549f1a3f0276.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_閃忍ユキカゼ_icon | [d09ee79c0ec4a95e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d09ee79c0ec4a95e.webp) | 0 KB | Bユニバース、CV一覧 等 12 页 |
 | img_閃忍ユキノ_icon | [d0ed883aa86324cf.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d0ed883aa86324cf.webp) | 0 KB | CV一覧、SR 等 11 页 |
@@ -972,12 +972,12 @@
 | イベント110_扇情のハッピークリスマス_banner | [0d3072a6f5841f49.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0d3072a6f5841f49.webp) | 0 KB | イベント110_扇情のハッピークリスマス |
 | イベント110_扇情のハッピークリスマス_ログボ20261216 | [1e709a608b796d69.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1e709a608b796d69.webp) | 0 KB | イベント110_扇情のハッピークリスマス |
 | イベント110_扇情のハッピークリスマス_ログボ20261223 | [a7e3ef0a183a4352.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a7e3ef0a183a4352.webp) | 0 KB | イベント110_扇情のハッピークリスマス、イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
-| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_2027_正月ガチャ | [119ed43e53d41c98.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/119ed43e53d41c98.webp) | 161 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
-| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_R_閃忍ミキ | [e7f9a7d9fdaa4523.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e7f9a7d9fdaa4523.webp) | 103 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
-| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_SSR_正月ハナコ | [49cf7bafb9df3014.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/49cf7bafb9df3014.webp) | 100 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
-| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_SSR_正月ハルカ | [63898d81fb960f98.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/63898d81fb960f98.webp) | 111 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
-| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_banner | [2b619857fd5fc384.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2b619857fd5fc384.webp) | 150 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～、イベント一覧 |
-| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_ログボ20270101 | [4381735a64399eaf.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4381735a64399eaf.webp) | 230 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
+| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_2027_正月ガチャ | [119ed43e53d41c98.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/119ed43e53d41c98.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
+| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_R_閃忍ミキ | [e7f9a7d9fdaa4523.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e7f9a7d9fdaa4523.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
+| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_SSR_正月ハナコ | [49cf7bafb9df3014.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/49cf7bafb9df3014.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
+| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_SSR_正月ハルカ | [63898d81fb960f98.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/63898d81fb960f98.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
+| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_banner | [2b619857fd5fc384.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2b619857fd5fc384.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～、イベント一覧 |
+| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_ログボ20270101 | [4381735a64399eaf.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4381735a64399eaf.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
 | イベント12_レイドイベント『ゴールデンハニー』_banner | [e23850071c80ee06.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e23850071c80ee06.webp) | 0 KB | - |
 | イベント12_レイドイベント『ゴールデンハニー』_banner2 | [a42488363e2993fc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a42488363e2993fc.webp) | 0 KB | イベント12_レイドイベント『ゴールデンハニー』 |
 | イベント12_レイドイベント『ゴールデンハニー』_ゴールデンハニー情報 | [b9f0875eadb45072.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b9f0875eadb45072.webp) | 0 KB | イベント12_レイドイベント『ゴールデンハニー』 |
@@ -2019,10 +2019,10 @@
 | 正月ノノノ_正月ノノノ_B | [accfc025568a04b8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/accfc025568a04b8.webp) | 0 KB | - |
 | 正月ノノノ_正月ノノノ_C | [b8230adeb4d36e2c.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b8230adeb4d36e2c.webp) | 0 KB | - |
 | 正月ノノノ_正月ノノノ_sd | [84d9d72cb2269a3d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/84d9d72cb2269a3d.webp) | 0 KB | - |
-| 正月ハナコ_正月ハナコ | [bdf34e596cb626f4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bdf34e596cb626f4.webp) | 81 KB | - |
-| 正月ハナコ_正月ハナコ強化 | [568c93eb916a65e8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/568c93eb916a65e8.webp) | 119 KB | - |
-| 正月ハルカ_正月ハルカ | [e8d5b9dcaeeaaf7f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e8d5b9dcaeeaaf7f.webp) | 58 KB | - |
-| 正月ハルカ_正月ハルカ強化 | [621ed25a4e123ff1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/621ed25a4e123ff1.webp) | 107 KB | - |
+| 正月ハナコ_正月ハナコ | [bdf34e596cb626f4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bdf34e596cb626f4.webp) | 0 KB | - |
+| 正月ハナコ_正月ハナコ強化 | [568c93eb916a65e8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/568c93eb916a65e8.webp) | 0 KB | - |
+| 正月ハルカ_正月ハルカ | [e8d5b9dcaeeaaf7f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e8d5b9dcaeeaaf7f.webp) | 0 KB | - |
+| 正月ハルカ_正月ハルカ強化 | [621ed25a4e123ff1.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/621ed25a4e123ff1.webp) | 0 KB | - |
 | 正月ポラリス_正月ポラリス | [2e2bec96d9846d8d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2e2bec96d9846d8d.webp) | 0 KB | - |
 | 正月ポラリス_正月ポラリス_sd | [7c8365b8eac06d63.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7c8365b8eac06d63.webp) | 0 KB | - |
 | 正月ポラリス_正月ポラリス強化 | [ead8bffe345b641a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ead8bffe345b641a.webp) | 0 KB | - |
@@ -2374,7 +2374,7 @@
 | 聖夜ポピー_聖夜ポピー | [7a811510575c822f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7a811510575c822f.webp) | 0 KB | - |
 | 聖夜ポピー_聖夜ポピー強化 | [4fb63bec9c647aea.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4fb63bec9c647aea.webp) | 0 KB | - |
 | 聖夜マヤエル_聖夜マヤエル | [6d662fdce3ac157e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6d662fdce3ac157e.webp) | 0 KB | - |
-| 聖夜マヤエル_聖夜マヤエル_sd | [1000e8570c9dfc8b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1000e8570c9dfc8b.webp) | 222 KB | - |
+| 聖夜マヤエル_聖夜マヤエル_sd | [1000e8570c9dfc8b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1000e8570c9dfc8b.webp) | 0 KB | - |
 | 聖夜マヤエル_聖夜マヤエル強化 | [7a42911971d9e995.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7a42911971d9e995.webp) | 0 KB | - |
 | 聖夜メイファール_聖夜メイファール | [97cc0217959c952a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/97cc0217959c952a.webp) | 0 KB | - |
 | 聖夜メイファール_聖夜メイファール_sd | [c2a21938168869ba.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c2a21938168869ba.webp) | 0 KB | - |
@@ -2692,9 +2692,9 @@
 | 閃忍マユリ_閃忍マユリ_sd | [6c267514d5294f15.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6c267514d5294f15.webp) | 0 KB | - |
 | 閃忍マユリ_閃忍マユリ強化 | [cbe4dbe777eb2183.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/cbe4dbe777eb2183.webp) | 0 KB | - |
 | 閃忍マユリ_閃忍マユリ私服 | [1b78dfeb085eb94f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1b78dfeb085eb94f.webp) | 0 KB | - |
-| 閃忍ミキ_閃忍ミキ | [dc21ebfe4ec40eb5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/dc21ebfe4ec40eb5.webp) | 69 KB | - |
-| 閃忍ミキ_閃忍ミキ強化 | [13948d88e5b6834b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/13948d88e5b6834b.webp) | 88 KB | - |
-| 閃忍ミキ_閃忍ミキ私服 | [7cced3c4d06720d2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7cced3c4d06720d2.webp) | 40 KB | - |
+| 閃忍ミキ_閃忍ミキ | [dc21ebfe4ec40eb5.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/dc21ebfe4ec40eb5.webp) | 0 KB | - |
+| 閃忍ミキ_閃忍ミキ強化 | [13948d88e5b6834b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/13948d88e5b6834b.webp) | 0 KB | - |
+| 閃忍ミキ_閃忍ミキ私服 | [7cced3c4d06720d2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7cced3c4d06720d2.webp) | 0 KB | - |
 | 閃忍ムツカ_閃忍ムツカ | [ccfc8e6056da659e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ccfc8e6056da659e.webp) | 0 KB | - |
 | 閃忍ムツカ_閃忍ムツカ_sd | [c8e164da66531021.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c8e164da66531021.webp) | 0 KB | - |
 | 閃忍ムツカ_閃忍ムツカエネミー_sd | [85cf90bb02a84076.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/85cf90bb02a84076.webp) | 0 KB | - |

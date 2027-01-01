@@ -1,12 +1,12 @@
 {
- "generated_at": "2027-01-01T04:59:11+00:00",
+ "generated_at": "2027-01-01T10:11:51+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
   "pending": 2909,
   "on_disk": 3233,
   "mapped": 2909,
   "orphan": 324,
-  "total_bytes": 2116044,
+  "total_bytes": 419876,
   "with_page_refs": 1329
  },
  "entries": [
@@ -7763,7 +7763,7 @@
    "file": "122114c2e300499c.webp",
    "name": "img_正月ハナコ_icon",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E6ADA3E69C88E3838FE3838AE382B35F69636F6E2E706E67.png",
-   "bytes": 7224,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "CV一覧",
@@ -7779,7 +7779,7 @@
    "file": "b6d5ba088af30798.webp",
    "name": "img_正月ハルカ_icon",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E6ADA3E69C88E3838FE383ABE382AB5F69636F6E2E706E67.png",
-   "bytes": 6246,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "CV一覧",
@@ -11048,7 +11048,7 @@
    "file": "09d9809b8c111203.webp",
    "name": "img_閃忍ミキ_icon",
    "url": "https://escalationheroines.wikiru.jp/attach2/696D67_E99683E5BF8DE3839FE382AD5F69636F6E2E706E67.png",
-   "bytes": 6328,
+   "bytes": 129,
    "exists": true,
    "pages": [
     "CV一覧",
@@ -14558,7 +14558,7 @@
    "file": "119ed43e53d41c98.webp",
    "name": "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_2027_正月ガチャ",
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131315FE799BEE5BF8DE980B8E98592E38080EFBD9EE3828FE3818CE381B5E3828BE38195E381A8E381ABE38080E38184E381BEE98594E381B8E3828AEFBD9E_323032375FE6ADA3E69C88E382ACE38381E383A32E6A7067.jpg",
-   "bytes": 164714,
+   "bytes": 131,
    "exists": true,
    "pages": [
     "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～"
@@ -14569,7 +14569,7 @@
    "file": "e7f9a7d9fdaa4523.webp",
    "name": "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_R_閃忍ミキ",
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131315FE799BEE5BF8DE980B8E98592E38080EFBD9EE3828FE3818CE381B5E3828BE38195E381A8E381ABE38080E38184E381BEE98594E381B8E3828AEFBD9E_525FE99683E5BF8DE3839FE382AD2E6A7067.jpg",
-   "bytes": 105894,
+   "bytes": 131,
    "exists": true,
    "pages": [
     "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～"
@@ -14580,7 +14580,7 @@
    "file": "49cf7bafb9df3014.webp",
    "name": "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_SSR_正月ハナコ",
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131315FE799BEE5BF8DE980B8E98592E38080EFBD9EE3828FE3818CE381B5E3828BE38195E381A8E381ABE38080E38184E381BEE98594E381B8E3828AEFBD9E_5353525FE6ADA3E69C88E3838FE3838AE382B32E6A7067.jpg",
-   "bytes": 102874,
+   "bytes": 131,
    "exists": true,
    "pages": [
     "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～"
@@ -14591,7 +14591,7 @@
    "file": "63898d81fb960f98.webp",
    "name": "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_SSR_正月ハルカ",
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131315FE799BEE5BF8DE980B8E98592E38080EFBD9EE3828FE3818CE381B5E3828BE38195E381A8E381ABE38080E38184E381BEE98594E381B8E3828AEFBD9E_5353525FE6ADA3E69C88E3838FE383ABE382AB2E6A7067.jpg",
-   "bytes": 113154,
+   "bytes": 131,
    "exists": true,
    "pages": [
     "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～"
@@ -14602,7 +14602,7 @@
    "file": "2b619857fd5fc384.webp",
    "name": "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_banner",
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131315FE799BEE5BF8DE980B8E98592E38080EFBD9EE3828FE3818CE381B5E3828BE38195E381A8E381ABE38080E38184E381BEE98594E381B8E3828AEFBD9E_62616E6E65722E77656270.webp",
-   "bytes": 153128,
+   "bytes": 131,
    "exists": true,
    "pages": [
     "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～",
@@ -14614,7 +14614,7 @@
    "file": "4381735a64399eaf.webp",
    "name": "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_ログボ20270101",
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883131315FE799BEE5BF8DE980B8E98592E38080EFBD9EE3828FE3818CE381B5E3828BE38195E381A8E381ABE38080E38184E381BEE98594E381B8E3828AEFBD9E_E383ADE382B0E3839C32303237303130312E77656270.webp",
-   "bytes": 235844,
+   "bytes": 131,
    "exists": true,
    "pages": [
     "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～"
@@ -24586,7 +24586,7 @@
    "file": "bdf34e596cb626f4.webp",
    "name": "正月ハナコ_正月ハナコ",
    "url": "https://escalationheroines.wikiru.jp/attach2/E6ADA3E69C88E3838FE3838AE382B3_E6ADA3E69C88E3838FE3838AE382B32E706E67.png",
-   "bytes": 83142,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/bdf34e596cb626f4.webp"
@@ -24595,7 +24595,7 @@
    "file": "568c93eb916a65e8.webp",
    "name": "正月ハナコ_正月ハナコ強化",
    "url": "https://escalationheroines.wikiru.jp/attach2/E6ADA3E69C88E3838FE3838AE382B3_E6ADA3E69C88E3838FE3838AE382B3E5BCB7E58C962E706E67.png",
-   "bytes": 122308,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/568c93eb916a65e8.webp"
@@ -24604,7 +24604,7 @@
    "file": "e8d5b9dcaeeaaf7f.webp",
    "name": "正月ハルカ_正月ハルカ",
    "url": "https://escalationheroines.wikiru.jp/attach2/E6ADA3E69C88E3838FE383ABE382AB_E6ADA3E69C88E3838FE383ABE382AB2E706E67.png",
-   "bytes": 59710,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/e8d5b9dcaeeaaf7f.webp"
@@ -24613,7 +24613,7 @@
    "file": "621ed25a4e123ff1.webp",
    "name": "正月ハルカ_正月ハルカ強化",
    "url": "https://escalationheroines.wikiru.jp/attach2/E6ADA3E69C88E3838FE383ABE382AB_E6ADA3E69C88E3838FE383ABE382ABE5BCB7E58C962E706E67.png",
-   "bytes": 109800,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/621ed25a4e123ff1.webp"
@@ -27785,7 +27785,7 @@
    "file": "1000e8570c9dfc8b.webp",
    "name": "聖夜マヤエル_聖夜マヤエル_sd",
    "url": "https://escalationheroines.wikiru.jp/attach2/E88196E5A49CE3839EE383A4E382A8E383AB_E88196E5A49CE3839EE383A4E382A8E383AB5F73642E676966.gif",
-   "bytes": 227036,
+   "bytes": 131,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/1000e8570c9dfc8b.webp"
@@ -31354,7 +31354,7 @@
    "file": "dc21ebfe4ec40eb5.webp",
    "name": "閃忍ミキ_閃忍ミキ",
    "url": "https://escalationheroines.wikiru.jp/attach2/E99683E5BF8DE3839FE382AD_E99683E5BF8DE3839FE382AD2E706E67.png",
-   "bytes": 70262,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/dc21ebfe4ec40eb5.webp"
@@ -31363,7 +31363,7 @@
    "file": "13948d88e5b6834b.webp",
    "name": "閃忍ミキ_閃忍ミキ強化",
    "url": "https://escalationheroines.wikiru.jp/attach2/E99683E5BF8DE3839FE382AD_E99683E5BF8DE3839FE382ADE5BCB7E58C962E706E67.png",
-   "bytes": 89910,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/13948d88e5b6834b.webp"
@@ -31372,7 +31372,7 @@
    "file": "7cced3c4d06720d2.webp",
    "name": "閃忍ミキ_閃忍ミキ私服",
    "url": "https://escalationheroines.wikiru.jp/attach2/E99683E5BF8DE3839FE382AD_E99683E5BF8DE3839FE382ADE7A781E69C8D2E706E67.png",
-   "bytes": 40810,
+   "bytes": 130,
    "exists": true,
    "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/7cced3c4d06720d2.webp"
