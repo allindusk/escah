@@ -1,6 +1,6 @@
 # 图片对照表（自动生成，勿手工编辑）
 
-生成时间：2027-01-01T10:11:51+00:00　|　磁盘 3233 张 / 0 MB　|　对照 2909 条（其中 1329 条标出了所在页）　|　孤儿 324 张
+生成时间：2027-01-02T10:10:55+00:00　|　磁盘 3233 张 / 0 MB　|　对照 2909 条（其中 1326 条标出了所在页）　|　孤儿 324 张
 
 磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。
 
@@ -471,7 +471,7 @@
 | img_前衛2人を後列に後衛2人を前列に配置 | [03b4a8d37b1780de.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/03b4a8d37b1780de.webp) | 0 KB | ムービーフラスト（Bユニバース） |
 | img_剛毅のレヴィ_icon | [24e36c957e77c143.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/24e36c957e77c143.webp) | 0 KB | CV一覧、SSR 等 8 页 |
 | img_加速装備 | [d9663982a982eac2.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d9663982a982eac2.webp) | 0 KB | レイド、レイド用編成例 |
-| img_助っ人・時短画面 | [6552b80ec5e073a0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6552b80ec5e073a0.webp) | 0 KB | よくある質問、イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
+| img_助っ人・時短画面 | [6552b80ec5e073a0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/6552b80ec5e073a0.webp) | 0 KB | よくある質問、イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ 等 3 页 |
 | img_匂坂かんざし_NPC | [2b2da35397958ba0.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2b2da35397958ba0.webp) | 0 KB | - |
 | img_匂坂かんざし_NPC_icon | [c52e94ff05bd8347.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/c52e94ff05bd8347.webp) | 0 KB | CV一覧、NPC 等 4 页 |
 | img_十崎羽折_NPC_icon | [b506fa1041e8ec0d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b506fa1041e8ec0d.webp) | 0 KB | CV一覧、NPC 等 3 页 |
@@ -794,7 +794,7 @@
 | img_黒い少女_NPC_icon | [74c3118e4854c6a4.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/74c3118e4854c6a4.webp) | 0 KB | 寝室シーン一覧 |
 | img_黒の幻身ミニテクトル_icon | [7212e573c26de6c7.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7212e573c26de6c7.webp) | 0 KB | CV一覧、SSR 等 11 页 |
 | img_黒門天・屍寺炎斎_icon | [9523b173fef62902.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9523b173fef62902.webp) | 0 KB | CV一覧、SSR 等 9 页 |
-| paraedit | [3729729053f1526b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3729729053f1526b.webp) | 0 KB | Bユニバース、CV一覧 等 88 页 |
+| paraedit | [3729729053f1526b.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/3729729053f1526b.webp) | 0 KB | Bユニバース、CV一覧 等 89 页 |
 | どうぶつきぐるみ・カペラ_どうぶつきぐるみ・カペラ | [08f8501e0c25c103.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/08f8501e0c25c103.webp) | 0 KB | - |
 | どうぶつきぐるみ・カペラ_どうぶつきぐるみ・カペラ_sd | [f39bb60356583637.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f39bb60356583637.webp) | 0 KB | - |
 | どうぶつきぐるみ・カペラ_どうぶつきぐるみ・カペラ強化 | [7475fa1bd3cd8e64.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/7475fa1bd3cd8e64.webp) | 0 KB | - |
@@ -961,9 +961,9 @@
 | イベント08_レイドイベント『グナガン』_グナガン情報 | [f8ca079eeb875406.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/f8ca079eeb875406.webp) | 0 KB | イベント08_レイドイベント『グナガン』 |
 | イベント100_超昂×ジブリール！　闇を断つアモーレ_ジブリールコラボ_時短画面 | [dfa8b7696cead340.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/dfa8b7696cead340.webp) | 0 KB | よくある質問、イベント110_扇情のハッピークリスマス 等 4 页 |
 | イベント100_超昂×ジブリール！　闇を断つアモーレ_好感度アップボタン | [761a4551a404809a.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/761a4551a404809a.webp) | 0 KB | よくある質問 |
-| イベント106_ランスⅥ―学級崩壊―_banner | [ecc6f99aa7605997.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ecc6f99aa7605997.webp) | 0 KB | 限界突破 |
+| イベント106_ランスⅥ―学級崩壊―_banner | [ecc6f99aa7605997.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/ecc6f99aa7605997.webp) | 0 KB | - |
 | イベント107_本当は怖かったはずのグリム童話_banner | [4d9a6b64f320f007.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4d9a6b64f320f007.webp) | 0 KB | - |
-| イベント108_6thアニバーサリー_banner | [418abcfe9a3ba3ea.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/418abcfe9a3ba3ea.webp) | 0 KB | キャラクター交換所 |
+| イベント108_6thアニバーサリー_banner | [418abcfe9a3ba3ea.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/418abcfe9a3ba3ea.webp) | 0 KB | - |
 | イベント108_6thアニバーサリー_banner1 | [4af444b9ba5ac74d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4af444b9ba5ac74d.webp) | 0 KB | - |
 | イベント109_包む夢、抗う鼓動_banner | [b5968e79098fb251.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b5968e79098fb251.webp) | 0 KB | - |
 | イベント110_扇情のハッピークリスマス_SSR_聖夜クミコ | [892bfd47c93b30d6.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/892bfd47c93b30d6.webp) | 0 KB | イベント110_扇情のハッピークリスマス |
@@ -976,7 +976,7 @@
 | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_R_閃忍ミキ | [e7f9a7d9fdaa4523.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e7f9a7d9fdaa4523.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
 | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_SSR_正月ハナコ | [49cf7bafb9df3014.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/49cf7bafb9df3014.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
 | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_SSR_正月ハルカ | [63898d81fb960f98.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/63898d81fb960f98.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
-| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_banner | [2b619857fd5fc384.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2b619857fd5fc384.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～、イベント一覧 |
+| イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_banner | [2b619857fd5fc384.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/2b619857fd5fc384.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～、イベント一覧 等 4 页 |
 | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～_ログボ20270101 | [4381735a64399eaf.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/4381735a64399eaf.webp) | 0 KB | イベント111_百忍逸酒　～わがふるさとに　いま酔へり～ |
 | イベント12_レイドイベント『ゴールデンハニー』_banner | [e23850071c80ee06.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/e23850071c80ee06.webp) | 0 KB | - |
 | イベント12_レイドイベント『ゴールデンハニー』_banner2 | [a42488363e2993fc.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a42488363e2993fc.webp) | 0 KB | イベント12_レイドイベント『ゴールデンハニー』 |
@@ -984,7 +984,7 @@
 | イベント14_レイドイベント『ウールタール』_banner2 | [0b30a124d02d4cb8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/0b30a124d02d4cb8.webp) | 0 KB | イベント14_レイドイベント『ウールタール』 |
 | イベント14_レイドイベント『ウールタール』_ウールタール情報 | [002cbf3d35bf2f75.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/002cbf3d35bf2f75.webp) | 0 KB | イベント14_レイドイベント『ウールタール』 |
 | イベント22_レイドイベント『堕威大仏』_banner | [a76de50699937983.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a76de50699937983.webp) | 0 KB | - |
-| イベント22_レイドイベント『堕威大仏』_banner2 | [8dfa13fa3b4a4d87.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8dfa13fa3b4a4d87.webp) | 0 KB | イベント22_レイドイベント『堕威大仏』、キャラクター交換所 |
+| イベント22_レイドイベント『堕威大仏』_banner2 | [8dfa13fa3b4a4d87.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/8dfa13fa3b4a4d87.webp) | 0 KB | イベント22_レイドイベント『堕威大仏』 |
 | イベント22_レイドイベント『堕威大仏』_堕威大仏情報 | [61bd5cc055a10c41.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/61bd5cc055a10c41.webp) | 0 KB | イベント22_レイドイベント『堕威大仏』 |
 | イベント32_レイドイベント『大往嬢』_banner | [9a078e1baf112d31.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/9a078e1baf112d31.webp) | 0 KB | - |
 | イベント32_レイドイベント『大往嬢』_banner2 | [04437a822d1d3ae3.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/04437a822d1d3ae3.webp) | 0 KB | イベント32_レイドイベント『大往嬢』 |
@@ -1955,7 +1955,7 @@
 | 戦闘_前列後列アイコン | [a8ecc5d939079615.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/a8ecc5d939079615.webp) | 0 KB | よくある質問、戦闘 |
 | 戦闘_前衛詰まり | [bd41a7f23182d5b8.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/bd41a7f23182d5b8.webp) | 0 KB | 戦闘 |
 | 戦闘_助っ人のゲージを見る | [d4a6ee885d1b4e4e.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/d4a6ee885d1b4e4e.webp) | 0 KB | 戦闘 |
-| 戦闘_助っ人画面 | [029962dea670c4ab.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/029962dea670c4ab.webp) | 0 KB | 限界突破 |
+| 戦闘_助っ人画面 | [029962dea670c4ab.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/029962dea670c4ab.webp) | 0 KB | - |
 | 戦闘_呪縛アイコン | [1670fe5097a85d7d.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/1670fe5097a85d7d.webp) | 0 KB | 戦闘 |
 | 戦闘_命中アイコン | [192443d7592f925f.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/192443d7592f925f.webp) | 0 KB | 戦闘 |
 | 戦闘_回復アイコン | [b85b092cd898c306.webp](https://github.com/allindusk/escah/blob/main/data/assets/img/b85b092cd898c306.webp) | 0 KB | 戦闘 |

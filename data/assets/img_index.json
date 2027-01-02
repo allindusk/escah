@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T10:11:51+00:00",
+ "generated_at": "2027-01-02T10:10:55+00:00",
  "note": "磁盘文件名是 sha256(源URL)[:16].webp，改动它有 404 风险，故不改名，只用本表对照。本表自动生成（`cli assets --index-only`），勿手工编辑。",
  "counts": {
   "pending": 2909,
@@ -7,7 +7,7 @@
   "mapped": 2909,
   "orphan": 324,
   "total_bytes": 419876,
-  "with_page_refs": 1329
+  "with_page_refs": 1326
  },
  "entries": [
   {
@@ -6703,7 +6703,8 @@
    "exists": true,
    "pages": [
     "よくある質問",
-    "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～"
+    "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～",
+    "限界突破"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/6552b80ec5e073a0.webp"
   },
@@ -12453,6 +12454,7 @@
     "超昂金 パルシオン(攻撃)",
     "超昂金 滴－シズク－(スタミナ)",
     "超昂金 滴－シズク－(攻撃)",
+    "限界突破",
     "青竜天クチナワ（Bユニバース）"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/3729729053f1526b.webp"
@@ -14444,9 +14446,7 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883130365FE383A9E383B3E382B9E285A5E28095E5ADA6E7B49AE5B4A9E5A38AE28095_62616E6E65722E706E67.png",
    "bytes": 130,
    "exists": true,
-   "pages": [
-    "限界突破"
-   ],
+   "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/ecc6f99aa7605997.webp"
   },
   {
@@ -14464,9 +14464,7 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/E382A4E38399E383B3E383883130385F367468E382A2E3838BE38390E383BCE382B5E383AAE383BC_62616E6E65722E706E67.png",
    "bytes": 130,
    "exists": true,
-   "pages": [
-    "キャラクター交換所"
-   ],
+   "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/418abcfe9a3ba3ea.webp"
   },
   {
@@ -14606,7 +14604,9 @@
    "exists": true,
    "pages": [
     "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～",
-    "イベント一覧"
+    "イベント一覧",
+    "キャラクター交換所",
+    "限界突破"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/2b619857fd5fc384.webp"
   },
@@ -14690,8 +14690,7 @@
    "bytes": 131,
    "exists": true,
    "pages": [
-    "イベント22_レイドイベント『堕威大仏』",
-    "キャラクター交換所"
+    "イベント22_レイドイベント『堕威大仏』"
    ],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/8dfa13fa3b4a4d87.webp"
   },
@@ -23968,9 +23967,7 @@
    "url": "https://escalationheroines.wikiru.jp/attach2/E688A6E99798_E58AA9E381A3E4BABAE794BBE99DA22E6A7067.jpg",
    "bytes": 130,
    "exists": true,
-   "pages": [
-    "限界突破"
-   ],
+   "pages": [],
    "preview_url": "https://github.com/allindusk/escah/blob/main/data/assets/img/029962dea670c4ab.webp"
   },
   {

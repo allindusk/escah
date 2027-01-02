@@ -477,7 +477,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-07-16 15:04:58",
       "fetched_at": "2027-01-01T04:57:49+00:00",
-      "checked_at": "2027-01-01T10:10:46+00:00",
+      "checked_at": "2027-01-02T10:09:45+00:00",
       "status": "ok",
       "parsed_sha256": "512facef2391cb04dbbf86484cd8c6c4b430d91e91aa05fc1bfa14a95af0c015"
     },
@@ -1704,7 +1704,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2022-12-22 10:04:23",
       "fetched_at": "2027-01-01T10:10:43+00:00",
-      "checked_at": "2027-01-01T10:10:43+00:00",
+      "checked_at": "2027-01-02T10:09:42+00:00",
       "status": "ok",
       "parsed_sha256": "afd370c8be6bf65364e1bd7f7aa606a1b3c8374d507f02446a503ce412e77d68"
     },
@@ -1756,14 +1756,13 @@
       "name": "キャラクター交換所",
       "url": "https://escalationheroines.wikiru.jp/?%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E4%BA%A4%E6%8F%9B%E6%89%80",
       "file": "raw/%E3%82%AD%E3%83%A3%E3%83%A9%E3%82%AF%E3%82%BF%E3%83%BC%E4%BA%A4%E6%8F%9B%E6%89%80.html",
-      "sha256": "b7a4416b83d09ace44feb437f06d19c50a4b5dce98576c5e8d7c411fbc0a2e7d",
-      "content_key": "f6587af4adc110cf290ba4689c298d6df18605640e08850f27b2e4c120d4150a",
+      "sha256": "367a630bfff168c9a565b4ff0fd5f4ff9899590bc72b5a85fb85842b594ddc48",
+      "content_key": "e2057a275e9feda82e1e40928d5939aeeb32223b524749148d41805868c6548c",
       "http_last_modified": null,
-      "wiki_last_modified": "2026-12-04 17:39:01",
-      "fetched_at": "2026-12-08T04:32:06+00:00",
-      "checked_at": "2026-12-08T04:32:06+00:00",
-      "status": "ok",
-      "parsed_sha256": "b7a4416b83d09ace44feb437f06d19c50a4b5dce98576c5e8d7c411fbc0a2e7d"
+      "wiki_last_modified": "2027-01-02 17:53:09",
+      "fetched_at": "2027-01-02T10:09:40+00:00",
+      "checked_at": "2027-01-02T10:09:40+00:00",
+      "status": "ok"
     },
     "ビートブレイカー・ユイ": {
       "name": "ビートブレイカー・ユイ",
@@ -1785,7 +1784,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2027-01-01 00:47:12",
       "fetched_at": "2027-01-01T04:57:43+00:00",
-      "checked_at": "2027-01-01T10:10:44+00:00",
+      "checked_at": "2027-01-02T10:09:43+00:00",
       "status": "ok",
       "parsed_sha256": "bca196f1f3daa0f197ae8a49a58df32fdbe6a73842988c23dab91922ff02a1c6"
     },
@@ -2694,7 +2693,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-10-30 10:37:22",
       "fetched_at": "2027-01-01T04:57:49+00:00",
-      "checked_at": "2027-01-01T10:10:45+00:00",
+      "checked_at": "2027-01-02T10:09:44+00:00",
       "status": "ok",
       "parsed_sha256": "7a46b7c12a7427a462a68939ac6c67fda4283a259099ec2380aaafe8149beab6"
     },
@@ -2786,7 +2785,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-07-16 11:22:02",
       "fetched_at": "2027-01-01T04:57:48+00:00",
-      "checked_at": "2027-01-01T10:10:45+00:00",
+      "checked_at": "2027-01-02T10:09:45+00:00",
       "status": "ok",
       "parsed_sha256": "f5b118d10a6b7cbbd21ea2a4143d9fe2bce9e6251ba33cc5e48446e3bf2e8da3"
     },
@@ -3283,7 +3282,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-07-16 13:48:19",
       "fetched_at": "2027-01-01T04:57:48+00:00",
-      "checked_at": "2027-01-01T10:10:44+00:00",
+      "checked_at": "2027-01-02T10:09:43+00:00",
       "status": "ok",
       "parsed_sha256": "254e724f06623c13f00295b56f50cee1140c7a44fcde771b9e1c1e58f207dc7e"
     },
@@ -3406,7 +3405,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-11-26 21:58:46",
       "fetched_at": "2027-01-01T04:57:49+00:00",
-      "checked_at": "2027-01-01T10:10:46+00:00",
+      "checked_at": "2027-01-02T10:09:45+00:00",
       "status": "ok",
       "parsed_sha256": "f32634a2f52be4ab1b432d3d53b22fb71eb38f0ff8c3d4708b97adb3ca74cffc"
     },
@@ -3485,7 +3484,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-07-16 16:20:25",
       "fetched_at": "2027-01-01T04:57:48+00:00",
-      "checked_at": "2027-01-01T10:10:44+00:00",
+      "checked_at": "2027-01-02T10:09:43+00:00",
       "status": "ok",
       "parsed_sha256": "52d981fb110ce6ce66818fd80ecf2f48527409c796a57e5ff018f7162fa1def1"
     },
@@ -3678,7 +3677,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-08-26 23:01:34",
       "fetched_at": "2027-01-01T04:57:48+00:00",
-      "checked_at": "2027-01-01T10:10:44+00:00",
+      "checked_at": "2027-01-02T10:09:43+00:00",
       "status": "ok",
       "parsed_sha256": "039218fe2cdd35a4425809a4eb0df1ecb8bee8a418ae843794bd402f5c88159e"
     },
@@ -5674,7 +5673,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-07-22 10:21:03",
       "fetched_at": "2027-01-01T04:57:49+00:00",
-      "checked_at": "2027-01-01T10:10:46+00:00",
+      "checked_at": "2027-01-02T10:09:45+00:00",
       "status": "ok",
       "parsed_sha256": "97d26ff0635b1b0667db8435151f8929c858f8c0dd438d6b8403e8a788138e96"
     },
@@ -5720,7 +5719,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2027-01-01 04:19:17",
       "fetched_at": "2027-01-01T04:57:42+00:00",
-      "checked_at": "2027-01-01T10:10:43+00:00",
+      "checked_at": "2027-01-02T10:09:42+00:00",
       "status": "ok",
       "parsed_sha256": "0708fe41b27791e8097624f35abc54569e70d5ef485c5858eff7b19c598eccfa"
     },
@@ -5935,7 +5934,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-05-15 04:39:33",
       "fetched_at": "2026-12-23T10:19:05+00:00",
-      "checked_at": "2027-01-01T10:10:46+00:00",
+      "checked_at": "2027-01-02T10:09:45+00:00",
       "status": "ok",
       "parsed_sha256": "c70cb440eac9bfb3871b4b424228348100f9c78b5e02fdae953dc007f78dbb2c"
     },
@@ -6556,7 +6555,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2022-10-06 19:44:50",
       "fetched_at": "2027-01-01T04:57:48+00:00",
-      "checked_at": "2027-01-01T10:10:44+00:00",
+      "checked_at": "2027-01-02T10:09:45+00:00",
       "status": "ok",
       "parsed_sha256": "b88a5e73520a4905688baa456f4df9e11e7e6b542919b109e30f65449e8664f2"
     },
@@ -7018,12 +7017,13 @@
       "name": "限界突破",
       "url": "https://escalationheroines.wikiru.jp/?%E9%99%90%E7%95%8C%E7%AA%81%E7%A0%B4",
       "file": "raw/%E9%99%90%E7%95%8C%E7%AA%81%E7%A0%B4.html",
-      "sha256": "0f3b0fb58816f032c228d5c0236c9ef8b74ee5b11206dcd133fd40b3b17f2bfb",
+      "sha256": "35dc5d365aab5911f6bd7e4ad0223a50c45db824b5551d98ab7d3ac03b7ca71a",
+      "content_key": "08b9e74373d8b92069ab518d595eaa132dbca5445bc5a294a76e4a9518e72e57",
       "http_last_modified": null,
-      "wiki_last_modified": "2026-09-20 14:28:48",
-      "fetched_at": "2026-09-27T09:15:19+00:00",
-      "status": "ok",
-      "parsed_sha256": "0f3b0fb58816f032c228d5c0236c9ef8b74ee5b11206dcd133fd40b3b17f2bfb"
+      "wiki_last_modified": "2027-01-02 19:01:47",
+      "fetched_at": "2027-01-02T10:09:39+00:00",
+      "checked_at": "2027-01-02T10:09:39+00:00",
+      "status": "ok"
     },
     "ドラ猫の鈴": {
       "name": "ドラ猫の鈴",
@@ -7200,14 +7200,13 @@
       "name": "レイドおすすめキャラ",
       "url": "https://escalationheroines.wikiru.jp/?%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9",
       "file": "raw/%E3%83%AC%E3%82%A4%E3%83%89%E3%81%8A%E3%81%99%E3%81%99%E3%82%81%E3%82%AD%E3%83%A3%E3%83%A9.html",
-      "sha256": "d17ed6e27fd2714e692a918cee3a3f6730eb49b5eb9fdf38ea736a1dd6920b7b",
-      "content_key": "b98fcdfc8765d1511ce566e64143f95e2b12a603066ad8d56052d31c1ff1561c",
+      "sha256": "df1feed7b931995684932886996a2d1ee3ac66e06204af7d9787c1abb4f4cb78",
+      "content_key": "7b239d66efd4cb1e0ab6ab6a6457d6ee7e520122511c31507c1d598f9700d7e4",
       "http_last_modified": null,
-      "wiki_last_modified": "2026-12-27 22:35:44",
-      "fetched_at": "2026-12-30T10:10:22+00:00",
-      "checked_at": "2026-12-31T10:10:12+00:00",
-      "status": "ok",
-      "parsed_sha256": "d17ed6e27fd2714e692a918cee3a3f6730eb49b5eb9fdf38ea736a1dd6920b7b"
+      "wiki_last_modified": "2027-01-02 16:03:00",
+      "fetched_at": "2027-01-02T10:09:41+00:00",
+      "checked_at": "2027-01-02T10:09:41+00:00",
+      "status": "ok"
     },
     "メインクエスト/Area34": {
       "name": "メインクエスト/Area34",
@@ -7520,7 +7519,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2027-01-01 00:44:28",
       "fetched_at": "2027-01-01T04:57:43+00:00",
-      "checked_at": "2027-01-01T10:10:44+00:00",
+      "checked_at": "2027-01-02T10:09:44+00:00",
       "status": "ok",
       "parsed_sha256": "13568736c0c5469d9a4c673e997493af3a09f747eae9d64fe11678047e7ac65b"
     },
@@ -7853,14 +7852,13 @@
       "name": "寝室シーン一覧",
       "url": "https://escalationheroines.wikiru.jp/?%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7",
       "file": "raw/%E5%AF%9D%E5%AE%A4%E3%82%B7%E3%83%BC%E3%83%B3%E4%B8%80%E8%A6%A7.html",
-      "sha256": "60c5969d611bbb42383b681c8d170bf1f2aa24f3751acb95caaed59ebbb1805f",
-      "content_key": "34244595f800326ac0b9b6558e9150e376334f443494c05e43aed2bfa0380cda",
+      "sha256": "c32818302c2fee546e9aa80310d01a38602c93e54109e505c11d5bc8d512a9ab",
+      "content_key": "b654ae88881677a0660b557d3286725b79b9b81bfeee2b3ec1f9bc4df9d5cd25",
       "http_last_modified": null,
       "wiki_last_modified": "2025-05-05 06:29:31",
-      "fetched_at": "2027-01-01T10:10:46+00:00",
-      "checked_at": "2027-01-01T10:10:46+00:00",
-      "status": "ok",
-      "parsed_sha256": "60c5969d611bbb42383b681c8d170bf1f2aa24f3751acb95caaed59ebbb1805f"
+      "fetched_at": "2027-01-02T10:09:46+00:00",
+      "checked_at": "2027-01-02T10:09:46+00:00",
+      "status": "ok"
     },
     "クリア・ゲタスキー": {
       "name": "クリア・ゲタスキー",
@@ -8129,7 +8127,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2027-01-01 12:44:20",
       "fetched_at": "2027-01-01T04:57:41+00:00",
-      "checked_at": "2027-01-01T10:10:43+00:00",
+      "checked_at": "2027-01-02T10:09:42+00:00",
       "status": "ok",
       "parsed_sha256": "436ad037f439adb9e29df937be4f75387e7e1f5243ebdecc1e307952ce5e543f"
     },
@@ -8219,7 +8217,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-10-30 13:16:05",
       "fetched_at": "2027-01-01T04:57:49+00:00",
-      "checked_at": "2027-01-01T10:10:45+00:00",
+      "checked_at": "2027-01-02T10:09:44+00:00",
       "status": "ok",
       "parsed_sha256": "c50d19c51ecf5dda0220428d036243afc9ddd6554fea0af3aa03889daf07c729"
     },
@@ -8265,7 +8263,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2026-10-30 13:17:13",
       "fetched_at": "2027-01-01T04:57:49+00:00",
-      "checked_at": "2027-01-01T10:10:45+00:00",
+      "checked_at": "2027-01-02T10:09:44+00:00",
       "status": "ok",
       "parsed_sha256": "5212222ec0d461ea28f060836dad076a63ea723d0edfb85a7ff9b1da5167c419"
     },
@@ -8330,12 +8328,13 @@
       "name": "火のゴウカ",
       "url": "https://escalationheroines.wikiru.jp/?%E7%81%AB%E3%81%AE%E3%82%B4%E3%82%A6%E3%82%AB",
       "file": "raw/%E7%81%AB%E3%81%AE%E3%82%B4%E3%82%A6%E3%82%AB.html",
-      "sha256": "0b738c42be8751e8fa6c8948035d0f12a68ec867b41740489b3e9abd3889c858",
+      "sha256": "11b14fec1d529dc5a88f3fced952e2eb22f567e6a362d2fa15ea469df845b17c",
+      "content_key": "82b00a48963a09e924b83767a7c229c583d9f6640875361541cb864792d00f41",
       "http_last_modified": null,
-      "fetched_at": "2026-07-22T19:56:01+00:00",
-      "status": "ok",
-      "parsed_sha256": "0b738c42be8751e8fa6c8948035d0f12a68ec867b41740489b3e9abd3889c858",
-      "wiki_last_modified": "2026-03-21 00:54:15"
+      "wiki_last_modified": "2026-03-21 00:54:15",
+      "fetched_at": "2027-01-02T10:09:46+00:00",
+      "checked_at": "2027-01-02T10:09:46+00:00",
+      "status": "ok"
     },
     "レガリアの神騎": {
       "name": "レガリアの神騎",
@@ -8495,7 +8494,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2027-01-01 04:12:05",
       "fetched_at": "2027-01-01T04:57:42+00:00",
-      "checked_at": "2027-01-01T10:10:44+00:00",
+      "checked_at": "2027-01-02T10:09:43+00:00",
       "status": "ok",
       "parsed_sha256": "33be27cc61187a3ff4d8c8834f1974d86cc1b62f70883c27ef336f567c47454f"
     },
@@ -8918,7 +8917,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2027-01-01 03:10:43",
       "fetched_at": "2027-01-01T04:57:42+00:00",
-      "checked_at": "2027-01-01T10:10:43+00:00",
+      "checked_at": "2027-01-02T10:09:42+00:00",
       "status": "ok",
       "parsed_sha256": "036037325e3036718ccd5dffa421d8ebb6ccf46fb0f2364a28edbe7303038680"
     },
@@ -8952,40 +8951,37 @@
       "name": "正月ハルカ",
       "url": "https://escalationheroines.wikiru.jp/?%E6%AD%A3%E6%9C%88%E3%83%8F%E3%83%AB%E3%82%AB",
       "file": "raw/%E6%AD%A3%E6%9C%88%E3%83%8F%E3%83%AB%E3%82%AB.html",
-      "sha256": "355d0c28edab06578c51ddf700c3a929fd1b087bc1b053dbc6655722cfad390c",
-      "content_key": "f709d90ae92dbab59523aaf2a4815cf5b49f8773b75290bb87a7b5af394f53ee",
+      "sha256": "0c508c5a0100b45102dbccf62ea3eaaaf27cfa7fb20acdf491fff8e46722f95f",
+      "content_key": "ffe3a48015356dea024c9fde521cc90a295c582af63073cbaef099bd8feed6c5",
       "http_last_modified": null,
-      "wiki_last_modified": "2027-01-01 17:54:16",
-      "fetched_at": "2027-01-01T10:10:42+00:00",
-      "checked_at": "2027-01-01T10:10:42+00:00",
-      "status": "ok",
-      "parsed_sha256": "355d0c28edab06578c51ddf700c3a929fd1b087bc1b053dbc6655722cfad390c"
+      "wiki_last_modified": "2027-01-02 05:32:17",
+      "fetched_at": "2027-01-02T10:09:41+00:00",
+      "checked_at": "2027-01-02T10:09:41+00:00",
+      "status": "ok"
     },
     "正月ハナコ": {
       "name": "正月ハナコ",
       "url": "https://escalationheroines.wikiru.jp/?%E6%AD%A3%E6%9C%88%E3%83%8F%E3%83%8A%E3%82%B3",
       "file": "raw/%E6%AD%A3%E6%9C%88%E3%83%8F%E3%83%8A%E3%82%B3.html",
-      "sha256": "235f09bb38c2a46b994ec7f988f44725bbefa62cfa47709e83cd25361a428ce7",
-      "content_key": "35edb534f573ca7026f5c2f3bf7d2141380482825bb805f73aadfaf8d4920157",
+      "sha256": "085be88f454735386107d940a9f8fe589ce33b0bd4103de3efa975cd52254731",
+      "content_key": "76737b44abf3196812d19dc2d0a71bdbffce5234fb9aa30f74a3f3e48a5ad162",
       "http_last_modified": null,
-      "wiki_last_modified": "2027-01-01 09:32:57",
-      "fetched_at": "2027-01-01T10:10:43+00:00",
-      "checked_at": "2027-01-01T10:10:43+00:00",
-      "status": "ok",
-      "parsed_sha256": "235f09bb38c2a46b994ec7f988f44725bbefa62cfa47709e83cd25361a428ce7"
+      "wiki_last_modified": "2027-01-01 22:04:21",
+      "fetched_at": "2027-01-02T10:09:42+00:00",
+      "checked_at": "2027-01-02T10:09:42+00:00",
+      "status": "ok"
     },
     "閃忍ミキ": {
       "name": "閃忍ミキ",
       "url": "https://escalationheroines.wikiru.jp/?%E9%96%83%E5%BF%8D%E3%83%9F%E3%82%AD",
       "file": "raw/%E9%96%83%E5%BF%8D%E3%83%9F%E3%82%AD.html",
-      "sha256": "2b168b53950790dbe914b91fe3967b07a2dbc242ba9eb5af171c5f7bc6b3bcc9",
-      "content_key": "2c0756504294404a3c9081d91f58075ad4abd0f1272cc7e7d6e7de62a6589e81",
+      "sha256": "d01704e1fe3c3273754322eb820ed8984ce5037801734d999c34066abf151a8c",
+      "content_key": "9f7e5d28b65bc427a4a94dee7b52b1612e8b858292b974e1e17ae7b2ee309d3f",
       "http_last_modified": null,
-      "wiki_last_modified": "2027-01-01 08:58:56",
-      "fetched_at": "2027-01-01T10:10:43+00:00",
-      "checked_at": "2027-01-01T10:10:43+00:00",
-      "status": "ok",
-      "parsed_sha256": "2b168b53950790dbe914b91fe3967b07a2dbc242ba9eb5af171c5f7bc6b3bcc9"
+      "wiki_last_modified": "2027-01-01 19:31:44",
+      "fetched_at": "2027-01-02T10:09:43+00:00",
+      "checked_at": "2027-01-02T10:09:43+00:00",
+      "status": "ok"
     },
     "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～": {
       "name": "イベント111_百忍逸酒　～わがふるさとに　いま酔へり～",
@@ -8996,7 +8992,7 @@
       "http_last_modified": null,
       "wiki_last_modified": "2027-01-01 06:20:33",
       "fetched_at": "2027-01-01T04:57:53+00:00",
-      "checked_at": "2027-01-01T10:10:43+00:00",
+      "checked_at": "2027-01-02T10:09:42+00:00",
       "status": "ok",
       "parsed_sha256": "910fca4c83eff0936b6d5d7f951e9e9f2311395eeceabd357410d45fc14364e0"
     }
